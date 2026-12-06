@@ -448,6 +448,10 @@ function impact(): SceneDoc {
       act({ at: HIT, action: "shake", amount: 20, duration: 1.1, frequency: 14 }),
       act({ at: HIT + 0.05, action: "particles", preset: "leaves", space: "screen", duration: 1.2 }),
       act({ at: HIT, action: "camera", punch: -0.05, duration: 0.5 }),
+      // Cut to black. The light glows are drawn over every prop, so they go off with the cut; the
+      // transition (which only covers while it runs) carries the black to the last frame.
+      light(END, "lights.meteor.intensity", 0), light(END, "lights.sun.intensity", 0), light(END, "lighting.grade.opacity", 0),
+      act({ at: END, action: "transition", type: "fade", mode: "out", duration: L - END + 0.05, color: "#000000" }),
     ],
   });
 }
