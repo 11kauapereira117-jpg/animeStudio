@@ -1,0 +1,1462 @@
+[
+ {
+  "id": "N1",
+  "speaker": "NARRADOR",
+  "source": "NARRADOR.mp3",
+  "take": "trecho 1 (0.00-6.21 s)",
+  "text": "Esse homem salvou trezentas pessoas... e dois dias depois congelou uma cidade inteira.",
+  "duration": 6.21,
+  "words": [
+   [
+    "Esse",
+    0.03,
+    0.487
+   ],
+   [
+    "homem",
+    0.487,
+    0.944
+   ],
+   [
+    "salvou",
+    0.944,
+    1.401
+   ],
+   [
+    "trezentas",
+    1.401,
+    2.053
+   ],
+   [
+    "pessoas...",
+    2.053,
+    2.51
+   ],
+   [
+    "e",
+    3.04,
+    3.268
+   ],
+   [
+    "dois",
+    3.268,
+    3.495
+   ],
+   [
+    "dias",
+    3.495,
+    3.723
+   ],
+   [
+    "depois",
+    3.723,
+    4.119
+   ],
+   [
+    "congelou",
+    4.119,
+    4.684
+   ],
+   [
+    "uma",
+    4.684,
+    5.08
+   ],
+   [
+    "cidade",
+    5.08,
+    5.645
+   ],
+   [
+    "inteira.",
+    5.645,
+    6.21
+   ]
+  ]
+ },
+ {
+  "id": "N2",
+  "speaker": "NARRADOR",
+  "source": "NARRADOR.mp3",
+  "take": "trecho 2 (6.94-11.42 s)",
+  "text": "Quarenta e oito horas antes, Artur era um herói capaz de parar o tempo.",
+  "duration": 4.48,
+  "words": [
+   [
+    "Quarenta",
+    0.0,
+    0.411
+   ],
+   [
+    "e",
+    0.411,
+    0.576
+   ],
+   [
+    "oito",
+    0.576,
+    0.864
+   ],
+   [
+    "horas",
+    0.864,
+    1.152
+   ],
+   [
+    "antes,",
+    1.152,
+    1.44
+   ],
+   [
+    "Artur",
+    1.74,
+    2.095
+   ],
+   [
+    "era",
+    2.095,
+    2.45
+   ],
+   [
+    "um",
+    2.45,
+    2.653
+   ],
+   [
+    "herói",
+    2.653,
+    3.008
+   ],
+   [
+    "capaz",
+    3.008,
+    3.363
+   ],
+   [
+    "de",
+    3.363,
+    3.567
+   ],
+   [
+    "parar",
+    3.567,
+    3.921
+   ],
+   [
+    "o",
+    3.921,
+    4.125
+   ],
+   [
+    "tempo.",
+    4.125,
+    4.48
+   ]
+  ]
+ },
+ {
+  "id": "N3",
+  "speaker": "NARRADOR",
+  "source": "NARRADOR.mp3",
+  "take": "trecho 3 (12.00-18.16 s)",
+  "text": "Um trem perdeu os freios sobre uma ponte destruída. Artur levantou a mão, e tudo congelou.",
+  "duration": 6.16,
+  "words": [
+   [
+    "Um",
+    0.0,
+    0.221
+   ],
+   [
+    "trem",
+    0.221,
+    0.442
+   ],
+   [
+    "perdeu",
+    0.442,
+    0.826
+   ],
+   [
+    "os",
+    0.826,
+    1.047
+   ],
+   [
+    "freios",
+    1.047,
+    1.268
+   ],
+   [
+    "sobre",
+    1.268,
+    1.653
+   ],
+   [
+    "uma",
+    1.653,
+    2.037
+   ],
+   [
+    "ponte",
+    2.037,
+    2.422
+   ],
+   [
+    "destruída.",
+    2.422,
+    2.97
+   ],
+   [
+    "Artur",
+    3.52,
+    3.878
+   ],
+   [
+    "levantou",
+    3.878,
+    4.389
+   ],
+   [
+    "a",
+    4.389,
+    4.594
+   ],
+   [
+    "mão,",
+    4.594,
+    4.8
+   ],
+   [
+    "e",
+    5.38,
+    5.529
+   ],
+   [
+    "tudo",
+    5.529,
+    5.789
+   ],
+   [
+    "congelou.",
+    5.789,
+    6.16
+   ]
+  ]
+ },
+ {
+  "id": "N4",
+  "speaker": "NARRADOR",
+  "source": "NARRADOR.mp3",
+  "take": "trecho 4 (18.68-23.87 s)",
+  "text": "Ele correu até a cabine e acionou o freio. Trezentas pessoas foram salvas.",
+  "duration": 5.19,
+  "words": [
+   [
+    "Ele",
+    0.0,
+    0.314
+   ],
+   [
+    "correu",
+    0.314,
+    0.628
+   ],
+   [
+    "até",
+    0.628,
+    0.942
+   ],
+   [
+    "a",
+    0.942,
+    1.123
+   ],
+   [
+    "cabine",
+    1.123,
+    1.571
+   ],
+   [
+    "e",
+    1.571,
+    1.751
+   ],
+   [
+    "acionou",
+    1.751,
+    2.199
+   ],
+   [
+    "o",
+    2.199,
+    2.38
+   ],
+   [
+    "freio.",
+    2.38,
+    2.56
+   ],
+   [
+    "Trezentas",
+    3.1,
+    3.773
+   ],
+   [
+    "pessoas",
+    3.773,
+    4.245
+   ],
+   [
+    "foram",
+    4.245,
+    4.718
+   ],
+   [
+    "salvas.",
+    4.718,
+    5.19
+   ]
+  ]
+ },
+ {
+  "id": "N5",
+  "speaker": "NARRADOR",
+  "source": "NARRADOR.mp3",
+  "take": "trecho 5 (24.40-28.47 s)",
+  "text": "Mas seu melhor amigo, Beto, olhou para ele como se fosse um estranho.",
+  "duration": 4.07,
+  "words": [
+   [
+    "Mas",
+    0.0,
+    0.166
+   ],
+   [
+    "seu",
+    0.166,
+    0.331
+   ],
+   [
+    "melhor",
+    0.331,
+    0.619
+   ],
+   [
+    "amigo,",
+    0.619,
+    1.03
+   ],
+   [
+    "Beto,",
+    1.23,
+    1.66
+   ],
+   [
+    "olhou",
+    1.99,
+    2.265
+   ],
+   [
+    "para",
+    2.265,
+    2.539
+   ],
+   [
+    "ele",
+    2.539,
+    2.814
+   ],
+   [
+    "como",
+    2.814,
+    3.088
+   ],
+   [
+    "se",
+    3.088,
+    3.246
+   ],
+   [
+    "fosse",
+    3.246,
+    3.521
+   ],
+   [
+    "um",
+    3.521,
+    3.679
+   ],
+   [
+    "estranho.",
+    3.679,
+    4.07
+   ]
+  ]
+ },
+ {
+  "id": "N6",
+  "speaker": "NARRADOR",
+  "source": "NARRADOR.mp3",
+  "take": "trecho 6 (29.07-35.06 s)",
+  "text": "Artur descobriu o preço: cada vez que parava o tempo, alguém que o amava esquecia dele.",
+  "duration": 5.99,
+  "words": [
+   [
+    "Artur",
+    0.0,
+    0.375
+   ],
+   [
+    "descobriu",
+    0.375,
+    0.91
+   ],
+   [
+    "o",
+    0.91,
+    1.125
+   ],
+   [
+    "preço:",
+    1.125,
+    1.5
+   ],
+   [
+    "cada",
+    2.06,
+    2.367
+   ],
+   [
+    "vez",
+    2.367,
+    2.543
+   ],
+   [
+    "que",
+    2.543,
+    2.719
+   ],
+   [
+    "parava",
+    2.719,
+    3.157
+   ],
+   [
+    "o",
+    3.157,
+    3.333
+   ],
+   [
+    "tempo,",
+    3.333,
+    3.64
+   ],
+   [
+    "alguém",
+    3.95,
+    4.29
+   ],
+   [
+    "que",
+    4.29,
+    4.485
+   ],
+   [
+    "o",
+    4.485,
+    4.681
+   ],
+   [
+    "amava",
+    4.681,
+    5.165
+   ],
+   [
+    "esquecia",
+    5.165,
+    5.65
+   ],
+   [
+    "dele.",
+    5.65,
+    5.99
+   ]
+  ]
+ },
+ {
+  "id": "N7",
+  "speaker": "NARRADOR",
+  "source": "NARRADOR.mp3",
+  "take": "trecho 7 (35.61-40.40 s)",
+  "text": "Mesmo assim, ele salvou pessoas de um incêndio... e impediu outro acidente.",
+  "duration": 4.79,
+  "words": [
+   [
+    "Mesmo",
+    0.0,
+    0.315
+   ],
+   [
+    "assim,",
+    0.315,
+    0.63
+   ],
+   [
+    "ele",
+    0.93,
+    1.262
+   ],
+   [
+    "salvou",
+    1.262,
+    1.594
+   ],
+   [
+    "pessoas",
+    1.594,
+    1.926
+   ],
+   [
+    "de",
+    1.926,
+    2.116
+   ],
+   [
+    "um",
+    2.116,
+    2.307
+   ],
+   [
+    "incêndio...",
+    2.307,
+    2.78
+   ],
+   [
+    "e",
+    3.22,
+    3.406
+   ],
+   [
+    "impediu",
+    3.406,
+    3.867
+   ],
+   [
+    "outro",
+    3.867,
+    4.191
+   ],
+   [
+    "acidente.",
+    4.191,
+    4.79
+   ]
+  ]
+ },
+ {
+  "id": "N8",
+  "speaker": "NARRADOR",
+  "source": "NARRADOR.mp3",
+  "take": "trecho 8 (40.87-44.94 s)",
+  "text": "Até chegar em casa e perceber que sua mãe também não o reconhecia.",
+  "duration": 4.07,
+  "words": [
+   [
+    "Até",
+    0.0,
+    0.36
+   ],
+   [
+    "chegar",
+    0.36,
+    0.72
+   ],
+   [
+    "em",
+    0.72,
+    0.927
+   ],
+   [
+    "casa",
+    0.927,
+    1.288
+   ],
+   [
+    "e",
+    1.288,
+    1.495
+   ],
+   [
+    "perceber",
+    1.495,
+    2.008
+   ],
+   [
+    "que",
+    2.008,
+    2.215
+   ],
+   [
+    "sua",
+    2.215,
+    2.422
+   ],
+   [
+    "mãe",
+    2.422,
+    2.629
+   ],
+   [
+    "também",
+    2.629,
+    2.989
+   ],
+   [
+    "não",
+    2.989,
+    3.196
+   ],
+   [
+    "o",
+    3.196,
+    3.403
+   ],
+   [
+    "reconhecia.",
+    3.403,
+    4.07
+   ]
+  ]
+ },
+ {
+  "id": "N9",
+  "speaker": "NARRADOR",
+  "source": "NARRADOR.mp3",
+  "take": "trecho 9 (45.47-49.44 s)",
+  "text": "A única pessoa que ainda lembrava dele era Davi, seu irmãozinho.",
+  "duration": 3.97,
+  "words": [
+   [
+    "A",
+    0.0,
+    0.183
+   ],
+   [
+    "única",
+    0.183,
+    0.636
+   ],
+   [
+    "pessoa",
+    0.636,
+    0.953
+   ],
+   [
+    "que",
+    0.953,
+    1.136
+   ],
+   [
+    "ainda",
+    1.136,
+    1.454
+   ],
+   [
+    "lembrava",
+    1.454,
+    1.907
+   ],
+   [
+    "dele",
+    1.907,
+    2.224
+   ],
+   [
+    "era",
+    2.224,
+    2.542
+   ],
+   [
+    "Davi,",
+    2.542,
+    2.86
+   ],
+   [
+    "seu",
+    3.17,
+    3.359
+   ],
+   [
+    "irmãozinho.",
+    3.359,
+    3.97
+   ]
+  ]
+ },
+ {
+  "id": "N10",
+  "speaker": "NARRADOR",
+  "source": "NARRADOR.mp3",
+  "take": "trecho 10 (49.91-54.67 s)",
+  "text": "Mas a cidade só queria mais milagres. Ninguém via o preço que ele pagava.",
+  "duration": 4.76,
+  "words": [
+   [
+    "Mas",
+    0.0,
+    0.215
+   ],
+   [
+    "a",
+    0.215,
+    0.43
+   ],
+   [
+    "cidade",
+    0.43,
+    0.963
+   ],
+   [
+    "só",
+    0.963,
+    1.178
+   ],
+   [
+    "queria",
+    1.178,
+    1.552
+   ],
+   [
+    "mais",
+    1.552,
+    1.767
+   ],
+   [
+    "milagres.",
+    1.767,
+    2.3
+   ],
+   [
+    "Ninguém",
+    2.69,
+    3.027
+   ],
+   [
+    "via",
+    3.027,
+    3.22
+   ],
+   [
+    "o",
+    3.22,
+    3.413
+   ],
+   [
+    "preço",
+    3.413,
+    3.75
+   ],
+   [
+    "que",
+    3.75,
+    3.943
+   ],
+   [
+    "ele",
+    3.943,
+    4.28
+   ],
+   [
+    "pagava.",
+    4.28,
+    4.76
+   ]
+  ]
+ },
+ {
+  "id": "N11",
+  "speaker": "NARRADOR",
+  "source": "NARRADOR.mp3",
+  "take": "trecho 11 (55.18-61.07 s)",
+  "text": "Desesperado, Artur congelou a cidade inteira. Dessa vez, não foi para salvar ninguém.",
+  "duration": 5.89,
+  "words": [
+   [
+    "Desesperado,",
+    0.0,
+    0.79
+   ],
+   [
+    "Artur",
+    1.03,
+    1.379
+   ],
+   [
+    "congelou",
+    1.379,
+    1.876
+   ],
+   [
+    "a",
+    1.876,
+    2.076
+   ],
+   [
+    "cidade",
+    2.076,
+    2.573
+   ],
+   [
+    "inteira.",
+    2.573,
+    3.07
+   ],
+   [
+    "Dessa",
+    3.53,
+    3.943
+   ],
+   [
+    "vez,",
+    3.943,
+    4.18
+   ],
+   [
+    "não",
+    4.38,
+    4.589
+   ],
+   [
+    "foi",
+    4.589,
+    4.798
+   ],
+   [
+    "para",
+    4.798,
+    5.162
+   ],
+   [
+    "salvar",
+    5.162,
+    5.526
+   ],
+   [
+    "ninguém.",
+    5.526,
+    5.89
+   ]
+  ]
+ },
+ {
+  "id": "N12",
+  "speaker": "NARRADOR",
+  "source": "NARRADOR.mp3",
+  "take": "trecho 12 (61.58-66.57 s)",
+  "text": "Carros pararam no ar. A chuva ficou imóvel. Ninguém conseguia escapar.",
+  "duration": 4.99,
+  "words": [
+   [
+    "Carros",
+    0.0,
+    0.364
+   ],
+   [
+    "pararam",
+    0.364,
+    0.882
+   ],
+   [
+    "no",
+    0.882,
+    1.091
+   ],
+   [
+    "ar.",
+    1.091,
+    1.3
+   ],
+   [
+    "A",
+    1.69,
+    1.888
+   ],
+   [
+    "chuva",
+    1.888,
+    2.233
+   ],
+   [
+    "ficou",
+    2.233,
+    2.578
+   ],
+   [
+    "imóvel.",
+    2.578,
+    3.07
+   ],
+   [
+    "Ninguém",
+    3.43,
+    3.832
+   ],
+   [
+    "conseguia",
+    3.832,
+    4.406
+   ],
+   [
+    "escapar.",
+    4.406,
+    4.98
+   ]
+  ]
+ },
+ {
+  "id": "N13",
+  "speaker": "NARRADOR",
+  "source": "NARRADOR.mp3",
+  "take": "trecho 13 (67.03-69.99 s)",
+  "text": "Quando desfez o poder, correu para encontrar Davi.",
+  "duration": 2.96,
+  "words": [
+   [
+    "Quando",
+    0.0,
+    0.333
+   ],
+   [
+    "desfez",
+    0.333,
+    0.666
+   ],
+   [
+    "o",
+    0.666,
+    0.857
+   ],
+   [
+    "poder,",
+    0.857,
+    1.19
+   ],
+   [
+    "correu",
+    1.47,
+    1.804
+   ],
+   [
+    "para",
+    1.804,
+    2.139
+   ],
+   [
+    "encontrar",
+    2.139,
+    2.616
+   ],
+   [
+    "Davi.",
+    2.616,
+    2.95
+   ]
+  ]
+ },
+ {
+  "id": "N14",
+  "speaker": "NARRADOR",
+  "source": "NARRADOR.mp3",
+  "take": "trecho 14 (70.47-76.40 s)",
+  "text": "O mundo tinha perdido um herói. E estava prestes a conhecer o pior vilão de todos.",
+  "duration": 5.73,
+  "words": [
+   [
+    "O",
+    0.0,
+    0.192
+   ],
+   [
+    "mundo",
+    0.192,
+    0.525
+   ],
+   [
+    "tinha",
+    0.525,
+    0.859
+   ],
+   [
+    "perdido",
+    0.859,
+    1.335
+   ],
+   [
+    "um",
+    1.335,
+    1.526
+   ],
+   [
+    "herói.",
+    1.526,
+    1.86
+   ],
+   [
+    "E",
+    2.32,
+    2.542
+   ],
+   [
+    "estava",
+    2.542,
+    3.093
+   ],
+   [
+    "prestes",
+    3.093,
+    3.479
+   ],
+   [
+    "a",
+    3.479,
+    3.701
+   ],
+   [
+    "conhecer",
+    3.701,
+    4.252
+   ],
+   [
+    "o",
+    4.252,
+    4.474
+   ],
+   [
+    "pior",
+    4.474,
+    4.695
+   ],
+   [
+    "vilão",
+    4.695,
+    5.082
+   ],
+   [
+    "de",
+    5.082,
+    5.304
+   ],
+   [
+    "todos.",
+    5.304,
+    5.69
+   ]
+  ]
+ },
+ {
+  "id": "A1",
+  "speaker": "ARTUR",
+  "source": "ARTUR_1.mp3",
+  "take": "arquivo inteiro",
+  "text": "Beto... sou eu. Artur!",
+  "duration": 2.81,
+  "words": [
+   [
+    "Beto...",
+    0.04,
+    0.56
+   ],
+   [
+    "sou",
+    1.01,
+    1.3
+   ],
+   [
+    "eu.",
+    1.3,
+    1.59
+   ],
+   [
+    "Artur!",
+    2.09,
+    2.77
+   ]
+  ]
+ },
+ {
+  "id": "A2",
+  "speaker": "ARTUR",
+  "source": "ARTUR_2.mp3",
+  "take": "arquivo inteiro",
+  "text": "Mãe... sou eu.",
+  "duration": 1.59,
+  "words": [
+   [
+    "Mãe...",
+    0.04,
+    0.39
+   ],
+   [
+    "sou",
+    1.02,
+    1.285
+   ],
+   [
+    "eu.",
+    1.285,
+    1.55
+   ]
+  ]
+ },
+ {
+  "id": "A3",
+  "speaker": "ARTUR",
+  "source": "ARTUR_3.mp3",
+  "take": "arquivo inteiro",
+  "text": "Eu prometo, Davi.",
+  "duration": 1.7,
+  "words": [
+   [
+    "Eu",
+    0.04,
+    0.284
+   ],
+   [
+    "prometo,",
+    0.284,
+    0.89
+   ],
+   [
+    "Davi.",
+    1.16,
+    1.66
+   ]
+  ]
+ },
+ {
+  "id": "A4",
+  "speaker": "ARTUR",
+  "source": "ARTUR_4.mp3",
+  "take": "arquivo inteiro",
+  "text": "Se esse mundo só quer meus poderes... então vai ficar parado!",
+  "duration": 3.86,
+  "words": [
+   [
+    "Se",
+    0.04,
+    0.234
+   ],
+   [
+    "esse",
+    0.234,
+    0.571
+   ],
+   [
+    "mundo",
+    0.571,
+    0.908
+   ],
+   [
+    "só",
+    0.908,
+    1.102
+   ],
+   [
+    "quer",
+    1.102,
+    1.296
+   ],
+   [
+    "meus",
+    1.296,
+    1.489
+   ],
+   [
+    "poderes...",
+    1.489,
+    1.97
+   ],
+   [
+    "então",
+    2.45,
+    2.793
+   ],
+   [
+    "vai",
+    2.793,
+    2.989
+   ],
+   [
+    "ficar",
+    2.989,
+    3.332
+   ],
+   [
+    "parado!",
+    3.332,
+    3.82
+   ]
+  ]
+ },
+ {
+  "id": "A5",
+  "speaker": "ARTUR",
+  "source": "ARTUR_5.mp3",
+  "take": "arquivo inteiro",
+  "text": "Davi? Você lembra de mim?",
+  "duration": 2.14,
+  "words": [
+   [
+    "Davi?",
+    0.04,
+    0.58
+   ],
+   [
+    "Você",
+    1.14,
+    1.445
+   ],
+   [
+    "lembra",
+    1.445,
+    1.75
+   ],
+   [
+    "de",
+    1.75,
+    1.925
+   ],
+   [
+    "mim?",
+    1.925,
+    2.1
+   ]
+  ]
+ },
+ {
+  "id": "A6",
+  "speaker": "ARTUR",
+  "source": "ARTUR_6.mp3",
+  "take": "arquivo inteiro",
+  "text": "Então vão lembrar do meu nome... de outro jeito.",
+  "duration": 2.73,
+  "words": [
+   [
+    "Então",
+    0.04,
+    0.364
+   ],
+   [
+    "vão",
+    0.364,
+    0.55
+   ],
+   [
+    "lembrar",
+    0.55,
+    0.874
+   ],
+   [
+    "do",
+    0.874,
+    1.06
+   ],
+   [
+    "meu",
+    1.06,
+    1.246
+   ],
+   [
+    "nome...",
+    1.246,
+    1.57
+   ],
+   [
+    "de",
+    2.07,
+    2.208
+   ],
+   [
+    "outro",
+    2.208,
+    2.449
+   ],
+   [
+    "jeito.",
+    2.449,
+    2.69
+   ]
+  ]
+ },
+ {
+  "id": "B1",
+  "speaker": "BETO",
+  "source": "BETO_1.mp3",
+  "take": "arquivo inteiro",
+  "text": "Desculpa... eu conheço você?",
+  "duration": 2.92,
+  "words": [
+   [
+    "Desculpa...",
+    0.02,
+    1.01
+   ],
+   [
+    "eu",
+    1.42,
+    1.7
+   ],
+   [
+    "conheço",
+    1.7,
+    2.393
+   ],
+   [
+    "você?",
+    2.393,
+    2.88
+   ]
+  ]
+ },
+ {
+  "id": "M1",
+  "speaker": "MAE",
+  "source": "MAE_1.mp3",
+  "take": "arquivo inteiro",
+  "text": "Moço... por que tá me chamando?",
+  "duration": 2.69,
+  "words": [
+   [
+    "Moço...",
+    0.04,
+    0.97
+   ],
+   [
+    "por",
+    1.47,
+    1.652
+   ],
+   [
+    "que",
+    1.652,
+    1.834
+   ],
+   [
+    "tá",
+    1.834,
+    2.016
+   ],
+   [
+    "me",
+    2.016,
+    2.198
+   ],
+   [
+    "chamando?",
+    2.198,
+    2.65
+   ]
+  ]
+ },
+ {
+  "id": "M2",
+  "speaker": "MAE",
+  "source": "MAE_2.mp3",
+  "take": "arquivo inteiro",
+  "text": "Eu não tenho filho.",
+  "duration": 1.43,
+  "words": [
+   [
+    "Eu",
+    0.04,
+    0.286
+   ],
+   [
+    "não",
+    0.286,
+    0.533
+   ],
+   [
+    "tenho",
+    0.533,
+    0.961
+   ],
+   [
+    "filho.",
+    0.961,
+    1.39
+   ]
+  ]
+ },
+ {
+  "id": "D1",
+  "speaker": "DAVI",
+  "source": "DAVI_1.mp3",
+  "take": "arquivo inteiro",
+  "text": "Não usa mais esse poder... por favor.",
+  "duration": 2.65,
+  "words": [
+   [
+    "Não",
+    0.03,
+    0.243
+   ],
+   [
+    "usa",
+    0.243,
+    0.614
+   ],
+   [
+    "mais",
+    0.614,
+    0.828
+   ],
+   [
+    "esse",
+    0.828,
+    1.199
+   ],
+   [
+    "poder...",
+    1.199,
+    1.57
+   ],
+   [
+    "por",
+    1.86,
+    2.134
+   ],
+   [
+    "favor.",
+    2.134,
+    2.61
+   ]
+  ]
+ },
+ {
+  "id": "D2",
+  "speaker": "DAVI",
+  "source": "DAVI_2.mp3",
+  "take": "arquivo inteiro",
+  "text": "Quem é você?",
+  "duration": 1.06,
+  "words": [
+   [
+    "Quem",
+    0.04,
+    0.302
+   ],
+   [
+    "é",
+    0.302,
+    0.564
+   ],
+   [
+    "você?",
+    0.564,
+    1.02
+   ]
+  ]
+ }
+]
