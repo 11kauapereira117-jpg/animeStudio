@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """
-Legendas estilo TikTok (palavra a palavra) para "Os espelhos mostram o amanhã".
+Legendas estilo TikTok (palavra a palavra) para os episódios do Tel ("Os espelhos mostram o amanhã",
+"O gato com manteiga"…): `python3 engine/legendas_espelhos.py out/<episódio>/timeline.json`.
 
 Lê os tempos de cada palavra da narração em out/espelhos/timeline.json e escreve
 out/espelhos/legendas_tiktok.ass. As legendas mostram de 1 a 3 palavras por vez, em maiúsculas,
@@ -83,7 +84,7 @@ for gi, g in enumerate(groups):
         events.append(f"Dialogue: 0,{ts(a)},{ts(b)},TikTok,,0,0,0,,{pop_in}{{\\c{base}}}" + " ".join(parts))
 
 header = f"""[Script Info]
-Title: Os espelhos mostram o amanhã — legendas TikTok
+Title: {tl.get("title", "Tel RTR")} — legendas TikTok
 ScriptType: v4.00+
 PlayResX: 1080
 PlayResY: 1920
