@@ -267,3 +267,55 @@ A interação no corredor também mudou. A Lia vira de meio perfil e estica o bi
 - Os gestos são clipes simples do kit e do app.
 - A boca do reflexo na frase final usa visemas aproximados.
 - Não ouvi o áudio: a conferência foi por espectrograma e medição de volume.
+
+## Episódio "O gato com manteiga" (usina de gatos)
+
+**Base.**
+- Mesmos momentos e cortes do vídeo de referência enviado (62,9 s, 33 cortes), com roteiro próprio em português (`story/gato.roteiro.md`).
+- Narração enviada: 60,7 s. Cada frase e cada palavra foi alinhada ao mp3 com `engine/align_narration.py`, que usa as pausas detectadas e divide o tempo de cada frase pelo número de letras. Não houve reconhecimento de fala.
+
+**Imagem.**
+- 14 trechos de cena e 40 planos, cerca de 1,5 s por plano, no ritmo da referência. Os cortes caem nas frases da narração.
+- Elenco:
+  - o Tel (camiseta vermelha) e o Tel cientista (jaleco e óculos, com a mecha azul);
+  - o fiscal da luz e a Dona Cida;
+  - cinco gatos do kit (`animalCharacter`): o Bolinho, três da vizinhança e o gato de rua.
+- Cenários novos (`engine/sets_gato.ts`):
+  - quintal com o dínamo de madeira, a lâmpada e o relógio de luz;
+  - cozinha;
+  - morro à noite com a cidade;
+  - espaço.
+  - A rua da vizinhança reaproveita o bairro do episódio dos espelhos.
+- Efeitos presos ao ator (`engine/post.ts`, `SceneFx.actors`):
+  - o pão desenhado no espaço do próprio gato, que acompanha o corpo e o lado para onde ele olha;
+  - o giro em volta do centro do corpo;
+  - cópias do desenho de um gato, que fazem os "mil gatos" do campo sem custo extra de render.
+- `engine/production.ts` agora aceita animais: a altura vem de `animalInfo` e o clipe base é `idle`.
+- O validador ganhou a opção `animals`, que libera só a regra de escala única para os gatos (escala 1,7). Ele passou sem erros, com avisos de gatos na borda na caminhada pela rua e um gesto rápido do Tel ao jogar a conta fora.
+
+**Som** (`engine/som_gato.py`), tudo sintetizado:
+- miados com formantes "mi-au" e chiado;
+- pão caindo e manteiga, fita, giro, dínamo, lâmpada, cidade acendendo e apagão, relógio de luz e foguete;
+- trilha brincalhona original com 4 climas.
+
+**Legendas.** O script `engine/legendas_espelhos.py` agora serve para qualquer episódio: palavra a palavra, com a palavra falada em amarelo.
+
+**Arquivos** (`out/gato/`):
+- `tel-gato-limpo.mp4`
+- `video_com_trilha_efeitos.mp4`
+- `tel-gato-tiktok-narrado.mp4` (-14,1 LUFS)
+- `tel-gato-tiktok-legendado.mp4`
+- `trilha_sonora.wav`, `efeitos_sonoros.wav`, `mix_trilha_efeitos.wav`
+- `legendas_tiktok.ass`
+- `timeline.json`
+
+**Verificação.**
+- 1080×1920, 30 fps, 1848 quadros, 61,6 s.
+- Nenhum quadro congelado.
+- 21 cortes detectados automaticamente: cortes dentro do mesmo cenário nem sempre são detectados.
+- Conferi uma tira de 30 quadros do vídeo legendado.
+
+**Limitações.**
+- No último plano ("Quer uma?") o gato de frente fica meio deitado na bancada.
+- Os gestos do Tel são clipes genéricos.
+- Não ouvi o áudio: conferi só pela medição de volume.
