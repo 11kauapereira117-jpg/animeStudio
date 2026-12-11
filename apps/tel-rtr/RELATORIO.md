@@ -158,3 +158,22 @@ node tools/check-video.mjs out/tel-rtr-bilhete-v1.1-limpo.mp4 --clean
 ```
 
 O workflow agora renderiza as duas versões e publica no artefato `tel-rtr-video` o MP4 limpo, a verificação dele e a pasta `sync/`.
+
+## Verificação da V1.1 (executada nesta sessão)
+
+`node tools/check-video.mjs out/tel-rtr-bilhete-v1.1-limpo.mp4 --clean`:
+
+```
+OK   duração ≈ 20 s: 20.000 s · 1080×1920 · 30 fps · 600 quadros
+OK   sem faixa de áudio (versão limpa)
+OK   sem tela preta · sem quadro congelado ≥ 1,2 s
+OK   cortes detectados ≥ 8: 12 cortes: 1.90 3.40 4.27 6.17 8.60 9.57 11.17 11.97 13.63 15.07 17.30 18.53
+```
+
+Validador: **sem erros** (15 planos, aceleração do quadro 1,4, deriva de zoom 4%, aceleração do rosto 13,9). Também conferi o vídeo no olho: folhas com 40 quadros (2 por segundo) e a caminhada quadro a quadro, antes e depois da correção da saia. Em nenhum quadro a saia aparece com buraco.
+
+**O que ainda dá para melhorar:**
+
+- No começo da comemoração (≈18,6 s), o confete passa na frente do rosto da Lia por uns 0,3 s.
+- Sem as cartelas, a troca rua → quarto (12,7 s) aparece como um fade escuro sem texto. A cartela "À NOITE…" está em `out/sync/sync.json` para ser colocada no editor.
+- A voz MBROLA de referência é robótica. A nova narração pode ter outro ritmo; nesse caso, vale regerar os cortes com os novos tempos (§ "Para sincronizar").
