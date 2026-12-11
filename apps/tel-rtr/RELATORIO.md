@@ -1,0 +1,123 @@
+# Motor Tel RTR V1 — relatório
+
+Uma nova camada sobre o motor animeStudio. Ela cuida da linguagem de vídeo curto vertical: planos, cenários detalhados, narração pt-BR, legendas sincronizadas e edição em Remotion.
+
+**O motor original não foi alterado.** Nenhum arquivo de `packages/`, `apps/video`, `apps/editor` ou `apps/playground` mudou. Tudo novo está em `apps/tel-rtr/` e em `.github/workflows/tel-rtr-render.yml`. Fora dessas pastas, só mudou o `pnpm-lock.yaml`, que ganhou a entrada do app novo; o `pnpm install` também reescreveu dois detalhes de resolução de pares do `@remotion/cli`.
+
+## 1. Análise das referências
+
+Analisei os três vídeos enviados (108 s, 161 s e 163,5 s; verticais; 30 fps). A análise usou detecção de corte com ffmpeg (`scene > 0.3`) e folhas de contato dos quadros.
+
+| | Planos | Plano mediano | Plano médio |
+|---|---|---|---|
+| Vídeo 1 | 51 | 1,77 s | 2,11 s |
+| Vídeo 2 | 49 | 3,07 s | 3,29 s |
+| Vídeo 3 | 69 | 2,17 s | 2,37 s |
+
+O que se viu e virou regra no motor:
+
+- **Personagens:** cabeça grande e redonda, olhos simples, rubor, corpo e membros finos (tipo tubo). Nos planos médios, a figura ocupa de 50 a 70% da altura do quadro.
+- **Cenários:** detalhados, em perspectiva, com profundidade, luz de janela e entardecer, e primeiro plano desfocado. Exemplos: escola, corredor, rua com casas, quarto à noite.
+- **Planos:** geral de abertura, muitos closes de cabeça e ombros, insertos de objetos (bilhete, relógio) e plano a dois.
+- **Edição:** corte a cada 2–3 s, em geral no começo de uma frase da narração. Cartelas de tempo ("UMA SEMANA DEPOIS").
+- **Legendas:** 1–2 palavras por vez, em caixa alta, brancas com contorno escuro, pouco abaixo do meio da tela.
+- **Efeitos:** brilhos, corações, suor, pétalas, gradação quente e vinheta.
+
+**O que não deu para analisar:** os vídeos não têm faixa de legenda separada. Também não consegui medir com precisão a curva dos movimentos de câmera, porque só a percebi visualmente nos quadros. Não copiei personagens, cenários nem cenas: o elenco (Lia e Davi), os três cenários e a história "O Bilhete" são originais.
+
+## 2. O que foi construído (`apps/tel-rtr/`)
+
+| Arquivo | Função |
+|---|---|
+| `engine/cast.ts` | Estilo próprio (`TEL_STYLE`): cabeça ×1,32, membros finos de tubo, olhos redondos e rubor. Elenco Lia e Davi, conferido por `checkAnatomy`. |
+| `engine/sets.ts` | 3 cenários verticais detalhados em perspectiva: corredor da escola de manhã, rua ao pôr do sol (com parallax: céu, cidade, casas e galhos em primeiro plano) e quarto à noite (luz de luminária e de lua). Cada um tem o plano detalhe do bilhete desenhado fora do quadro. |
+| `engine/shots.ts` | Gramática de planos: geral, inteiro, médio, close, dois e inserto. O plano é calculado pela altura real do personagem, nunca "no olho". Corte seco, push-in lento e travelling que segue só no eixo x. |
+| `engine/narrate.py` | Narração pt-BR **local e gratuita** (espeak-ng + MBROLA br3), com tempos por palavra exatos (ver §4). |
+| `engine/production.ts` | Monta cenas, sequência, legendas e cartelas. É puro: o validador e o Remotion usam exatamente as mesmas cenas. |
+| `engine/validate.ts` | Validador automático quadro a quadro (ver §3). |
+| `engine/build.ts` | Gera tudo, roda o validador e desenha a folha de contato. |
+| `story/bilhete.ts` (+ `.narration.json`) | O teste de 20 s. Cada corte está preso a uma palavra da narração. |
+| `src/` + `remotion.config.ts` | Edição em Remotion: `ToonSequenceComposition` do motor original, narração, legendas com "pop", cartelas. |
+| `tools/check-video.mjs` | Verificação do MP4 final. |
+| `tools/sheet.ts`, `tools/stills.ts` | Folha de modelo do elenco e fotos dos cenários. |
+
+## 3. Problemas antigos e como foram tratados
+
+| Problema | Solução | Como é conferido |
+|---|---|---|
+| Tremedeira | Sem câmera na mão. Cortes secos, movimentos lentos (`sineInOut`), `follow` só no eixo x (o balanço da cabeça na caminhada não sacode o quadro) e `animation.boil = 0`. | O validador mede a aceleração do quadro em px de tela, quadro a quadro, e acusa erro acima de 4 px/quadro². Resultado: **1,66**. |
+| Personagens grandes demais | Escala única de 1,3 em todos os cenários. O tamanho do plano vem do zoom da câmera, com faixas por tipo de plano: geral 30–50% da altura, inteiro 50–72% e assim por diante. | O preenchimento de cada plano é verificado no começo, meio e fim. Topo da cabeça e cabelo dentro do quadro. |
+| Cenários repetidos | 3 cenários diferentes. Nenhum plano seguido igual ao anterior. Nenhum cenário passa de 60% do vídeo. | Verificado pelo validador. |
+| Coadjuvantes pequenos | Mesma escala para todos. Nos planos a dois, os dois ocupam ≥ 45%. | O validador acusa escalas diferentes. |
+| Legendas fora de sincronia | Cada legenda começa exatamente no início de uma palavra narrada. Os tempos vêm do mesmo arquivo de fonemas que gera o áudio. | O validador confere que nenhuma legenda está sem palavra, sobreposta à outra ou depois do áudio. O `check-video` confere 57/57 palavras com voz real no instante da legenda. |
+| Rosto atrás da legenda | Nos closes e médios, o rosto fica no terço de cima. | O validador mede o y do rosto contra a faixa de legenda. |
+
+## 4. Narração e sincronia
+
+- O espeak-ng gera o arquivo de fonemas MBROLA de cada fala, com a duração de cada fonema. O próprio `mbrola` sintetiza esse arquivo, então áudio e tempos saem da mesma fonte.
+- Cada palavra é sintetizada sozinha só para obter a sua sequência de fonemas. Um alinhamento Needleman-Wunsch diz a qual palavra pertence cada fonema da fala inteira.
+- O resultado é o tempo de início e fim de cada palavra, sem estimativa.
+
+## 5. O teste: "O Bilhete" (20 s)
+
+`out/tel-rtr-bilhete.mp4` é gerado; o arquivo não vai para o git, então baixe pelo workflow (§6).
+
+- **Personagens:** 2 (Lia e Davi). **Cenários:** 3 (corredor, rua, quarto).
+- **15 planos:** 3 gerais, 4 closes, 4 médios, 2 inteiros, 1 a dois e 2 insertos. Plano médio de 1,33 s, ritmo de vídeo curto.
+- **Movimento:** caminhada (Lia vai até o Davi; os dois voltam para casa em travelling) e gestos articulados (ler o bilhete, mão no queixo, dar de ombros, comemorar).
+- **Efeitos especiais:** corações, brilhos e confete na reação, interrogação, exclamação e suor. Fade branco e escuro entre cenários, com cartelas "NA VOLTA PRA CASA…" e "À NOITE…". Punch-in na reação.
+- **Reação emocional em close:** Lia surpresa, que fica envergonhada e vermelha (rubor), ao ler o convite.
+- **Narração** em pt-BR, com **legendas** de 1–2 palavras sincronizadas; a palavra de ênfase sai em amarelo.
+
+### Verificação (executada nesta sessão)
+
+`node apps/tel-rtr/tools/check-video.mjs apps/tel-rtr/out/tel-rtr-bilhete.mp4`:
+
+```
+OK   duração ≈ 20 s: 20.011 s
+OK   resolução 1080×1920 · 30 fps · 600 quadros
+OK   faixa de áudio: aac 48000 Hz
+OK   áudio audível sem estourar: média -16.3 dB, pico -1.5 dB
+OK   narração onde a legenda aparece: 57/57 palavras
+OK   voz começa junto da 1ª legenda: voz em 0.41 s, legenda em 0.40 s
+OK   sem tela preta · sem quadro congelado
+OK   cortes detectados ≥ 8: 12 de 14 trocas de plano (as 2 não detectadas: corte no mesmo cenário em 7,75 s e o fade em 12,7 s) → 15 planos
+```
+
+Validador (`npx tsx apps/tel-rtr/engine/build.ts --stills`): **sem erros**.
+
+Erros que apareceram nos testes e foram corrigidos:
+
+1. Os insertos mostravam o cenário em vez do bilhete, porque os limites da câmera prendiam o quadro.
+2. Os closes em travelling cortavam a cabeça; viraram planos médios.
+3. A métrica de tremedeira estava errada, pois contava o zoom como deslocamento.
+4. A assinatura do bilhete ficava atrás da legenda.
+5. Os corações nasciam fora do quadro no close.
+
+## 6. Como renderizar
+
+**Pelo celular (GitHub Actions):** abra Actions → "Tel RTR — render do vídeo" → *Run workflow* (ou faça push nesta branch). Ao terminar, baixe o artefato **tel-rtr-video**, que traz o MP4, os relatórios de verificação e a folha de contato.
+
+**Localmente:**
+
+```bash
+pnpm install
+sudo apt-get install -y ffmpeg espeak-ng mbrola mbrola-br3 librsvg2-bin imagemagick fonts-dejavu-core
+cd apps/tel-rtr
+python3 engine/narrate.py story/bilhete.narration.json out/audio   # narração + tempos
+cd ../.. && npx tsx apps/tel-rtr/engine/build.ts --stills            # cenas + validação + folha de contato
+cd apps/tel-rtr && npx remotion render TelBilhete out/tel-rtr-bilhete.mp4
+cd ../.. && node apps/tel-rtr/tools/check-video.mjs apps/tel-rtr/out/tel-rtr-bilhete.mp4
+```
+
+Sem o Chrome do Remotion, aponte `REMOTION_BROWSER` para um Chromium instalado. Nesta nuvem usei `/opt/pw-browsers/chromium_headless_shell`. Para ver e editar ao vivo: `cd apps/tel-rtr && npx remotion studio`.
+
+## 7. Limitações e pendências
+
+- **Voz:** a voz MBROLA é robótica perto de uma voz neural. O Piper (voz neural gratuita) foi instalado, mas os modelos ficam no huggingface.co, que **está bloqueado pela rede desta nuvem** (HTTP 403). Pelo mesmo motivo, o faster-whisper não baixa modelos. Num ambiente com acesso, dá para trocar só o `narrate.py`: o resto do pipeline usa apenas `narration.wav` + `timings.json`.
+- **Sem trilha sonora nem efeitos sonoros:** não há banco de sons livre no repositório e não usei serviços pagos.
+- **Corações pequenos:** o efeito `hearts` do motor é pequeno no close. Um efeito de corações maior exigiria mexer no motor original, o que não foi feito.
+- **Desfoque de fundo:** o desfoque de profundidade do motor só atua em camadas com parallax diferente de 1. Por isso o fundo não desfoca nos closes de corredor e quarto, onde o piso precisa de parallax 1 para os pés não deslizarem.
+- **Render lento:** ~5 min para 20 s com 4 núcleos (render em `raster`, para não capturar quadro meio pintado).
+- **Workflow ainda não executado no GitHub:** foi escrito e enviado, mas não executado nesta sessão. Se o push do arquivo de workflow for recusado por permissão do token, copie `.github/workflows/tel-rtr-render.yml` pelo site do GitHub.
+- **Uma só história:** o motor gera planos, cenas e legendas a partir de uma história e da narração, mas, por enquanto, só "O Bilhete" está escrita. Novas histórias seguem o modelo de `story/bilhete.ts`.

@@ -1,0 +1,67 @@
+name: Tel RTR — render do vídeo
+
+# Renderiza o teste do Motor Tel RTR V1 na nuvem do GitHub e deixa o MP4 para baixar
+# (Actions → este workflow → a execução → "Artifacts" → tel-rtr-video). Funciona pelo celular.
+on:
+  workflow_dispatch:
+  push:
+    branches: [ccr-c349fed7-ra4o3l, feature/motor-tel-rtr]
+    paths: ["apps/tel-rtr/**", ".github/workflows/tel-rtr-render.yml"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tel-rtr-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: pnpm/action-setup@v6
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+
+      - name: Install
+        run: pnpm install --frozen-lockfile
+
+      # Voz pt-BR gratuita e local (espeak-ng + MBROLA br3), ffmpeg, rsvg-convert e ImageMagick
+      # para a folha de contato; fontes DejaVu para as legendas.
+      - name: Ferramentas do sistema
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg espeak-ng mbrola mbrola-br3 librsvg2-bin imagemagick fonts-dejavu-core fontconfig
+
+      - name: Narração (pt-BR, tempos por palavra)
+        working-directory: apps/tel-rtr
+        run: python3 engine/narrate.py story/bilhete.narration.json out/audio
+
+      - name: Build + validação (tremedeira, tamanhos, legendas, cortes)
+        run: npx tsx apps/tel-rtr/engine/build.ts --stills
+
+      - name: Render Remotion (1080×1920, 30 fps)
+        working-directory: apps/tel-rtr
+        run: npx remotion render TelBilhete out/tel-rtr-bilhete.mp4 --concurrency=2
+
+      - name: Verificação do MP4
+        run: node apps/tel-rtr/tools/check-video.mjs apps/tel-rtr/out/tel-rtr-bilhete.mp4
+
+      - name: Publicar o vídeo como artefato
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: tel-rtr-video
+          if-no-files-found: warn
+          retention-days: 14
+          path: |
+            apps/tel-rtr/out/tel-rtr-bilhete.mp4
+            apps/tel-rtr/out/tel-rtr-bilhete.check.json
+            apps/tel-rtr/out/build/validation.json
+            apps/tel-rtr/out/build/contact.png

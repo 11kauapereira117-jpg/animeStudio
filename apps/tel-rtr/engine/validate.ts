@@ -1,0 +1,143 @@
+/**
+ * Motor Tel RTR V1 — validador automático. Confere, quadro a quadro, os problemas do motor antigo:
+ *  - tremedeira (câmera com aceleração brusca dentro de um plano, quadro sacudindo);
+ *  - personagens grandes demais / pequenos demais (preenchimento do quadro por tipo de plano);
+ *  - cabeça/cabelo cortado pela borda e rosto atrás da legenda;
+ *  - coadjuvante pequeno (mesma escala para todos; nos planos a dois, os dois visíveis e grandes);
+ *  - cenário repetido (planos seguidos iguais, um cenário dominando o vídeo);
+ *  - legenda fora de sincronia (cada legenda começa numa palavra narrada; sem sobreposição; dentro do áudio);
+ *  - ritmo de corte (duração média dos planos perto das referências).
+ */
+import { type CompiledScene, actorPlacement, anchorPosition, apply, cameraAt, frameCount, viewMatrix } from "@anime-studio/core";
+import { prepareScene } from "@anime-studio/rigid";
+import type { Production, Timings } from "./production";
+import { SHOT_SPEC } from "./shots";
+
+export interface Issue {
+  level: "erro" | "aviso";
+  check: string;
+  at?: number;
+  msg: string;
+}
+
+import { SUBTITLE_TOP } from "./validate.constants";
+export { SUBTITLE_TOP };
+
+export async function validateProduction(p: Production, timings: Timings, audioDuration: number): Promise<{ issues: Issue[]; stats: Record<string, unknown> }> {
+  const issues: Issue[] = [];
+  const add = (level: Issue["level"], check: string, msg: string, at?: number) => issues.push({ level, check, msg, ...(at !== undefined ? { at: +at.toFixed(2) } : {}) });
+
+  const compiled: Record<string, CompiledScene> = {};
+  for (const [id, s] of Object.entries(p.scenes)) compiled[id] = await prepareScene(s.doc, s.assets as never);
+  const sceneStart: Record<string, number> = {};
+  let acc = 0;
+  for (const sh of p.sequence.shots) {
+    sceneStart[sh.scene] = acc;
+    acc += sh.duration ?? p.scenes[sh.scene].doc.duration;
+  }
+  if (Math.abs(acc - p.duration) > 1e-3) add("erro", "duração", `sequência soma ${acc.toFixed(2)} s, esperado ${p.duration} s`);
+
+  // --- escala única (coadjuvante nunca menor que o protagonista)
+  const scales = new Set(Object.values(p.scenes).flatMap((s) => (s.doc.actors ?? []).map((a) => a.scale ?? 1)));
+  if (scales.size > 1) add("erro", "escala", `atores com escalas diferentes: ${[...scales].join(", ")}`);
+
+  // --- tremedeira e enquadramento, quadro a quadro
+  const fps = p.fps;
+  let worstAccel = 0;
+  let worstAccelAt = 0;
+  const fills: { label: string; kind: string; fill: number }[] = [];
+  for (const shot of p.shots) {
+    const sc = compiled[shot.scene];
+    const t0 = shot.at - sceneStart[shot.scene];
+    const t1 = shot.end - sceneStart[shot.scene];
+    const n = Math.max(1, Math.round((t1 - t0) * fps));
+    const cams = Array.from({ length: n }, (_, i) => cameraAt(sc, t0 + (i + 0.5) / fps));
+    // aceleração da câmera em px de tela (ignorando o "punch" de reação, que é intencional)
+    // tremedeira = mudança brusca da velocidade do quadro em px de TELA (movimento do centro × zoom)
+    // e do ritmo do zoom; o "punch" de reação (pulso de zoom intencional) fica de fora.
+    const punches = ((sc as unknown as { doc?: unknown }) && (p.scenes[shot.scene].doc.script as { at: number; action: string; punch?: number }[]).filter((a) => a.action === "camera" && a.punch).map((a) => a.at)) ?? [];
+    for (let i = 2; i < n; i++) {
+      const tt = t0 + (i + 0.5) / fps;
+      if (punches.some((pt) => tt >= pt - 0.05 && tt <= pt + 0.6)) continue;
+      const v = (j: number) => [(cams[j].x - cams[j - 1].x) * cams[j].zoom, (cams[j].y - cams[j - 1].y) * cams[j].zoom];
+      const [v1x, v1y] = v(i), [v0x, v0y] = v(i - 1);
+      const zAcc = Math.abs(Math.log(cams[i].zoom / cams[i - 1].zoom) - Math.log(cams[i - 1].zoom / cams[i - 2].zoom)) * p.height;
+      const a = Math.max(Math.hypot(v1x - v0x, v1y - v0y), zAcc);
+      if (a > worstAccel) {
+        worstAccel = a;
+        worstAccelAt = shot.at + i / fps;
+      }
+    }
+    if (shot.kind === "inserto") continue;
+    // preenchimento, cabeça cortada, rosto sobre a legenda — no começo, meio e fim do plano
+    for (const f of [0.08, 0.5, 0.92]) {
+      const t = t0 + (t1 - t0) * f;
+      const cam = cameraAt(sc, t);
+      const view = viewMatrix(sc, cam);
+      for (const id of shot.on) {
+        const top = apply(view, anchorPosition(sc, id, "top", t));
+        const face = apply(view, anchorPosition(sc, id, "face", t));
+        const feet = apply(view, apply(actorPlacement(sc.actors.find((a) => a.id === id)!, t), [0, 0]));
+        const fill = (p.heights[id] * cam.zoom) / p.height;
+        const at = shot.at + (t1 - t0) * f;
+        if (f === 0.5) fills.push({ label: shot.label, kind: shot.kind, fill: +fill.toFixed(2) });
+        const spec = SHOT_SPEC[shot.kind];
+        const main = id === shot.on[0];
+        if (main && (fill < spec.minFill - 0.02 || fill > spec.maxFill + 0.02))
+          add("erro", "tamanho", `${shot.label}: ${id} ocupa ${(fill * 100).toFixed(0)}% da altura (esperado ${spec.minFill * 100}–${spec.maxFill * 100}%)`, at);
+        if (top[1] < 24) add("erro", "corte de cabeça", `${shot.label}: topo da cabeça de ${id} fora do quadro (y=${top[1].toFixed(0)})`, at);
+        if (face[0] < 60 || face[0] > p.width - 60) add(main ? "erro" : "aviso", "fora do quadro", `${shot.label}: rosto de ${id} na borda (x=${face[0].toFixed(0)})`, at);
+        if (main && (shot.kind === "close" || shot.kind === "medio") && face[1] > SUBTITLE_TOP - 80)
+          add("erro", "rosto x legenda", `${shot.label}: rosto de ${id} em y=${face[1].toFixed(0)}, atrás da legenda`, at);
+        if (shot.kind === "dois" && fill < 0.45) add("erro", "coadjuvante pequeno", `${shot.label}: ${id} com ${(fill * 100).toFixed(0)}%`, at);
+        if ((shot.kind === "geral" || shot.kind === "inteiro") && main && feet[1] > p.height - 20) add("aviso", "pés cortados", `${shot.label}: pés de ${id} fora do quadro`, at);
+      }
+    }
+  }
+  if (worstAccel > 4) add("erro", "tremedeira", `câmera acelera ${worstAccel.toFixed(1)} px/quadro² dentro de um plano`, worstAccelAt);
+
+  // --- cenário repetido e ritmo
+  for (let i = 1; i < p.shots.length; i++) {
+    const a = p.shots[i - 1], b = p.shots[i];
+    if (a.scene === b.scene && a.kind === b.kind && a.on.join() === b.on.join() && Math.abs(a.zoom - b.zoom) < 0.15 && Math.abs(a.x - b.x) < 80)
+      add("erro", "plano repetido", `"${a.label}" e "${b.label}" mostram o mesmo quadro`, b.at);
+  }
+  const perSet: Record<string, number> = {};
+  for (const s of p.shots) perSet[s.scene] = (perSet[s.scene] ?? 0) + (s.end - s.at);
+  if (Object.keys(perSet).length < 3) add("erro", "cenários", `só ${Object.keys(perSet).length} cenários`);
+  for (const [k, v] of Object.entries(perSet)) if (v / p.duration > 0.6) add("aviso", "cenário dominante", `${k} ocupa ${((v / p.duration) * 100).toFixed(0)}% do vídeo`);
+  const lens = p.shots.map((s) => s.end - s.at);
+  const mean = lens.reduce((a, b) => a + b, 0) / lens.length;
+  if (p.shots.length < 8) add("erro", "planos", `${p.shots.length} planos (mínimo 8)`);
+  if (mean > 3.5 || mean < 0.9) add("aviso", "ritmo", `plano médio de ${mean.toFixed(2)} s (referências: 2,1–3,3 s)`);
+  const tooShort = p.shots.filter((s) => s.end - s.at < 0.45);
+  for (const s of tooShort) add("aviso", "ritmo", `plano curto demais (${(s.end - s.at).toFixed(2)} s): ${s.label}`, s.at);
+
+  // --- legendas x narração
+  const words = timings.lines.flatMap((l) => l.words);
+  const starts = new Set(words.map((w) => w.start));
+  const subWords = p.subtitles.reduce((n, s) => n + s.text.split(" ").length, 0);
+  if (subWords !== words.length) add("erro", "legenda", `${subWords} palavras na legenda, ${words.length} na narração`);
+  p.subtitles.forEach((s, i) => {
+    if (!starts.has(s.start)) add("erro", "sincronia", `legenda "${s.text}" não começa numa palavra narrada`, s.start);
+    if (s.text.split(" ").length > 2) add("erro", "legenda", `"${s.text}" tem mais de 2 palavras`, s.start);
+    if (s.end - s.start < 0.12) add("aviso", "legenda", `"${s.text}" fica só ${((s.end - s.start) * 1000).toFixed(0)} ms`, s.start);
+    if (i && s.start < p.subtitles[i - 1].end - 1e-6) add("erro", "sincronia", `"${s.text}" sobrepõe "${p.subtitles[i - 1].text}"`, s.start);
+    if (s.end > audioDuration + 0.05) add("erro", "sincronia", `"${s.text}" termina depois do áudio`, s.start);
+  });
+  if (audioDuration > p.duration + 0.05) add("erro", "áudio", `narração (${audioDuration.toFixed(2)} s) maior que o vídeo (${p.duration} s)`);
+  void frameCount;
+
+  return {
+    issues,
+    stats: {
+      duration: p.duration,
+      shots: p.shots.length,
+      meanShot: +mean.toFixed(2),
+      sets: perSet,
+      worstCameraAccel: +worstAccel.toFixed(2),
+      fills,
+      subtitles: p.subtitles.length,
+    },
+  };
+}

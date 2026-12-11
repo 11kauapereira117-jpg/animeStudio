@@ -1,0 +1,346 @@
+{
+  "voice": "br3",
+  "speed": 142,
+  "duration": 19.304,
+  "lines": [
+    {
+      "text": "Segunda de manhã, a Lia achou um bilhete no armário.",
+      "start": 0.4,
+      "end": 3.053,
+      "phonemeEnd": 3.064,
+      "words": [
+        {
+          "w": "Segunda",
+          "start": 0.4,
+          "end": 0.785
+        },
+        {
+          "w": "de",
+          "start": 0.785,
+          "end": 0.889
+        },
+        {
+          "w": "manhã,",
+          "start": 0.889,
+          "end": 1.263
+        },
+        {
+          "w": "a",
+          "start": 1.475,
+          "end": 1.521
+        },
+        {
+          "w": "Lia",
+          "start": 1.521,
+          "end": 1.686
+        },
+        {
+          "w": "achou",
+          "start": 1.686,
+          "end": 1.983
+        },
+        {
+          "w": "um",
+          "start": 1.983,
+          "end": 2.024
+        },
+        {
+          "w": "bilhete",
+          "start": 2.024,
+          "end": 2.419
+        },
+        {
+          "w": "no",
+          "start": 2.419,
+          "end": 2.53
+        },
+        {
+          "w": "armário.",
+          "start": 2.53,
+          "end": 3.064
+        }
+      ],
+      "unaligned": []
+    },
+    {
+      "text": "Sem nome. Só uma letra: D.",
+      "start": 3.503,
+      "end": 5.85,
+      "phonemeEnd": 5.857,
+      "words": [
+        {
+          "w": "Sem",
+          "start": 3.503,
+          "end": 3.662
+        },
+        {
+          "w": "nome.",
+          "start": 3.662,
+          "end": 3.948
+        },
+        {
+          "w": "Só",
+          "start": 4.372,
+          "end": 4.52
+        },
+        {
+          "w": "uma",
+          "start": 4.52,
+          "end": 4.677
+        },
+        {
+          "w": "letra:",
+          "start": 4.677,
+          "end": 5.038
+        },
+        {
+          "w": "D.",
+          "start": 5.356,
+          "end": 5.857
+        }
+      ],
+      "unaligned": []
+    },
+    {
+      "text": "Ela foi direto no Davi. Ele jurou que não sabia de nada.",
+      "start": 6.3,
+      "end": 9.4,
+      "phonemeEnd": 9.402,
+      "words": [
+        {
+          "w": "Ela",
+          "start": 6.3,
+          "end": 6.462
+        },
+        {
+          "w": "foi",
+          "start": 6.462,
+          "end": 6.614
+        },
+        {
+          "w": "direto",
+          "start": 6.614,
+          "end": 6.98
+        },
+        {
+          "w": "no",
+          "start": 6.98,
+          "end": 7.094
+        },
+        {
+          "w": "Davi.",
+          "start": 7.094,
+          "end": 7.471
+        },
+        {
+          "w": "Ele",
+          "start": 7.895,
+          "end": 8.042
+        },
+        {
+          "w": "jurou",
+          "start": 8.042,
+          "end": 8.38
+        },
+        {
+          "w": "que",
+          "start": 8.38,
+          "end": 8.517
+        },
+        {
+          "w": "não",
+          "start": 8.517,
+          "end": 8.67
+        },
+        {
+          "w": "sabia",
+          "start": 8.67,
+          "end": 8.988
+        },
+        {
+          "w": "de",
+          "start": 8.988,
+          "end": 9.092
+        },
+        {
+          "w": "nada.",
+          "start": 9.092,
+          "end": 9.402
+        }
+      ],
+      "unaligned": []
+    },
+    {
+      "text": "Mas na volta pra casa, ele não parava de sorrir.",
+      "start": 9.85,
+      "end": 12.47,
+      "phonemeEnd": 12.474,
+      "words": [
+        {
+          "w": "Mas",
+          "start": 9.85,
+          "end": 10.06
+        },
+        {
+          "w": "na",
+          "start": 10.06,
+          "end": 10.188
+        },
+        {
+          "w": "volta",
+          "start": 10.188,
+          "end": 10.493
+        },
+        {
+          "w": "pra",
+          "start": 10.493,
+          "end": 10.697
+        },
+        {
+          "w": "casa,",
+          "start": 10.697,
+          "end": 11.042
+        },
+        {
+          "w": "ele",
+          "start": 11.254,
+          "end": 11.4
+        },
+        {
+          "w": "não",
+          "start": 11.4,
+          "end": 11.549
+        },
+        {
+          "w": "parava",
+          "start": 11.549,
+          "end": 11.954
+        },
+        {
+          "w": "de",
+          "start": 11.954,
+          "end": 12.059
+        },
+        {
+          "w": "sorrir.",
+          "start": 12.059,
+          "end": 12.474
+        }
+      ],
+      "unaligned": []
+    },
+    {
+      "text": "À noite, ela leu o bilhete de novo.",
+      "start": 12.92,
+      "end": 14.719,
+      "phonemeEnd": 14.722,
+      "words": [
+        {
+          "w": "À",
+          "start": 12.92,
+          "end": 12.998
+        },
+        {
+          "w": "noite,",
+          "start": 12.998,
+          "end": 13.351
+        },
+        {
+          "w": "ela",
+          "start": 13.563,
+          "end": 13.723
+        },
+        {
+          "w": "leu",
+          "start": 13.723,
+          "end": 13.886
+        },
+        {
+          "w": "o",
+          "start": 13.886,
+          "end": 13.923
+        },
+        {
+          "w": "bilhete",
+          "start": 13.923,
+          "end": 14.319
+        },
+        {
+          "w": "de",
+          "start": 14.319,
+          "end": 14.423
+        },
+        {
+          "w": "novo.",
+          "start": 14.423,
+          "end": 14.722
+        }
+      ],
+      "unaligned": []
+    },
+    {
+      "text": "Era um convite pra feira de ciências. E ela ficou vermelha!",
+      "start": 15.169,
+      "end": 18.454,
+      "phonemeEnd": 18.46,
+      "words": [
+        {
+          "w": "Era",
+          "start": 15.169,
+          "end": 15.335
+        },
+        {
+          "w": "um",
+          "start": 15.335,
+          "end": 15.376
+        },
+        {
+          "w": "convite",
+          "start": 15.376,
+          "end": 15.805
+        },
+        {
+          "w": "pra",
+          "start": 15.805,
+          "end": 16.011
+        },
+        {
+          "w": "feira",
+          "start": 16.011,
+          "end": 16.288
+        },
+        {
+          "w": "de",
+          "start": 16.288,
+          "end": 16.393
+        },
+        {
+          "w": "ciências.",
+          "start": 16.393,
+          "end": 16.965
+        },
+        {
+          "w": "E",
+          "start": 17.389,
+          "end": 17.43
+        },
+        {
+          "w": "ela",
+          "start": 17.43,
+          "end": 17.592
+        },
+        {
+          "w": "ficou",
+          "start": 17.592,
+          "end": 17.962
+        },
+        {
+          "w": "vermelha!",
+          "start": 17.962,
+          "end": 18.46
+        }
+      ],
+      "unaligned": []
+    }
+  ]
+}
