@@ -1,0 +1,1183 @@
+{
+ "duration": 60.696,
+ "source": "29d38753-narracao_tel_usina_de_gatos.mp3",
+ "method": "silencedetect + DP por frase + palavras proporcionais às letras",
+ "lines": [
+  {
+   "text": "Se você solta um gato, ele sempre cai de pé.",
+   "start": 0.202,
+   "end": 2.629,
+   "words": [
+    {
+     "w": "Se",
+     "start": 0.202,
+     "end": 0.371
+    },
+    {
+     "w": "você",
+     "start": 0.371,
+     "end": 0.653
+    },
+    {
+     "w": "solta",
+     "start": 0.653,
+     "end": 0.992
+    },
+    {
+     "w": "um",
+     "start": 0.992,
+     "end": 1.162
+    },
+    {
+     "w": "gato,",
+     "start": 1.162,
+     "end": 1.444
+    },
+    {
+     "w": "ele",
+     "start": 1.444,
+     "end": 1.67
+    },
+    {
+     "w": "sempre",
+     "start": 1.67,
+     "end": 2.065
+    },
+    {
+     "w": "cai",
+     "start": 2.065,
+     "end": 2.291
+    },
+    {
+     "w": "de",
+     "start": 2.291,
+     "end": 2.46
+    },
+    {
+     "w": "pé.",
+     "start": 2.46,
+     "end": 2.629
+    }
+   ]
+  },
+  {
+   "text": "E se você derruba um pão com manteiga, ele sempre cai com a manteiga pra baixo.",
+   "start": 3.078,
+   "end": 6.658,
+   "words": [
+    {
+     "w": "E",
+     "start": 3.078,
+     "end": 3.17
+    },
+    {
+     "w": "se",
+     "start": 3.17,
+     "end": 3.307
+    },
+    {
+     "w": "você",
+     "start": 3.307,
+     "end": 3.537
+    },
+    {
+     "w": "derruba",
+     "start": 3.537,
+     "end": 3.904
+    },
+    {
+     "w": "um",
+     "start": 3.904,
+     "end": 4.042
+    },
+    {
+     "w": "pão",
+     "start": 4.042,
+     "end": 4.225
+    },
+    {
+     "w": "com",
+     "start": 4.225,
+     "end": 4.409
+    },
+    {
+     "w": "manteiga,",
+     "start": 4.409,
+     "end": 4.822
+    },
+    {
+     "w": "ele",
+     "start": 4.822,
+     "end": 5.006
+    },
+    {
+     "w": "sempre",
+     "start": 5.006,
+     "end": 5.327
+    },
+    {
+     "w": "cai",
+     "start": 5.327,
+     "end": 5.51
+    },
+    {
+     "w": "com",
+     "start": 5.51,
+     "end": 5.694
+    },
+    {
+     "w": "a",
+     "start": 5.694,
+     "end": 5.786
+    },
+    {
+     "w": "manteiga",
+     "start": 5.786,
+     "end": 6.199
+    },
+    {
+     "w": "pra",
+     "start": 6.199,
+     "end": 6.383
+    },
+    {
+     "w": "baixo.",
+     "start": 6.383,
+     "end": 6.658
+    }
+   ]
+  },
+  {
+   "text": "Então o Tel, de jaleco e óculos de cientista, grudou o pão nas costas do gato.",
+   "start": 7.072,
+   "end": 11.511,
+   "words": [
+    {
+     "w": "Então",
+     "start": 7.072,
+     "end": 7.423
+    },
+    {
+     "w": "o",
+     "start": 7.423,
+     "end": 7.539
+    },
+    {
+     "w": "Tel,",
+     "start": 7.539,
+     "end": 7.773
+    },
+    {
+     "w": "de",
+     "start": 7.773,
+     "end": 7.948
+    },
+    {
+     "w": "jaleco",
+     "start": 7.948,
+     "end": 8.357
+    },
+    {
+     "w": "e",
+     "start": 8.357,
+     "end": 8.474
+    },
+    {
+     "w": "óculos",
+     "start": 8.474,
+     "end": 8.883
+    },
+    {
+     "w": "de",
+     "start": 8.883,
+     "end": 9.058
+    },
+    {
+     "w": "cientista,",
+     "start": 9.058,
+     "end": 9.642
+    },
+    {
+     "w": "grudou",
+     "start": 9.642,
+     "end": 10.051
+    },
+    {
+     "w": "o",
+     "start": 10.051,
+     "end": 10.168
+    },
+    {
+     "w": "pão",
+     "start": 10.168,
+     "end": 10.402
+    },
+    {
+     "w": "nas",
+     "start": 10.402,
+     "end": 10.635
+    },
+    {
+     "w": "costas",
+     "start": 10.635,
+     "end": 11.044
+    },
+    {
+     "w": "do",
+     "start": 11.044,
+     "end": 11.219
+    },
+    {
+     "w": "gato.",
+     "start": 11.219,
+     "end": 11.511
+    }
+   ]
+  },
+  {
+   "text": "E soltou os dois.",
+   "start": 11.799,
+   "end": 12.747,
+   "words": [
+    {
+     "w": "E",
+     "start": 11.799,
+     "end": 11.91
+    },
+    {
+     "w": "soltou",
+     "start": 11.91,
+     "end": 12.301
+    },
+    {
+     "w": "os",
+     "start": 12.301,
+     "end": 12.468
+    },
+    {
+     "w": "dois.",
+     "start": 12.468,
+     "end": 12.747
+    }
+   ]
+  },
+  {
+   "text": "O gato quer cair de pé, o pão quer cair de costas...",
+   "start": 13.288,
+   "end": 15.855,
+   "words": [
+    {
+     "w": "O",
+     "start": 13.288,
+     "end": 13.377
+    },
+    {
+     "w": "gato",
+     "start": 13.377,
+     "end": 13.599
+    },
+    {
+     "w": "quer",
+     "start": 13.599,
+     "end": 13.822
+    },
+    {
+     "w": "cair",
+     "start": 13.822,
+     "end": 14.044
+    },
+    {
+     "w": "de",
+     "start": 14.044,
+     "end": 14.178
+    },
+    {
+     "w": "pé,",
+     "start": 14.178,
+     "end": 14.311
+    },
+    {
+     "w": "o",
+     "start": 14.311,
+     "end": 14.787
+    },
+    {
+     "w": "pão",
+     "start": 14.787,
+     "end": 14.965
+    },
+    {
+     "w": "quer",
+     "start": 14.965,
+     "end": 15.188
+    },
+    {
+     "w": "cair",
+     "start": 15.188,
+     "end": 15.41
+    },
+    {
+     "w": "de",
+     "start": 15.41,
+     "end": 15.544
+    },
+    {
+     "w": "costas...",
+     "start": 15.544,
+     "end": 15.855
+    }
+   ]
+  },
+  {
+   "text": "e ele fica girando no ar!",
+   "start": 16.064,
+   "end": 17.313,
+   "words": [
+    {
+     "w": "e",
+     "start": 16.064,
+     "end": 16.164
+    },
+    {
+     "w": "ele",
+     "start": 16.164,
+     "end": 16.364
+    },
+    {
+     "w": "fica",
+     "start": 16.364,
+     "end": 16.613
+    },
+    {
+     "w": "girando",
+     "start": 16.613,
+     "end": 17.013
+    },
+    {
+     "w": "no",
+     "start": 17.013,
+     "end": 17.163
+    },
+    {
+     "w": "ar!",
+     "start": 17.163,
+     "end": 17.313
+    }
+   ]
+  },
+  {
+   "text": "O Tel prendeu o gato num dínamo, ligou uma lâmpada...",
+   "start": 17.826,
+   "end": 20.497,
+   "words": [
+    {
+     "w": "O",
+     "start": 17.826,
+     "end": 17.925
+    },
+    {
+     "w": "Tel",
+     "start": 17.925,
+     "end": 18.124
+    },
+    {
+     "w": "prendeu",
+     "start": 18.124,
+     "end": 18.521
+    },
+    {
+     "w": "o",
+     "start": 18.521,
+     "end": 18.62
+    },
+    {
+     "w": "gato",
+     "start": 18.62,
+     "end": 18.868
+    },
+    {
+     "w": "num",
+     "start": 18.868,
+     "end": 19.067
+    },
+    {
+     "w": "dínamo,",
+     "start": 19.067,
+     "end": 19.414
+    },
+    {
+     "w": "ligou",
+     "start": 19.414,
+     "end": 19.902
+    },
+    {
+     "w": "uma",
+     "start": 19.902,
+     "end": 20.1
+    },
+    {
+     "w": "lâmpada...",
+     "start": 20.1,
+     "end": 20.497
+    }
+   ]
+  },
+  {
+   "text": "e ela acendeu!",
+   "start": 20.715,
+   "end": 21.569,
+   "words": [
+    {
+     "w": "e",
+     "start": 20.715,
+     "end": 20.837
+    },
+    {
+     "w": "ela",
+     "start": 20.837,
+     "end": 21.081
+    },
+    {
+     "w": "acendeu!",
+     "start": 21.081,
+     "end": 21.569
+    }
+   ]
+  },
+  {
+   "text": "Nunca mais conta de luz!",
+   "start": 21.966,
+   "end": 23.486,
+   "words": [
+    {
+     "w": "Nunca",
+     "start": 21.966,
+     "end": 22.346
+    },
+    {
+     "w": "mais",
+     "start": 22.346,
+     "end": 22.662
+    },
+    {
+     "w": "conta",
+     "start": 22.662,
+     "end": 23.042
+    },
+    {
+     "w": "de",
+     "start": 23.042,
+     "end": 23.232
+    },
+    {
+     "w": "luz!",
+     "start": 23.232,
+     "end": 23.486
+    }
+   ]
+  },
+  {
+   "text": "Mas um gato só dava pra ligar a panela de arroz.",
+   "start": 23.86,
+   "end": 26.176,
+   "words": [
+    {
+     "w": "Mas",
+     "start": 23.86,
+     "end": 24.053
+    },
+    {
+     "w": "um",
+     "start": 24.053,
+     "end": 24.197
+    },
+    {
+     "w": "gato",
+     "start": 24.197,
+     "end": 24.439
+    },
+    {
+     "w": "só",
+     "start": 24.439,
+     "end": 24.583
+    },
+    {
+     "w": "dava",
+     "start": 24.583,
+     "end": 24.825
+    },
+    {
+     "w": "pra",
+     "start": 24.825,
+     "end": 25.018
+    },
+    {
+     "w": "ligar",
+     "start": 25.018,
+     "end": 25.307
+    },
+    {
+     "w": "a",
+     "start": 25.307,
+     "end": 25.404
+    },
+    {
+     "w": "panela",
+     "start": 25.404,
+     "end": 25.742
+    },
+    {
+     "w": "de",
+     "start": 25.742,
+     "end": 25.886
+    },
+    {
+     "w": "arroz.",
+     "start": 25.886,
+     "end": 26.176
+    }
+   ]
+  },
+  {
+   "text": "Aí ele pegou emprestado os gatos da vizinhança e montou mil gatos girando.",
+   "start": 26.476,
+   "end": 30.316,
+   "words": [
+    {
+     "w": "Aí",
+     "start": 26.476,
+     "end": 26.631
+    },
+    {
+     "w": "ele",
+     "start": 26.631,
+     "end": 26.839
+    },
+    {
+     "w": "pegou",
+     "start": 26.839,
+     "end": 27.15
+    },
+    {
+     "w": "emprestado",
+     "start": 27.15,
+     "end": 27.721
+    },
+    {
+     "w": "os",
+     "start": 27.721,
+     "end": 27.877
+    },
+    {
+     "w": "gatos",
+     "start": 27.877,
+     "end": 28.188
+    },
+    {
+     "w": "da",
+     "start": 28.188,
+     "end": 28.344
+    },
+    {
+     "w": "vizinhança",
+     "start": 28.344,
+     "end": 28.915
+    },
+    {
+     "w": "e",
+     "start": 28.915,
+     "end": 29.019
+    },
+    {
+     "w": "montou",
+     "start": 29.019,
+     "end": 29.382
+    },
+    {
+     "w": "mil",
+     "start": 29.382,
+     "end": 29.59
+    },
+    {
+     "w": "gatos",
+     "start": 29.59,
+     "end": 29.901
+    },
+    {
+     "w": "girando.",
+     "start": 29.901,
+     "end": 30.316
+    }
+   ]
+  },
+  {
+   "text": "A cidade inteira ficou iluminada!",
+   "start": 30.642,
+   "end": 32.381,
+   "words": [
+    {
+     "w": "A",
+     "start": 30.642,
+     "end": 30.736
+    },
+    {
+     "w": "cidade",
+     "start": 30.736,
+     "end": 31.064
+    },
+    {
+     "w": "inteira",
+     "start": 31.064,
+     "end": 31.631
+    },
+    {
+     "w": "ficou",
+     "start": 31.631,
+     "end": 31.912
+    },
+    {
+     "w": "iluminada!",
+     "start": 31.912,
+     "end": 32.381
+    }
+   ]
+  },
+  {
+   "text": "Até a manteiga acabar.",
+   "start": 32.932,
+   "end": 34.462,
+   "words": [
+    {
+     "w": "Até",
+     "start": 32.932,
+     "end": 33.21
+    },
+    {
+     "w": "a",
+     "start": 33.21,
+     "end": 33.349
+    },
+    {
+     "w": "manteiga",
+     "start": 33.349,
+     "end": 33.975
+    },
+    {
+     "w": "acabar.",
+     "start": 33.975,
+     "end": 34.462
+    }
+   ]
+  },
+  {
+   "text": "Os gatos caíram de pé...",
+   "start": 34.702,
+   "end": 35.785,
+   "words": [
+    {
+     "w": "Os",
+     "start": 34.702,
+     "end": 34.85
+    },
+    {
+     "w": "gatos",
+     "start": 34.85,
+     "end": 35.145
+    },
+    {
+     "w": "caíram",
+     "start": 35.145,
+     "end": 35.49
+    },
+    {
+     "w": "de",
+     "start": 35.49,
+     "end": 35.637
+    },
+    {
+     "w": "pé...",
+     "start": 35.637,
+     "end": 35.785
+    }
+   ]
+  },
+  {
+   "text": "e tudo apagou.",
+   "start": 36.023,
+   "end": 36.915,
+   "words": [
+    {
+     "w": "e",
+     "start": 36.023,
+     "end": 36.112
+    },
+    {
+     "w": "tudo",
+     "start": 36.112,
+     "end": 36.603
+    },
+    {
+     "w": "apagou.",
+     "start": 36.603,
+     "end": 36.915
+    }
+   ]
+  },
+  {
+   "text": "O Tel tentou passar mais manteiga, mas os gatos não deixaram.",
+   "start": 37.408,
+   "end": 40.204,
+   "words": [
+    {
+     "w": "O",
+     "start": 37.408,
+     "end": 37.501
+    },
+    {
+     "w": "Tel",
+     "start": 37.501,
+     "end": 37.687
+    },
+    {
+     "w": "tentou",
+     "start": 37.687,
+     "end": 38.014
+    },
+    {
+     "w": "passar",
+     "start": 38.014,
+     "end": 38.34
+    },
+    {
+     "w": "mais",
+     "start": 38.34,
+     "end": 38.573
+    },
+    {
+     "w": "manteiga,",
+     "start": 38.573,
+     "end": 38.992
+    },
+    {
+     "w": "mas",
+     "start": 38.992,
+     "end": 39.179
+    },
+    {
+     "w": "os",
+     "start": 39.179,
+     "end": 39.318
+    },
+    {
+     "w": "gatos",
+     "start": 39.318,
+     "end": 39.598
+    },
+    {
+     "w": "não",
+     "start": 39.598,
+     "end": 39.784
+    },
+    {
+     "w": "deixaram.",
+     "start": 39.784,
+     "end": 40.204
+    }
+   ]
+  },
+  {
+   "text": "E o pão?",
+   "start": 40.605,
+   "end": 40.947,
+   "words": [
+    {
+     "w": "E",
+     "start": 40.605,
+     "end": 40.69
+    },
+    {
+     "w": "o",
+     "start": 40.69,
+     "end": 40.776
+    },
+    {
+     "w": "pão?",
+     "start": 40.776,
+     "end": 40.947
+    }
+   ]
+  },
+  {
+   "text": "Caiu com a manteiga pra baixo, de novo.",
+   "start": 41.376,
+   "end": 43.505,
+   "words": [
+    {
+     "w": "Caiu",
+     "start": 41.376,
+     "end": 41.63
+    },
+    {
+     "w": "com",
+     "start": 41.63,
+     "end": 41.833
+    },
+    {
+     "w": "a",
+     "start": 41.833,
+     "end": 41.934
+    },
+    {
+     "w": "manteiga",
+     "start": 41.934,
+     "end": 42.39
+    },
+    {
+     "w": "pra",
+     "start": 42.39,
+     "end": 42.593
+    },
+    {
+     "w": "baixo,",
+     "start": 42.593,
+     "end": 43.1
+    },
+    {
+     "w": "de",
+     "start": 43.1,
+     "end": 43.252
+    },
+    {
+     "w": "novo.",
+     "start": 43.252,
+     "end": 43.505
+    }
+   ]
+  },
+  {
+   "text": "Aí apareceu o fiscal da luz: \"Por que o seu relógio de luz tá rodando ao contrário?\"",
+   "start": 44.089,
+   "end": 48.091,
+   "words": [
+    {
+     "w": "Aí",
+     "start": 44.089,
+     "end": 44.217
+    },
+    {
+     "w": "apareceu",
+     "start": 44.217,
+     "end": 44.601
+    },
+    {
+     "w": "o",
+     "start": 44.601,
+     "end": 44.686
+    },
+    {
+     "w": "fiscal",
+     "start": 44.686,
+     "end": 44.984
+    },
+    {
+     "w": "da",
+     "start": 44.984,
+     "end": 45.112
+    },
+    {
+     "w": "luz:",
+     "start": 45.112,
+     "end": 45.282
+    },
+    {
+     "w": "\"Por",
+     "start": 45.282,
+     "end": 45.453
+    },
+    {
+     "w": "que",
+     "start": 45.453,
+     "end": 46.174
+    },
+    {
+     "w": "o",
+     "start": 46.174,
+     "end": 46.259
+    },
+    {
+     "w": "seu",
+     "start": 46.259,
+     "end": 46.429
+    },
+    {
+     "w": "relógio",
+     "start": 46.429,
+     "end": 46.77
+    },
+    {
+     "w": "de",
+     "start": 46.77,
+     "end": 46.898
+    },
+    {
+     "w": "luz",
+     "start": 46.898,
+     "end": 47.068
+    },
+    {
+     "w": "tá",
+     "start": 47.068,
+     "end": 47.196
+    },
+    {
+     "w": "rodando",
+     "start": 47.196,
+     "end": 47.537
+    },
+    {
+     "w": "ao",
+     "start": 47.537,
+     "end": 47.665
+    },
+    {
+     "w": "contrário?\"",
+     "start": 47.665,
+     "end": 48.091
+    }
+   ]
+  },
+  {
+   "text": "Nessa hora, um gato de rua apareceu, o Tel colocou o pão nele e ligou no dínamo...",
+   "start": 48.469,
+   "end": 52.681,
+   "words": [
+    {
+     "w": "Nessa",
+     "start": 48.469,
+     "end": 48.777
+    },
+    {
+     "w": "hora,",
+     "start": 48.777,
+     "end": 49.033
+    },
+    {
+     "w": "um",
+     "start": 49.033,
+     "end": 49.187
+    },
+    {
+     "w": "gato",
+     "start": 49.187,
+     "end": 49.443
+    },
+    {
+     "w": "de",
+     "start": 49.443,
+     "end": 49.597
+    },
+    {
+     "w": "rua",
+     "start": 49.597,
+     "end": 49.802
+    },
+    {
+     "w": "apareceu,",
+     "start": 49.802,
+     "end": 50.264
+    },
+    {
+     "w": "o",
+     "start": 50.264,
+     "end": 50.579
+    },
+    {
+     "w": "Tel",
+     "start": 50.579,
+     "end": 50.784
+    },
+    {
+     "w": "colocou",
+     "start": 50.784,
+     "end": 51.194
+    },
+    {
+     "w": "o",
+     "start": 51.194,
+     "end": 51.297
+    },
+    {
+     "w": "pão",
+     "start": 51.297,
+     "end": 51.502
+    },
+    {
+     "w": "nele",
+     "start": 51.502,
+     "end": 51.758
+    },
+    {
+     "w": "e",
+     "start": 51.758,
+     "end": 51.861
+    },
+    {
+     "w": "ligou",
+     "start": 51.861,
+     "end": 52.169
+    },
+    {
+     "w": "no",
+     "start": 52.169,
+     "end": 52.322
+    },
+    {
+     "w": "dínamo...",
+     "start": 52.322,
+     "end": 52.681
+    }
+   ]
+  },
+  {
+   "text": "ele girou tão rápido que foi parar fora da Terra!",
+   "start": 53.036,
+   "end": 55.797,
+   "words": [
+    {
+     "w": "ele",
+     "start": 53.036,
+     "end": 53.246
+    },
+    {
+     "w": "girou",
+     "start": 53.246,
+     "end": 53.747
+    },
+    {
+     "w": "tão",
+     "start": 53.747,
+     "end": 53.958
+    },
+    {
+     "w": "rápido",
+     "start": 53.958,
+     "end": 54.326
+    },
+    {
+     "w": "que",
+     "start": 54.326,
+     "end": 54.536
+    },
+    {
+     "w": "foi",
+     "start": 54.536,
+     "end": 54.746
+    },
+    {
+     "w": "parar",
+     "start": 54.746,
+     "end": 55.061
+    },
+    {
+     "w": "fora",
+     "start": 55.061,
+     "end": 55.324
+    },
+    {
+     "w": "da",
+     "start": 55.324,
+     "end": 55.482
+    },
+    {
+     "w": "Terra!",
+     "start": 55.482,
+     "end": 55.797
+    }
+   ]
+  },
+  {
+   "text": "Agora o Tel tem a primeira usina de luz movida a gato.",
+   "start": 56.112,
+   "end": 59.514,
+   "words": [
+    {
+     "w": "Agora",
+     "start": 56.112,
+     "end": 56.49
+    },
+    {
+     "w": "o",
+     "start": 56.49,
+     "end": 56.616
+    },
+    {
+     "w": "Tel",
+     "start": 56.616,
+     "end": 56.868
+    },
+    {
+     "w": "tem",
+     "start": 56.868,
+     "end": 57.12
+    },
+    {
+     "w": "a",
+     "start": 57.12,
+     "end": 57.246
+    },
+    {
+     "w": "primeira",
+     "start": 57.246,
+     "end": 57.813
+    },
+    {
+     "w": "usina",
+     "start": 57.813,
+     "end": 58.191
+    },
+    {
+     "w": "de",
+     "start": 58.191,
+     "end": 58.38
+    },
+    {
+     "w": "luz",
+     "start": 58.38,
+     "end": 58.632
+    },
+    {
+     "w": "movida",
+     "start": 58.632,
+     "end": 59.073
+    },
+    {
+     "w": "a",
+     "start": 59.073,
+     "end": 59.199
+    },
+    {
+     "w": "gato.",
+     "start": 59.199,
+     "end": 59.514
+    }
+   ]
+  },
+  {
+   "text": "Quer uma?",
+   "start": 59.932,
+   "end": 60.696,
+   "words": [
+    {
+     "w": "Quer",
+     "start": 59.932,
+     "end": 60.175
+    },
+    {
+     "w": "uma?",
+     "start": 60.175,
+     "end": 60.696
+    }
+   ]
+  }
+ ]
+}
