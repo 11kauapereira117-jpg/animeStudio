@@ -222,3 +222,48 @@ A interação no corredor também mudou. A Lia vira de meio perfil e estica o bi
 - Durante a caminhada (≈7 s), o Davi entra pela borda direita. É a entrada dele em cena, não um erro de corte.
 - O desfoque do fundo é CSS e só aparece no render do Remotion (Chrome). A folha de contato (`out/build/contact.png`, feita com rsvg) não mostra o desfoque.
 - Continua sendo 2D vetorial articulado: os membros são segmentos rígidos, sem deformação de malha.
+
+## Episódio "Os espelhos mostram o amanhã"
+
+**Duração.** O pedido previa 96 s, mas a narração enviada tem 81,4 s. Usei a regra do próprio pedido ("se a narração real tiver duração diferente, ajuste a linha do tempo"): o vídeo tem **83,0 s**, com 81,4 s de história e corte seco para o preto até o fim. Cenas, cortes e ações estão presos às frases e palavras da narração (`story/espelhos.narration.json`). Nenhum movimento foi esticado ou acelerado: os clipes rodam na velocidade própria e o que muda é onde começam.
+
+**Alinhamento da narração.** Sem modelo de reconhecimento de fala disponível (os downloads foram bloqueados pela rede), alinhei o texto conhecido ao mp3 real com MFCC + DTW contra uma síntese espeak-ng. Depois ajustei às pausas detectadas (silencedetect). O tempo de cada palavra dentro da frase é proporcional ao número de letras.
+
+**Imagem.**
+- 12 cenas, 47 planos. O pedido falava em 35–45; ficaram alguns a mais por causa dos detalhes nos espelhos.
+- Quatro cenários: bairro de manhã, rua de vitrines (dia e pânico), quarto do Tel e praça com a torre do relógio.
+- Sistema de espelhos (`engine/mirrors.ts`, `engine/post.ts`): os reflexos são atores próprios, recortados pelo vidro. O sistema também faz o brilho, a troca de reflexo, as rachaduras que crescem do ponto de impacto e o estouro com cacos.
+- O Tel do futuro tem roupas rasgadas (`engine/castfix.ts`), e o Tel tem a mecha azul.
+- O validador (`engine/build_espelhos.ts`) passou sem erros. Ficaram avisos de figurantes cortados pela borda nos planos de multidão e um de movimento brusco no grito da Dona Cida, que é intencional.
+- Composição Remotion `TelEspelhos` (versão limpa, sem som).
+
+**Som** (`engine/som_espelhos.py`):
+- Tudo foi sintetizado por código (numpy/scipy). Não usei amostras, bibliotecas de sons nem serviços externos.
+- 91 efeitos com os mesmos tempos da animação, vindos da folha de efeitos escrita no roteiro: as rachaduras caem no instante exato de cada vidro e o estouro cai no "quebraram".
+- Os gritos e o murmúrio são vogais sintéticas, sem palavras inteligíveis.
+- Cada evento tem semente própria, então nenhum som é cópia repetida de outro.
+- A trilha original tem 4 climas, alinhados às cenas e não a blocos fixos de 24 s, porque o vídeo tem 83 s:
+  - curiosidade (caixinha de música);
+  - suspense (ostinato frígio);
+  - perseguição (138 bpm, tambores);
+  - revelação (cluster, riser até o estouro).
+- Depois do preto (81,4 s) o som corta seco para o silêncio.
+- A mixagem sem narração fica em -25,8 LUFS, baixa de propósito para sobrar espaço para a voz.
+
+**Arquivos** (`out/espelhos/`):
+- `tel-espelhos-limpo.mp4`: vídeo sem som;
+- `video_com_trilha_efeitos.mp4`;
+- `trilha_sonora.wav`;
+- `efeitos_sonoros.wav`;
+- `timeline.json`: cenas, planos, narração, efeitos e climas;
+- `tel-espelhos-tiktok-narrado.mp4`: versão de postagem, com a narração sincronizada e a trilha abaixando sob a voz, em -15,4 LUFS.
+
+**Verificação.**
+- 1080×1920, 30 fps, 2490 quadros, sem quadro congelado, 36 cortes detectados (cortes dentro do mesmo cenário nem sempre são detectados).
+- O preto de 81,4 s a 83 s é o final pedido.
+- Conferi quadros do início, do meio e do fim: elenco e cores consistentes.
+
+**Limitações.**
+- Os gestos são clipes simples do kit e do app.
+- A boca do reflexo na frase final usa visemas aproximados.
+- Não ouvi o áudio: a conferência foi por espectrograma e medição de volume.

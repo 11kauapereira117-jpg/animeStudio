@@ -814,3 +814,27 @@ export function espelhosEpisode(): Episode {
 
 export const ESPELHOS = espelhosEpisode();
 export const ESPELHOS_CAST = ["tel", "mae", "telF", "bento", "cida", "rui", "bia", "nina", "otavio"];
+
+/** Descrição de cada cena (para a linha do tempo entregue). */
+export const SCENE_INFO: Record<string, { title: string; description: string }> = {
+  e1: { title: "Gancho", description: "A cidade de manhã; a câmera vai até a janela do Seu Bento, cujo espelho mostra o amanhã (ele ensopado sob uma nuvem de chuva); close do rosto surpreso." },
+  e2: { title: "Exemplos", description: "No espelho da barbearia o Rui do futuro escorrega numa casca e cai; o Rui faz careta. No espelho da loja, a Dona Cida vê dinheiro chovendo e pula de alegria." },
+  e3: { title: "A regra proibida", description: "Moradores olham os próprios reflexos. O Rui tenta evitar o futuro: pula a casca (o espelho acende vermelho), mas bate no poste e cai assim mesmo." },
+  e4: { title: "O reflexo sumiu", description: "No quarto, o Tel, desconfiado, olha o espelho; o reflexo treme e desaparece; close dos olhos; ele acena para o espelho vazio." },
+  e5: { title: "Dona Lia", description: "O Tel chama a mãe; ela entra tranquila; olha no espelho e o rosto muda; mão na boca." },
+  e6: { title: "O Tel imóvel", description: "O espelho mostra o Tel parado atrás dela, imóvel, enquanto o Tel real está ao lado; ela recua; o Tel pergunta o que está acontecendo." },
+  e7: { title: "A proibição", description: "Dona Lia segura o Tel e diz que ele não pode sair; ele olha para a janela; ela sai e fecha a porta; decidido, ele vai na ponta dos pés até a porta." },
+  e8: { title: "A rua em pânico", description: "Na rua, cada espelho de vitrine racha quando o Tel passa; as pessoas gritam e fogem; close da Dona Cida gritando." },
+  e9: { title: "A praça", description: "O Tel chega correndo à praça (torre do relógio, folhas ao vento); o espelho mais antigo da cidade; ele se aproxima e o reflexo reaparece." },
+  e10: { title: "O Tel do futuro", description: "O reflexo vira o Tel do futuro (mais velho, roupas rasgadas, olhos assustados), que levanta a mão e aponta para trás do Tel; close dos olhos do Tel." },
+  e11: { title: "A mãe", description: "O Tel se vira: a Dona Lia está atrás dele, chorando." },
+  e12: { title: "A revelação", description: "O reflexo chega perto do vidro e diz, sem som: \"Tel... essa não é a sua verdadeira mãe.\" O Tel congela; todos os espelhos racham e estouram; corte seco para o preto." },
+};
+
+/** Climas da trilha (alinhados às cenas da narração real; o pedido previa 4 blocos de 24 s em 96 s). */
+export const MUSIC = [
+  { from: 0, to: T.s5, mood: "curiosidade e mistério" },
+  { from: T.s5, to: T.s8, mood: "suspense sobrenatural crescente" },
+  { from: T.s8, to: T.s11, mood: "perigo e perseguição" },
+  { from: T.s11, to: T.black, mood: "suspense intenso e revelação" },
+];
