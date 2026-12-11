@@ -7,7 +7,7 @@
  * skeleton, twelve views, emotions, ~45 clips): no character, costume or mark of another creator.
  */
 import { addTelClips } from "./motion";
-import { type CartoonAnatomy, type CartoonLook, type CartoonStyle, cartoonAnatomy, cartoonCharacter, cartoonInfo, checkAnatomy, styledAnatomy } from "@anime-studio/kit";
+import { type AnimalLook, animalCharacter, type CartoonAnatomy, type CartoonLook, type CartoonStyle, cartoonAnatomy, cartoonCharacter, cartoonInfo, checkAnatomy, styledAnatomy } from "@anime-studio/kit";
 import type { ToonDoc } from "@anime-studio/core";
 
 /** The Tel RTR drawing style: one warm dark ink, tube limbs, open hands, round dot eyes, blush, a soft cel shadow. */
@@ -105,11 +105,42 @@ export const ESPELHOS_LOOKS: Record<string, CartoonLook> = {
 export const ESPELHOS_TWEAKS: Record<string, AnatomyTweak> = {
   tel: { eye: 1.28, shoulders: 0.88 },
   telF: { eye: 1.12, shoulders: 0.96 },
+  telC: { eye: 1.28, shoulders: 0.88 },
   mae: { eye: 1.12 },
 };
 
-/** Todos os visuais conhecidos (o teste "O Bilhete" e o episódio dos espelhos). */
-export const ALL_LOOKS: Record<string, CartoonLook> = { ...LOOKS, ...ESPELHOS_LOOKS };
+/**
+ * Episódio "O gato com manteiga": o Tel de cientista (jaleco branco por cima da camiseta vermelha,
+ * óculos; a mecha azul continua — engine/castfix.ts) e o fiscal da luz (camisa azul, boné).
+ */
+export const GATO_LOOKS: Record<string, CartoonLook> = {
+  telC: {
+    ...ESPELHOS_LOOKS.tel, name: "Tel cientista", top: "blazer", topColor: "#f7f7f2", top2: "#d8423a", glasses: true,
+  },
+  fiscal: {
+    name: "Fiscal da luz", build: "man", heavy: 0.3, tall: 1.04, skin: "#c08a64", hair: "buzz", hairColor: "#2a2220", moustache: true, hat: "cap", hatColor: "#2f5aa8",
+    top: "polo", topColor: "#4f86d0", top2: "#f2d64a", bottom: "pants", bottomColor: "#2a3450", shoes: "dress", shoeColor: "#2a2020",
+  },
+};
+
+/** Os gatos do episódio (animais do kit): o gato do Tel, três da vizinhança e o gato de rua. */
+export const GATO_ANIMALS: Record<string, AnimalLook> = {
+  gato: { name: "Bolinho", species: "cat", color: "#e8954a", color2: "#fbe6c8", markings: ["belly", "muzzle", "socks", "stripes"], eyes: 1.15 },
+  gatoP: { name: "Pretinha", species: "cat", color: "#2e2a30", color2: "#f4f1ea", markings: ["belly", "muzzle", "socks"], eyes: 1.15 },
+  gatoC: { name: "Nuvem", species: "cat", color: "#9aa0ac", color2: "#eef0f2", markings: ["belly", "stripes"], eyes: 1.1 },
+  gatoB: { name: "Mel", species: "cat", color: "#f4efe4", color2: "#d98c3a", markings: ["stripes"], eyes: 1.1 },
+  gatoR: { name: "Gato de rua", species: "cat", color: "#6a6258", color2: "#3c3630", markings: ["stripes"], eyes: 1.0, build: "slim" },
+};
+
+/** Todos os visuais conhecidos (o teste "O Bilhete" e os episódios). */
+export const ALL_LOOKS: Record<string, CartoonLook> = { ...LOOKS, ...ESPELHOS_LOOKS, ...GATO_LOOKS };
+
+/** Gatos e cartuns de um elenco misto. */
+export function buildMixedCast(ids: string[]): Record<string, ToonDoc> {
+  const out = buildCast({}, ids.filter((id) => !GATO_ANIMALS[id]));
+  for (const id of ids) if (GATO_ANIMALS[id]) out[id] = animalCharacter(GATO_ANIMALS[id]) as unknown as ToonDoc;
+  return out;
+}
 
 export function buildCast(styleOverride: Partial<CartoonStyle> = {}, ids: string[] = Object.keys(LOOKS)): Record<string, ToonDoc> {
   const style = { ...TEL_STYLE, ...styleOverride };

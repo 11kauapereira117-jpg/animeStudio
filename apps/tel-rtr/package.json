@@ -15,7 +15,10 @@
     "check:limpo": "node tools/check-video.mjs out/tel-rtr-bilhete-v1.2-limpo.mp4 --clean",
     "build:espelhos": "tsx engine/build_espelhos.ts",
     "render:espelhos": "remotion render TelEspelhos out/espelhos/tel-espelhos-limpo.mp4 --muted --timeout=240000",
-    "som:espelhos": "python3 engine/som_espelhos.py"
+    "som:espelhos": "python3 engine/som_espelhos.py",
+    "build:gato": "tsx engine/build_gato.ts",
+    "render:gato": "remotion render TelGato out/gato/tel-gato-limpo.mp4 --muted --timeout=240000",
+    "som:gato": "python3 engine/som_gato.py"
   },
   "dependencies": {
     "@anime-studio/core": "workspace:*",

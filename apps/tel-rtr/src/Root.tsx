@@ -9,6 +9,7 @@ import { bilheteStory, DURATION } from "../story/bilhete";
 import timingsJson from "../public/timings.json";
 import { TelVideo } from "./TelVideo";
 import { EspelhosVideo, espelhosProduction } from "./EspelhosVideo";
+import { GatoVideo, gatoProduction } from "./GatoVideo";
 
 const timings = timingsJson as unknown as Timings;
 const production = buildProduction(bilheteStory(timings), buildCast(), timings, { duration: DURATION });
@@ -29,6 +30,15 @@ export const RemotionRoot = () => (
       fps={espelhosProduction.fps}
       width={espelhosProduction.width}
       height={espelhosProduction.height}
+    />
+    {/* Episódio "O gato com manteiga": versão limpa (narração, trilha e legendas entram na mixagem). */}
+    <Composition
+      id="TelGato"
+      component={GatoVideo}
+      durationInFrames={Math.round(gatoProduction.duration * gatoProduction.fps)}
+      fps={gatoProduction.fps}
+      width={gatoProduction.width}
+      height={gatoProduction.height}
     />
   </>
 );

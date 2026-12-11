@@ -7,7 +7,7 @@
  *    da camiseta e da calça.
  * O ator é reconhecido pelo personagem que ele desenha (`chars`: id do ator → personagem).
  */
-import { ESPELHOS_LOOKS } from "./cast";
+import { ALL_LOOKS } from "./cast";
 import { type Box, actorIds, groupEnd, pathBox } from "./svgutil";
 
 const INK = "#2b2330";
@@ -57,7 +57,7 @@ function smudge(b: Box, u: number, v: number, s: number): string {
 }
 
 function fixActor(g: string, char: string): string {
-  const look = ESPELHOS_LOOKS[char];
+  const look = ALL_LOOKS[char];
   if (!look) return g;
   const hair = look.hairColor.toLowerCase();
   const top = look.topColor.toLowerCase();
@@ -80,7 +80,7 @@ export function castFix(svg: string, chars: Record<string, string> = {}): string
   let out = svg;
   for (const id of actorIds(svg)) {
     const char = chars[id] ?? id.replace(/\d+$/, "");
-    if (!ESPELHOS_LOOKS[char] || !["tel", "telF"].includes(char)) continue;
+    if (!["tel", "telF", "telC"].includes(char)) continue;
     const start = out.indexOf(`<g id="actor-art-${id}"`);
     const end = groupEnd(out, start);
     out = out.slice(0, start) + fixActor(out.slice(start, end), char) + out.slice(end);

@@ -4,8 +4,8 @@
  * (Remotion), então o vídeo e o validador sempre veem exatamente as mesmas cenas.
  */
 import { type ActionDef, type PropDef, type SceneDoc, type SequenceDoc, type ToonDoc, actorPlacement, apply, compileScene } from "@anime-studio/core";
-import { cartoonInfo } from "@anime-studio/kit";
-import { ALL_LOOKS } from "./cast";
+import { animalInfo, cartoonInfo } from "@anime-studio/kit";
+import { ALL_LOOKS, GATO_ANIMALS } from "./cast";
 import { ACTOR_SCALE, H, INSERT_X, type TelSet, W } from "./sets";
 import { type CameraPose, type ShotDef, type ShotKind, type Subject, cameraActions } from "./shots";
 
@@ -120,7 +120,7 @@ export function wordTime(t: Timings, line: number, word: string): number {
 export function buildProduction(stories: SceneStory[], characters: Record<string, ToonDoc>, timings: Timings, opts: { fps?: number; duration?: number } = {}): Production {
   const fps = opts.fps ?? 30;
   const heights: Record<string, number> = {};
-  for (const [id, doc] of Object.entries(characters)) heights[id] = cartoonInfo(doc, ALL_LOOKS[id]).height * ACTOR_SCALE;
+  for (const [id, doc] of Object.entries(characters)) heights[id] = (GATO_ANIMALS[id] ? animalInfo(doc as never).height : cartoonInfo(doc, ALL_LOOKS[id]).height) * ACTOR_SCALE;
 
   const scenes: Production["scenes"] = {};
   const chars: Record<string, string> = {};
@@ -141,7 +141,7 @@ export function buildProduction(stories: SceneStory[], characters: Record<string
     sceneTimes[st.id] = { start: st.start, end: st.end };
     for (const a of st.actors) subjects[a.id] = { x: a.x, floor: a.y ?? set.floor, height: heights[ch(a)] * ((a.scale ?? ACTOR_SCALE) / ACTOR_SCALE) };
     const base: ActionDef[] = st.actors.flatMap((a) => [
-      { at: 0, actor: a.id, action: "play", clip: "telIdle", loop: true, layer: -1, fadeIn: 0 },
+      { at: 0, actor: a.id, action: "play", clip: GATO_ANIMALS[ch(a)] ? "idle" : "telIdle", loop: true, layer: -1, fadeIn: 0 },
       { at: 0, actor: a.id, action: "pose", control: "emotion", value: "neutral", duration: 0 },
       ...(a.face ? [{ at: 0, actor: a.id, action: "face", direction: a.face }] : []),
     ]) as ActionDef[];

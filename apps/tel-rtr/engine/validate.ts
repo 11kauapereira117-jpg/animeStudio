@@ -26,6 +26,8 @@ export { SUBTITLE_TOP };
 export interface ValidateOptions {
   /** Atores que são reflexo (desenhados só dentro de um espelho): fora das checagens de quadro e escala. */
   reflections?: string[];
+  /** Animais (outra espécie, outra escala): fora só da checagem de escala única. */
+  animals?: string[];
   /** Sem legendas (vídeo limpo): pula as checagens de legenda. */
   noSubtitles?: boolean;
 }
@@ -47,7 +49,7 @@ export async function validateProduction(p: Production, timings: Timings, audioD
   if (Math.abs(acc - p.duration) > 1e-3) add("erro", "duração", `sequência soma ${acc.toFixed(2)} s, esperado ${p.duration} s`);
 
   // --- escala única (coadjuvante nunca menor que o protagonista)
-  const scales = new Set(Object.values(p.scenes).flatMap((s) => (s.doc.actors ?? []).filter((a) => !refl.has(a.id)).map((a) => a.scale ?? 1)));
+  const scales = new Set(Object.values(p.scenes).flatMap((s) => (s.doc.actors ?? []).filter((a) => !refl.has(a.id) && !(opts.animals ?? []).includes(a.character ?? a.id)).map((a) => a.scale ?? 1)));
   if (scales.size > 1) add("erro", "escala", `atores com escalas diferentes: ${[...scales].join(", ")}`);
 
   // --- tremedeira e enquadramento, quadro a quadro
