@@ -119,5 +119,5 @@ Sem o Chrome do Remotion, aponte `REMOTION_BROWSER` para um Chromium instalado. 
 - **Corações pequenos:** o efeito `hearts` do motor é pequeno no close. Um efeito de corações maior exigiria mexer no motor original, o que não foi feito.
 - **Desfoque de fundo:** o desfoque de profundidade do motor só atua em camadas com parallax diferente de 1. Por isso o fundo não desfoca nos closes de corredor e quarto, onde o piso precisa de parallax 1 para os pés não deslizarem.
 - **Render lento:** ~5 min para 20 s com 4 núcleos (render em `raster`, para não capturar quadro meio pintado).
-- **Workflow ainda não executado no GitHub:** foi escrito e enviado, mas não executado nesta sessão. Se o push do arquivo de workflow for recusado por permissão do token, copie `.github/workflows/tel-rtr-render.yml` pelo site do GitHub.
+- **Workflow executado com sucesso no GitHub** (execução 48774450412): narração, validação, render e verificação passaram, e o artefato `tel-rtr-video` (13 MB) ficou disponível para baixar por 14 dias.
 - **Uma só história:** o motor gera planos, cenas e legendas a partir de uma história e da narração, mas, por enquanto, só "O Bilhete" está escrita. Novas histórias seguem o modelo de `story/bilhete.ts`.
