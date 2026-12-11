@@ -1,5 +1,5 @@
 /**
- * Tel RTR V1 — the cast and its drawing style.
+ * Tel RTR V1.1 — the cast and its drawing style (V1.1: head ×1.18 and eyes ×0.66, down from ×1.32 and ×0.78).
  *
  * The look studied in the reference videos (vertical story-time shorts): big round heads on long thin
  * bodies, tube limbs, simple dot eyes, one dark line, flat colour with a soft shadow, rosy cheeks.
@@ -18,14 +18,14 @@ export const TEL_STYLE: CartoonStyle = {
  * Proportions of the style, applied on top of the styled anatomy: a bigger head (the face carries the
  * story in close-ups), long thin legs and arms, a slim torso. `checkAnatomy` must stay clean.
  */
-export function telAnatomy(look: CartoonLook): CartoonAnatomy {
-  const a = structuredClone(styledAnatomy(cartoonAnatomy(look), TEL_STYLE, look));
-  a.body.head *= 1.32;
+export function telAnatomy(look: CartoonLook, style: CartoonStyle = TEL_STYLE): CartoonAnatomy {
+  const a = structuredClone(styledAnatomy(cartoonAnatomy(look), style, look));
+  a.body.head *= 1.18;
   a.body.hip *= 1.06;
   a.body.shoulders *= 0.92;
   a.limbs.arm = [a.limbs.arm[0] * 0.82, a.limbs.arm[1] * 0.82];
   a.limbs.leg = [a.limbs.leg[0] * 0.84, a.limbs.leg[1] * 0.84];
-  a.face.eye = [a.face.eye[0] * 0.78, a.face.eye[1] * 0.78];
+  a.face.eye = [a.face.eye[0] * 0.66, a.face.eye[1] * 0.66];
   a.face.eyeX *= 1.08;
   return a;
 }
@@ -44,13 +44,14 @@ export const LOOKS: Record<string, CartoonLook> = {
   },
 };
 
-export function buildCast(): Record<string, ToonDoc> {
+export function buildCast(styleOverride: Partial<CartoonStyle> = {}): Record<string, ToonDoc> {
+  const style = { ...TEL_STYLE, ...styleOverride };
   const out: Record<string, ToonDoc> = {};
   for (const [id, look] of Object.entries(LOOKS)) {
-    const anatomy = telAnatomy(look);
+    const anatomy = telAnatomy(look, style);
     const issues = checkAnatomy(anatomy).filter((i) => i.severity === "error");
     if (issues.length) throw new Error(`${id}: ${issues.map((i) => i.message).join("; ")}`);
-    out[id] = cartoonCharacter(look, { style: TEL_STYLE, anatomy }) as ToonDoc;
+    out[id] = cartoonCharacter(look, { style, anatomy }) as ToonDoc;
   }
   return out;
 }

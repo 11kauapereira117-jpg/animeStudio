@@ -10,6 +10,7 @@
  * bilhete em close, para o corte de inserto.
  */
 import type { LayerDef, LightingDef, PropDef } from "@anime-studio/core";
+import { bedroomDetails, corridorDetails, streetDetails } from "./set_details";
 
 export const W = 1080;
 export const H = 1920;
@@ -197,6 +198,7 @@ export function schoolCorridor(): TelSet {
       { id: "baseboard", z: -79, art: baseboard },
       { id: "beams", z: -70, art: beams },
       { id: "fg", z: 60, parallax: 1.25, art: fg },
+      ...corridorDetails(BASE, FLOOR),
       { id: "insert", z: -60, art: noteInsert([], "D.", "#5f86b0", "#4f749c", "#ffffff") },
     ],
     props: [],
@@ -305,6 +307,7 @@ export function sunsetStreet(): TelSet {
       { id: "ground", z: -84, art: ground },
       { id: "poles", z: -80, art: poleArt },
       { id: "fgTree", z: 60, parallax: 1.3, art: fgTree },
+      ...streetDetails(BASE, FLOOR, CURB),
     ],
     props: [],
     lighting: {
@@ -401,6 +404,7 @@ export function bedroomNight(): TelSet {
       { id: "floor", z: -90, art: floor + rug },
       { id: "bed", z: -85, art: bed },
       { id: "desk", z: -80, art: desk },
+      ...bedroomDetails(BASE, FLOOR),
       { id: "insert", z: -60, art: noteInsert(["QUER SER MINHA", "DUPLA NA FEIRA", "DE CIÊNCIAS?"], "— D.", "#a87750", "#8f6440", "#ffd98a") },
     ],
     props: [],

@@ -64,7 +64,7 @@ export function framing(kind: ShotKind, who: Subject[], opts: { x?: number; inse
       const [a, b] = who;
       const left = Math.min(a.x, b.x), right = Math.max(a.x, b.x);
       const tall = Math.max(a.height, b.height);
-      const zoomW = W / (right - left + tall * 0.75);
+      const zoomW = W / (right - left + tall * 0.45);
       const zoomH = H / (tall * 1.35);
       const zoom = Math.min(zoomW, zoomH);
       return { x: opts.x ?? (left + right) / 2, y: s.floor - tall * 1.15 + H / zoom / 2, zoom };

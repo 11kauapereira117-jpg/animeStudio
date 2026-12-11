@@ -1,4 +1,4 @@
-# Motor Tel RTR V1 — relatório
+# Motor Tel RTR — relatório (V1 e V1.1)
 
 Uma nova camada sobre o motor animeStudio. Ela cuida da linguagem de vídeo curto vertical: planos, cenários detalhados, narração pt-BR, legendas sincronizadas e edição em Remotion.
 
@@ -121,3 +121,40 @@ Sem o Chrome do Remotion, aponte `REMOTION_BROWSER` para um Chromium instalado. 
 - **Render lento:** ~5 min para 20 s com 4 núcleos (render em `raster`, para não capturar quadro meio pintado).
 - **Workflow executado com sucesso no GitHub** (execução 48774450412): narração, validação, render e verificação passaram, e o artefato `tel-rtr-video` (13 MB) ficou disponível para baixar por 14 dias.
 - **Uma só história:** o motor gera planos, cenas e legendas a partir de uma história e da narração, mas, por enquanto, só "O Bilhete" está escrita. Novas histórias seguem o modelo de `story/bilhete.ts`.
+
+---
+
+# V1.1 — melhorias sobre o teste de 20 s
+
+Mesma história, mesmos personagens, mesmos cenários e mesmos tempos de corte da V1. Tudo continua só em `apps/tel-rtr/` (e no workflow): **o motor original (`packages/`) não foi alterado**. A V1 fica guardada no commit `db97991`.
+
+## O que mudou
+
+| Pedido | O que foi feito |
+|---|---|
+| 1. Cabeças e olhos menores | Cabeça ×1,18 (era ×1,32), olhos ×0,66 (eram ×0,78), membros um pouco mais longos e ombros mais estreitos (`engine/cast.ts`). O estilo articulado de tubo foi mantido. |
+| 2. Articulações, caminhada, gestos, interação | Caminhada normal no lugar da "marcha" rígida, que levantava demais os joelhos, e o Davi volta pra casa com um andar gingado. Lia começa de costas no armário e vira para ler o bilhete. Na conversa, Lia aponta e o Davi se encolhe (susto curto), dá de ombros e desvia o olhar. Os olhares seguem quem fala (`lookAt`). |
+| 3. Cenários mais ricos | `engine/set_details.ts`. **Corredor:** armário aberto com livros, foto e mochila, adesivos, placa de SAÍDA, extintor, lixeira, alunos ao fundo, mochilas no chão e a borda de um armário em primeiro plano. **Rua:** árvores, arbustos, caixa de correio, hidrante, bicicleta, folhas e carro estacionado, com primeiro plano em parallax. **Quarto:** mural de cortiça, planta, cadeira com jaqueta, livros, mochila, ursinho, chinelos e pé da cama em primeiro plano. |
+| 4. Câmera dinâmica | Geral → médio → inserto → close → inteiro em travelling → a dois → close. Os cortes caem nas palavras da narração e nas ações (ler, virar, apontar). Há push-in lento nos gerais e insertos, travelling que acompanha a caminhada e desfoque de fundo nos médios e closes. O plano a dois ficou mais fechado. O punch-in brusco da reação foi removido. |
+| 5. Expressões | Expressões compostas (`engine/acting.ts`). **Susto:** medo com boca aberta. **Vergonha:** envergonhada com rubor. **Alegria:** riso com olhos fechados. **Tristeza:** com olhos marejados. Também desconfiança e sem-graça (com suor). A folha `tools/expressions.ts` compara todas. |
+| 6. Tremedeira e tamanho | O validador ganhou duas medidas novas. **Deriva de zoom dentro do plano:** dá erro se passar de 5%; o pior caso foi **4%**, que é o push-in intencional. **Aceleração do rosto na tela:** dá aviso acima de 14 px/quadro²; o pior caso foi **13,9**, no travelling da rua. A aceleração do quadro ficou em **1,4** (limite 4). A escala dos personagens é a mesma em todos os planos. |
+| — Buraco na saia | Na caminhada de perfil, a saia da Lia dobrava e aparecia um buraco com contorno em laço (já visível na V1). A causa é o preenchimento `evenodd` do motor. A correção (`engine/svgfix.ts` + `src/TelSequence.tsx`) é feita no app, quadro a quadro, sem mexer no motor. Ela muda o preenchimento só nas duas cores da saia e tira do contorno dela a ilha interna da dobra. |
+| 7. Versão limpa | Composição `TelBilheteLimpo`: só a animação, sem narração, música, legendas ou cartelas, renderizada com `--muted` (sem faixa de áudio). |
+
+## Para sincronizar no Lovable (`out/sync/`, gerado pelo build)
+
+- `sync.json`: os tempos de cada fala e palavra da narração de referência, as legendas, as cartelas ("NA VOLTA PRA CASA…" em 9,63 s e "À NOITE…" em 12,70 s) e a lista de planos (início e fim em segundos e em quadros a 30 fps).
+- `legendas.srt`: legendas de 1–2 palavras nos tempos originais.
+- `narracao_frases.srt`: uma linha por frase da narração.
+
+Os cortes foram feitos nos tempos dessa narração. Se a nova voz tiver outro ritmo, os planos mudam de lugar: basta trocar `out/audio/timings.json` e rodar o build e o render de novo.
+
+## Como renderizar a versão limpa
+
+```bash
+cd apps/tel-rtr
+npx remotion render TelBilheteLimpo out/tel-rtr-bilhete-v1.1-limpo.mp4 --muted
+node tools/check-video.mjs out/tel-rtr-bilhete-v1.1-limpo.mp4 --clean
+```
+
+O workflow agora renderiza as duas versões e publica no artefato `tel-rtr-video` o MP4 limpo, a verificação dele e a pasta `sync/`.

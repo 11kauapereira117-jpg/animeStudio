@@ -4,13 +4,15 @@
   "version": "1.0.0",
   "license": "MIT",
   "type": "module",
-  "description": "Motor Tel RTR V1: planos, cenários verticais, narração pt-BR sincronizada e render Remotion, sobre o motor animeStudio (sem alterá-lo).",
+  "description": "Motor Tel RTR V1: planos, cen\u00e1rios verticais, narra\u00e7\u00e3o pt-BR sincronizada e render Remotion, sobre o motor animeStudio (sem alter\u00e1-lo).",
   "scripts": {
     "narrate": "python3 engine/narrate.py story/bilhete.narration.json out/audio",
     "build": "tsx engine/build.ts --stills",
     "studio": "remotion studio",
     "render": "remotion render TelBilhete out/tel-rtr-bilhete.mp4",
-    "check": "node tools/check-video.mjs out/tel-rtr-bilhete.mp4"
+    "check": "node tools/check-video.mjs out/tel-rtr-bilhete.mp4",
+    "render:limpo": "remotion render TelBilheteLimpo out/tel-rtr-bilhete-v1.1-limpo.mp4 --muted",
+    "check:limpo": "node tools/check-video.mjs out/tel-rtr-bilhete-v1.1-limpo.mp4 --clean"
   },
   "dependencies": {
     "@anime-studio/core": "workspace:*",

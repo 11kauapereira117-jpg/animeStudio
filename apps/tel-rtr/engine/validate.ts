@@ -45,6 +45,8 @@ export async function validateProduction(p: Production, timings: Timings, audioD
   const fps = p.fps;
   let worstAccel = 0;
   let worstAccelAt = 0;
+  let worstZoomDrift = 0;
+  let worstFace = { a: 0, at: 0, who: "", label: "" };
   const fills: { label: string; kind: string; fill: number }[] = [];
   for (const shot of p.shots) {
     const sc = compiled[shot.scene];
@@ -68,7 +70,23 @@ export async function validateProduction(p: Production, timings: Timings, audioD
         worstAccelAt = shot.at + i / fps;
       }
     }
+    // mudança de tamanho involuntária: o zoom só pode variar de leve dentro de um plano (push-in ≤ 5%)
+    const zs = cams.map((c) => c.zoom);
+    const zr = Math.max(...zs) / Math.min(...zs);
+    if (zr > 1.05) add("erro", "mudança de tamanho", `${shot.label}: zoom varia ${((zr - 1) * 100).toFixed(1)}% dentro do plano`, shot.at);
+    worstZoomDrift = Math.max(worstZoomDrift, zr - 1);
     if (shot.kind === "inserto") continue;
+    // tremor do personagem na TELA: aceleração do rosto quadro a quadro (pega tremedeira de rig/câmera)
+    for (const id of shot.on) {
+      const pts = Array.from({ length: n }, (_, i) => {
+        const tt = t0 + (i + 0.5) / fps;
+        return apply(viewMatrix(sc, cams[i]), anchorPosition(sc, id, "face", tt));
+      });
+      for (let i = 2; i < n; i++) {
+        const a = Math.hypot(pts[i][0] - 2 * pts[i - 1][0] + pts[i - 2][0], pts[i][1] - 2 * pts[i - 1][1] + pts[i - 2][1]);
+        if (a > worstFace.a) worstFace = { a, at: shot.at + i / fps, who: id, label: shot.label };
+      }
+    }
     // preenchimento, cabeça cortada, rosto sobre a legenda — no começo, meio e fim do plano
     for (const f of [0.08, 0.5, 0.92]) {
       const t = t0 + (t1 - t0) * f;
@@ -94,6 +112,7 @@ export async function validateProduction(p: Production, timings: Timings, audioD
       }
     }
   }
+  if (worstFace.a > 14) add("aviso", "tremor do personagem", `${worstFace.label}: rosto de ${worstFace.who} acelera ${worstFace.a.toFixed(1)} px/quadro² na tela`, worstFace.at);
   if (worstAccel > 4) add("erro", "tremedeira", `câmera acelera ${worstAccel.toFixed(1)} px/quadro² dentro de um plano`, worstAccelAt);
 
   // --- cenário repetido e ritmo
@@ -136,6 +155,8 @@ export async function validateProduction(p: Production, timings: Timings, audioD
       meanShot: +mean.toFixed(2),
       sets: perSet,
       worstCameraAccel: +worstAccel.toFixed(2),
+      worstZoomDriftPct: +(worstZoomDrift * 100).toFixed(1),
+      worstFaceAccel: { px: +worstFace.a.toFixed(1), at: +worstFace.at.toFixed(2), who: worstFace.who, shot: worstFace.label },
       fills,
       subtitles: p.subtitles.length,
     },

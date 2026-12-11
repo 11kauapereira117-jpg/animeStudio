@@ -3,13 +3,17 @@
  * a narração, legendas de 1–2 palavras presas a cada palavra narrada, cartelas de tempo/lugar e um
  * flash de reação. O motor original desenha; esta camada só monta e edita.
  */
-import { ToonSequenceComposition } from "@anime-studio/remotion";
 import { Audio } from "@remotion/media";
 import { AbsoluteFill, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import type { Production } from "../engine/production";
 import { SUBTITLE_TOP } from "../engine/validate.constants";
+import { TelSequence } from "./TelSequence";
 
-export type TelVideoProps = { production: Production; narration: string };
+/**
+ * `clean`: versão limpa para edição externa (sem narração, sem música, sem legendas e sem cartelas
+ * de texto) — só a animação, para o áudio e as legendas serem montados em outro editor.
+ */
+export type TelVideoProps = { production: Production; narration: string; clean?: boolean };
 
 const FONT = "'DejaVu Sans', 'Arial Black', Arial, sans-serif";
 
@@ -81,13 +85,13 @@ function Cards({ production }: { production: Production }) {
   );
 }
 
-export function TelVideo({ production, narration }: TelVideoProps) {
+export function TelVideo({ production, narration, clean }: TelVideoProps) {
   return (
     <AbsoluteFill style={{ backgroundColor: "#000" }}>
-      <ToonSequenceComposition sequence={production.sequence} scenes={production.scenes as never} muted raster />
-      <Cards production={production} />
-      <Subtitles production={production} />
-      <Audio src={staticFile(narration)} />
+      <TelSequence production={production} />
+      {clean ? null : <Cards production={production} />}
+      {clean ? null : <Subtitles production={production} />}
+      {clean ? null : <Audio src={staticFile(narration)} />}
     </AbsoluteFill>
   );
 }

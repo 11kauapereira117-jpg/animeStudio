@@ -1,6 +1,6 @@
 name: Tel RTR — render do vídeo
 
-# Renderiza o teste do Motor Tel RTR V1 na nuvem do GitHub e deixa o MP4 para baixar
+# Renderiza o teste do Motor Tel RTR (V1.1) na nuvem do GitHub e deixa o MP4 para baixar
 # (Actions → este workflow → a execução → "Artifacts" → tel-rtr-video). Funciona pelo celular.
 on:
   workflow_dispatch:
@@ -53,6 +53,14 @@ jobs:
       - name: Verificação do MP4
         run: node apps/tel-rtr/tools/check-video.mjs apps/tel-rtr/out/tel-rtr-bilhete.mp4
 
+      # Versão limpa (sem narração, sem música, sem legendas, sem cartelas) para montar o áudio fora.
+      - name: Render da versão limpa
+        working-directory: apps/tel-rtr
+        run: npx remotion render TelBilheteLimpo out/tel-rtr-bilhete-v1.1-limpo.mp4 --muted --concurrency=2
+
+      - name: Verificação da versão limpa
+        run: node apps/tel-rtr/tools/check-video.mjs apps/tel-rtr/out/tel-rtr-bilhete-v1.1-limpo.mp4 --clean
+
       - name: Publicar o vídeo como artefato
         if: always()
         uses: actions/upload-artifact@v7
@@ -63,5 +71,8 @@ jobs:
           path: |
             apps/tel-rtr/out/tel-rtr-bilhete.mp4
             apps/tel-rtr/out/tel-rtr-bilhete.check.json
+            apps/tel-rtr/out/tel-rtr-bilhete-v1.1-limpo.mp4
+            apps/tel-rtr/out/tel-rtr-bilhete-v1.1-limpo.check.json
+            apps/tel-rtr/out/sync/
             apps/tel-rtr/out/build/validation.json
             apps/tel-rtr/out/build/contact.png

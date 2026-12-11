@@ -12,14 +12,13 @@ import { TelVideo } from "./TelVideo";
 const timings = timingsJson as unknown as Timings;
 const production = buildProduction(bilheteStory(timings), buildCast(), timings, { duration: DURATION });
 
+const meta = { durationInFrames: Math.round(production.duration * production.fps), fps: production.fps, width: production.width, height: production.height };
+
 export const RemotionRoot = () => (
-  <Composition
-    id="TelBilhete"
-    component={TelVideo}
-    durationInFrames={Math.round(production.duration * production.fps)}
-    fps={production.fps}
-    width={production.width}
-    height={production.height}
-    defaultProps={{ production, narration: "narration.wav" }}
-  />
+  <>
+    {/* Versão completa: animação + narração + legendas + cartelas. */}
+    <Composition id="TelBilhete" component={TelVideo} {...meta} defaultProps={{ production, narration: "narration.wav" }} />
+    {/* Versão limpa: só a animação (sem narração, sem música, sem legendas) para editar fora. */}
+    <Composition id="TelBilheteLimpo" component={TelVideo} {...meta} defaultProps={{ production, narration: "narration.wav", clean: true }} />
+  </>
 );
