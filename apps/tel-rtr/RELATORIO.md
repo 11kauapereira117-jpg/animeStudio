@@ -177,3 +177,48 @@ Validador: **sem erros** (15 planos, aceleração do quadro 1,4, deriva de zoom 
 - No começo da comemoração (≈18,6 s), o confete passa na frente do rosto da Lia por uns 0,3 s.
 - Sem as cartelas, a troca rua → quarto (12,7 s) aparece como um fade escuro sem texto. A cartela "À NOITE…" está em `out/sync/sync.json` para ser colocada no editor.
 - A voz MBROLA de referência é robótica. A nova narração pode ter outro ritmo; nesse caso, vale regerar os cortes com os novos tempos (§ "Para sincronizar").
+
+---
+
+# V1.2 — animação mais viva (mesma história, mesmos personagens e cenários)
+
+Arquivo: `out/tel-rtr-bilhete-v1.2-limpo.mp4` (sem narração, sem música, sem legendas). Comparação lado a lado: `out/tel-rtr-comparacao-v1.1-v1.2.mp4`. Os tempos de corte são os mesmos da V1.1, então `out/sync/` continua valendo.
+
+## O que as referências mostraram
+
+- A câmera está sempre andando devagar (push ou pan contínuo).
+- Os personagens aparecem grandes, em planos de busto.
+- Nos closes o fundo fica bem desfocado.
+- Há vinheta e uma cor quente.
+- Objetos aparecem em inserto.
+- Brilhos e linhas radiais marcam os momentos-chave.
+
+## Reclamação → correção
+
+| Reclamação | O que mudou |
+|---|---|
+| Braços e pernas rígidos | Novo `engine/motion.ts` com uma caminhada própria (`telWalk`, e `telStrut` para o Davi). O pé que pisa fica plantado e o outro sobe num arco. O quadril balança, o tronco inclina e a cabeça vem com atraso. Os braços seguem o ritmo, com o cotovelo e o pulso atrasados. A respiração parada (`telIdle`) tem troca de peso. |
+| Reações sem gesto | Os gestos têm antecipação, exagero e acomodação, depois um "hold" que continua se mexendo: susto, acusar com o bilhete, recuar, coçar a cabeça, pensar, mãos no rosto (vergonha), tristeza e pulo de alegria. |
+| Planos estáticos e personagens pequenos | Todos os planos, menos os de acompanhamento, têm push ou pan lento, alternando a direção a cada corte. Os enquadramentos ficaram mais fechados: o médio é a cintura, o close é o busto e o plano a dois fica mais apertado. |
+| Personagens cortados | O validador agora acusa cabeça, mãos ou pés fora do quadro nos planos geral, inteiro e a dois, e personagem cortado pela borda. As posições e os enquadramentos foram ajustados até zerar os erros. |
+| Falta de profundidade | O fundo fica desfocado conforme o plano (de 0 no geral a 6,5 px no close), há vinheta nas bordas e poeira nos passos. |
+| Efeitos nos momentos importantes | Linhas de foco no susto, poeira na caminhada, gota de suor, brilho no aceno, coração e brilho na vergonha, confete e estrelas na alegria. |
+
+A interação no corredor também mudou. A Lia vira de meio perfil e estica o bilhete na direção do Davi. Ele recua com a boca aberta e depois coça a cabeça, sem graça.
+
+## Verificação (feita nesta sessão, no vídeo renderizado)
+
+- O validador terminou sem erros.
+  - Há um aviso de "tremor" a 2,07 s. É o pulinho de susto da Lia, que é intencional.
+- `check-video --clean` aprovou:
+  - 20,000 s, 1080×1920, 30 fps, 600 quadros;
+  - sem áudio, sem tela preta, sem congelamento;
+  - 11 cortes.
+- Conferi o vídeo quadro a quadro: tiras a 2 fps do vídeo todo e a 10 fps da caminhada e do plano a dois.
+  - Na primeira versão da V1.2, um efeito "burst" desenhava uma estrela amarela grande sobre o peito da Lia na comemoração. Troquei por estrelinhas na cabeça e verifiquei de novo.
+
+## Limitações
+
+- Durante a caminhada (≈7 s), o Davi entra pela borda direita. É a entrada dele em cena, não um erro de corte.
+- O desfoque do fundo é CSS e só aparece no render do Remotion (Chrome). A folha de contato (`out/build/contact.png`, feita com rsvg) não mostra o desfoque.
+- Continua sendo 2D vetorial articulado: os membros são segmentos rígidos, sem deformação de malha.

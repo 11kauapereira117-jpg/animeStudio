@@ -187,7 +187,7 @@ export function bilheteStory(t: Timings): SceneStory[] {
       ...expr("lia", joy, "alegria", 0.2),
       gest("lia", joy + 0.05, "telJoy", DURATION - B - joy, { fadeIn: 0.12, fadeOut: 0.01 }),
       { at: joy + 0.1, action: "particles", preset: "confetti", x: 600, y: 420, scale: 1.1 },
-      { at: joy + 0.12, actor: "lia", action: "fx", type: "burst", scale: 1.1 },
+      { at: joy + 0.12, actor: "lia", action: "fx", type: "stars" },
       { at: joy + 0.3, actor: "lia", action: "fx", type: "sparkle", anchor: "face", offset: [110, -60], scale: 1.2 },
     ] as ActionDef[],
     shots: [
