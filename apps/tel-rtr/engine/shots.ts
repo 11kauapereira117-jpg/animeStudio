@@ -29,12 +29,13 @@ export interface CameraPose {
 }
 
 /** Quanto da altura do quadro a figura ocupa em cada plano (conferido pelo validador). */
+// V1.2: personagens maiores no quadro (referências: médio da cintura para cima, close de rosto e ombros)
 export const SHOT_SPEC = {
-  geral: { minFill: 0.3, maxFill: 0.5 },
-  inteiro: { minFill: 0.5, maxFill: 0.72 },
-  medio: { minFill: 0.75, maxFill: 1.25 },
-  close: { minFill: 1.3, maxFill: 2.2 },
-  dois: { minFill: 0.45, maxFill: 1.1 },
+  geral: { minFill: 0.4, maxFill: 0.62 },
+  inteiro: { minFill: 0.6, maxFill: 0.8 },
+  medio: { minFill: 0.95, maxFill: 1.4 },
+  close: { minFill: 1.5, maxFill: 2.4 },
+  dois: { minFill: 0.65, maxFill: 1.3 },
   inserto: { minFill: 0, maxFill: Infinity },
 } as const;
 
@@ -42,32 +43,37 @@ export const SHOT_SPEC = {
 export function framing(kind: ShotKind, who: Subject[], opts: { x?: number; insertX?: number } = {}): CameraPose {
   const s = who[0];
   switch (kind) {
-    case "geral":
-      return { x: opts.x ?? W / 2, y: H / 2, zoom: 1 };
+    case "geral": {
+      // V1.2: geral mais perto (figura com ~48% da altura), pés com folga embaixo
+      if (!s) return { x: opts.x ?? W / 2, y: H / 2, zoom: 1 };
+      const zoom = (0.48 * H) / s.height;
+      return { x: opts.x ?? s.x, y: s.floor - s.height * 1.32 + H / zoom / 2, zoom };
+    }
     case "inteiro": {
-      // figura com ~62% da altura do quadro, pés acima da faixa de legenda/interface
-      const zoom = (0.62 * H) / s.height;
+      // figura com ~68% da altura do quadro, pés acima da faixa de legenda/interface
+      const zoom = (0.68 * H) / s.height;
       const view = H / zoom;
-      return { x: opts.x ?? s.x, y: s.floor - s.height * 1.12 + view / 2, zoom };
+      return { x: opts.x ?? s.x, y: s.floor - s.height * 1.1 + view / 2, zoom };
     }
     case "medio": {
-      // da cabeça até o meio da coxa: o quadro mostra 1.0 × altura
-      const zoom = H / (1.0 * s.height);
-      return { x: opts.x ?? s.x, y: s.floor - s.height * 1.14 + H / zoom / 2, zoom };
+      // da cabeça até o quadril: o quadro mostra 0.86 × altura (corte na cintura, não no joelho)
+      const zoom = H / (0.86 * s.height);
+      return { x: opts.x ?? s.x, y: s.floor - s.height * 1.12 + H / zoom / 2, zoom };
     }
     case "close": {
-      // cabeça e ombros: o rosto fica no terço de cima, longe da legenda
-      const zoom = H / (0.64 * s.height);
-      return { x: opts.x ?? s.x, y: s.floor - s.height * 1.1 + H / zoom / 2, zoom };
+      // rosto e ombros: o rosto fica no terço de cima, longe da legenda
+      const zoom = H / (0.62 * s.height);
+      return { x: opts.x ?? s.x, y: s.floor - s.height * 1.08 + H / zoom / 2, zoom };
     }
     case "dois": {
+      // os dois da cabeça até o joelho, com folga dos lados (ninguém cortado pela borda)
       const [a, b] = who;
       const left = Math.min(a.x, b.x), right = Math.max(a.x, b.x);
       const tall = Math.max(a.height, b.height);
-      const zoomW = W / (right - left + tall * 0.45);
-      const zoomH = H / (tall * 1.35);
+      const zoomW = W / (right - left + tall * 0.5);
+      const zoomH = H / (tall * 1.02);
       const zoom = Math.min(zoomW, zoomH);
-      return { x: opts.x ?? (left + right) / 2, y: s.floor - tall * 1.15 + H / zoom / 2, zoom };
+      return { x: opts.x ?? (left + right) / 2, y: s.floor - tall * 1.1 + H / zoom / 2, zoom };
     }
     case "inserto":
       return { x: (opts.insertX ?? 0) + W / 2, y: H / 2, zoom: 1 };
@@ -81,7 +87,7 @@ export interface ShotDef {
   on?: string[];
   /** x fixo do quadro (planos gerais). */
   x?: number;
-  /** Zoom final ÷ inicial ao longo do plano (push-in lento: 1.04–1.12). */
+  /** Zoom final ÷ inicial ao longo do plano (push-in lento; padrão 1.035, máximo 1.05 pelo validador). */
   push?: number;
   /** Deslocamento x ao longo do plano (travelling), px de cena. */
   pan?: number;
@@ -99,8 +105,11 @@ export interface ShotPlan {
   duration: number;
 }
 
+/** Deriva lateral padrão por tipo de plano (px de TELA ao longo do plano). */
+const DRIFT: Record<ShotKind, number> = { geral: 70, inteiro: 50, medio: 45, close: 30, dois: 50, inserto: 40 };
+
 /** Converte os planos em ações de câmera da cena. */
-export function cameraActions(plan: ShotPlan, subjects: Record<string, Subject>, insertX: number): { actions: ActionDef[]; poses: (CameraPose & { at: number; end: number; kind: ShotKind; label: string })[] } {
+export function cameraActions(plan: ShotPlan, subjects: Record<string, Subject>, insertX: number, index0 = 0): { actions: ActionDef[]; poses: (CameraPose & { at: number; end: number; kind: ShotKind; label: string })[] } {
   const actions: ActionDef[] = [];
   const poses: (CameraPose & { at: number; end: number; kind: ShotKind; label: string })[] = [];
   plan.shots.forEach((shot, i) => {
@@ -115,10 +124,12 @@ export function cameraActions(plan: ShotPlan, subjects: Record<string, Subject>,
     if (shot.follow) {
       actions.push({ at: shot.at + 0.001, action: "camera", follow: shot.follow, offset: [shot.offsetX ?? 0, 0], lag: 0.35, blend: 0, duration: len - 0.002 } as ActionDef);
     }
-    const push = shot.push ?? 1;
-    if (push !== 1 || shot.pan) {
-      actions.push({ at: shot.at + 0.001, action: "camera", ...(shot.follow ? {} : { x: base.x + (shot.pan ?? 0) }), zoom: base.zoom * push, duration: Math.max(0.1, len - 0.002), ease: "sineInOut" } as ActionDef);
-    }
+    // V1.2: nenhum plano parado — todo plano tem um movimento lento (push-in ≤ 4% e/ou deriva lateral),
+    // alternando o sentido de um plano para o outro; quem acompanha um personagem só ganha o push.
+    const push = shot.push ?? (shot.kind === "inserto" ? 1.04 : 1.035);
+    const pan = shot.pan ?? ((index0 + i) % 2 ? -1 : 1) * DRIFT[shot.kind] / base.zoom;
+    // quem acompanha um personagem já se move com ele (um push junto desliga o acompanhamento no motor)
+    if (!shot.follow) actions.push({ at: shot.at + 0.001, action: "camera", x: base.x + pan, zoom: base.zoom * push, duration: Math.max(0.1, len - 0.002), ease: "sineInOut" } as ActionDef);
     poses.push({ ...base, at: shot.at, end, kind: shot.kind, label: shot.label });
   });
   return { actions, poses };

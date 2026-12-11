@@ -1,0 +1,258 @@
+/**
+ * Motor Tel RTR V1.2 — clipes de movimento próprios do Tel RTR, escritos como DADOS no personagem
+ * (o `clips` do toon doc), sem tocar no motor.
+ *
+ * Por quê: a caminhada do kit tem 2–4 chaves por canal (braço vai e volta como pêndulo, joelho mal
+ * dobra, quadril sobe e desce no tempo errado) e os gestos entram e saem por interpolação reta —
+ * daí o "rígido / mecânico". Aqui:
+ *  - caminhada como função contínua da fase do passo (amostrada densa → sem trancos nas chaves):
+ *    pé apoiado em linha reta (sem patinar), pé no ar em arco com o joelho alto na passagem,
+ *    quadril que desce logo após o contato e sobe na passagem, tronco que balança com o passo,
+ *    ombro → cotovelo → pulso com atraso crescente (o antebraço "segue" o braço: follow-through);
+ *  - respiração parada (idle) com troca de peso e braços soltos;
+ *  - gestos de reação com antecipação (vai um pouco para trás), exagero (passa do ponto),
+ *    acomodação e uma pose que continua viva (moving hold) — os 3 princípios que faltavam.
+ * As poses-alvo dos gestos são tiradas dos próprios clipes do kit (mesmos sinais e limites de cada
+ * articulação), então nenhuma pose sai "quebrada".
+ */
+import type { ToonDoc } from "@anime-studio/core";
+
+type Key = [number, number | string, string?];
+type Tracks = Record<string, Key[]>;
+interface ClipDef {
+  duration: number;
+  loop?: boolean;
+  stride?: number;
+  clear?: boolean;
+  tracks: Tracks;
+}
+
+const TAU = Math.PI * 2;
+const r2 = (v: number) => Math.round(v * 100) / 100;
+
+/** Valor de uma trilha do kit no instante t (interpolação linear entre as chaves; basta para poses paradas). */
+function sample(track: Key[], t: number): number | string {
+  if (t <= track[0][0]) return track[0][1];
+  for (let i = 1; i < track.length; i++) {
+    const [t1, v1] = track[i];
+    if (t <= t1) {
+      const [t0, v0] = track[i - 1];
+      if (typeof v0 !== "number" || typeof v1 !== "number") return v0;
+      return v0 + ((v1 - v0) * (t - t0)) / Math.max(1e-6, t1 - t0);
+    }
+  }
+  return track[track.length - 1][1];
+}
+
+/** Pose de um clipe do kit no instante t: canal → valor. */
+function poseOf(doc: ToonDoc, clip: string, t: number): Record<string, number | string> {
+  const c = (doc as unknown as { clips: Record<string, ClipDef> }).clips[clip];
+  if (!c) throw new Error(`clipe ${clip} não existe`);
+  return Object.fromEntries(Object.entries(c.tracks).map(([k, tr]) => [k, sample(tr, t)]));
+}
+
+/** Amostra uma função periódica da fase (0..1) em N chaves lineares (laço sem tranco na emenda). */
+function cyc(T: number, f: (ph: number) => number, n = 28): Key[] {
+  return Array.from({ length: n + 1 }, (_, i) => [r2((T * i) / n), r2(f(i / n)), "linear"] as Key);
+}
+
+// ------------------------------------------------------------------ caminhada
+interface WalkStyle {
+  /** Quanto o pé sobe na passagem (px do modelo). */
+  lift: number;
+  /** Sobe-e-desce do quadril. */
+  bob: number;
+  /** Balanço do ombro (graus). */
+  swing: number;
+  /** Inclinação do tronco para a frente (graus) e quanto ela balança. */
+  lean: number;
+  sway: number;
+  /** Cotovelo: dobra média e quanto varia. */
+  elbow: number;
+  elbowAmp: number;
+  /** Cabeça acompanhando com atraso. */
+  head: number;
+}
+
+const NATURAL: WalkStyle = { lift: 30, bob: 7.5, swing: 30, lean: 3.5, sway: 1.4, elbow: -17, elbowAmp: 13, head: 1.6 };
+const BOUNCY: WalkStyle = { lift: 34, bob: 10, swing: 40, lean: 1.5, sway: 2.4, elbow: -24, elbowAmp: 16, head: 3.2 };
+
+/** Caminhada contínua com o mesmo passo (`stride`) e cadência da caminhada do kit — o motor calcula a velocidade dos pés com isso. */
+function walkClip(base: ClipDef, s: WalkStyle): ClipDef {
+  const T = base.duration;
+  const A = Math.abs(Number(base.tracks["ik.footF.x"][0][1])); // meio passo (px do modelo)
+  // pé: apoiado na 1ª metade (anda reto para trás, colado no chão), no ar na 2ª (arco com o joelho alto)
+  const footX = (ph: number) => {
+    ph = ((ph % 1) + 1) % 1;
+    if (ph < 0.5) return A - 4 * A * ph;
+    const u = (ph - 0.5) / 0.5;
+    return -A + 2 * A * (u - Math.sin(TAU * u) / TAU); // ciclóide: sai e chega devagar
+  };
+  const footY = (ph: number) => {
+    ph = ((ph % 1) + 1) % 1;
+    if (ph < 0.5) return 0;
+    const u = (ph - 0.5) / 0.5;
+    return -s.lift * Math.pow(Math.sin(Math.PI * Math.pow(u, 0.8)), 1.2); // sobe cedo (tira o dedo), desce no calcanhar
+  };
+  const arm = (ph: number, lag: number) => s.swing * Math.cos(TAU * (ph - lag));
+  const elbow = (ph: number) => s.elbow - s.elbowAmp * Math.cos(TAU * (ph - 0.12)); // atraso: o antebraço segue o braço
+  return {
+    duration: T,
+    loop: true,
+    stride: base.stride,
+    clear: true,
+    tracks: {
+      "ik.footF.x": cyc(T, (p) => footX(p)),
+      "ik.footF.y": cyc(T, (p) => footY(p)),
+      "ik.footB.x": cyc(T, (p) => footX(p + 0.5)),
+      "ik.footB.y": cyc(T, (p) => footY(p + 0.5)),
+      // desce logo depois do contato (absorve o peso) e sobe na passagem
+      "bones.hips.y": cyc(T, (p) => 0.6 + s.bob * Math.cos(2 * TAU * (p - 0.07))),
+      "bones.body.rotation": cyc(T, (p) => s.lean + s.sway * Math.cos(2 * TAU * (p - 0.1))),
+      "bones.head.rotation": cyc(T, (p) => -1 - s.head * Math.cos(2 * TAU * (p - 0.18))),
+      "bones.armF1.rotation": cyc(T, (p) => arm(p, 0.05)),
+      "bones.armB1.rotation": cyc(T, (p) => arm(p + 0.5, 0.05)),
+      "bones.armF2.rotation": cyc(T, (p) => elbow(p)),
+      "bones.armB2.rotation": cyc(T, (p) => elbow(p + 0.5)),
+      "bones.handF.rotation": cyc(T, (p) => 9 * Math.cos(TAU * (p - 0.2))),
+      "bones.handB.rotation": cyc(T, (p) => 9 * Math.cos(TAU * (p + 0.5 - 0.2))),
+    },
+  };
+}
+
+/** Parado, mas vivo: respiração, troca de peso lenta, braços soltos com atraso. */
+function idleClip(): ClipDef {
+  const T = 4;
+  return {
+    duration: T,
+    loop: true,
+    clear: true,
+    tracks: {
+      "bones.hips.y": cyc(T, (p) => 1.4 * Math.sin(2 * TAU * p), 24), // 2 respirações
+      "bones.body.rotation": cyc(T, (p) => 0.9 * Math.sin(TAU * p) + 0.5 * Math.sin(2 * TAU * p + 1), 24),
+      "bones.head.rotation": cyc(T, (p) => 1.6 * Math.sin(TAU * (p - 0.12)) - 0.6 * Math.sin(2 * TAU * p), 24),
+      "bones.root.x": cyc(T, (p) => 2.2 * Math.sin(TAU * p), 24),
+      "bones.armF1.rotation": cyc(T, (p) => -2.5 + 2.2 * Math.sin(TAU * (p - 0.2)), 24),
+      "bones.armB1.rotation": cyc(T, (p) => 2.5 + 2.2 * Math.sin(TAU * (p - 0.25)), 24),
+      "bones.armF2.rotation": cyc(T, (p) => -6 - 2.5 * Math.sin(TAU * (p - 0.3)), 24),
+      "bones.armB2.rotation": cyc(T, (p) => -6 - 2.5 * Math.sin(TAU * (p - 0.35)), 24),
+    },
+  };
+}
+
+// ------------------------------------------------------------------ gestos
+interface GestureSpec {
+  /** Pose-alvo: canal → valor (números são deslocamentos a partir do neutro; textos, variantes de mão). */
+  pose: Record<string, number | string>;
+  /** Tempo até a pose (s), antecipação (s) e quanto passa do ponto (fração). */
+  attack?: number;
+  antic?: number;
+  over?: number;
+  /** Acomodação depois do exagero (s) e quanto tempo a pose fica viva antes de o clipe "segurar". */
+  settle?: number;
+  hold?: number;
+  /** Pequeno movimento durante a pose (canal → [amplitude, ciclos/s]). */
+  alive?: Record<string, [number, number]>;
+  clear?: boolean;
+}
+
+/** Oscilação da pose viva; amplitude negativa = só para um lado (pulinhos: nunca afunda no chão). */
+const wave = (amp: number, hz: number, t: number) => (amp < 0 ? amp * Math.abs(Math.sin(Math.PI * hz * t)) : amp * Math.sin(TAU * hz * t));
+
+function gesture(g: GestureSpec): ClipDef {
+  const antic = g.antic ?? 0.08, attack = g.attack ?? 0.22, over = g.over ?? 0.12, settle = g.settle ?? 0.22, hold = g.hold ?? 1.2;
+  const tA = antic, tP = antic + attack, tS = tP + settle, T = tS + hold;
+  const tracks: Tracks = {};
+  for (const [ch, v] of Object.entries(g.pose)) {
+    if (typeof v !== "number") {
+      tracks[ch] = [[0, v], [r2(T), v]];
+      continue;
+    }
+    const keys: Key[] = [[0, 0]];
+    if (antic > 0) keys.push([r2(tA), r2(-0.12 * v), "sineInOut"]);
+    keys.push([r2(tP), r2(v * (1 + over)), "sineOut"], [r2(tS), r2(v), "sineInOut"]);
+    const alive = g.alive?.[ch];
+    const n = alive ? Math.max(4, Math.round(hold * alive[1] * 6)) : 1;
+    for (let i = 1; i <= n; i++) {
+      const t = tS + (hold * i) / n;
+      const wob = alive ? wave(alive[0], alive[1], t - tS) : 0;
+      keys.push([r2(t), r2(v * (1 + 0.04 * (i / n)) + wob), alive ? "linear" : "sineInOut"]); // pose viva: deriva 4%
+    }
+    tracks[ch] = keys;
+  }
+  for (const [ch, [amp, hz]] of Object.entries(g.alive ?? {})) {
+    if (tracks[ch]) continue;
+    const n = Math.max(4, Math.round(hold * hz * 6));
+    tracks[ch] = [[0, 0], [r2(tS), 0], ...Array.from({ length: n }, (_, i) => {
+      const t = tS + (hold * (i + 1)) / n;
+      return [r2(t), r2(wave(amp, hz, t - tS)), "linear"] as Key;
+    })];
+  }
+  return { duration: r2(T), loop: false, clear: g.clear ?? false, tracks };
+}
+
+const pick = (p: Record<string, number | string>, keep: (k: string) => boolean, k = 1) =>
+  Object.fromEntries(Object.entries(p).filter(([c]) => keep(c)).map(([c, v]) => [c, typeof v === "number" ? v * k : v]));
+const arms = (c: string) => /armF|armB|handF|handB|parts\.hand/.test(c);
+
+/** Acrescenta os clipes do Tel RTR ao personagem (devolve o mesmo doc, alterado). */
+export function addTelClips(doc: ToonDoc): ToonDoc {
+  const clips = (doc as unknown as { clips: Record<string, ClipDef> }).clips;
+  const walk = clips.walk;
+  clips.telWalk = walkClip(walk, NATURAL);
+  clips.telStrut = walkClip(walk, BOUNCY);
+  clips.telIdle = idleClip();
+
+  // susto: recua o tronco, um pulinho, braços na defensiva (pose do "scared" do kit)
+  clips.telStartle = gesture({
+    pose: { ...pick(poseOf(doc, "scared", 0), arms), "bones.body.rotation": -7, "bones.head.rotation": -6, "bones.root.y": -10, "bones.root.x": -12 },
+    antic: 0.06, attack: 0.17, over: 0.18, settle: 0.32, hold: 1.4,
+    alive: { "bones.armF2.rotation": [3, 5] },
+  });
+  // acusação: inclina para a frente e estica o braço na direção do olhar, com o dedo apontado
+  clips.telAccuse = gesture({
+    pose: { "bones.armF1.rotation": -110, "bones.armF1.spread": 80, "bones.armF2.rotation": -40, "parts.handF.variant": "point", "bones.body.rotation": 6, "bones.head.rotation": 3 },
+    antic: 0.1, attack: 0.2, over: 0.15, settle: 0.25, hold: 1.4,
+    alive: { "bones.armF2.rotation": [4, 3] }, // dedo balançando ("foi você!")
+  });
+  // recuo: encolhe, dá meio passo para trás, braços se fecham
+  clips.telFlinch = gesture({
+    pose: { ...pick(poseOf(doc, "scared", 0), arms, 0.6), "bones.body.rotation": -9, "bones.head.rotation": -8, "bones.root.x": -16, "bones.hips.y": 4 },
+    antic: 0.06, attack: 0.2, over: 0.14, settle: 0.32, hold: 1.0,
+  });
+  // sem graça: coça o lado da cabeça (antebraço e pulso coçando), cabeça inclinada
+  clips.telScratch = gesture({
+    pose: { "bones.armF1.rotation": -50, "bones.armF1.spread": 60, "bones.armF2.rotation": -100, "bones.armF2.turn": -40, "bones.head.rotation": 9, "bones.body.rotation": 2 },
+    antic: 0.06, attack: 0.3, over: 0.08, settle: 0.2, hold: 1.6,
+    alive: { "bones.armF2.rotation": [7, 4.5], "bones.handF.rotation": [8, 4.5] },
+  });
+  // vergonha: mãos nas bochechas (sem tapar o rosto), ombros encolhidos, balança de um lado para o outro
+  clips.telShy = gesture({
+    pose: {
+      "bones.armF1.rotation": -40, "bones.armF1.spread": 55, "bones.armF2.rotation": -115, "bones.armF2.turn": -40,
+      "bones.armB1.rotation": -40, "bones.armB1.spread": -55, "bones.armB2.rotation": -115, "bones.armB2.turn": 40,
+      "bones.hips.y": 3, "bones.head.rotation": 6,
+    },
+    antic: 0.05, attack: 0.25, over: 0.1, settle: 0.25, hold: 1.6,
+    alive: { "bones.body.rotation": [3, 0.9], "bones.head.rotation": [2.5, 0.9] },
+  });
+  // alegria: braços em V (pose do "cheer") com pulinho e mão no ar viva
+  clips.telJoy = gesture({
+    pose: { ...pick(poseOf(doc, "cheer", 0.4), (c) => arms(c) || c === "bones.head.rotation") },
+    antic: 0.1, attack: 0.2, over: 0.14, settle: 0.25, hold: 1.8,
+    alive: { "bones.root.y": [-14, 2.2], "bones.armF1.rotation": [4, 2.2], "bones.armB1.rotation": [4, 2.2] },
+  });
+  // tristeza: ombros caídos, cabeça baixa, braços soltos (pose do "tired") com suspiro lento
+  clips.telSad = gesture({
+    pose: { ...pick(poseOf(doc, "tired", 0.5), (c) => arms(c) || /body|head|hips/.test(c)), "bones.head.rotation": 10, "bones.hips.y": 4 },
+    antic: 0, attack: 0.5, over: 0.05, settle: 0.3, hold: 1.6,
+    alive: { "bones.hips.y": [1.5, 0.6] },
+  });
+  // mão no queixo, desconfiada (pose do "think") com o dedo batendo
+  clips.telThink = gesture({
+    pose: { ...pick(poseOf(doc, "think", 0.6), arms), "bones.head.rotation": -4 },
+    antic: 0.05, attack: 0.3, over: 0.1, settle: 0.2, hold: 1.4,
+    alive: { "bones.handF.rotation": [5, 2.5] },
+  });
+  return doc;
+}

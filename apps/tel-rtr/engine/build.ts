@@ -11,6 +11,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { evaluateSequence, frameToSVG, compileSequence } from "@anime-studio/core";
 import { fixFrameSvg } from "./svgfix";
+import { gradeFrameSvg, shotKindAt } from "./look";
 import { prepareScene } from "@anime-studio/rigid";
 import { bilheteStory, DURATION } from "../story/bilhete";
 import { buildCast } from "./cast";
@@ -47,7 +48,7 @@ const srt = (items: { text: string; start: number; end: number }[]) => items.map
 writeFileSync(join(SYNC, "legendas.srt"), srt(prod.subtitles));
 writeFileSync(join(SYNC, "narracao_frases.srt"), srt(timings.lines.map((l) => ({ text: l.text, start: l.start, end: l.end }))));
 writeFileSync(join(SYNC, "sync.json"), JSON.stringify({
-  video: { file: "tel-rtr-bilhete-v1.1-limpo.mp4", width: prod.width, height: prod.height, fps: prod.fps, duration: prod.duration, audio: false, subtitles: false },
+  video: { file: "tel-rtr-bilhete-v1.2-limpo.mp4", width: prod.width, height: prod.height, fps: prod.fps, duration: prod.duration, audio: false, subtitles: false },
   note: "Tempos em segundos a partir do início do vídeo. frame = round(t * fps). Narração de referência: as falas e palavras abaixo (os planos foram cortados nesses tempos).",
   narration: timings.lines.map((l) => ({ text: l.text, start: l.start, end: l.end, words: l.words.map((w) => ({ w: w.w, start: w.start, end: w.end })) })),
   subtitles: prod.subtitles,
@@ -72,7 +73,7 @@ if (process.argv.includes("--stills")) {
   prod.shots.forEach((s, i) => {
     const t = s.at + Math.min(0.6, (s.end - s.at) / 2);
     const f = join(dir, `shot${String(i).padStart(2, "0")}`);
-    writeFileSync(`${f}.svg`, fixFrameSvg(frameToSVG(evaluateSequence(seq, t))));
+    writeFileSync(`${f}.svg`, gradeFrameSvg(fixFrameSvg(frameToSVG(evaluateSequence(seq, t))), shotKindAt(prod.shots, t)));
     execFileSync("rsvg-convert", ["-w", "360", "-o", `${f}.png`, `${f}.svg`]);
     files.push(`${f}.png`);
   });

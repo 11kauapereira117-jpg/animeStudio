@@ -7,13 +7,14 @@ import { compileSequence, evaluateSequence, frameToSVG } from "@anime-studio/cor
 import { useLayoutEffect, useMemo, useRef } from "react";
 import { AbsoluteFill, cancelRender, continueRender, delayRender, useCurrentFrame, useVideoConfig } from "remotion";
 import type { Production } from "../engine/production";
+import { gradeFrameSvg, shotKindAt } from "../engine/look";
 import { fixFrameSvg } from "../engine/svgfix";
 
 export function TelSequence({ production }: { production: Production }) {
   const frame = useCurrentFrame();
   const { fps, width, height } = useVideoConfig();
   const seq = useMemo(() => compileSequence(production.sequence, { scenes: production.scenes as never }), [production]);
-  const svg = useMemo(() => fixFrameSvg(frameToSVG(evaluateSequence(seq, frame / fps))), [seq, frame, fps]);
+  const svg = useMemo(() => gradeFrameSvg(fixFrameSvg(frameToSVG(evaluateSequence(seq, frame / fps))), shotKindAt(production.shots, frame / fps)), [seq, frame, fps, production]);
   const ref = useRef<HTMLCanvasElement>(null);
   useLayoutEffect(() => {
     const handle = delayRender(`Tel RTR: quadro ${frame}`);

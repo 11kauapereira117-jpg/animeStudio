@@ -109,6 +109,25 @@ export async function validateProduction(p: Production, timings: Timings, audioD
           add("erro", "rosto x legenda", `${shot.label}: rosto de ${id} em y=${face[1].toFixed(0)}, atrás da legenda`, at);
         if (shot.kind === "dois" && fill < 0.45) add("erro", "coadjuvante pequeno", `${shot.label}: ${id} com ${(fill * 100).toFixed(0)}%`, at);
         if ((shot.kind === "geral" || shot.kind === "inteiro") && main && feet[1] > p.height - 20) add("aviso", "pés cortados", `${shot.label}: pés de ${id} fora do quadro`, at);
+        // V1.2: nos planos abertos o corpo todo cabe — mãos, cabeça e pés dentro do quadro
+        if (shot.kind === "geral" || shot.kind === "inteiro" || shot.kind === "dois") {
+          const parts: [string, number[]][] = [["cabeça", top], ["pés", feet], ...(["hand", "handB"] as const).map((k) => [k === "hand" ? "mão" : "outra mão", apply(view, anchorPosition(sc, id, k, t))] as [string, number[]])];
+          for (const [name, pt] of parts) {
+            const cutY = shot.kind === "dois" ? name === "pés" : false; // a dois: do joelho para cima, os pés podem sair
+            if (cutY) continue;
+            if (pt[0] < 8 || pt[0] > p.width - 8 || pt[1] < 8 || pt[1] > p.height - 8) add("erro", "membro cortado", `${shot.label}: ${name} de ${id} fora do quadro (${pt[0].toFixed(0)}, ${pt[1].toFixed(0)})`, at);
+          }
+        }
+      }
+      // V1.2: ninguém "meio dentro" do quadro — quem não é do plano fica fora; quem é, fica inteiro na largura
+      for (const a of sc.actors) {
+        const xs = (["face", "hand", "handB", "top"] as const).map((k) => apply(view, anchorPosition(sc, a.id, k, t))[0]);
+        const ft = apply(view, apply(actorPlacement(a, t), [0, 0]))[0];
+        const pad = 0.1 * p.heights[a.id] * cam.zoom;
+        const x0 = Math.min(...xs, ft) - pad, x1 = Math.max(...xs, ft) + pad;
+        const inside = x0 >= 0 && x1 <= p.width, outside = x1 <= 0 || x0 >= p.width;
+        if (!inside && !outside && shot.kind !== "close" && shot.kind !== "medio")
+          add(shot.on.includes(a.id) ? "erro" : "aviso", "personagem cortado na borda", `${shot.label}: ${a.id} cortado pela borda (x ${x0.toFixed(0)}–${x1.toFixed(0)})`, shot.at + (t1 - t0) * f);
       }
     }
   }

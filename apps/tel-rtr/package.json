@@ -11,8 +11,8 @@
     "studio": "remotion studio",
     "render": "remotion render TelBilhete out/tel-rtr-bilhete.mp4",
     "check": "node tools/check-video.mjs out/tel-rtr-bilhete.mp4",
-    "render:limpo": "remotion render TelBilheteLimpo out/tel-rtr-bilhete-v1.1-limpo.mp4 --muted",
-    "check:limpo": "node tools/check-video.mjs out/tel-rtr-bilhete-v1.1-limpo.mp4 --clean"
+    "render:limpo": "remotion render TelBilheteLimpo out/tel-rtr-bilhete-v1.2-limpo.mp4 --muted",
+    "check:limpo": "node tools/check-video.mjs out/tel-rtr-bilhete-v1.2-limpo.mp4 --clean"
   },
   "dependencies": {
     "@anime-studio/core": "workspace:*",

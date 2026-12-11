@@ -118,7 +118,7 @@ export function buildProduction(stories: SceneStory[], characters: Record<string
     const subjects: Record<string, Subject> = {};
     for (const a of st.actors) subjects[a.id] = { x: a.x, floor: set.floor, height: heights[a.id] };
     const base: ActionDef[] = st.actors.flatMap((a) => [
-      { at: 0, actor: a.id, action: "play", clip: "idle", loop: true, layer: -1 },
+      { at: 0, actor: a.id, action: "play", clip: "telIdle", loop: true, layer: -1, fadeIn: 0 },
       { at: 0, actor: a.id, action: "pose", control: "emotion", value: "neutral", duration: 0 },
       ...(a.face ? [{ at: 0, actor: a.id, action: "face", direction: a.face }] : []),
     ]) as ActionDef[];
@@ -147,7 +147,7 @@ export function buildProduction(stories: SceneStory[], characters: Record<string
     st.shots.forEach((shot, i) => {
       const one = { duration: (i + 1 < st.shots.length ? st.shots[i + 1].at : dur) - shot.at, shots: [{ ...shot, at: 0 }] };
       const here = Object.fromEntries(st.actors.map((a) => [a.id, { ...subjects[a.id], x: xAt(a.id, shot.at + 0.001) }]));
-      const { actions: acts, poses } = cameraActions(one, here, INSERT_X);
+      const { actions: acts, poses } = cameraActions(one, here, INSERT_X, shots.length);
       for (const a of acts) actions.push({ ...a, at: +((a as { at: number }).at + shot.at).toFixed(4) } as ActionDef);
       const p = poses[0];
       shots.push({ ...p, scene: st.id, at: +(st.start + shot.at).toFixed(3), end: +(st.start + shot.at + one.duration).toFixed(3), on: shot.on ?? [], kind: shot.kind, label: shot.label });

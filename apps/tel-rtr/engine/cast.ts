@@ -6,6 +6,7 @@
  * This is our own register of that kind of figure, built on the kit's `cartoonCharacter` (same
  * skeleton, twelve views, emotions, ~45 clips): no character, costume or mark of another creator.
  */
+import { addTelClips } from "./motion";
 import { type CartoonAnatomy, type CartoonLook, type CartoonStyle, cartoonAnatomy, cartoonCharacter, cartoonInfo, checkAnatomy, styledAnatomy } from "@anime-studio/kit";
 import type { ToonDoc } from "@anime-studio/core";
 
@@ -51,7 +52,7 @@ export function buildCast(styleOverride: Partial<CartoonStyle> = {}): Record<str
     const anatomy = telAnatomy(look, style);
     const issues = checkAnatomy(anatomy).filter((i) => i.severity === "error");
     if (issues.length) throw new Error(`${id}: ${issues.map((i) => i.message).join("; ")}`);
-    out[id] = cartoonCharacter(look, { style, anatomy }) as ToonDoc;
+    out[id] = addTelClips(cartoonCharacter(look, { style, anatomy }) as ToonDoc);
   }
   return out;
 }
