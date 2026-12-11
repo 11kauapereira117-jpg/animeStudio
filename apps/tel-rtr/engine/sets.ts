@@ -21,18 +21,18 @@ export const INSERT_X = 4200;
 
 export const INK = "#2b2330";
 const LINE = 4;
-const ln = `stroke="${INK}" stroke-width="${LINE}" stroke-linejoin="round" stroke-linecap="round"`;
-const thin = `stroke="${INK}" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"`;
-const rect = (x: number, y: number, w: number, h: number, fill: string, extra = "") =>
+export const ln = `stroke="${INK}" stroke-width="${LINE}" stroke-linejoin="round" stroke-linecap="round"`;
+export const thin = `stroke="${INK}" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"`;
+export const rect = (x: number, y: number, w: number, h: number, fill: string, extra = "") =>
   `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${fill}" ${extra}/>`;
-const poly = (pts: [number, number][], fill: string, extra = "") =>
+export const poly = (pts: [number, number][], fill: string, extra = "") =>
   `<path d="M${pts.map((p) => p.join(" ")).join(" L")} Z" fill="${fill}" ${extra}/>`;
 /** Pseudo-aleatório determinístico (o cenário sai igual em todo render). */
-const rnd = (i: number, k = 1) => {
+export const rnd = (i: number, k = 1) => {
   const s = Math.sin(i * 127.1 + k * 311.7) * 43758.5453;
   return s - Math.floor(s);
 };
-const range = (n: number) => Array.from({ length: n }, (_, i) => i);
+export const range = (n: number) => Array.from({ length: n }, (_, i) => i);
 
 export interface TelSet {
   id: string;
@@ -49,7 +49,7 @@ export interface TelSet {
 }
 
 /** Piso em perspectiva: linhas que fogem para `vp` e linhas transversais cada vez mais juntas. */
-function perspectiveFloor(x0: number, x1: number, top: number, bottom: number, vp: [number, number], fill: string, lineColor: string, n = 24, rows = 9) {
+export function perspectiveFloor(x0: number, x1: number, top: number, bottom: number, vp: [number, number], fill: string, lineColor: string, n = 24, rows = 9) {
   const lines: string[] = [];
   for (const i of range(n + 1)) {
     const xb = x0 + ((x1 - x0) * i) / n;

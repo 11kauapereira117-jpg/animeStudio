@@ -10,11 +10,15 @@ import type { Production } from "../engine/production";
 import { gradeFrameSvg, shotKindAt } from "../engine/look";
 import { fixFrameSvg } from "../engine/svgfix";
 
-export function TelSequence({ production }: { production: Production }) {
+/** `post`: acabamento próprio do quadro (o episódio dos espelhos usa engine/post.ts); sem ele, o padrão. */
+export function TelSequence({ production, post }: { production: Production; post?: (raw: string, t: number) => string }) {
   const frame = useCurrentFrame();
   const { fps, width, height } = useVideoConfig();
   const seq = useMemo(() => compileSequence(production.sequence, { scenes: production.scenes as never }), [production]);
-  const svg = useMemo(() => gradeFrameSvg(fixFrameSvg(frameToSVG(evaluateSequence(seq, frame / fps))), shotKindAt(production.shots, frame / fps)), [seq, frame, fps, production]);
+  const svg = useMemo(() => {
+    const raw = frameToSVG(evaluateSequence(seq, frame / fps));
+    return post ? post(raw, frame / fps) : gradeFrameSvg(fixFrameSvg(raw), shotKindAt(production.shots, frame / fps));
+  }, [seq, frame, fps, production, post]);
   const ref = useRef<HTMLCanvasElement>(null);
   useLayoutEffect(() => {
     const handle = delayRender(`Tel RTR: quadro ${frame}`);

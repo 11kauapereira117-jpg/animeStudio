@@ -19,7 +19,7 @@ export const TEL_STYLE: CartoonStyle = {
  * Proportions of the style, applied on top of the styled anatomy: a bigger head (the face carries the
  * story in close-ups), long thin legs and arms, a slim torso. `checkAnatomy` must stay clean.
  */
-export function telAnatomy(look: CartoonLook, style: CartoonStyle = TEL_STYLE): CartoonAnatomy {
+export function telAnatomy(look: CartoonLook, style: CartoonStyle = TEL_STYLE, tweak: AnatomyTweak = {}): CartoonAnatomy {
   const a = structuredClone(styledAnatomy(cartoonAnatomy(look), style, look));
   a.body.head *= 1.18;
   a.body.hip *= 1.06;
@@ -28,7 +28,17 @@ export function telAnatomy(look: CartoonLook, style: CartoonStyle = TEL_STYLE): 
   a.limbs.leg = [a.limbs.leg[0] * 0.84, a.limbs.leg[1] * 0.84];
   a.face.eye = [a.face.eye[0] * 0.66, a.face.eye[1] * 0.66];
   a.face.eyeX *= 1.08;
+  if (tweak.eye) a.face.eye = [a.face.eye[0] * tweak.eye, a.face.eye[1] * tweak.eye];
+  if (tweak.shoulders) a.body.shoulders *= tweak.shoulders;
+  if (tweak.head) a.body.head *= tweak.head;
   return a;
+}
+
+/** Ajustes de proporção por personagem (sobre o estilo): olhos, ombros, cabeça. */
+export interface AnatomyTweak {
+  eye?: number;
+  shoulders?: number;
+  head?: number;
 }
 
 /** Original characters for the test. Silhouettes differ (hair mass, height, colour family). */
@@ -45,11 +55,68 @@ export const LOOKS: Record<string, CartoonLook> = {
   },
 };
 
-export function buildCast(styleOverride: Partial<CartoonStyle> = {}): Record<string, ToonDoc> {
+/**
+ * Elenco do episódio "Os espelhos mostram o amanhã" (Universo Tel). Personagens originais:
+ * Tel (13 anos, corpo estreito, cabelo preto com mecha azul — a mecha é desenhada em
+ * engine/castfix.ts —, camiseta vermelha, calça azul-escura, tênis, olhos redondos grandes),
+ * Dona Lia (adulta, coque castanho, blusa lilás, saia escura), o Tel do futuro (mais alto, roupa
+ * rasgada — rasgos em engine/castfix.ts) e moradores bem diferentes entre si.
+ */
+export const ESPELHOS_LOOKS: Record<string, CartoonLook> = {
+  tel: {
+    name: "Tel", build: "teen", tall: 0.94, skin: "#eab98f", hair: "spiky", hairColor: "#17141c",
+    top: "tee", topColor: "#d8423a", top2: "#b2302b", bottom: "pants", bottomColor: "#26315a", shoes: "sneakers", shoeColor: "#f2f2f2", socks: "#f2f2f2",
+  },
+  mae: {
+    name: "Dona Lia", build: "woman", female: true, tall: 1.0, skin: "#e3ad85", hair: "bun", hairColor: "#6a3f26",
+    top: "blouse", topColor: "#b79ad9", top2: "#9a7cc0", bottom: "skirt", bottomColor: "#352f45", shoes: "dress", shoeColor: "#4a3a3a", earrings: true, accent: "#e8c86a",
+  },
+  telF: {
+    name: "Tel do futuro", build: "man", tall: 1.06, skin: "#d9a983", hair: "spiky", hairColor: "#141118",
+    top: "tee", topColor: "#8a3934", top2: "#6e2a26", bottom: "pants", bottomColor: "#262a3c", shoes: "sneakers", shoeColor: "#9a958c", socks: "#9a958c", stubble: true,
+  },
+  bento: {
+    name: "Seu Bento", build: "elder", tall: 0.96, skin: "#c98f6a", hair: "receding", hairColor: "#d9d4cc", moustache: true, wrinkles: true,
+    top: "shirt", topColor: "#7fb3d5", bottom: "pants", bottomColor: "#6b5a48", shoes: "dress", shoeColor: "#3a2a22", suspenders: "#8a3a2a", glasses: true,
+  },
+  cida: {
+    name: "Dona Cida", build: "woman", female: true, heavy: 0.55, tall: 0.95, skin: "#8d5a3c", hair: "rollers", hairColor: "#2a1c18", accent: "#f08aa8",
+    top: "dress", topColor: "#f2a93b", top2: "#e07a2a", pattern: "polka", stripe: "#fff1c8", bottom: "longSkirt", bottomColor: "#f2a93b", shoes: "sandals", shoeColor: "#c25a3a",
+  },
+  rui: {
+    name: "Rui", build: "man", tall: 1.1, skin: "#f0c9a6", hair: "slick", hairColor: "#a0522d", hat: "cap", hatColor: "#2f8f6a",
+    top: "jacket", topColor: "#f2d64a", top2: "#2f5a8f", bottom: "pants", bottomColor: "#3a3a3a", shoes: "sneakers", shoeColor: "#e04a3a",
+  },
+  bia: {
+    name: "Bia", build: "woman", female: true, tall: 1.03, skin: "#f4d2b8", hair: "ponytail", hairColor: "#e0b050", accent: "#d84a7a",
+    top: "stripes", topColor: "#fff4e6", top2: "#3aa0a0", bottom: "shorts", bottomColor: "#2e5a8a", shoes: "canvas", shoeColor: "#fff", socks: "#fff", freckles: true,
+  },
+  nina: {
+    name: "Nina", build: "child", female: true, skin: "#b87a52", hair: "puffs", hairColor: "#24160f", accent: "#f4d03f",
+    top: "overalls", topColor: "#f6e7a8", top2: "#d8574a", bottom: "shorts", bottomColor: "#d8574a", shoes: "sneakers", shoeColor: "#6ac0e0",
+  },
+  otavio: {
+    name: "Seu Otávio", build: "big", heavy: 0.4, tall: 1.02, skin: "#e6b48e", hair: "bald", hairColor: "#5a4a40", goatee: true,
+    top: "blazer", topColor: "#f2efe6", top2: "#5a4a7a", tie: "#d8a23a", bottom: "pants", bottomColor: "#3a3450", shoes: "dress", shoeColor: "#2a2020",
+  },
+};
+
+/** Proporções próprias do elenco dos espelhos (o Tel tem olhos maiores e corpo mais estreito). */
+export const ESPELHOS_TWEAKS: Record<string, AnatomyTweak> = {
+  tel: { eye: 1.28, shoulders: 0.88 },
+  telF: { eye: 1.12, shoulders: 0.96 },
+  mae: { eye: 1.12 },
+};
+
+/** Todos os visuais conhecidos (o teste "O Bilhete" e o episódio dos espelhos). */
+export const ALL_LOOKS: Record<string, CartoonLook> = { ...LOOKS, ...ESPELHOS_LOOKS };
+
+export function buildCast(styleOverride: Partial<CartoonStyle> = {}, ids: string[] = Object.keys(LOOKS)): Record<string, ToonDoc> {
   const style = { ...TEL_STYLE, ...styleOverride };
   const out: Record<string, ToonDoc> = {};
-  for (const [id, look] of Object.entries(LOOKS)) {
-    const anatomy = telAnatomy(look, style);
+  for (const id of ids) {
+    const look = ALL_LOOKS[id];
+    const anatomy = telAnatomy(look, style, ESPELHOS_TWEAKS[id] ?? {});
     const issues = checkAnatomy(anatomy).filter((i) => i.severity === "error");
     if (issues.length) throw new Error(`${id}: ${issues.map((i) => i.message).join("; ")}`);
     out[id] = addTelClips(cartoonCharacter(look, { style, anatomy }) as ToonDoc);
@@ -59,5 +126,5 @@ export function buildCast(styleOverride: Partial<CartoonStyle> = {}): Record<str
 
 /** Measured height (character units at scale 1) of each cast member, for shot sizing. */
 export function castHeights(docs: Record<string, ToonDoc>): Record<string, number> {
-  return Object.fromEntries(Object.keys(docs).map((id) => [id, cartoonInfo(docs[id] as never, LOOKS[id], { style: TEL_STYLE }).height]));
+  return Object.fromEntries(Object.keys(docs).map((id) => [id, cartoonInfo(docs[id] as never, ALL_LOOKS[id], { style: TEL_STYLE }).height]));
 }

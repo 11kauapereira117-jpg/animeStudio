@@ -8,6 +8,7 @@ import { buildProduction, type Timings } from "../engine/production";
 import { bilheteStory, DURATION } from "../story/bilhete";
 import timingsJson from "../public/timings.json";
 import { TelVideo } from "./TelVideo";
+import { EspelhosVideo, espelhosProduction } from "./EspelhosVideo";
 
 const timings = timingsJson as unknown as Timings;
 const production = buildProduction(bilheteStory(timings), buildCast(), timings, { duration: DURATION });
@@ -20,5 +21,14 @@ export const RemotionRoot = () => (
     <Composition id="TelBilhete" component={TelVideo} {...meta} defaultProps={{ production, narration: "narration.wav" }} />
     {/* Versão limpa: só a animação (sem narração, sem música, sem legendas) para editar fora. */}
     <Composition id="TelBilheteLimpo" component={TelVideo} {...meta} defaultProps={{ production, narration: "narration.wav", clean: true }} />
+    {/* Episódio "Os espelhos mostram o amanhã": versão limpa (a trilha e os efeitos entram na mixagem). */}
+    <Composition
+      id="TelEspelhos"
+      component={EspelhosVideo}
+      durationInFrames={Math.round(espelhosProduction.duration * espelhosProduction.fps)}
+      fps={espelhosProduction.fps}
+      width={espelhosProduction.width}
+      height={espelhosProduction.height}
+    />
   </>
 );

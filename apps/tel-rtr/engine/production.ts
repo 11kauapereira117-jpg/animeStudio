@@ -5,7 +5,7 @@
  */
 import { type ActionDef, type PropDef, type SceneDoc, type SequenceDoc, type ToonDoc, actorPlacement, apply, compileScene } from "@anime-studio/core";
 import { cartoonInfo } from "@anime-studio/kit";
-import { LOOKS } from "./cast";
+import { ALL_LOOKS } from "./cast";
 import { ACTOR_SCALE, H, INSERT_X, type TelSet, W } from "./sets";
 import { type CameraPose, type ShotDef, type ShotKind, type Subject, cameraActions } from "./shots";
 
@@ -15,8 +15,14 @@ export interface Timings {
 }
 
 export interface ActorDef {
-  id: keyof typeof LOOKS;
+  id: string;
+  /** Personagem desenhado (padrão: o próprio id). Reflexos usam o mesmo personagem com outro id. */
+  character?: string;
   x: number;
+  /** Pés (padrão: o piso do cenário). */
+  y?: number;
+  /** Escala (padrão: ACTOR_SCALE). */
+  scale?: number;
   face?: "left" | "right";
 }
 
@@ -51,6 +57,8 @@ export interface ShotRecord extends CameraPose {
   kind: ShotKind;
   label: string;
   on: string[];
+  /** Plano com movimento de câmera explícito (aproximação): o zoom pode variar mais. */
+  move?: boolean;
 }
 
 export interface Production {
@@ -64,6 +72,12 @@ export interface Production {
   shots: ShotRecord[];
   cards: { text: string; start: number; end: number }[];
   heights: Record<string, number>;
+  /** Ator → personagem desenhado (reflexos usam o personagem de outro ator). */
+  chars: Record<string, string>;
+  /** Ator → escala (reflexos e quem está longe têm escala menor). */
+  scales: Record<string, number>;
+  /** Início/fim de cada cena no vídeo (para os efeitos de cada cena: espelhos etc.). */
+  sceneTimes: Record<string, { start: number; end: number }>;
 }
 
 /** Legendas de 1–2 palavras em caixa alta, presas ao início de cada palavra narrada. */
@@ -106,9 +120,12 @@ export function wordTime(t: Timings, line: number, word: string): number {
 export function buildProduction(stories: SceneStory[], characters: Record<string, ToonDoc>, timings: Timings, opts: { fps?: number; duration?: number } = {}): Production {
   const fps = opts.fps ?? 30;
   const heights: Record<string, number> = {};
-  for (const [id, doc] of Object.entries(characters)) heights[id] = cartoonInfo(doc, LOOKS[id as keyof typeof LOOKS]).height * ACTOR_SCALE;
+  for (const [id, doc] of Object.entries(characters)) heights[id] = cartoonInfo(doc, ALL_LOOKS[id]).height * ACTOR_SCALE;
 
   const scenes: Production["scenes"] = {};
+  const chars: Record<string, string> = {};
+  const scales: Record<string, number> = {};
+  const sceneTimes: Production["sceneTimes"] = {};
   const shots: ShotRecord[] = [];
   const cards: Production["cards"] = [];
   const seqShots: SequenceDoc["shots"] = [];
@@ -116,7 +133,13 @@ export function buildProduction(stories: SceneStory[], characters: Record<string
     const set = st.set();
     const dur = +(st.end - st.start).toFixed(4);
     const subjects: Record<string, Subject> = {};
-    for (const a of st.actors) subjects[a.id] = { x: a.x, floor: set.floor, height: heights[a.id] };
+    const ch = (a: ActorDef) => a.character ?? a.id;
+    for (const a of st.actors) {
+      chars[a.id] = ch(a);
+      scales[a.id] = a.scale ?? ACTOR_SCALE;
+    }
+    sceneTimes[st.id] = { start: st.start, end: st.end };
+    for (const a of st.actors) subjects[a.id] = { x: a.x, floor: a.y ?? set.floor, height: heights[ch(a)] * ((a.scale ?? ACTOR_SCALE) / ACTOR_SCALE) };
     const base: ActionDef[] = st.actors.flatMap((a) => [
       { at: 0, actor: a.id, action: "play", clip: "telIdle", loop: true, layer: -1, fadeIn: 0 },
       { at: 0, actor: a.id, action: "pose", control: "emotion", value: "neutral", duration: 0 },
@@ -130,16 +153,16 @@ export function buildProduction(stories: SceneStory[], characters: Record<string
       fps,
       duration: dur,
       background: set.background,
-      characters: Object.fromEntries(st.actors.map((a) => [a.id, a.id])),
+      characters: Object.fromEntries(st.actors.map((a) => [ch(a), ch(a)])),
       animation: { twos: false, boil: 0 },
       layers: set.layers,
       props: [...set.props, ...(st.props ?? [])],
       lighting: set.lighting,
       camera: { x: W / 2, y: H / 2, zoom: 1, bounds: set.bounds },
-      actors: st.actors.map((a) => ({ id: a.id, character: a.id, x: a.x, y: set.floor, scale: ACTOR_SCALE })),
+      actors: st.actors.map((a) => ({ id: a.id, character: ch(a), x: a.x, y: a.y ?? set.floor, scale: a.scale ?? ACTOR_SCALE })),
       script: [...base, ...st.acting],
     } as unknown as SceneDoc;
-    const assets = { characters: Object.fromEntries(st.actors.map((a) => [a.id, characters[a.id]])), lipsync: {} as Record<string, never> };
+    const assets = { characters: Object.fromEntries(st.actors.map((a) => [ch(a), characters[ch(a)]])), lipsync: {} as Record<string, never> };
     // Onde cada personagem está no início de cada plano (já contando as caminhadas).
     const staged = compileScene(doc, assets);
     const xAt = (id: string, t: number) => apply(actorPlacement(staged.actors.find((a) => a.id === id)!, t), [0, 0])[0];
@@ -150,7 +173,7 @@ export function buildProduction(stories: SceneStory[], characters: Record<string
       const { actions: acts, poses } = cameraActions(one, here, INSERT_X, shots.length);
       for (const a of acts) actions.push({ ...a, at: +((a as { at: number }).at + shot.at).toFixed(4) } as ActionDef);
       const p = poses[0];
-      shots.push({ ...p, scene: st.id, at: +(st.start + shot.at).toFixed(3), end: +(st.start + shot.at + one.duration).toFixed(3), on: shot.on ?? [], kind: shot.kind, label: shot.label });
+      shots.push({ ...p, scene: st.id, at: +(st.start + shot.at).toFixed(3), end: +(st.start + shot.at + one.duration).toFixed(3), on: shot.on ?? [], kind: shot.kind, label: shot.label, ...(shot.to ? { move: true } : {}) });
     });
     doc.script = [...(doc.script ?? []), ...actions].sort((a, b) => (a as { at: number }).at - (b as { at: number }).at);
     scenes[st.id] = { doc, assets };
@@ -167,5 +190,5 @@ export function buildProduction(stories: SceneStory[], characters: Record<string
     shots: seqShots,
   };
   const duration = opts.duration ?? stories[stories.length - 1].end;
-  return { width: W, height: H, fps, duration, scenes, sequence, subtitles: subtitleChunks(timings), shots, cards, heights };
+  return { width: W, height: H, fps, duration, scenes, sequence, subtitles: subtitleChunks(timings), shots, cards, heights, chars, scales, sceneTimes };
 }

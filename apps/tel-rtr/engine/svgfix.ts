@@ -16,7 +16,7 @@ export const NONZERO_FILLS = [LOOKS.lia.bottomColor as string, "#283d62"].map((c
 type P = [number, number];
 
 /** Converte `d` (M/L/C/Q/Z absolutos, como o motor escreve) em polilinhas (uma por subcaminho). */
-function flatten(d: string): { pts: P[]; closed: boolean }[] {
+export function flatten(d: string): { pts: P[]; closed: boolean }[] {
   const tok = d.match(/[MLCQZ]|-?\d*\.?\d+(?:e-?\d+)?/gi) ?? [];
   const out: { pts: P[]; closed: boolean }[] = [];
   let cur: P = [0, 0];

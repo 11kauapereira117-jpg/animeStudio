@@ -13,7 +13,7 @@
 import type { ActionDef } from "@anime-studio/core";
 import { H, W } from "./sets";
 
-export type ShotKind = "geral" | "inteiro" | "medio" | "close" | "dois" | "inserto";
+export type ShotKind = "geral" | "inteiro" | "medio" | "close" | "dois" | "inserto" | "detalhe" | "olhos";
 
 export interface Subject {
   x: number;
@@ -37,10 +37,15 @@ export const SHOT_SPEC = {
   close: { minFill: 1.5, maxFill: 2.4 },
   dois: { minFill: 0.65, maxFill: 1.3 },
   inserto: { minFill: 0, maxFill: Infinity },
+  /** Detalhe de objeto (espelho) com pose de câmera explícita. */
+  detalhe: { minFill: 0, maxFill: Infinity },
+  /** Close extremo dos olhos. */
+  olhos: { minFill: 0, maxFill: Infinity },
 } as const;
 
 /** A pose de câmera de um plano. `who` são os personagens enquadrados (um ou dois). */
-export function framing(kind: ShotKind, who: Subject[], opts: { x?: number; insertX?: number } = {}): CameraPose {
+export function framing(kind: ShotKind, who: Subject[], opts: { x?: number; insertX?: number; pose?: CameraPose } = {}): CameraPose {
+  if (opts.pose) return { ...opts.pose };
   const s = who[0];
   switch (kind) {
     case "geral": {
@@ -77,6 +82,13 @@ export function framing(kind: ShotKind, who: Subject[], opts: { x?: number; inse
     }
     case "inserto":
       return { x: (opts.insertX ?? 0) + W / 2, y: H / 2, zoom: 1 };
+    case "olhos": {
+      // close extremo: a faixa dos olhos ocupa a largura do quadro
+      const zoom = W / (0.3 * s.height);
+      return { x: opts.x ?? s.x, y: s.floor - s.height * 0.835, zoom };
+    }
+    case "detalhe":
+      return { x: opts.x ?? W / 2, y: H / 2, zoom: 1 };
   }
 }
 
@@ -97,6 +109,14 @@ export interface ShotDef {
   offsetX?: number;
   /** Desfoque de profundidade (px) — usado nos closes. */
   blur?: number;
+  /** Pose de câmera explícita (planos de detalhe: o espelho, a janela). */
+  pose?: CameraPose;
+  /** Movimento de câmera explícito até esta pose ao longo do plano (aproximação, subida). */
+  to?: Partial<CameraPose>;
+  /** Desloca o enquadramento em y (px de cena). */
+  offsetY?: number;
+  /** Zoom multiplicado (plano um pouco mais aberto ou fechado que o padrão do tipo). */
+  zoomK?: number;
   label: string;
 }
 
@@ -106,7 +126,7 @@ export interface ShotPlan {
 }
 
 /** Deriva lateral padrão por tipo de plano (px de TELA ao longo do plano). */
-const DRIFT: Record<ShotKind, number> = { geral: 70, inteiro: 50, medio: 45, close: 30, dois: 50, inserto: 40 };
+const DRIFT: Record<ShotKind, number> = { geral: 70, inteiro: 50, medio: 45, close: 30, dois: 50, inserto: 40, detalhe: 36, olhos: 20 };
 
 /** Converte os planos em ações de câmera da cena. */
 export function cameraActions(plan: ShotPlan, subjects: Record<string, Subject>, insertX: number, index0 = 0): { actions: ActionDef[]; poses: (CameraPose & { at: number; end: number; kind: ShotKind; label: string })[] } {
@@ -116,8 +136,15 @@ export function cameraActions(plan: ShotPlan, subjects: Record<string, Subject>,
     const end = i + 1 < plan.shots.length ? plan.shots[i + 1].at : plan.duration;
     const len = end - shot.at;
     const who = (shot.on ?? []).map((id) => subjects[id]);
-    const base = framing(shot.kind, who, { insertX, x: shot.x });
+    const base = framing(shot.kind, who, { insertX, x: shot.x, pose: shot.pose });
+    if (shot.zoomK) {
+      const view0 = H / base.zoom;
+      base.zoom *= shot.zoomK;
+      // mantém a mesma linha do chão/cabeça: recentra em y pelo topo do quadro
+      base.y = base.y - view0 / 2 + H / base.zoom / 2;
+    }
     if (shot.offsetX) base.x += shot.offsetX;
+    if (shot.offsetY) base.y += shot.offsetY;
     // corte seco: para qualquer acompanhamento anterior e põe a câmera no lugar
     actions.push({ at: shot.at, action: "camera", follow: null } as ActionDef);
     actions.push({ at: shot.at, action: "camera", x: base.x, y: base.y, zoom: base.zoom, duration: 0, blur: shot.blur ?? 0, ...(shot.blur ? { focus: shot.on?.[0] } : {}) } as ActionDef);
@@ -129,7 +156,9 @@ export function cameraActions(plan: ShotPlan, subjects: Record<string, Subject>,
     const push = shot.push ?? (shot.kind === "inserto" ? 1.04 : 1.035);
     const pan = shot.pan ?? ((index0 + i) % 2 ? -1 : 1) * DRIFT[shot.kind] / base.zoom;
     // quem acompanha um personagem já se move com ele (um push junto desliga o acompanhamento no motor)
-    if (!shot.follow) actions.push({ at: shot.at + 0.001, action: "camera", x: base.x + pan, zoom: base.zoom * push, duration: Math.max(0.1, len - 0.002), ease: "sineInOut" } as ActionDef);
+    if (shot.to) {
+      actions.push({ at: shot.at + 0.001, action: "camera", x: shot.to.x ?? base.x, y: shot.to.y ?? base.y, zoom: shot.to.zoom ?? base.zoom, duration: Math.max(0.1, len - 0.002), ease: "sineInOut" } as ActionDef);
+    } else if (!shot.follow) actions.push({ at: shot.at + 0.001, action: "camera", x: base.x + pan, zoom: base.zoom * push, duration: Math.max(0.1, len - 0.002), ease: "sineInOut" } as ActionDef);
     poses.push({ ...base, at: shot.at, end, kind: shot.kind, label: shot.label });
   });
   return { actions, poses };

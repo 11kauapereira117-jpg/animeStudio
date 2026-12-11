@@ -1,0 +1,1260 @@
+{
+ "duration": 81.384,
+ "source": "narracao_espelhos_tiktok_animada.mp3",
+ "method": "DTW (MFCC) contra espeak-ng do texto + silêncios; palavras por proporção de letras",
+ "lines": [
+  {
+   "text": "Nessa cidade, todos os espelhos mostravam exatamente o que aconteceria no dia seguinte.",
+   "start": 0.257,
+   "end": 5.385,
+   "words": [
+    {
+     "w": "Nessa",
+     "start": 0.257,
+     "end": 0.587
+    },
+    {
+     "w": "cidade,",
+     "start": 0.615,
+     "end": 0.996
+    },
+    {
+     "w": "todos",
+     "start": 1.277,
+     "end": 1.59
+    },
+    {
+     "w": "os",
+     "start": 1.617,
+     "end": 1.786
+    },
+    {
+     "w": "espelhos",
+     "start": 1.8,
+     "end": 2.258
+    },
+    {
+     "w": "mostravam",
+     "start": 2.297,
+     "end": 2.803
+    },
+    {
+     "w": "exatamente",
+     "start": 2.847,
+     "end": 3.401
+    },
+    {
+     "w": "o",
+     "start": 3.449,
+     "end": 3.569
+    },
+    {
+     "w": "que",
+     "start": 3.58,
+     "end": 3.796
+    },
+    {
+     "w": "aconteceria",
+     "start": 3.815,
+     "end": 4.417
+    },
+    {
+     "w": "no",
+     "start": 4.469,
+     "end": 4.638
+    },
+    {
+     "w": "dia",
+     "start": 4.652,
+     "end": 4.869
+    },
+    {
+     "w": "seguinte.",
+     "start": 4.888,
+     "end": 5.345
+    }
+   ]
+  },
+  {
+   "text": "Se alguém ia cair, o espelho avisava.",
+   "start": 5.748,
+   "end": 7.61,
+   "words": [
+    {
+     "w": "Se",
+     "start": 5.748,
+     "end": 5.9
+    },
+    {
+     "w": "alguém",
+     "start": 5.913,
+     "end": 6.238
+    },
+    {
+     "w": "ia",
+     "start": 6.266,
+     "end": 6.418
+    },
+    {
+     "w": "cair,",
+     "start": 6.431,
+     "end": 6.67
+    },
+    {
+     "w": "o",
+     "start": 6.691,
+     "end": 6.799
+    },
+    {
+     "w": "espelho",
+     "start": 6.809,
+     "end": 7.177
+    },
+    {
+     "w": "avisava.",
+     "start": 7.209,
+     "end": 7.578
+    }
+   ]
+  },
+  {
+   "text": "Se ia ficar rico, também.",
+   "start": 7.86,
+   "end": 9.134,
+   "words": [
+    {
+     "w": "Se",
+     "start": 7.86,
+     "end": 8.015
+    },
+    {
+     "w": "ia",
+     "start": 8.028,
+     "end": 8.183
+    },
+    {
+     "w": "ficar",
+     "start": 8.197,
+     "end": 8.484
+    },
+    {
+     "w": "rico,",
+     "start": 8.509,
+     "end": 8.752
+    },
+    {
+     "w": "também.",
+     "start": 8.774,
+     "end": 9.105
+    }
+   ]
+  },
+  {
+   "text": "Mas tinha uma regra: ninguém podia tentar mudar o próprio futuro.",
+   "start": 9.639,
+   "end": 13.516,
+   "words": [
+    {
+     "w": "Mas",
+     "start": 9.639,
+     "end": 9.87
+    },
+    {
+     "w": "tinha",
+     "start": 9.89,
+     "end": 10.223
+    },
+    {
+     "w": "uma",
+     "start": 10.252,
+     "end": 10.483
+    },
+    {
+     "w": "regra:",
+     "start": 10.503,
+     "end": 10.837
+    },
+    {
+     "w": "ninguém",
+     "start": 10.866,
+     "end": 11.302
+    },
+    {
+     "w": "podia",
+     "start": 11.34,
+     "end": 11.674
+    },
+    {
+     "w": "tentar",
+     "start": 11.703,
+     "end": 12.088
+    },
+    {
+     "w": "mudar",
+     "start": 12.121,
+     "end": 12.455
+    },
+    {
+     "w": "o",
+     "start": 12.484,
+     "end": 12.612
+    },
+    {
+     "w": "próprio",
+     "start": 12.624,
+     "end": 13.06
+    },
+    {
+     "w": "futuro.",
+     "start": 13.098,
+     "end": 13.483
+    }
+   ]
+  },
+  {
+   "text": "Tel nunca acreditou muito nisso.",
+   "start": 14.192,
+   "end": 15.87,
+   "words": [
+    {
+     "w": "Tel",
+     "start": 14.192,
+     "end": 14.393
+    },
+    {
+     "w": "nunca",
+     "start": 14.411,
+     "end": 14.701
+    },
+    {
+     "w": "acreditou",
+     "start": 14.727,
+     "end": 15.197
+    },
+    {
+     "w": "muito",
+     "start": 15.238,
+     "end": 15.528
+    },
+    {
+     "w": "nisso.",
+     "start": 15.554,
+     "end": 15.845
+    }
+   ]
+  },
+  {
+   "text": "Até que, numa manhã, olhou no espelho e viu uma coisa impossível.",
+   "start": 15.99,
+   "end": 20.108,
+   "words": [
+    {
+     "w": "Até",
+     "start": 15.99,
+     "end": 16.237
+    },
+    {
+     "w": "que,",
+     "start": 16.259,
+     "end": 16.506
+    },
+    {
+     "w": "numa",
+     "start": 16.527,
+     "end": 16.829
+    },
+    {
+     "w": "manhã,",
+     "start": 16.855,
+     "end": 17.212
+    },
+    {
+     "w": "olhou",
+     "start": 17.243,
+     "end": 17.6
+    },
+    {
+     "w": "no",
+     "start": 17.631,
+     "end": 17.823
+    },
+    {
+     "w": "espelho",
+     "start": 17.84,
+     "end": 18.307
+    },
+    {
+     "w": "e",
+     "start": 18.348,
+     "end": 18.485
+    },
+    {
+     "w": "viu",
+     "start": 18.497,
+     "end": 18.744
+    },
+    {
+     "w": "uma",
+     "start": 18.765,
+     "end": 19.012
+    },
+    {
+     "w": "coisa",
+     "start": 19.034,
+     "end": 19.391
+    },
+    {
+     "w": "impossível.",
+     "start": 19.422,
+     "end": 20.053
+    }
+   ]
+  },
+  {
+   "text": "Seu reflexo tinha desaparecido.",
+   "start": 20.629,
+   "end": 22.66,
+   "words": [
+    {
+     "w": "Seu",
+     "start": 20.629,
+     "end": 20.884
+    },
+    {
+     "w": "reflexo",
+     "start": 20.906,
+     "end": 21.387
+    },
+    {
+     "w": "tinha",
+     "start": 21.429,
+     "end": 21.797
+    },
+    {
+     "w": "desaparecido.",
+     "start": 21.829,
+     "end": 22.593
+    }
+   ]
+  },
+  {
+   "text": "Ele chamou sua mãe, Dona Lia, que correu até o quarto.",
+   "start": 23.255,
+   "end": 25.87,
+   "words": [
+    {
+     "w": "Ele",
+     "start": 23.255,
+     "end": 23.443
+    },
+    {
+     "w": "chamou",
+     "start": 23.46,
+     "end": 23.773
+    },
+    {
+     "w": "sua",
+     "start": 23.801,
+     "end": 23.989
+    },
+    {
+     "w": "mãe,",
+     "start": 24.005,
+     "end": 24.194
+    },
+    {
+     "w": "Dona",
+     "start": 24.21,
+     "end": 24.44
+    },
+    {
+     "w": "Lia,",
+     "start": 24.46,
+     "end": 24.649
+    },
+    {
+     "w": "que",
+     "start": 24.665,
+     "end": 24.853
+    },
+    {
+     "w": "correu",
+     "start": 24.87,
+     "end": 25.184
+    },
+    {
+     "w": "até",
+     "start": 25.211,
+     "end": 25.399
+    },
+    {
+     "w": "o",
+     "start": 25.416,
+     "end": 25.52
+    },
+    {
+     "w": "quarto.",
+     "start": 25.529,
+     "end": 25.843
+    }
+   ]
+  },
+  {
+   "text": "Mas quando ela olhou no espelho, começou a tremer.",
+   "start": 26.376,
+   "end": 28.892,
+   "words": [
+    {
+     "w": "Mas",
+     "start": 26.376,
+     "end": 26.571
+    },
+    {
+     "w": "quando",
+     "start": 26.588,
+     "end": 26.912
+    },
+    {
+     "w": "ela",
+     "start": 26.94,
+     "end": 27.135
+    },
+    {
+     "w": "olhou",
+     "start": 27.152,
+     "end": 27.433
+    },
+    {
+     "w": "no",
+     "start": 27.458,
+     "end": 27.609
+    },
+    {
+     "w": "espelho,",
+     "start": 27.622,
+     "end": 27.99
+    },
+    {
+     "w": "começou",
+     "start": 28.022,
+     "end": 28.39
+    },
+    {
+     "w": "a",
+     "start": 28.422,
+     "end": 28.53
+    },
+    {
+     "w": "tremer.",
+     "start": 28.539,
+     "end": 28.864
+    }
+   ]
+  },
+  {
+   "text": "Porque conseguia ver Tel parado atrás dela... só que completamente imóvel.",
+   "start": 29.464,
+   "end": 34.275,
+   "words": [
+    {
+     "w": "Porque",
+     "start": 29.464,
+     "end": 29.898
+    },
+    {
+     "w": "conseguia",
+     "start": 29.936,
+     "end": 30.543
+    },
+    {
+     "w": "ver",
+     "start": 30.596,
+     "end": 30.856
+    },
+    {
+     "w": "Tel",
+     "start": 30.879,
+     "end": 31.139
+    },
+    {
+     "w": "parado",
+     "start": 31.162,
+     "end": 31.596
+    },
+    {
+     "w": "atrás",
+     "start": 31.634,
+     "end": 32.01
+    },
+    {
+     "w": "dela...",
+     "start": 32.042,
+     "end": 32.361
+    },
+    {
+     "w": "só",
+     "start": 32.388,
+     "end": 32.591
+    },
+    {
+     "w": "que",
+     "start": 32.608,
+     "end": 32.869
+    },
+    {
+     "w": "completamente",
+     "start": 32.891,
+     "end": 33.73
+    },
+    {
+     "w": "imóvel.",
+     "start": 33.803,
+     "end": 34.237
+    }
+   ]
+  },
+  {
+   "text": "Tel perguntou o que estava acontecendo.",
+   "start": 34.33,
+   "end": 36.691,
+   "words": [
+    {
+     "w": "Tel",
+     "start": 34.33,
+     "end": 34.563
+    },
+    {
+     "w": "perguntou",
+     "start": 34.583,
+     "end": 35.126
+    },
+    {
+     "w": "o",
+     "start": 35.173,
+     "end": 35.302
+    },
+    {
+     "w": "que",
+     "start": 35.314,
+     "end": 35.546
+    },
+    {
+     "w": "estava",
+     "start": 35.567,
+     "end": 35.955
+    },
+    {
+     "w": "acontecendo.",
+     "start": 35.988,
+     "end": 36.635
+    }
+   ]
+  },
+  {
+   "text": "Dona Lia segurou seu braço e disse que ele não podia sair de casa naquele dia.",
+   "start": 36.995,
+   "end": 41.241,
+   "words": [
+    {
+     "w": "Dona",
+     "start": 36.995,
+     "end": 37.245
+    },
+    {
+     "w": "Lia",
+     "start": 37.267,
+     "end": 37.471
+    },
+    {
+     "w": "segurou",
+     "start": 37.489,
+     "end": 37.875
+    },
+    {
+     "w": "seu",
+     "start": 37.908,
+     "end": 38.113
+    },
+    {
+     "w": "braço",
+     "start": 38.131,
+     "end": 38.426
+    },
+    {
+     "w": "e",
+     "start": 38.452,
+     "end": 38.565
+    },
+    {
+     "w": "disse",
+     "start": 38.575,
+     "end": 38.87
+    },
+    {
+     "w": "que",
+     "start": 38.896,
+     "end": 39.1
+    },
+    {
+     "w": "ele",
+     "start": 39.118,
+     "end": 39.323
+    },
+    {
+     "w": "não",
+     "start": 39.34,
+     "end": 39.545
+    },
+    {
+     "w": "podia",
+     "start": 39.562,
+     "end": 39.858
+    },
+    {
+     "w": "sair",
+     "start": 39.883,
+     "end": 40.133
+    },
+    {
+     "w": "de",
+     "start": 40.155,
+     "end": 40.314
+    },
+    {
+     "w": "casa",
+     "start": 40.328,
+     "end": 40.578
+    },
+    {
+     "w": "naquele",
+     "start": 40.599,
+     "end": 40.985
+    },
+    {
+     "w": "dia.",
+     "start": 41.019,
+     "end": 41.223
+    }
+   ]
+  },
+  {
+   "text": "Mas, pela primeira vez, Tel resolveu desobedecer.",
+   "start": 41.927,
+   "end": 45.161,
+   "words": [
+    {
+     "w": "Mas,",
+     "start": 41.927,
+     "end": 42.192
+    },
+    {
+     "w": "pela",
+     "start": 42.215,
+     "end": 42.539
+    },
+    {
+     "w": "primeira",
+     "start": 42.568,
+     "end": 43.127
+    },
+    {
+     "w": "vez,",
+     "start": 43.176,
+     "end": 43.441
+    },
+    {
+     "w": "Tel",
+     "start": 43.464,
+     "end": 43.729
+    },
+    {
+     "w": "resolveu",
+     "start": 43.752,
+     "end": 44.312
+    },
+    {
+     "w": "desobedecer.",
+     "start": 44.361,
+     "end": 45.097
+    }
+   ]
+  },
+  {
+   "text": "Na rua, todos os espelhos começaram a rachar quando ele passava.",
+   "start": 45.883,
+   "end": 49.184,
+   "words": [
+    {
+     "w": "Na",
+     "start": 45.883,
+     "end": 46.038
+    },
+    {
+     "w": "rua,",
+     "start": 46.051,
+     "end": 46.251
+    },
+    {
+     "w": "todos",
+     "start": 46.268,
+     "end": 46.556
+    },
+    {
+     "w": "os",
+     "start": 46.581,
+     "end": 46.736
+    },
+    {
+     "w": "espelhos",
+     "start": 46.75,
+     "end": 47.171
+    },
+    {
+     "w": "começaram",
+     "start": 47.208,
+     "end": 47.673
+    },
+    {
+     "w": "a",
+     "start": 47.714,
+     "end": 47.825
+    },
+    {
+     "w": "rachar",
+     "start": 47.834,
+     "end": 48.167
+    },
+    {
+     "w": "quando",
+     "start": 48.196,
+     "end": 48.528
+    },
+    {
+     "w": "ele",
+     "start": 48.557,
+     "end": 48.757
+    },
+    {
+     "w": "passava.",
+     "start": 48.774,
+     "end": 49.151
+    }
+   ]
+  },
+  {
+   "text": "As pessoas gritavam e fugiam, como se estivessem vendo um monstro.",
+   "start": 49.734,
+   "end": 53.082,
+   "words": [
+    {
+     "w": "As",
+     "start": 49.734,
+     "end": 49.887
+    },
+    {
+     "w": "pessoas",
+     "start": 49.9,
+     "end": 50.272
+    },
+    {
+     "w": "gritavam",
+     "start": 50.304,
+     "end": 50.719
+    },
+    {
+     "w": "e",
+     "start": 50.755,
+     "end": 50.864
+    },
+    {
+     "w": "fugiam,",
+     "start": 50.874,
+     "end": 51.201
+    },
+    {
+     "w": "como",
+     "start": 51.23,
+     "end": 51.47
+    },
+    {
+     "w": "se",
+     "start": 51.491,
+     "end": 51.644
+    },
+    {
+     "w": "estivessem",
+     "start": 51.657,
+     "end": 52.16
+    },
+    {
+     "w": "vendo",
+     "start": 52.203,
+     "end": 52.487
+    },
+    {
+     "w": "um",
+     "start": 52.512,
+     "end": 52.665
+    },
+    {
+     "w": "monstro.",
+     "start": 52.678,
+     "end": 53.05
+    }
+   ]
+  },
+  {
+   "text": "Tel correu até a praça, onde ficava o espelho mais antigo da cidade.",
+   "start": 53.695,
+   "end": 57.09,
+   "words": [
+    {
+     "w": "Tel",
+     "start": 53.695,
+     "end": 53.886
+    },
+    {
+     "w": "correu",
+     "start": 53.903,
+     "end": 54.221
+    },
+    {
+     "w": "até",
+     "start": 54.249,
+     "end": 54.44
+    },
+    {
+     "w": "a",
+     "start": 54.457,
+     "end": 54.563
+    },
+    {
+     "w": "praça,",
+     "start": 54.572,
+     "end": 54.849
+    },
+    {
+     "w": "onde",
+     "start": 54.873,
+     "end": 55.106
+    },
+    {
+     "w": "ficava",
+     "start": 55.127,
+     "end": 55.445
+    },
+    {
+     "w": "o",
+     "start": 55.473,
+     "end": 55.579
+    },
+    {
+     "w": "espelho",
+     "start": 55.589,
+     "end": 55.95
+    },
+    {
+     "w": "mais",
+     "start": 55.981,
+     "end": 56.215
+    },
+    {
+     "w": "antigo",
+     "start": 56.235,
+     "end": 56.554
+    },
+    {
+     "w": "da",
+     "start": 56.582,
+     "end": 56.73
+    },
+    {
+     "w": "cidade.",
+     "start": 56.743,
+     "end": 57.062
+    }
+   ]
+  },
+  {
+   "text": "Quando se aproximou, viu seu reflexo novamente.",
+   "start": 57.76,
+   "end": 60.45,
+   "words": [
+    {
+     "w": "Quando",
+     "start": 57.76,
+     "end": 58.135
+    },
+    {
+     "w": "se",
+     "start": 58.167,
+     "end": 58.342
+    },
+    {
+     "w": "aproximou,",
+     "start": 58.357,
+     "end": 58.882
+    },
+    {
+     "w": "viu",
+     "start": 58.928,
+     "end": 59.153
+    },
+    {
+     "w": "seu",
+     "start": 59.173,
+     "end": 59.398
+    },
+    {
+     "w": "reflexo",
+     "start": 59.417,
+     "end": 59.842
+    },
+    {
+     "w": "novamente.",
+     "start": 59.879,
+     "end": 60.404
+    }
+   ]
+  },
+  {
+   "text": "Só que ele estava mais velho, com roupas rasgadas e olhos assustados.",
+   "start": 60.982,
+   "end": 64.545,
+   "words": [
+    {
+     "w": "Só",
+     "start": 60.982,
+     "end": 61.137
+    },
+    {
+     "w": "que",
+     "start": 61.151,
+     "end": 61.35
+    },
+    {
+     "w": "ele",
+     "start": 61.367,
+     "end": 61.567
+    },
+    {
+     "w": "estava",
+     "start": 61.584,
+     "end": 61.916
+    },
+    {
+     "w": "mais",
+     "start": 61.945,
+     "end": 62.189
+    },
+    {
+     "w": "velho,",
+     "start": 62.21,
+     "end": 62.498
+    },
+    {
+     "w": "com",
+     "start": 62.523,
+     "end": 62.722
+    },
+    {
+     "w": "roupas",
+     "start": 62.739,
+     "end": 63.072
+    },
+    {
+     "w": "rasgadas",
+     "start": 63.1,
+     "end": 63.521
+    },
+    {
+     "w": "e",
+     "start": 63.558,
+     "end": 63.669
+    },
+    {
+     "w": "olhos",
+     "start": 63.678,
+     "end": 63.966
+    },
+    {
+     "w": "assustados.",
+     "start": 63.991,
+     "end": 64.5
+    }
+   ]
+  },
+  {
+   "text": "O reflexo levantou a mão e apontou para trás de Tel.",
+   "start": 65.079,
+   "end": 67.854,
+   "words": [
+    {
+     "w": "O",
+     "start": 65.079,
+     "end": 65.19
+    },
+    {
+     "w": "reflexo",
+     "start": 65.199,
+     "end": 65.577
+    },
+    {
+     "w": "levantou",
+     "start": 65.61,
+     "end": 66.032
+    },
+    {
+     "w": "a",
+     "start": 66.068,
+     "end": 66.179
+    },
+    {
+     "w": "mão",
+     "start": 66.189,
+     "end": 66.389
+    },
+    {
+     "w": "e",
+     "start": 66.406,
+     "end": 66.517
+    },
+    {
+     "w": "apontou",
+     "start": 66.527,
+     "end": 66.904
+    },
+    {
+     "w": "para",
+     "start": 66.937,
+     "end": 67.181
+    },
+    {
+     "w": "trás",
+     "start": 67.203,
+     "end": 67.447
+    },
+    {
+     "w": "de",
+     "start": 67.468,
+     "end": 67.623
+    },
+    {
+     "w": "Tel.",
+     "start": 67.637,
+     "end": 67.837
+    }
+   ]
+  },
+  {
+   "text": "Ele se virou.",
+   "start": 68.588,
+   "end": 69.067,
+   "words": [
+    {
+     "w": "Ele",
+     "start": 68.588,
+     "end": 68.724
+    },
+    {
+     "w": "se",
+     "start": 68.736,
+     "end": 68.843
+    },
+    {
+     "w": "virou.",
+     "start": 68.852,
+     "end": 69.05
+    }
+   ]
+  },
+  {
+   "text": "Sua mãe estava ali, chorando.",
+   "start": 69.693,
+   "end": 71.311,
+   "words": [
+    {
+     "w": "Sua",
+     "start": 69.693,
+     "end": 69.913
+    },
+    {
+     "w": "mãe",
+     "start": 69.932,
+     "end": 70.152
+    },
+    {
+     "w": "estava",
+     "start": 70.171,
+     "end": 70.537
+    },
+    {
+     "w": "ali,",
+     "start": 70.568,
+     "end": 70.788
+    },
+    {
+     "w": "chorando.",
+     "start": 70.807,
+     "end": 71.271
+    }
+   ]
+  },
+  {
+   "text": "E então o reflexo falou uma única frase:",
+   "start": 71.988,
+   "end": 74.165,
+   "words": [
+    {
+     "w": "E",
+     "start": 71.988,
+     "end": 72.102
+    },
+    {
+     "w": "então",
+     "start": 72.112,
+     "end": 72.408
+    },
+    {
+     "w": "o",
+     "start": 72.433,
+     "end": 72.547
+    },
+    {
+     "w": "reflexo",
+     "start": 72.557,
+     "end": 72.944
+    },
+    {
+     "w": "falou",
+     "start": 72.978,
+     "end": 73.273
+    },
+    {
+     "w": "uma",
+     "start": 73.299,
+     "end": 73.504
+    },
+    {
+     "w": "única",
+     "start": 73.522,
+     "end": 73.818
+    },
+    {
+     "w": "frase:",
+     "start": 73.843,
+     "end": 74.139
+    }
+   ]
+  },
+  {
+   "text": "Tel... essa não é a sua verdadeira mãe.",
+   "start": 74.801,
+   "end": 77.092,
+   "words": [
+    {
+     "w": "Tel...",
+     "start": 74.801,
+     "end": 74.949
+    },
+    {
+     "w": "essa",
+     "start": 75.62,
+     "end": 75.83
+    },
+    {
+     "w": "não",
+     "start": 75.848,
+     "end": 76.02
+    },
+    {
+     "w": "é",
+     "start": 76.035,
+     "end": 76.13
+    },
+    {
+     "w": "a",
+     "start": 76.138,
+     "end": 76.234
+    },
+    {
+     "w": "sua",
+     "start": 76.242,
+     "end": 76.414
+    },
+    {
+     "w": "verdadeira",
+     "start": 76.429,
+     "end": 76.867
+    },
+    {
+     "w": "mãe.",
+     "start": 76.905,
+     "end": 77.077
+    }
+   ]
+  },
+  {
+   "text": "E todos os espelhos da cidade se quebraram ao mesmo tempo.",
+   "start": 77.877,
+   "end": 80.95,
+   "words": [
+    {
+     "w": "E",
+     "start": 77.877,
+     "end": 77.988
+    },
+    {
+     "w": "todos",
+     "start": 77.998,
+     "end": 78.287
+    },
+    {
+     "w": "os",
+     "start": 78.313,
+     "end": 78.468
+    },
+    {
+     "w": "espelhos",
+     "start": 78.482,
+     "end": 78.905
+    },
+    {
+     "w": "da",
+     "start": 78.942,
+     "end": 79.097
+    },
+    {
+     "w": "cidade",
+     "start": 79.111,
+     "end": 79.445
+    },
+    {
+     "w": "se",
+     "start": 79.474,
+     "end": 79.63
+    },
+    {
+     "w": "quebraram",
+     "start": 79.643,
+     "end": 80.111
+    },
+    {
+     "w": "ao",
+     "start": 80.152,
+     "end": 80.307
+    },
+    {
+     "w": "mesmo",
+     "start": 80.321,
+     "end": 80.61
+    },
+    {
+     "w": "tempo.",
+     "start": 80.635,
+     "end": 80.925
+    }
+   ]
+  }
+ ]
+}

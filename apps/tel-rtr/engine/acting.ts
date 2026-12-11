@@ -22,6 +22,31 @@ export const EXPR = {
   /** Nervoso sem graça: sorriso amarelo com suor. */
   semGraca: { emotion: { nervous: 0.6, happy: 0.4 } },
   neutro: { emotion: "neutral", faceFx: "none" },
+  // --- episódio dos espelhos
+  /** Medo: olhos arregalados, boca tremida. */
+  medo: { emotion: { scared: 0.8, wince: 0.2 } },
+  /** Choque: queixo caído, olhos enormes. */
+  choque: { emotion: { gape: 0.9, scared: 0.4 } },
+  /** Pavor com suor frio. */
+  pavor: { emotion: { scared: 0.9, gape: 0.3 }, faceFx: "sweat" },
+  /** Chorando: sobrancelhas caídas, lágrimas escorrendo. */
+  chorando: { emotion: "crying", faceFx: "crying" },
+  /** Olhar vazio do reflexo parado (sem piscar). */
+  vazio: { emotion: { blank: 1 } },
+  /** Confuso: uma sobrancelha sobe, boca de lado. */
+  confuso: { emotion: { surprised: 0.35, annoyed: 0.35, nervous: 0.3 } },
+  /** Calma, sorriso leve. */
+  tranquila: { emotion: { happy: 0.45, calm: 0.25 } },
+  /** Alegria (dinheiro): olhos de estrela. */
+  rica: { emotion: { starry: 0.8, excited: 0.4 } },
+  /** Engraçado: susto com careta. */
+  careta: { emotion: { gape: 0.6, wince: 0.5 }, faceFx: "sweat" },
+  /** Convencido. */
+  convencido: { emotion: { smug: 0.8, happy: 0.2 } },
+  /** Determinado. */
+  decidido: { emotion: { determined: 0.9 } },
+  /** Desespero (mãe): tristeza com medo. */
+  desespero: { emotion: { sad: 0.6, scared: 0.5 }, faceFx: "teary" },
 } as const;
 
 /** Ações de uma expressão: o rosto muda um pouco antes do corpo (o pensamento aparece primeiro). */

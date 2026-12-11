@@ -254,5 +254,80 @@ export function addTelClips(doc: ToonDoc): ToonDoc {
     antic: 0.05, attack: 0.3, over: 0.1, settle: 0.2, hold: 1.4,
     alive: { "bones.handF.rotation": [5, 2.5] },
   });
+  // ---------------------------------------------------------------- episódio dos espelhos
+  // apontar devagar (o reflexo do futuro): o braço sobe sem antecipação, longo, e fica apontando
+  clips.telPointSlow = gesture({
+    pose: { "bones.armF1.rotation": -118, "bones.armF1.spread": 72, "bones.armF2.rotation": -22, "parts.handF.variant": "point", "bones.body.rotation": 3, "bones.head.rotation": -3 },
+    antic: 0, attack: 1.3, over: 0.04, settle: 0.4, hold: 3.0,
+    alive: { "bones.armF2.rotation": [1.5, 1.2] },
+  });
+  // mão na boca, tremendo (a mãe vendo o reflexo)
+  clips.telHandMouth = gesture({
+    pose: { "bones.armF1.rotation": -62, "bones.armF1.spread": 26, "bones.armF2.rotation": -128, "bones.armF2.turn": -30, "bones.body.rotation": -5, "bones.head.rotation": -4, "bones.hips.y": 3 },
+    antic: 0.05, attack: 0.25, over: 0.1, settle: 0.2, hold: 2.6,
+    alive: { "bones.root.x": [1.6, 9], "bones.head.rotation": [1.2, 8] },
+  });
+  // tremor de medo no corpo todo (braços encolhidos)
+  clips.telTremble = gesture({
+    pose: { ...pick(poseOf(doc, "scared", 0), arms, 0.8), "bones.body.rotation": -4, "bones.hips.y": 4 },
+    antic: 0.04, attack: 0.18, over: 0.08, settle: 0.15, hold: 2.6,
+    alive: { "bones.root.x": [2, 10], "bones.armF2.rotation": [3, 9] },
+  });
+  // recuar assustado: meio passo para trás, braços para cima
+  clips.telBackAway = gesture({
+    pose: { ...pick(poseOf(doc, "scared", 0), arms), "bones.body.rotation": -11, "bones.head.rotation": -8, "bones.root.x": -46, "bones.hips.y": 3 },
+    antic: 0.08, attack: 0.32, over: 0.12, settle: 0.3, hold: 1.6,
+    alive: { "bones.root.x": [1.4, 8] },
+  });
+  // chamar alguém: mão em concha na boca, corpo para a frente
+  clips.telCall = gesture({
+    pose: { "bones.armF1.rotation": -66, "bones.armF1.spread": 40, "bones.armF2.rotation": -122, "bones.armF2.turn": -35, "bones.body.rotation": 6, "bones.head.rotation": -7 },
+    antic: 0.08, attack: 0.2, over: 0.12, settle: 0.2, hold: 1.2,
+    alive: { "bones.body.rotation": [2, 2] },
+  });
+  // segurar os ombros de alguém à frente, aflita (os dois braços esticados, sacudindo de leve)
+  clips.telHold = gesture({
+    pose: {
+      "bones.armF1.rotation": -78, "bones.armF1.spread": 14, "bones.armF2.rotation": -26,
+      "bones.armB1.rotation": -78, "bones.armB1.spread": -14, "bones.armB2.rotation": -26,
+      "bones.body.rotation": 7, "bones.head.rotation": 4,
+    },
+    antic: 0.06, attack: 0.25, over: 0.1, settle: 0.2, hold: 2.4,
+    alive: { "bones.armF1.rotation": [3, 2.6], "bones.armB1.rotation": [3, 2.6], "bones.head.rotation": [7, 2.4] },
+  });
+  // "não!": balança a cabeça, mãos abertas na frente
+  clips.telNo = gesture({
+    pose: { "bones.armF1.rotation": -40, "bones.armF1.spread": 30, "bones.armF2.rotation": -60, "bones.body.rotation": 3 },
+    antic: 0.04, attack: 0.18, over: 0.1, settle: 0.15, hold: 1.6,
+    alive: { "bones.head.rotation": [9, 2.6], "bones.armF2.rotation": [6, 2.6] },
+  });
+  // perguntar: palmas para cima, ombros sobem
+  clips.telAsk = gesture({
+    pose: { ...pick(poseOf(doc, "shrug", 0.5), arms), "bones.head.rotation": 6 },
+    antic: 0.06, attack: 0.22, over: 0.12, settle: 0.2, hold: 1.6,
+    alive: { "bones.armF2.rotation": [4, 1.6] },
+  });
+  // paralisado: corpo duro, braços um pouco afastados, só um tremor fino
+  clips.telFreeze = gesture({
+    pose: { "bones.armF1.spread": 18, "bones.armB1.spread": -18, "bones.body.rotation": -3, "bones.head.rotation": -2, "bones.root.y": -4 },
+    antic: 0, attack: 0.12, over: 0.05, settle: 0.1, hold: 4,
+    alive: { "bones.root.x": [0.8, 11] },
+  });
+  // braços cruzados, desconfiado (diante do espelho)
+  clips.telCross = gesture({
+    pose: {
+      "bones.armF1.rotation": -32, "bones.armF1.spread": 50, "bones.armF2.rotation": -112, "bones.armF2.turn": 30,
+      "bones.armB1.rotation": -32, "bones.armB1.spread": -50, "bones.armB2.rotation": -112, "bones.armB2.turn": -30,
+      "bones.head.rotation": 5, "bones.body.rotation": -2,
+    },
+    antic: 0.05, attack: 0.25, over: 0.08, settle: 0.2, hold: 2.2,
+    alive: { "bones.head.rotation": [2, 0.8] },
+  });
+  // inclinar para a frente devagar (o reflexo se preparando para falar)
+  clips.telLean = gesture({
+    pose: { "bones.body.rotation": 10, "bones.head.rotation": 6, "bones.hips.y": 3, "bones.armF1.rotation": -10, "bones.armB1.rotation": -10 },
+    antic: 0, attack: 1.2, over: 0.03, settle: 0.4, hold: 3,
+    alive: { "bones.head.rotation": [1.2, 0.7] },
+  });
   return doc;
 }

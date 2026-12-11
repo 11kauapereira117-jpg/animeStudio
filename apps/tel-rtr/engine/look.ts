@@ -10,9 +10,9 @@
 import type { ShotKind } from "./shots";
 
 /** Desfoque do fundo por tipo de plano, em px de tela (1080×1920). */
-export const BG_BLUR: Record<ShotKind, number> = { geral: 0, inteiro: 1.6, dois: 3, medio: 4.5, close: 6.5, inserto: 0 };
+export const BG_BLUR: Record<ShotKind, number> = { geral: 0, inteiro: 1.6, dois: 3, medio: 4.5, close: 6.5, inserto: 0, detalhe: 0, olhos: 7 };
 
-const VIGNETTE =
+export const VIGNETTE =
   `<defs><radialGradient id="tel-vig" cx="50%" cy="45%" r="75%"><stop offset="55%" stop-color="#1b1026" stop-opacity="0"/>` +
   `<stop offset="100%" stop-color="#1b1026" stop-opacity="0.34"/></radialGradient></defs>` +
   `<rect width="100%" height="100%" fill="url(#tel-vig)" pointer-events="none"/>`;
