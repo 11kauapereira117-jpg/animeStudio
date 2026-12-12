@@ -16,6 +16,28 @@ Atualizado em 12/12/2026 (2ª conversa).
 - Git: trabalhar e enviar no ramo `ccr-c349fed7-ra4o3l` (`git push -u origin ccr-c349fed7-ra4o3l`).
   Não abrir PR.
 
+## Regra de produção: duas versões oficiais por episódio (desde 12/12/2026)
+
+Todo episódio novo sai em **duas versões**, cada uma com 1080×1920, narração própria e legendas
+sincronizadas separadamente:
+
+- 🇧🇷 **Brasil:** roteiro e narração em português do Brasil. É o canal principal.
+- 🇩🇪 **Alemanha:** roteiro **adaptado** para um alemão natural, não traduzido palavra por palavra.
+  Pode mudar o gancho, as situações ou as reações quando isso fizer sentido para o público alemão.
+
+Como fazer:
+- Reaproveitar personagens, cenários, rigs e animações que funcionem nas duas versões. Adaptar
+  cenas, enquadramentos, timing e expressões só onde o roteiro de cada língua pedir. **Nada de
+  mudança aleatória só para os arquivos ficarem diferentes.**
+- Estrutura: `story/<ep>.ts` (pt-BR) e `story/<ep>.de.ts` (alemão), cada um com o seu
+  `<ep>[.de].narration.json`. Os dois importam os mesmos `engine/sets_<ep>.ts` e o mesmo elenco.
+  Textos desenhados (placas, letreiros) recebem a língua como parâmetro, e cada versão sai com
+  as placas na sua língua.
+- As narrações vêm do dono (nada de voz paga). Eu escrevo os dois roteiros, ele grava ou gera
+  as duas narrações, e eu tiro os tempos das palavras (Whisper local, veja "Dublagem").
+- O objetivo é ter duas adaptações autênticas da mesma ideia, mantendo a identidade do
+  universo e economizando produção.
+
 ## Postagem nas redes (via vidIQ)
 
 - **Quando o dono pedir para postar, posta em todas:** TikTok + YouTube + Facebook.
