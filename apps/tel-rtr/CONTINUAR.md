@@ -65,6 +65,7 @@ Contas conectadas (confirme com `vidiq_social_account_list`):
 | **Os espelhos mostram o amanhã** | `story/espelhos.ts`, `engine/build_espelhos.ts`, `engine/sets_espelhos.ts`, `engine/som_espelhos.py` | **Postado** no TikTok, no YouTube (https://www.youtube.com/watch?v=Aw1YsclVnlc) e no Facebook |
 | **Os espelhos — versão em alemão** | `story/espelhos.de.json`, `engine/dublar.py` | **Pronto**, entregue ao dono, que posta ele mesmo no TikTok alemão |
 | **O gato com manteiga** (usina de gatos) | `story/gato.ts`, `story/gato.narration.json`, `story/gato.texto.txt`, `engine/build_gato.ts`, `engine/sets_gato.ts`, `engine/som_gato.py`, `src/GatoVideo.tsx` | **Postado** em 12/12: YouTube https://www.youtube.com/watch?v=kEi77dpu6Kg ; TikTok e Facebook processando (postId `5ed08976-9e99-4b72-8813-751950be1c6e`, ver com `vidiq_social_post_status`) |
+| **A cidade que dorme à meia-noite** / „Die Stadt, die um Mitternacht einschläft“ (pt + de) | `story/meianoite.ts` (as duas línguas), `story/meianoite[.de].narration.json`, `story/meianoite[.de].texto.txt`, `engine/sets_meianoite.ts`, `engine/build_meianoite.ts`, `engine/som_meianoite.py`, `engine/mixar_final.py`, `src/MeiaNoiteVideo.tsx`, `public/meianoite/narracao_pt.mp3` e `narracao_de.wav` | **Pronto** nas duas versões, entregue ao dono para aprovar. Ainda não postado |
 
 Outras entregas:
 - Imagens de perfil: `tools/avatar.mts` → `out/perfil/*.png` (1080×1080).
@@ -104,6 +105,27 @@ filtro `ass=`. A **narração do gato** foi um mp3 enviado pelo dono
 (`narracao_tel_usina_de_gatos.mp3`). Ele não está no repositório, então peça de novo se precisar.
 
 Troque `gato` por `espelhos` para o outro episódio.
+
+**Meia-noite (uma linha do tempo por língua, a mesma animação seguindo cada narração):**
+
+```bash
+cd /home/user/animeStudio   # o build roda da raiz
+npx tsx apps/tel-rtr/engine/build_meianoite.ts --lang pt [--stills] [--at 12.5,40]   # e --lang de
+cd apps/tel-rtr
+REMOTION_BROWSER=/opt/pw-browsers/chromium_headless_shell npx remotion render TelMeiaNoite out/meianoite/pt/limpo.mp4 --muted --timeout=240000 --concurrency=4
+#   alemão: composição TelMeiaNoiteDE → out/meianoite/de/limpo.mp4
+python3 engine/som_meianoite.py out/meianoite/pt/timeline.json
+python3 engine/legendas_espelhos.py out/meianoite/pt/timeline.json     # falas do Bolinho em vermelho (subtitleRed)
+python3 engine/mixar_final.py out/meianoite/pt/limpo.mp4 public/meianoite/narracao_pt.mp3 \
+  out/meianoite/pt/mix_trilha_efeitos.wav out/meianoite/pt/legendas_tiktok.ass out/meianoite/pt/tel-meianoite-pt.mp4
+```
+
+Num container novo pode faltar o `rsvg-convert`: `apt-get install -y librsvg2-bin imagemagick`.
+
+Para um episódio novo com as duas narrações: a narração vem antes da animação. Transcreva cada uma
+com o Whisper (ver "Dublagem"), corrija os trechos e rode `engine/align_segs.py`, que gera os tempos
+de frase e palavra. O roteiro (`story/<ep>.ts`) recebe a língua e ancora cada momento numa
+palavra de cada narração.
 
 ## Dublagem (versão em outra língua)
 
