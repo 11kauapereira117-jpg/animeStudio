@@ -13,6 +13,7 @@ import { GatoVideo, gatoProduction } from "./GatoVideo";
 import { MeiaNoiteVideo, MeiaNoiteVideoDE, meianoite } from "./MeiaNoiteVideo";
 import { Cidade7Video, cidade7 } from "./Cidade7Video";
 import { GatoTempoVideo, gatotempo } from "./GatoTempoVideo";
+import { MaquinaVideo, maquina } from "./MaquinaVideo";
 
 const timings = timingsJson as unknown as Timings;
 const production = buildProduction(bilheteStory(timings), buildCast(), timings, { duration: DURATION });
@@ -75,6 +76,14 @@ export const RemotionRoot = () => (
       fps={gatotempo().prod.fps}
       width={gatotempo().prod.width}
       height={gatotempo().prod.height}
+    />
+    <Composition
+      id="TelMaquina"
+      component={MaquinaVideo}
+      durationInFrames={Math.round(maquina().prod.duration * maquina().prod.fps)}
+      fps={maquina().prod.fps}
+      width={maquina().prod.width}
+      height={maquina().prod.height}
     />
   </>
 );
