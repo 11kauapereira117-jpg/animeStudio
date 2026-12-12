@@ -388,10 +388,10 @@ export function meianoiteEpisode(lang: Lang): Episode {
   const POT = { x: TORRE.x + 180, y: TORRE.ledge };
   const lineClones = (src: number) => (t: number): ActorClone[] =>
     [0, 1].map((k) => ({ x: 640 + src * 300 + k * 140, y: FLOOR - 120 - k * 50, s: 1.3 * (0.8 - 0.07 * k), opacity: 0.85 - 0.15 * k, flip: false }));
-  const pracaActors = (telX: number): ActorDef[] => [
+  const pracaActors = (telX: number, telY = FLOOR + 210): ActorDef[] => [
     ...LINE.map((id) => ({ id, x: LINE_X[id], face: "left" as const })),
     { id: "gato", x: CAT_T.x, y: CAT_T.y, scale: CAT, face: "right" },
-    { id: "tel", x: telX, face: "left" },
+    { id: "tel", x: telX, y: telY, face: "left" },
   ];
   const lineIdle = (at: number): A[] => LINE.flatMap((id) => [view(id, at, "q158", 0), emo(id, at, "sleep", 0), gest(id, at, "telSleepwalk", 60, { fadeIn: 0.01 })]);
   const potFill = { a: 0, b: 0 };
@@ -517,8 +517,8 @@ export function meianoiteEpisode(lang: Lang): Episode {
         gest("tel", tGrito, "telCall", 1.2), say("tel", tGrito, "Bolinho", 0.6), ...ex("tel", tGrito, "susto", 0.12),
       ],
       shots: [
-        { at: g14, kind: "detalhe", pose: { x: BENCH_X - 60, y: FLOOR - 120, zoom: 2.6 }, to: { x: BENCH_X - 60, y: FLOOR - 150, zoom: 2.7 }, label: "médio — o Tel não aguenta" },
-        { at: r3(tGrito - 0.05), kind: "close", on: ["tel"], label: "close — \"Bolinho?!\"" },
+        { at: g14, kind: "detalhe", pose: { x: BENCH_X - 60, y: FLOOR - 380, zoom: 1.75 }, to: { x: BENCH_X - 60, y: FLOOR - 400, zoom: 1.82 }, label: "médio — o Tel não aguenta" },
+        { at: r3(tGrito - 0.05), kind: "detalhe", pose: { x: BENCH_X, y: 961, zoom: 4.43 }, to: { x: BENCH_X, y: 961, zoom: 4.5 }, label: "close — \"Bolinho?!\"" },
       ],
       actorFx: Object.fromEntries(LINE.slice(0, 4).map((id, i) => [id, { clones: lineClones(i) } satisfies ActorFx])),
       under: () => clockHands(0),
@@ -535,7 +535,7 @@ export function meianoiteEpisode(lang: Lang): Episode {
     const stop = r3(S(14));
     scene({
       id: "m15", set: pracaNoite, start: g15, end: g16,
-      actors: pracaActors(BENCH_X - 100),
+      actors: pracaActors(BENCH_X - 100, FLOOR),
       acting: [
         ...lineIdle(g15), ...LINE.map((id, i) => gest(id, g15, "telBow", r3(tCab + 0.05 * i - g15), { layer: 2, fadeIn: 0.01, fadeOut: 0.3 })),
         ...LINE.flatMap((id, i) => [face(id, tCab + 0.05 * i, "right"), view(id, tCab + 0.05 * i, "q24", 0.35)]),
@@ -617,11 +617,16 @@ function clockHands(u: number): string {
     `<path d="M${cx} ${cy} L${p(minAng, 118)}" stroke="#2b2330" stroke-width="9" stroke-linecap="round"/><circle cx="${cx}" cy="${cy}" r="13" fill="#2b2330"/>`;
 }
 
-/** Encosto do banco na frente do Tel escondido (por cima dele). */
+/** Moita na frente do Tel escondido (por cima dele): cobre do chão até a altura dos olhos agachado. */
 function bancoFrente(x: number): string {
-  return `<g><rect x="${x - 200}" y="${FLOOR - 170}" width="400" height="30" rx="6" fill="#8a5a3a" stroke="#2b2330" stroke-width="5"/>
-    <rect x="${x - 200}" y="${FLOOR - 110}" width="400" height="34" rx="6" fill="#8a5a3a" stroke="#2b2330" stroke-width="5"/>
-    <rect x="${x - 180}" y="${FLOOR - 76}" width="22" height="100" fill="#3a3550"/><rect x="${x + 158}" y="${FLOOR - 76}" width="22" height="100" fill="#3a3550"/></g>`;
+  const top = FLOOR - 300, base = FLOOR + 330;
+  const blobs = range(9).map((i) => {
+    const bx = x - 260 + i * 65, by = top + 40 + (i % 2) * 25 + Math.abs(i - 4) * 8;
+    return `<circle cx="${bx}" cy="${by}" r="${70 + (i % 3) * 10}" fill="#2f5e3a" stroke="#1d2a24" stroke-width="5"/>`;
+  }).join("");
+  return `<g>${blobs}<rect x="${x - 310}" y="${top + 40}" width="620" height="${base - top - 40}" rx="40" fill="#2f5e3a" stroke="#1d2a24" stroke-width="5"/>
+    ${range(9).map((i) => `<circle cx="${x - 260 + i * 65}" cy="${top + 45 + (i % 2) * 25 + Math.abs(i - 4) * 8}" r="${60 + (i % 3) * 10}" fill="#2f5e3a"/>`).join("")}
+    ${range(14).map((i) => `<path d="M${x - 280 + ((i * 97) % 560)} ${top + 90 + ((i * 53) % (base - top - 160))} q14 -18 28 0" stroke="#24492e" stroke-width="5" fill="none"/>`).join("")}</g>`;
 }
 
 export const MEIANOITE_CAST = ["tel", "mae", "cida", "bento", "rui", "otavio", "bia", "nina", "gato"];
