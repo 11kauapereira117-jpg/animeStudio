@@ -329,5 +329,27 @@ export function addTelClips(doc: ToonDoc): ToonDoc {
     antic: 0, attack: 1.2, over: 0.03, settle: 0.4, hold: 3,
     alive: { "bones.head.rotation": [1.2, 0.7] },
   });
+  // ---------------------------------------------------------------- episódio da meia-noite
+  // sonâmbulo: os dois braços esticados para a frente, cabeça pendendo, balanço lento
+  clips.telSleepwalk = gesture({
+    pose: {
+      "bones.armF1.rotation": -84, "bones.armF1.spread": 10, "bones.armF2.rotation": -8,
+      "bones.armB1.rotation": -84, "bones.armB1.spread": -10, "bones.armB2.rotation": -8,
+      "bones.head.rotation": 9, "bones.body.rotation": 2,
+    },
+    antic: 0, attack: 0.6, over: 0.03, settle: 0.3, hold: 30,
+    alive: { "bones.head.rotation": [2.5, 0.5], "bones.armF1.rotation": [2, 0.45], "bones.armB1.rotation": [2, 0.5] },
+  });
+  // reverência: o tronco desce para a frente, cabeça baixa, braços soltos
+  clips.telBow = gesture({
+    pose: { "bones.body.rotation": 30, "bones.head.rotation": 18, "bones.hips.y": 6, "bones.armF1.rotation": 14, "bones.armB1.rotation": 14 },
+    antic: 0.05, attack: 0.4, over: 0.06, settle: 0.3, hold: 30,
+  });
+  // dormindo em pé: cabeça caída, ombros soltos, balançando devagar
+  clips.telDoze = gesture({
+    pose: { "bones.head.rotation": 22, "bones.body.rotation": 5, "bones.hips.y": 5, "bones.armF1.rotation": 6, "bones.armB1.rotation": 6 },
+    antic: 0, attack: 0.5, over: 0.04, settle: 0.3, hold: 30,
+    alive: { "bones.body.rotation": [2.5, 0.35], "bones.head.rotation": [3, 0.35] },
+  });
   return doc;
 }

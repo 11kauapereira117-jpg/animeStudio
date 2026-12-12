@@ -64,13 +64,14 @@ for i, w in enumerate(words):
         groups.append(cur)
         cur = []
 
-REFLEXO = 22  # índice da frase dita pelo reflexo
+# frases em vermelho: "subtitleRed" da linha do tempo (o reflexo nos espelhos: frase 22; o Bolinho falando na meia-noite)
+RED_LINES = set(tl.get("subtitleRed", [22] if "espelhos" in str(TL) else []))
 events = []
 for gi, g in enumerate(groups):
     g_end = g[-1]["end"] + HOLD
     if gi + 1 < len(groups):
         g_end = min(g_end, groups[gi + 1][0]["start"])
-    base = RED if g[0]["line"] == REFLEXO else WHITE
+    base = RED if g[0]["line"] in RED_LINES else WHITE
     for k, w in enumerate(g):
         a = w["start"]
         b = g[k + 1]["start"] if k + 1 < len(g) else g_end

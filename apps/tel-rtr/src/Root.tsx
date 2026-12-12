@@ -10,6 +10,7 @@ import timingsJson from "../public/timings.json";
 import { TelVideo } from "./TelVideo";
 import { EspelhosVideo, espelhosProduction } from "./EspelhosVideo";
 import { GatoVideo, gatoProduction } from "./GatoVideo";
+import { MeiaNoiteVideo, MeiaNoiteVideoDE, meianoite } from "./MeiaNoiteVideo";
 
 const timings = timingsJson as unknown as Timings;
 const production = buildProduction(bilheteStory(timings), buildCast(), timings, { duration: DURATION });
@@ -39,6 +40,23 @@ export const RemotionRoot = () => (
       fps={gatoProduction.fps}
       width={gatoProduction.width}
       height={gatoProduction.height}
+    />
+    {/* Episódio "A cidade que dorme à meia-noite": versões limpas pt e de (narração, trilha e legendas na mixagem). */}
+    <Composition
+      id="TelMeiaNoite"
+      component={MeiaNoiteVideo}
+      durationInFrames={Math.round(meianoite("pt").prod.duration * meianoite("pt").prod.fps)}
+      fps={meianoite("pt").prod.fps}
+      width={meianoite("pt").prod.width}
+      height={meianoite("pt").prod.height}
+    />
+    <Composition
+      id="TelMeiaNoiteDE"
+      component={MeiaNoiteVideoDE}
+      durationInFrames={Math.round(meianoite("de").prod.duration * meianoite("de").prod.fps)}
+      fps={meianoite("de").prod.fps}
+      width={meianoite("de").prod.width}
+      height={meianoite("de").prod.height}
     />
   </>
 );
