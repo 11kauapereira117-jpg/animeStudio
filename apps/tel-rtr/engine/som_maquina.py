@@ -319,6 +319,10 @@ def amb(kind):
     return lambda c, r: s_ambient(c, r, kind)
 
 
+# memes grátis da biblioteca vidIQ (vidiq_sound_effect_search, NUNCA o _generate que cobra): vine=boom-vine-01 reveal=boom-dramatic-reveal-01
+# bruh=reaction-bruh-meme-01 scratch=fun-record-scratch-02 boing1/2=fun-boing-01/02 apito=fun-slide-whistle-01 trombone=fun-sad-trombone-01
+# risos=reaction-crowd-laughter-01 buzina=fun-airhorn-01 errou=fun-wrong-buzzer-01 chaching=fun-cha-ching-01 tada=fun-tada-fanfare-01
+# swish=whoosh-air-swish-compact-01 thwip=whoosh-elastic-projectile-thwip-01
 MEME_DIR = APP / "public" / "maquina" / "sfx"
 
 

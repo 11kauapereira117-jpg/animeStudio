@@ -67,7 +67,7 @@ def qc(p: Path) -> dict:
 sc = {s["id"]: s for s in tl["scenes"]}
 cortes = {
     "corte1_gancho": (0.0, sc["m04b"]["end"]),            # roubo inteiro, parafusos, sacode, sensor e alarme
-    "corte2_mecanismos": (sc["m05"]["start"], sc["m08"]["end"]),  # braço, portinha dupla, barbante, catraca e lâmina
+    "corte2_mecanismos": (sc["m05"]["start"], sc["m08r"]["end"]),  # braço, portinha dupla, barbante, catraca e lâmina
     "corte3_final": (sc["m13"]["start"], DUR),            # paga de verdade, fica presa, feixe de luz, parabéns
 }
 if "--so-qc" not in sys.argv:

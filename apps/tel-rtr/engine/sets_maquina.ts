@@ -494,10 +494,10 @@ export function preto(op: number): string {
   return op > 0.001 ? `<rect x="0" y="0" width="${W}" height="${H}" fill="#000" opacity="${f(Math.min(1, op))}"/>` : "";
 }
 /** Cartela final: "E AGORA... O QUE A GENTE DESMONTA?" com pontos de interrogação pulando. */
-export function cartelaFinal(t: number, k: number): string {
+export function cartelaFinal(t: number, k: number, fundo = 0.78): string {
   if (k <= 0.001) return "";
-  return `<g opacity="${f(k)}">${rect(0, 0, W, H, "#0e1f3d", 'opacity="0.78"')}
+  return `<g opacity="${f(k)}">${rect(0, 0, W, H, "#0e1f3d", `opacity="${f(fundo)}"`)}
     ${txt(W / 2, 700, "E AGORA...", 96, "#fff", `stroke="${INK}" stroke-width="12" paint-order="stroke"`)}${txt(W / 2, 860, "O QUE A GENTE", 96, "#ffd84a", `stroke="${INK}" stroke-width="12" paint-order="stroke"`)}${txt(W / 2, 980, "DESMONTA?", 120, "#ffd84a", `stroke="${INK}" stroke-width="14" paint-order="stroke"`)}
     ${range(3).map((i) => txt(300 + i * 240, f(1260 - 30 * Math.abs(Math.sin(t * 4 + i))), "?", 150, ["#ff6a8a", "#7ad8ff", "#5af08a"][i], `stroke="${INK}" stroke-width="12" paint-order="stroke"`)).join("")}
-    ${txt(W / 2, 1460, "COMENTA AÍ 👇", 64, "#fff", `stroke="${INK}" stroke-width="10" paint-order="stroke"`)}</g>`;
+    ${txt(W / 2, 1660, "COMENTA AÍ 👇", 64, "#fff", `stroke="${INK}" stroke-width="10" paint-order="stroke"`)}</g>`;
 }
