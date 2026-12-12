@@ -11,7 +11,8 @@
  * o balanço da cabeça na caminhada não sacudir o quadro.
  */
 import type { ActionDef } from "@anime-studio/core";
-import { H, W } from "./sets";
+import { W } from "./sets";
+import { VIEW } from "./viewport";
 
 export type ShotKind = "geral" | "inteiro" | "medio" | "close" | "dois" | "inserto" | "detalhe" | "olhos";
 
@@ -50,45 +51,45 @@ export function framing(kind: ShotKind, who: Subject[], opts: { x?: number; inse
   switch (kind) {
     case "geral": {
       // V1.2: geral mais perto (figura com ~48% da altura), pés com folga embaixo
-      if (!s) return { x: opts.x ?? W / 2, y: H / 2, zoom: 1 };
-      const zoom = (0.48 * H) / s.height;
-      return { x: opts.x ?? s.x, y: s.floor - s.height * 1.32 + H / zoom / 2, zoom };
+      if (!s) return { x: opts.x ?? W / 2, y: 960, zoom: 1 };
+      const zoom = (0.48 * VIEW.h) / s.height;
+      return { x: opts.x ?? s.x, y: s.floor - s.height * 1.32 + VIEW.h / zoom / 2, zoom };
     }
     case "inteiro": {
       // figura com ~68% da altura do quadro, pés acima da faixa de legenda/interface
-      const zoom = (0.68 * H) / s.height;
-      const view = H / zoom;
+      const zoom = (0.68 * VIEW.h) / s.height;
+      const view = VIEW.h / zoom;
       return { x: opts.x ?? s.x, y: s.floor - s.height * 1.1 + view / 2, zoom };
     }
     case "medio": {
       // da cabeça até o quadril: o quadro mostra 0.86 × altura (corte na cintura, não no joelho)
-      const zoom = H / (0.86 * s.height);
-      return { x: opts.x ?? s.x, y: s.floor - s.height * 1.12 + H / zoom / 2, zoom };
+      const zoom = VIEW.h / (0.86 * s.height);
+      return { x: opts.x ?? s.x, y: s.floor - s.height * 1.12 + VIEW.h / zoom / 2, zoom };
     }
     case "close": {
       // rosto e ombros: o rosto fica no terço de cima, longe da legenda
-      const zoom = H / (0.62 * s.height);
-      return { x: opts.x ?? s.x, y: s.floor - s.height * 1.08 + H / zoom / 2, zoom };
+      const zoom = VIEW.h / (0.62 * s.height);
+      return { x: opts.x ?? s.x, y: s.floor - s.height * 1.08 + VIEW.h / zoom / 2, zoom };
     }
     case "dois": {
       // os dois da cabeça até o joelho, com folga dos lados (ninguém cortado pela borda)
       const [a, b] = who;
       const left = Math.min(a.x, b.x), right = Math.max(a.x, b.x);
       const tall = Math.max(a.height, b.height);
-      const zoomW = W / (right - left + tall * 0.5);
-      const zoomH = H / (tall * 1.02);
+      const zoomW = VIEW.w / (right - left + tall * 0.5);
+      const zoomH = VIEW.h / (tall * 1.02);
       const zoom = Math.min(zoomW, zoomH);
-      return { x: opts.x ?? (left + right) / 2, y: s.floor - tall * 1.1 + H / zoom / 2, zoom };
+      return { x: opts.x ?? (left + right) / 2, y: s.floor - tall * 1.1 + VIEW.h / zoom / 2, zoom };
     }
     case "inserto":
-      return { x: (opts.insertX ?? 0) + W / 2, y: H / 2, zoom: 1 };
+      return { x: (opts.insertX ?? 0) + W / 2, y: 960, zoom: 1 };
     case "olhos": {
       // close extremo: a faixa dos olhos ocupa a largura do quadro
-      const zoom = W / (0.3 * s.height);
+      const zoom = VIEW.w / (0.3 * s.height);
       return { x: opts.x ?? s.x, y: s.floor - s.height * 0.835, zoom };
     }
     case "detalhe":
-      return { x: opts.x ?? W / 2, y: H / 2, zoom: 1 };
+      return { x: opts.x ?? W / 2, y: 960, zoom: 1 };
   }
 }
 
@@ -138,10 +139,10 @@ export function cameraActions(plan: ShotPlan, subjects: Record<string, Subject>,
     const who = (shot.on ?? []).map((id) => subjects[id]);
     const base = framing(shot.kind, who, { insertX, x: shot.x, pose: shot.pose });
     if (shot.zoomK) {
-      const view0 = H / base.zoom;
+      const view0 = VIEW.h / base.zoom;
       base.zoom *= shot.zoomK;
       // mantém a mesma linha do chão/cabeça: recentra em y pelo topo do quadro
-      base.y = base.y - view0 / 2 + H / base.zoom / 2;
+      base.y = base.y - view0 / 2 + VIEW.h / base.zoom / 2;
     }
     if (shot.offsetX) base.x += shot.offsetX;
     if (shot.offsetY) base.y += shot.offsetY;

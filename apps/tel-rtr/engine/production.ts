@@ -7,6 +7,7 @@ import { type ActionDef, type PropDef, type SceneDoc, type SequenceDoc, type Too
 import { animalInfo, cartoonInfo } from "@anime-studio/kit";
 import { ALL_LOOKS, GATO_ANIMALS } from "./cast";
 import { ACTOR_SCALE, H, INSERT_X, type TelSet, W } from "./sets";
+import { VIEW } from "./viewport";
 import { type CameraPose, type ShotDef, type ShotKind, type Subject, cameraActions } from "./shots";
 
 export interface Timings {
@@ -148,8 +149,8 @@ export function buildProduction(stories: SceneStory[], characters: Record<string
     const doc = {
       format: "toon-scene",
       version: 1,
-      width: W,
-      height: H,
+      width: VIEW.w,
+      height: VIEW.h,
       fps,
       duration: dur,
       background: set.background,
@@ -183,12 +184,12 @@ export function buildProduction(stories: SceneStory[], characters: Record<string
   const sequence: SequenceDoc = {
     format: "toon-sequence",
     version: 1,
-    width: W,
-    height: H,
+    width: VIEW.w,
+    height: VIEW.h,
     fps,
     scenes: Object.fromEntries(stories.map((s) => [s.id, `${s.id}.scene.json`])),
     shots: seqShots,
   };
   const duration = opts.duration ?? stories[stories.length - 1].end;
-  return { width: W, height: H, fps, duration, scenes, sequence, subtitles: subtitleChunks(timings), shots, cards, heights, chars, scales, sceneTimes };
+  return { width: VIEW.w, height: VIEW.h, fps, duration, scenes, sequence, subtitles: subtitleChunks(timings), shots, cards, heights, chars, scales, sceneTimes };
 }
