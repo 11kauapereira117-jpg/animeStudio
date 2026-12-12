@@ -208,9 +208,10 @@ export function maquinaEpisode(): Episode {
       screen: (t) => flash(0.5 * (1 - ramp(t, a, a + 0.12))) + onoma("?!", pr(t, tUp, tUp + 0.6), 860, 520, "#ffd84a", 120, 8) + onoma("VRUUUM!", pr(t, tGo + 0.3, tGo + 1.4), 560, 560, "#ff8a3a", 104, -6) + onoma("TLIM", pr(t, tBum + 0.55, tBum + 1.1), 700, 1250, "#ffe27a", 70, 0),
     });
     cue([
-      { at: a, type: "noiteRua", dur: b - a, gain: 0.3 }, { at: tUp, type: "toim", gain: 0.6 }, { at: tGo, type: "corrida", dur: tTeo - tGo, gain: 0.6 }, { at: tGo, type: "latas", dur: tTeo - tGo, gain: 0.4 },
-      { at: tGo + 0.25, type: "whoosh", gain: 0.55 }, ...quedas.map((_, i) => ({ at: tGo + 0.75 + i * 0.4, type: "pacote", gain: 0.5 })),
-      { at: tBum, type: "impacto", gain: 0.85 }, { at: tBum + 0.6, type: "tlim", gain: 0.55 }, { at: b - 0.12, type: "whoosh", gain: 0.5 },
+      { at: a, type: "noiteRua", dur: b - a, gain: 0.3 }, { at: a, type: "m_scratch", gain: 0.5 }, { at: tUp, type: "m_boing2", gain: 0.7 },
+      { at: tGo - 0.05, type: "vrum", dur: 1.5, gain: 0.7 }, { at: tGo + 0.2, type: "m_thwip", gain: 0.5 }, { at: tGo, type: "corrida", dur: tTeo - tGo, gain: 0.45 }, { at: tGo, type: "latas", dur: tTeo - tGo, gain: 0.35 },
+      ...quedas.map((_, i) => ({ at: tGo + 0.75 + i * 0.4, type: "pacote", gain: 0.45 })),
+      { at: tBum, type: "m_vine", gain: 0.9 }, { at: tBum + 0.6, type: "tlim", gain: 0.55 }, { at: b - 0.12, type: "m_swish", gain: 0.5 },
     ]);
     music(a, tTeo, "furtivo");
     music(tTeo, b, "batida");
@@ -273,9 +274,9 @@ export function maquinaEpisode(): Episode {
       shake: (t) => junta(tremor(t, tNoite, tSolta, 5), soco(t, tChao, 0.14, 26)),
     });
     cue([
-      { at: a, type: "ruaDia", dur: tNoite - a, gain: 0.3 }, { at: tB0, type: "parafusadeira", dur: tB1 - tB0, gain: 0.7 }, { at: tPronto, type: "ding", gain: 0.6 },
+      { at: a, type: "ruaDia", dur: tNoite - a, gain: 0.3 }, { at: tB0, type: "parafusadeira", dur: tB1 - tB0, gain: 0.7 }, { at: tPronto, type: "m_tada", gain: 0.6 },
       { at: tNoite, type: "noiteRua", dur: b - tNoite, gain: 0.3 }, { at: tNoite + 0.1, type: "esforco", dur: tSolta - tNoite - 0.1, gain: 0.55 }, { at: tNoite + 0.1, type: "rangido", dur: tSolta - tNoite - 0.1, gain: 0.4 },
-      { at: tSolta, type: "whoosh", gain: 0.5 }, { at: tChao, type: "impacto", gain: 0.8 }, { at: tChao + 0.3, type: "piu", gain: 0.45 },
+      { at: tSolta, type: "m_apito", gain: 0.6 }, { at: tChao, type: "impacto", gain: 0.8 }, { at: tChao + 0.25, type: "piu", gain: 0.35 }, { at: tChao + 0.55, type: "m_bruh", gain: 0.75 },
     ]);
     music(a, tNoite, "invento");
     music(tNoite, b, "furtivo");

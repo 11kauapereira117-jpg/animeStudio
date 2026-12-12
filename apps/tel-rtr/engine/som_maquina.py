@@ -319,7 +319,43 @@ def amb(kind):
     return lambda c, r: s_ambient(c, r, kind)
 
 
+MEME_DIR = APP / "public" / "maquina" / "sfx"
+
+
+def meme(nome):
+    """Efeito pronto da biblioteca do vidIQ (grátis), baixado em public/maquina/sfx/<nome>.wav (fora do git)."""
+    def f(c, r):
+        p = MEME_DIR / f"{nome}.wav"
+        if not p.exists():
+            print("  (falta o arquivo", p.name, ")")
+            return np.zeros((100, 2))
+        x, sr = sf.read(str(p), always_2d=True)
+        if sr != SR:
+            x = signal.resample_poly(x, SR, sr, axis=0)
+        return x
+    return f
+
+
+def s_vrum(c, r):
+    """Motor de desenho animado acelerando: 'vrrrUUUM' que sobe e passa (doppler)."""
+    d = dsec(c, 1.3)
+    n = int(d * SR)
+    t = np.arange(n) / SR
+    f0 = 55 + 170 * (1 - np.exp(-t * 3.2))
+    f0 = f0 * (1 + 0.12 * np.tanh((t - d * 0.6) * -6))
+    ph = 2 * np.pi * np.cumsum(f0) / SR
+    x = signal.sawtooth(ph) * 0.5 + signal.square(ph * 2) * 0.2 + np.sin(ph * 0.5) * 0.4
+    x = x * (0.75 + 0.25 * np.sin(2 * np.pi * 28 * t))
+    x = lp(x, 2200) + bp(noise(n, r), 300, 3000) * 0.15
+    env = np.clip(t / 0.08, 0, 1) * np.exp(-np.clip(t - d * 0.6, 0, None) * 3.5)
+    x = x * env
+    pn = np.clip((t - d * 0.5) * 2, -1, 1)
+    return np.stack([x * (0.6 - 0.4 * pn), x * (0.6 + 0.4 * pn)], 1)
+
+
 SFX = {
+    "vrum": s_vrum,
+    **{f"m_{k}": meme(k) for k in ("vine", "reveal", "bruh", "scratch", "boing1", "boing2", "apito", "trombone", "risos", "buzina", "errou", "chaching", "tada", "swish", "thwip")},
     "whoosh": lambda c, r: s_whoosh(c, r), "noiteRua": amb("noite"), "ruaDia": amb("rua"),
     "pacote": s_pacote, "latas": s_latas, "corrida": s_corrida, "impacto": lambda c, r: s_impact(r, 1.1),
     "parafusadeira": s_parafusadeira, "ding": lambda c, r: s_ding(r, 1568), "esforco": s_esforco,
