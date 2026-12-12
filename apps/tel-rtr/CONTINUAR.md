@@ -64,7 +64,7 @@ Contas conectadas (confirme com `vidiq_social_account_list`):
 | Bilhete (V1.2) | `story/bilhete.ts` | pronto |
 | **Os espelhos mostram o amanhã** | `story/espelhos.ts`, `engine/build_espelhos.ts`, `engine/sets_espelhos.ts`, `engine/som_espelhos.py` | **Postado** no TikTok, no YouTube (https://www.youtube.com/watch?v=Aw1YsclVnlc) e no Facebook |
 | **Os espelhos — versão em alemão** | `story/espelhos.de.json`, `engine/dublar.py` | **Pronto**, entregue ao dono, que posta ele mesmo no TikTok alemão |
-| **O gato com manteiga** (usina de gatos) | `story/gato.ts`, `story/gato.narration.json`, `story/gato.texto.txt`, `engine/build_gato.ts`, `engine/sets_gato.ts`, `engine/som_gato.py`, `src/GatoVideo.tsx` | **Pronto e aprovado, ainda não postado** |
+| **O gato com manteiga** (usina de gatos) | `story/gato.ts`, `story/gato.narration.json`, `story/gato.texto.txt`, `engine/build_gato.ts`, `engine/sets_gato.ts`, `engine/som_gato.py`, `src/GatoVideo.tsx` | **Postado** em 12/12: YouTube https://www.youtube.com/watch?v=kEi77dpu6Kg ; TikTok e Facebook processando (postId `5ed08976-9e99-4b72-8813-751950be1c6e`, ver com `vidiq_social_post_status`) |
 
 Outras entregas:
 - Imagens de perfil: `tools/avatar.mts` → `out/perfil/*.png` (1080×1080).
@@ -74,10 +74,7 @@ Outras entregas:
 
 ## Pendências
 
-1. **Postar o vídeo do gato** no TikTok, YouTube e Facebook, tudo público, usando
-   `out/gato/tel-gato-tiktok-legendado.mp4`. Fazer o rascunho e esperar a aprovação.
-   Se a pasta `out/` não existir (ela não vai para o git), peça o arquivo ao dono, que já
-   recebeu esse vídeo, ou gere de novo (veja abaixo).
+1. ~~Postar o gato~~: publicado. Conferir os links do TikTok e do Facebook (postId acima).
 2. ~~Facebook do espelhos~~: publicado, https://www.facebook.com/reel/1724423945877868
 3. **Segunda conta do TikTok (alemão):** o plano grátis do vidIQ só aceita 1 conta do TikTok.
    Decisão do dono: **ele mesmo posta a versão alemã**. Eu só entrego o vídeo pronto.
