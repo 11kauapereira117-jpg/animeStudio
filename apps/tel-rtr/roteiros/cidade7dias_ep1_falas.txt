@@ -64,5 +64,5 @@ L04 | LIA | atrás da porta, doce, normal demais, carinhosa | Teo? Filho… sou 
 T20 | NARRADOR (Teo em cena) | sussurrando, chorando | …mãe?
 L05 | LIA | mais perto, voz ainda doce, mas ficando estranhamente calma | Eu voltei, filho. Igual eu prometi. Abre.
 N37 | NARRADOR | final, muito baixo, pausado | Era a voz dela. Do jeito que só ela falava.
-N38 | NARRADOR | último golpe, seco | Mas a minha mãe… nunca me chamou de filho daquele jeito.
+N38 | NARRADOR | último golpe, seco | Mas se a minha mãe tinha mesmo voltado… por que ela não usou a chave?
 N39 | NARRADOR | sussurro, depois do preto | Dia um. Faltam seis.

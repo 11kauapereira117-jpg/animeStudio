@@ -255,7 +255,7 @@ O texto entre parênteses é a direção de atuação e **não é falado**.
 
 **[N37]** (final, muito baixo, pausado) Era a voz dela. Do jeito que só ela falava.
 
-**[N38]** (último golpe, seco) Mas a minha mãe… nunca me chamou de filho daquele jeito.
+**[N38]** (último golpe, seco) Mas se a minha mãe tinha mesmo voltado… por que ela não usou a chave?
 
 - **Final:** a maçaneta começa a girar sozinha. Corte seco para preto. Silêncio de 1,5 s, depois um impacto grave. Na tela: **"DIA 1 de 7"**. Depois: **"EPISÓDIO 2 EM BREVE"**.
 
