@@ -98,9 +98,9 @@ for l in lines:
     p[1], p[2] = s2ts(a + H), s2ts(b + H)
     out_ev.append(",".join(p))
 style_hook = "Style: Gancho,Inter Black,82,&H00FFFFFF,&H00FFFFFF,&H00000000,&H80000000,0,0,0,0,100,100,0,0,1,8,3,8,50,50,250,1"
-style_card = "Style: Cartela,Inter Black,60,&H0000E5FF,&H0000E5FF,&H00000000,&H80000000,0,0,0,0,100,100,1,0,1,6,2,8,50,50,250,1"
+style_card = "Style: Cartela,Inter Black,70,&H0000E5FF,&H0000E5FF,&H00000000,&H80000000,0,0,0,0,100,100,1,0,1,6,2,8,50,50,250,1"
 head = re.sub(r"(Style: TikTok[^\n]*\n)", r"\1" + style_hook + "\n" + style_card + "\n", head)
-out_ev.append(f"Dialogue: 1,{s2ts(0)},{s2ts(H)},Gancho,,0,0,0,,{{\\fad(0,80)\\fscx80\\fscy80\\t(0,160,\\fscx100\\fscy100)}}ELE ILUMINOU A CIDADE{{\\N}}COM 1000 {{\\c&H0000E5FF&}}GATOS{{\\c&H00FFFFFF&}}?!")
+out_ev.append(f"Dialogue: 1,{s2ts(0)},{s2ts(H)},Gancho,,0,0,0,,{{\\fad(0,80)\\fscx80\\fscy80\\t(0,160,\\fscx100\\fscy100)}}ELE ILUMINOU A CIDADE\\NCOM 1000 {{\\c&H0000E5FF&}}GATOS{{\\c&H00FFFFFF&}}?!")
 out_ev.append(f"Dialogue: 1,{s2ts(H + 0.05)},{s2ts(H + 1.6)},Cartela,,0,0,0,,{{\\fad(60,200)}}COMO TUDO COMEÇOU:")
 (V2 / "legendas_v2.ass").write_text(head + "[Events]\n" + fmt_line + "\n" + "\n".join(out_ev) + "\n", encoding="utf-8")
 
