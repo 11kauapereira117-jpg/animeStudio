@@ -4,6 +4,32 @@ Leia este arquivo inteiro antes de fazer qualquer coisa. Ele resume o que já fo
 Tel RTR (`apps/tel-rtr/`), como o dono do projeto gosta de trabalhar e o que ficou pendente.
 Atualizado em 12/12/2026 (2ª conversa).
 
+
+## ⚡ Receita rápida (leia só isto + "Regras do dono"; gaste poucos tokens)
+
+O dono manda o **roteiro** (e depois as narrações pt/de). Fluxo padrão, sem reler o motor:
+1. Textos em `story/<ep>.texto.txt` e `story/<ep>.de.texto.txt` → ele grava as narrações.
+2. Narração → tempos: Whisper sherpa-onnx (seção "Dublagem") → `engine/align_segs.py` → `story/<ep>[.de].narration.json`.
+3. Copie o **molde** `story/meianoite.ts` + `engine/sets_meianoite.ts` + `engine/build_meianoite.ts` +
+   `src/MeiaNoiteVideo.tsx` + `engine/som_meianoite.py`, trocando só cenas/cenários/sons.
+   Cenas ancoradas em palavras (`K` por língua), helpers prontos: `dorme`, `sonambulo`, `ex`, `gest`, `walk`, `say`.
+4. Teste rápido: `build_<ep>.ts --lang pt --at 12,40` (quadros grandes) ou `--stills` (folha). Validador tem que dar "sem erros".
+5. Tudo de uma vez: `COMP=TelMeiaNoite bash engine/episodio.sh meianoite pt public/meianoite/narracao_pt.mp3` (e `COMP=TelMeiaNoiteDE ... de ...`).
+
+**Estilo de edição padrão (vale para todo vídeo):**
+- **Gancho nos 2 primeiros segundos:** o clímax primeiro (a imagem mais absurda + a frase da narração dela)
+  e uma pergunta grande no topo; depois whoosh com clarão → "COMO TUDO COMEÇOU:" → história.
+  Também pode abrir na pergunta/absurdo do roteiro. Modelo pronto: `engine/reeditar_gato.py`.
+- **Zoom-punch** (+11%, volta em ~0,3 s) nas palavras fortes; corte a cada ~1,5–2 s.
+- Legenda TikTok palavra a palavra (Inter Black, amarelo na palavra falada); fala do vilão/gato em vermelho (`subtitleRed`).
+- Áudio -14 LUFS; narração com ducking da trilha.
+- **Exportação 1080×1920, 30 fps, H.264 High ~12 Mbps, AAC 256k**. Nunca postar cópia de baixa resolução (o TikTok limita).
+- Não repostar vídeo igual: o TikTok reconhece. Reedite (gancho novo, ritmo novo).
+- Capa: o vidIQ não escolhe capa de vídeo no TikTok, então o 1º quadro precisa ser forte.
+
+**Para economizar tokens:** não ler arquivos inteiros do motor (já funcionam); usar `--at` com 2–4 quadros
+em vez da folha completa; renderizar em segundo plano e não ficar consultando.
+
 ## Regras do dono (sempre valem)
 
 - **Falar em português.**
