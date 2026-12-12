@@ -218,5 +218,5 @@ Notas:
   4. `python3 engine/som_maquina.py out/maquina/timeline.json`
   5. `python3 engine/legendas_maquina.py out/maquina/timeline.json`
   6. `python3 engine/finalizar_maquina.py out/maquina` (final_pt, sem legenda, M&E, corte1_gancho, corte2_mecanismos, corte3_final, qc.json)
-- Estado: prévia final_pt.mp4 enviada ao dono em 12/12 (QC: 1080×1920, 30 fps, -13,6 LUFS, sem preto). **Esperando aprovação para postar.**
+- Estado: aprovado pelo dono. TikTok + Facebook AGENDADOS para 12/12 20h30 (Brasília) — vidIQ postId 03c41291-33f3-4985-942b-2a5803d1f885. **YouTube pendente** (limite grátis de 3/dia; libera 13/12 05h Brasília): rascunho salvo, publicationId 20c5f158-aa94-49cc-986f-7da115f881c3 — publicar com vidiq_social_post_publish quando o dono confirmar o horário.
 - Detalhe conhecido: na cartela final a legenda "E AGORA… COMENTA AÍ" fica sobre o texto da cartela (dá pra esconder a legenda nos últimos 3 s se o dono quiser).
