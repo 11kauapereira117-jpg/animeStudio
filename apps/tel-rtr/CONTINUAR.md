@@ -178,4 +178,4 @@ Cada frase começa junto com a frase original, então as cenas e os efeitos cont
 - Projeto Lovable "Narrações de Animação": `d2a27bad-eaa9-4ee2-9708-aab27c00055f` (workspace `513b14209d8a3f1fa0da`, plano grátis).
 - Fluxo: `send_message` com o texto → `list_project_documents` (audio) → `get_project_document` → `curl` do link R2 (vale 15 min).
 - Teste: voz **Puck**, modelo `google/gemini-3.8-flash-tts`, pt-BR, custou 0,9 crédito. A Lovable avisa que é só parecida com a voz da meia-noite (não dá pra saber qual voz foi usada no chat). Pronúncia: escrever "Tel" com instrução /tɛw/ ("Téu"), senão sai "Theo".
-- Se a voz não servir: dono gera no chat da Lovable e manda o mp3.
+- ✅ Voz Puck APROVADA pelo dono (12/12). Usar sempre nas narrações pt. Reserva: dono gera no chat da Lovable e manda o mp3.
