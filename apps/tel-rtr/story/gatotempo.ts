@@ -43,7 +43,7 @@ const say = (actor: string, at: number, text: string, duration: number) => act({
 const catBase = (at: number, clip = "sit", dur = 60) => act({ at, actor: "bolinho", action: "play", clip, layer: 2, fadeIn: 0.01, duration: dur });
 
 export interface SoundCue { at: number; type: string; dur?: number; gain?: number; [k: string]: unknown }
-export interface Voz { code: string; voz: string; text: string; dur: number; real: boolean }
+export interface Voz { code: string; voz: string; text: string; dur: number; real: boolean; words?: [number, number][] }
 export interface Episode {
   timings: Timings;
   stories: SceneStory[];
@@ -65,7 +65,7 @@ const APAGADA = "#4a4436";
 export function gatotempoEpisode(): Episode {
   const V = new Map((VOZES as Voz[]).map((v) => [v.code, v]));
   const ep: Episode = { timings: { duration: 0, lines: [] }, stories: [], fx: {}, sfx: [], duration: 0, sceneInfo: {}, music: [], voices: [], miados: [], destaques: ["ÔNIBUS", "MIOU", "DEZ", "SEGUNDOS", "SETE", "ESTRELINHAS", "ÚLTIMO", "MIADO", "MEIA-NOITE", "PORTA", "VAZIA", "COXINHA"] };
-  const L: Record<string, { s: number; e: number; words: string[] }> = {};
+  const L: Record<string, { s: number; e: number; words: string[]; ws?: number[] }> = {};
   let cur = 0;
   const seq = (...items: (string | number)[]) => {
     items.forEach((it, i) => {
@@ -75,7 +75,9 @@ export function gatotempoEpisode(): Episode {
       const words = v.text.split(/\s+/);
       L[it] = { s: cur, e: r3(cur + v.dur), words };
       const step = v.dur / words.length;
-      ep.timings.lines.push({ text: v.text, start: cur, end: L[it].e, words: words.map((w, k) => ({ w, start: r3(cur + k * step), end: r3(cur + (k + 1) * step) })) });
+      const wt = (k: number): [number, number] => (v.words ? [cur + v.words[k][0], cur + v.words[k][1]] : [cur + k * step, cur + (k + 1) * step]);
+      L[it].ws = words.map((_, k) => r3(wt(k)[0]));
+      ep.timings.lines.push({ text: v.text, start: cur, end: L[it].e, words: words.map((w, k) => ({ w, start: r3(wt(k)[0]), end: r3(wt(k)[1]) })) });
       ep.voices.push({ code: it, voz: v.voz, start: cur, dur: v.dur, real: v.real, fx: VOZ_FX[it] ?? "" });
       cur = L[it].e;
       if (typeof items[i + 1] !== "number") cur = r3(cur + 0.3);
@@ -84,7 +86,7 @@ export function gatotempoEpisode(): Episode {
   const s = (c: string) => L[c].s;
   const e = (c: string) => L[c].e;
   /** Início da palavra `i` da fala (estimado por divisão igual; quando o áudio real chega, as falas são realinhadas). */
-  const w = (c: string, i: number) => r3(L[c].s + ((L[c].e - L[c].s) * i) / L[c].words.length);
+  const w = (c: string, i: number) => (L[c].ws ? L[c].ws![Math.min(i, L[c].ws!.length - 1)] : r3(L[c].s + ((L[c].e - L[c].s) * i) / L[c].words.length));
   const cue = (list: SoundCue[]) => ep.sfx.push(...list.map((c) => ({ ...c, at: r3(c.at), ...(c.dur !== undefined ? { dur: r3(c.dur) } : {}) })));
   const music = (from: number, to: number, mood: string) => ep.music.push({ from: r3(from), to: r3(to), mood });
 
