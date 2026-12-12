@@ -2,7 +2,7 @@
 
 Leia este arquivo inteiro antes de fazer qualquer coisa. Ele resume o que já foi feito no motor
 Tel RTR (`apps/tel-rtr/`), como o dono do projeto gosta de trabalhar e o que ficou pendente.
-Atualizado em 12/12/2026.
+Atualizado em 12/12/2026 (2ª conversa).
 
 ## Regras do dono (sempre valem)
 
@@ -41,6 +41,7 @@ Contas conectadas (confirme com `vidiq_social_account_list`):
 |---|---|---|
 | Bilhete (V1.2) | `story/bilhete.ts` | pronto |
 | **Os espelhos mostram o amanhã** | `story/espelhos.ts`, `engine/build_espelhos.ts`, `engine/sets_espelhos.ts`, `engine/som_espelhos.py` | **Postado** no TikTok, no YouTube (https://www.youtube.com/watch?v=Aw1YsclVnlc) e no Facebook |
+| **Os espelhos — versão em alemão** | `story/espelhos.de.json`, `engine/dublar.py` | **Pronto**, entregue ao dono, que posta ele mesmo no TikTok alemão |
 | **O gato com manteiga** (usina de gatos) | `story/gato.ts`, `story/gato.narration.json`, `story/gato.texto.txt`, `engine/build_gato.ts`, `engine/sets_gato.ts`, `engine/som_gato.py`, `src/GatoVideo.tsx` | **Pronto e aprovado, ainda não postado** |
 
 Outras entregas:
@@ -55,12 +56,10 @@ Outras entregas:
    `out/gato/tel-gato-tiktok-legendado.mp4`. Fazer o rascunho e esperar a aprovação.
    Se a pasta `out/` não existir (ela não vai para o git), peça o arquivo ao dono, que já
    recebeu esse vídeo, ou gere de novo (veja abaixo).
-2. **Facebook do espelhos:** na última consulta ainda estava processando. postId
-   `c9444dfd-44ce-4130-8bb4-fa646afbdce5`, publicationId `72e6c7cb-4738-4692-aaf1-70c7499e68e7`.
-   Ver com `vidiq_social_post_status` e passar o link.
-3. **Segunda conta do TikTok:** o dono quer conectar outra. Usar `vidiq_social_account_connect`
-   (platform TIKTOK, sem platformAccountId). Antes de abrir o link ele deve entrar no navegador com a
-   outra conta. Perguntar se as postagens vão para as duas contas do TikTok ou só uma.
+2. ~~Facebook do espelhos~~: publicado, https://www.facebook.com/reel/1724423945877868
+3. **Segunda conta do TikTok (alemão):** o plano grátis do vidIQ só aceita 1 conta do TikTok.
+   Decisão do dono: **ele mesmo posta a versão alemã**. Eu só entrego o vídeo pronto.
+   O dono tem o vídeo do gato salvo; para postar pelo vidIQ, ele precisa anexar o arquivo no chat.
 4. **Nome do canal:** ainda não foi escolhido. Sugestões: Mundo do Tel (recomendado), Tel em Apuros,
    Tel Animado, Toon do Tel, Universo Tel. Quando escolher, gerar as capas de novo com o nome.
 
@@ -86,3 +85,18 @@ filtro `ass=`. A **narração do gato** foi um mp3 enviado pelo dono
 (`narracao_tel_usina_de_gatos.mp3`). Ele não está no repositório, então peça de novo se precisar.
 
 Troque `gato` por `espelhos` para o outro episódio.
+
+## Dublagem (versão em outra língua)
+
+O dono manda a narração na outra língua. Eu transcrevo localmente com Whisper small
+(`pip install sherpa-onnx`; modelo em github.com/k2-fsa/sherpa-onnx/releases, tag `asr-models`,
+`sherpa-onnx-whisper-small.tar.bz2`), reviso o texto à mão e escrevo `story/<ep>.<lang>.json`
+(um item por frase do original, com os trechos de fala do áudio). Depois:
+
+```bash
+python3 engine/dublar.py out/espelhos/timeline.json story/espelhos.de.json narracao_de.wav out/espelhos/de
+python3 engine/legendas_espelhos.py out/espelhos/de/timeline.json
+# mix: narração + mix_trilha_efeitos.wav com sidechaincompress, ganho até -14 LUFS + alimiter, ass=
+```
+
+Cada frase começa junto com a frase original, então as cenas e os efeitos continuam batendo.
