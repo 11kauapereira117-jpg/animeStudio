@@ -9,7 +9,7 @@ mix_trilha_efeitos.wav, legendas.ass, timeline.json}:
   corte1_gancho.mp4, corte2_poder.mp4, corte3_final.mp4   três cortes promocionais (com legenda)
   qc.json                   resolução, fps, bitrate, intervalo de quadros-chave, quadros pretos, loudness
 
-Uso: python3 engine/finalizar_gatotempo.py out/gatotempo
+Uso: python3 engine/finalizar_gatotempo.py out/gatotempo [--so-qc]
 """
 import json
 import re
@@ -36,7 +36,7 @@ def lufs(graph: str) -> float:
 
 def render(out: Path, audio: str, subs: bool, a: float = 0.0, b: float = DUR, fade: bool = False):
     g = -14.0 - lufs(audio) + 0.55
-    af = audio + f",volume={g:.2f}dB,alimiter=limit=0.84:attack=2:release=50:level=false"
+    af = audio + f",volume={g:.2f}dB,alimiter=limit=0.79:attack=2:release=50:level=false"
     vf = f"[0:v]ass={str(ASS).replace(':', chr(92) + ':')}" if subs else "[0:v]null"
     if fade:
         d = b - a
@@ -52,7 +52,7 @@ def qc(p: Path) -> dict:
     pr = json.loads(subprocess.check_output(["ffprobe", "-v", "error", "-show_streams", "-show_format", "-of", "json", str(p)]))
     v = next(s for s in pr["streams"] if s["codec_type"] == "video")
     kf = subprocess.check_output(["ffprobe", "-v", "error", "-select_streams", "v", "-skip_frame", "nokey", "-show_entries", "frame=pts_time", "-of", "csv=p=0", str(p)], text=True).split()
-    kf = [float(x) for x in kf if x]
+    kf = [float(x.strip(",")) for x in kf if x.strip(",")]
     gaps = [round(b - a, 2) for a, b in zip(kf, kf[1:])]
     bd = subprocess.run(["ffmpeg", "-hide_banner", "-i", str(p), "-vf", "blackdetect=d=0.05:pix_th=0.06", "-an", "-f", "null", "-"], capture_output=True, text=True).stderr
     blacks = re.findall(r"black_start:([\d.]+) black_end:([\d.]+)", bd)
@@ -70,12 +70,13 @@ cortes = {
     "corte2_poder": (sc["g04"]["start"], sc["g08"]["end"]),  # pão, gol, bronca, piada, coxinha
     "corte3_final": (sc["g11"]["start"], DUR),            # o último miado até a porta
 }
-print("renderizando…")
-render(D / "final_pt.mp4", DUCK, True)
-render(D / "final_pt_sem_legenda.mp4", DUCK, False)
-render(D / "final_ME_dublagem.mp4", ME, False)
-for nome, (a, b) in cortes.items():
-    render(D / f"{nome}.mp4", DUCK, True, a, b, fade=True)
+if "--so-qc" not in sys.argv:
+    print("renderizando…")
+    render(D / "final_pt.mp4", DUCK, True)
+    render(D / "final_pt_sem_legenda.mp4", DUCK, False)
+    render(D / "final_ME_dublagem.mp4", ME, False)
+    for nome, (a, b) in cortes.items():
+        render(D / f"{nome}.mp4", DUCK, True, a, b, fade=True)
 rel = [qc(D / f) for f in ["final_pt.mp4", "final_pt_sem_legenda.mp4", "final_ME_dublagem.mp4", *[n + ".mp4" for n in cortes]]]
 (D / "qc.json").write_text(json.dumps({"miados": tl.get("miados"), "arquivos": rel}, ensure_ascii=False, indent=1))
 for r in rel:

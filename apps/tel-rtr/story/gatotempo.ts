@@ -509,7 +509,7 @@ export function gatotempoEpisode(): Episode {
       acting: [
         ...ex("tel", a, "decidido", 0), walk("tel", tPuxa - 1.0, MX - 220, 0.9, "telRun", FAIXA.mae),
         ...ex("mae", a, "tranquila", 0), gest("mae", a, "telHold", r3(tPuxa - a)), ...ex("mae", tPuxa, "susto", 0.1),
-        walk("tel", tPuxa, 520, 1.1, "telRun", FLOOR), walk("mae", tPuxa + 0.1, 760, 1.1, "telRun", FLOOR),
+        walk("tel", tPuxa, 520, 1.1, "telRun", FLOOR), walk("mae", tPuxa + 0.1, 940, 1.1, "telRun", FLOOR),
         ...ex("tel", tPassa, "pavor"), ...ex("mae", tPassa, "pavor"), face("tel", tPassa + 0.4, "left"),
         catBase(a, "sit"), emo("bolinho", a, "happy", 0), look("bolinho", a, "tel"),
         ...ex("tel", tColeira, "chorando"), look("tel", tColeira, [MOX + 160, FLOOR]),
