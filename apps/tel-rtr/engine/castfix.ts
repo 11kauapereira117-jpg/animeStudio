@@ -56,9 +56,20 @@ function smudge(b: Box, u: number, v: number, s: number): string {
   return `<ellipse cx="${(b[0] + u * w).toFixed(1)}" cy="${(b[1] + v * (b[3] - b[1])).toFixed(1)}" rx="${(s * w).toFixed(1)}" ry="${(s * w * 0.6).toFixed(1)}" fill="#2a1d18" opacity="0.22"/>`;
 }
 
+/** A máscara preta de ladrão (faixa nos olhos com as pontas amarradas), recortada pela cabeça. */
+export const MASCARA = { v0: 0.4, v1: 0.6 };
+function mascara(b: Box): string {
+  const y0 = b[1] + MASCARA.v0 * (b[3] - b[1]), y1 = b[1] + MASCARA.v1 * (b[3] - b[1]);
+  return `<path d="M${b[0] - 10} ${y0.toFixed(1)} Q${((b[0] + b[2]) / 2).toFixed(1)} ${(y0 - 8).toFixed(1)} ${b[2] + 10} ${y0.toFixed(1)} V${y1.toFixed(1)} Q${((b[0] + b[2]) / 2).toFixed(1)} ${(y1 + 6).toFixed(1)} ${b[0] - 10} ${y1.toFixed(1)} Z" fill="#1c1a22"/>`;
+}
+
 function fixActor(g: string, char: string): string {
   const look = ALL_LOOKS[char];
   if (!look) return g;
+  if (char === "ladrao") {
+    const skin = look.skin.toLowerCase();
+    return g.replace(/<path\b[^>]*>/g, (tag) => (attr(tag, "fill")?.toLowerCase() === skin ? clipped(tag, mascara, 5000) : tag));
+  }
   const hair = look.hairColor.toLowerCase();
   const top = look.topColor.toLowerCase();
   const bottom = look.bottomColor.toLowerCase();
@@ -80,7 +91,7 @@ export function castFix(svg: string, chars: Record<string, string> = {}): string
   let out = svg;
   for (const id of actorIds(svg)) {
     const char = chars[id] ?? id.replace(/\d+$/, "");
-    if (!["tel", "telF", "telC"].includes(char)) continue;
+    if (!["tel", "telF", "telC", "ladrao"].includes(char)) continue;
     const start = out.indexOf(`<g id="actor-art-${id}"`);
     const end = groupEnd(out, start);
     out = out.slice(0, start) + fixActor(out.slice(start, end), char) + out.slice(end);

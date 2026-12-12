@@ -164,8 +164,19 @@ function coleiraDeEstrelas(doc: ToonDoc): ToonDoc {
   return doc;
 }
 
+/**
+ * "A máquina à prova de ladrão": o ladrão (personagem original) — magro e comprido, camisa listrada
+ * preta e branca, boina preta, calça preta; a máscara preta nos olhos é desenhada em engine/castfix.ts.
+ */
+export const MAQUINA_LOOKS: Record<string, CartoonLook> = {
+  ladrao: {
+    name: "O ladrão", build: "man", tall: 1.08, skin: "#e7b48c", hair: "buzz", hairColor: "#2a2024", hat: "flatCap", hatColor: "#24212a",
+    top: "stripes", topColor: "#f4f1ea", top2: "#24212a", bottom: "pants", bottomColor: "#2c2a36", shoes: "sneakers", shoeColor: "#d84a3a", socks: "#f4f1ea", stubble: true,
+  },
+};
+
 /** Todos os visuais conhecidos (o teste "O Bilhete" e os episódios). */
-export const ALL_LOOKS: Record<string, CartoonLook> = { ...LOOKS, ...ESPELHOS_LOOKS, ...GATO_LOOKS };
+export const ALL_LOOKS: Record<string, CartoonLook> = { ...LOOKS, ...ESPELHOS_LOOKS, ...GATO_LOOKS, ...MAQUINA_LOOKS };
 
 /** Gatos e cartuns de um elenco misto. */
 export function buildMixedCast(ids: string[]): Record<string, ToonDoc> {

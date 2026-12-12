@@ -29,6 +29,20 @@ export interface SceneFx {
   raw?: (svg: string, t: number) => string;
   /** Efeitos presos a um ator (o pão nas costas do gato, o giro, cópias do desenho). */
   actors?: Record<string, ActorFx>;
+  /** Tranco/chicote de câmera no quadro inteiro (menos as camadas de tela): deslocamento em px de tela,
+   * giro em graus, zoom extra e desfoque horizontal (chicote entre planos). */
+  shake?: (t: number) => Shake | null;
+}
+
+export interface Shake { x?: number; y?: number; rot?: number; zoom?: number; blur?: number }
+
+/** Embrulha o corpo do quadro num grupo com o tranco (escala o bastante para as bordas não aparecerem). */
+function applyShake(body: string, k: Shake): string {
+  const x = k.x ?? 0, y = k.y ?? 0, rot = k.rot ?? 0, z = k.zoom ?? 1, blur = k.blur ?? 0;
+  if (!x && !y && !rot && z === 1 && !blur) return body;
+  const s = z * (1 + Math.max(Math.abs(x) / 540, Math.abs(y) / 960) + Math.abs(rot) * 0.03);
+  const filt = blur > 0.3 ? `<defs><filter id="telWhip" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="${blur.toFixed(1)} ${(blur * 0.08).toFixed(1)}"/></filter></defs>` : "";
+  return `${filt}<g transform="translate(${(540 + x).toFixed(1)} ${(960 + y).toFixed(1)}) rotate(${rot.toFixed(2)}) scale(${s.toFixed(4)}) translate(-540 -960)"${filt ? ' filter="url(#telWhip)"' : ""}>${body}</g>`;
 }
 
 /** Uma cópia do desenho de um ator, em coordenadas de cena (s inclui a escala do ator). */
@@ -134,7 +148,12 @@ export function postFrame(raw: string, opts: { fx?: SceneFx; t: number; kind?: S
     const bg = svg.slice(firstG, cam.after);
     svg = svg.slice(0, firstG) + (blur > 0 ? `<g style="filter:blur(${blur}px)">${bg}</g>` : bg) + under + svg.slice(cam.after);
   }
-  if (fx.screen) over += fx.screen(opts.t);
   const end = svg.lastIndexOf("</svg>");
-  return svg.slice(0, end) + over + VIGNETTE + svg.slice(end);
+  const scr = fx.screen ? fx.screen(opts.t) : "";
+  const k = fx.shake?.(opts.t);
+  if (k) {
+    const open = svg.indexOf(">", svg.indexOf("<svg")) + 1;
+    return svg.slice(0, open) + applyShake(svg.slice(open, end) + over, k) + scr + VIGNETTE + svg.slice(end);
+  }
+  return svg.slice(0, end) + over + scr + VIGNETTE + svg.slice(end);
 }

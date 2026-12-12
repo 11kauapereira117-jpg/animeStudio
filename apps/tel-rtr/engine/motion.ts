@@ -349,6 +349,54 @@ export function addTelClips(doc: ToonDoc): ToonDoc {
     antic: 0.05, attack: 0.4, over: 0.06, settle: 0.3, hold: 30,
   });
   // dormindo em pé: cabeça caída, ombros soltos, balançando devagar
+  // ---------------------------------------------------------------- "A máquina à prova de ladrão"
+  // carregar algo enorme por cima da cabeça (os dois braços para cima, o corpo arqueado de esforço)
+  clips.telCarry = gesture({
+    pose: { "bones.armF1.rotation": -168, "bones.armF1.spread": 18, "bones.armF2.rotation": -12, "bones.armB1.rotation": -168, "bones.armB1.spread": -18, "bones.armB2.rotation": -12, "bones.body.rotation": -6, "bones.head.rotation": 6 },
+    antic: 0, attack: 0.2, over: 0.04, settle: 0.1, hold: 30,
+    alive: { "bones.armF1.rotation": [3, 4], "bones.armB1.rotation": [3, 4] },
+  });
+  // sacudir com força o que está à frente (braços esticados, o corpo todo indo e vindo)
+  clips.telShake = gesture({
+    pose: { "bones.armF1.rotation": -82, "bones.armF1.spread": 12, "bones.armF2.rotation": -18, "bones.armB1.rotation": -82, "bones.armB1.spread": -12, "bones.armB2.rotation": -18, "bones.body.rotation": 8, "bones.hips.y": 6 },
+    antic: 0.04, attack: 0.15, over: 0.05, settle: 0.1, hold: 30,
+    alive: { "bones.root.x": [16, 5.5], "bones.body.rotation": [6, 5.5], "bones.head.rotation": [5, 5.5] },
+  });
+  // tentar levantar algo preso no chão (curvado, puxando para cima, tremendo de força)
+  clips.telLift = gesture({
+    pose: { "bones.armF1.rotation": -32, "bones.armF1.spread": 14, "bones.armF2.rotation": -8, "bones.armB1.rotation": -32, "bones.armB1.spread": -14, "bones.armB2.rotation": -8, "bones.body.rotation": 24, "bones.head.rotation": -14, "bones.hips.y": 26 },
+    antic: 0.06, attack: 0.25, over: 0.06, settle: 0.15, hold: 30,
+    alive: { "bones.root.x": [3, 13], "bones.body.rotation": [2, 9] },
+  });
+  // enfiar o braço numa abertura baixa (agachado, um braço esticado para a frente e para baixo)
+  clips.telReach = gesture({
+    pose: { "bones.armF1.rotation": -48, "bones.armF1.spread": 6, "bones.armF2.rotation": -6, "bones.armB1.rotation": 16, "bones.body.rotation": 30, "bones.head.rotation": -18, "bones.hips.y": 40 },
+    antic: 0.05, attack: 0.3, over: 0.05, settle: 0.2, hold: 30,
+    alive: { "bones.armF1.rotation": [4, 3], "bones.body.rotation": [1.5, 3] },
+  });
+  // puxar um fio para cima (braço alto, o corpo jogado para trás)
+  clips.telPull = gesture({
+    pose: { "bones.armF1.rotation": -140, "bones.armF1.spread": 20, "bones.armF2.rotation": -30, "bones.armB1.rotation": -20, "bones.body.rotation": -10, "bones.head.rotation": -8, "bones.root.x": -18 },
+    antic: 0.06, attack: 0.2, over: 0.08, settle: 0.15, hold: 30,
+    alive: { "bones.armF1.rotation": [5, 4] },
+  });
+  // segurar algo na frente do rosto para mostrar (moeda, arruela, nota)
+  clips.telShow = gesture({
+    pose: { "bones.armF1.rotation": -108, "bones.armF1.spread": 30, "bones.armF2.rotation": -52, "bones.body.rotation": 2, "bones.head.rotation": 6 },
+    antic: 0.05, attack: 0.25, over: 0.08, settle: 0.2, hold: 30,
+    alive: { "bones.armF1.rotation": [1.5, 1.5] },
+  });
+  // apertar um botão à frente, na altura do peito
+  clips.telPress = gesture({
+    pose: { "bones.armF1.rotation": -92, "bones.armF1.spread": 18, "bones.armF2.rotation": -4, "parts.handF.variant": "point", "bones.body.rotation": 6 },
+    antic: 0.05, attack: 0.18, over: 0.06, settle: 0.15, hold: 1.2,
+  });
+  // trabalhando com a ferramenta (furadeira/chave): braço à frente, o corpo vibrando junto
+  clips.telWork = gesture({
+    pose: { "bones.armF1.rotation": -60, "bones.armF1.spread": 10, "bones.armF2.rotation": -30, "bones.armB1.rotation": -50, "bones.armB2.rotation": -30, "bones.body.rotation": 18, "bones.head.rotation": -10, "bones.hips.y": 28 },
+    antic: 0.04, attack: 0.25, over: 0.05, settle: 0.15, hold: 30,
+    alive: { "bones.root.x": [2.5, 14], "bones.armF1.rotation": [3, 14] },
+  });
   clips.telDoze = gesture({
     pose: { "bones.head.rotation": 22, "bones.body.rotation": 5, "bones.hips.y": 5, "bones.armF1.rotation": 6, "bones.armB1.rotation": 6 },
     antic: 0, attack: 0.5, over: 0.04, settle: 0.3, hold: 30,
