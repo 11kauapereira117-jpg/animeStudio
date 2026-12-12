@@ -1,0 +1,32 @@
+{
+ "lang": "de",
+ "source": "narration_spiegel_deutsch.wav",
+ "method": "silencedetect (-35 dB, 0,3 s) + transcrição local Whisper small (sherpa-onnx) + texto revisado à mão; palavras proporcionais às letras",
+ "note": "Cada item corresponde à frase de mesmo índice da narração em português (timeline.json). 'segs' são os trechos de fala do áudio alemão (em segundos); 'anchors' diz em que palavra portuguesa cada trecho começa (padrão: só o primeiro, na primeira palavra).",
+ "lines": [
+  {"segs": [[0.0, 4.131]], "text": ["In dieser Stadt zeigte jeder Spiegel ganz genau, was am nächsten Tag passieren würde."]},
+  {"segs": [[4.863, 6.968]], "text": ["Wenn jemand hinfallen würde, warnte ihn der Spiegel."]},
+  {"segs": [[7.298, 8.996]], "text": ["Wenn jemand reich werden würde, auch."]},
+  {"segs": [[9.367, 10.417], [11.134, 13.845]], "text": ["Aber es gab eine Regel:", "Niemand durfte versuchen, seine eigene Zukunft zu ändern."]},
+  {"segs": [[14.918, 16.9]], "text": ["Tel hat nie so richtig daran geglaubt."]},
+  {"segs": [[17.289, 20.754]], "text": ["Bis er eines Morgens in den Spiegel schaute und etwas Unmögliches sah."]},
+  {"segs": [[21.695, 23.193]], "text": ["Sein Spiegelbild war verschwunden."]},
+  {"segs": [[24.107, 26.807]], "text": ["Er rief seine Mutter, Dona Lia, die sofort in sein Zimmer rannte."]},
+  {"segs": [[27.287, 30.221]], "text": ["Doch als sie in den Spiegel schaute, fing sie an zu zittern."]},
+  {"segs": [[30.692, 32.452], [32.796, 34.105]], "text": ["Denn sie konnte Tel hinter sich stehen sehen...", "nur völlig regungslos."]},
+  {"segs": [[34.792, 36.087]], "text": ["Tel fragte, was hier los sei."]},
+  {"segs": [[36.482, 40.172]], "text": ["Dona Lia packte seinen Arm und sagte, dass er an diesem Tag das Haus nicht verlassen dürfe."]},
+  {"segs": [[40.912, 43.248]], "text": ["Aber zum ersten Mal beschloss Tel, nicht zu gehorchen."]},
+  {"segs": [[43.878, 46.491]], "text": ["Auf der Straße bekamen alle Spiegel Risse, sobald er vorbeiging."]},
+  {"segs": [[47.052, 49.654]], "text": ["Die Leute schrien und rannten weg, als würden sie ein Monster sehen."]},
+  {"segs": [[50.142, 52.963]], "text": ["Tel rannte zum Marktplatz, wo der älteste Spiegel der Stadt stand."]},
+  {"segs": [[53.544, 55.494]], "text": ["Als er näher kam, sah er sein Spiegelbild wieder."]},
+  {"segs": [[56.291, 57.193], [57.749, 59.907]], "text": ["Nur war es älter,", "mit zerrissener Kleidung und verängstigten Augen."]},
+  {"segs": [[60.623, 63.011]], "text": ["Das Spiegelbild hob die Hand und zeigte hinter Tel."]},
+  {"segs": [[63.641, 64.294]], "text": ["Er drehte sich um."]},
+  {"segs": [[65.107, 66.444]], "text": ["Da stand seine Mutter und weinte."]},
+  {"segs": [[67.112, 69.7]], "text": ["Und dann sagte das Spiegelbild einen einzigen Satz:"]},
+  {"segs": [[71.026, 71.296], [71.868, 73.533]], "anchors": [0, 1], "text": ["Tel...", "Das ist nicht deine echte Mutter."]},
+  {"segs": [[74.217, 76.81]], "text": ["Und alle Spiegel der Stadt zerbrachen gleichzeitig."]}
+ ]
+}
