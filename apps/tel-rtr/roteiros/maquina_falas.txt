@@ -1,0 +1,15 @@
+N01 | NARRADOR | gancho absurdo, rápido, quase rindo, ênfase em INTEIRA | Se você deixar uma máquina de salgadinho na rua... alguém vai levar ela INTEIRA.
+N02 | NARRADOR | prático, satisfeito, "problema resolvido" | Então você parafusa ela no chão. Pronto. Agora ninguém carrega.
+N03 | NARRADOR | virada travessa, contando a malandragem | Só que o ladrão começa a sacudir a máquina... até o salgadinho cair sozinho.
+N04 | NARRADOR | esperto, confiante, "toma essa" no final | Aí você coloca um sensor de inclinação. Balançou demais? A máquina trava tudo e grita.
+N05 | NARRADOR | rápido, cúmplice | Então ele enfia o braço pela portinha e puxa o lanche lá de dentro.
+N06 | NARRADOR | explicando com calma e orgulho | Aí você faz uma portinha dupla: quando a de fora abre, a de dentro fecha. O braço não passa.
+N07 | NARRADOR | impressionado com a esperteza, ritmo de truque | Mas ele amarra um barbante na moeda. Joga dentro... e puxa de volta. Lanche de graça, e ainda fica com a moeda.
+N08 | NARRADOR | detalhista, cada frase um golpe | Então você coloca uma catraca no caminho da moeda. Ela só gira pra um lado. Entrou, não sai mais. E uma lâmina ainda corta o fio.
+N09 | NARRADOR | baixo, como quem conta um segredo | Aí o ladrão troca a moeda por uma arruela de metal, do mesmo tamanho.
+N10 | NARRADOR | técnico mas animado, pausa antes de "Arruela?" | Só que você coloca um ímã e uma bobina no caminho. A máquina mede o tamanho, o peso e o metal. Arruela? Vai direto pro troco.
+N11 | NARRADOR | curto, deboche leve | Então ele tenta uma nota de brinquedo.
+N12 | NARRADOR | rápido, engraçado no final | A máquina ilumina a nota e lê a tinta magnética escondida nela. Falsa? Cospe de volta na cara dele.
+N13 | NARRADOR | o ladrão vencido, depois virada cômica em "preso na mola" | O ladrão desiste. Paga com dinheiro de verdade... e o salgadinho fica preso na mola.
+N14 | NARRADOR | triunfante, sorriso na voz | Mas você já pensou nisso. Um feixe de luz lá embaixo vê se o lanche caiu. Não caiu? A mola gira de novo.
+N15 | NARRADOR | fechamento orgulhoso, pergunta final curiosa e mais lenta | Parabéns: você construiu uma máquina à prova de ladrão. E agora... o que a gente desmonta?
