@@ -205,3 +205,18 @@ Notas:
   4. `python3 engine/som_gatotempo.py out/gatotempo/timeline.json` (vozes.wav, narrador.wav, teo.wav, dona_lia.wav, voice_timeline.json, mix_trilha_efeitos.wav)
   5. `python3 engine/legendas_gatotempo.py out/gatotempo/timeline.json` (legendas.ass amarelas + legendas.srt)
   6. `python3 engine/finalizar_gatotempo.py out/gatotempo` (final_pt, sem legenda, M&E pra dublagem alemã, 3 cortes, qc.json)
+- ✅ Postado em 12/12 (YouTube VgySwyZC6rQ, TikTok 7718534856375831828, Facebook reel 1890189085500529).
+
+## 🍿 "A Máquina à Prova de Ladrão" (Short vertical, 12/12) — estilo "corrida armamentista" (referência indonésia)
+- Falas: `roteiros/maquina_falas.txt` (N01–N15, só narrador, voz **Sadachbia**); tabela das rodadas e pedido da Lovable em `roteiros/maquina.md`. Áudios do dono em `public/maquina/N01..N15.mp3` (86,8 s).
+- Personagens: Teo (= "você", o inventor) e o **ladrão** (novo, original: camisa listrada, boina, máscara preta — `cast.ts` MAQUINA_LOOKS.ladrao + `castfix.ts` mascara()).
+- Motor: `engine/sets_maquina.ts` (calçada dia/noite, máquina LANCHE+ com estado, telas de raio-X: sensor de inclinação, portinha dupla, caminho da moeda/catraca/lâmina, validador de moeda e de nota, feixe de luz); `story/maquina.ts`; gestos novos em motion.ts (telCarry, telShake, telLift, telReach, telPull, telShow, telPress, telWork); `SceneFx.shake` em post.ts (tremor/soco/chicote de câmera).
+- Como regenerar:
+  1. `python3 engine/vozes_maquina.py` (alinhador próprio por silêncios → story/maquina.vozes.json)
+  2. `npx tsx engine/build_maquina.ts --stills` (validação sem erros; 45 planos)
+  3. `REMOTION_BROWSER=/opt/pw-browsers/chromium_headless_shell npx remotion render TelMaquina out/maquina/video_limpo.mp4 --muted --timeout=240000 --concurrency=4 --log=error` (~10 min)
+  4. `python3 engine/som_maquina.py out/maquina/timeline.json`
+  5. `python3 engine/legendas_maquina.py out/maquina/timeline.json`
+  6. `python3 engine/finalizar_maquina.py out/maquina` (final_pt, sem legenda, M&E, corte1_gancho, corte2_mecanismos, corte3_final, qc.json)
+- Estado: prévia final_pt.mp4 enviada ao dono em 12/12 (QC: 1080×1920, 30 fps, -13,6 LUFS, sem preto). **Esperando aprovação para postar.**
+- Detalhe conhecido: na cartela final a legenda "E AGORA… COMENTA AÍ" fica sobre o texto da cartela (dá pra esconder a legenda nos últimos 3 s se o dono quiser).
