@@ -1,0 +1,68 @@
+T01 | NARRADOR (Teo em cena) | gritando, desesperado, voz ecoando | MÃÃE! ALGUÉM?! TEM ALGUÉM AÍ?!
+N01 | NARRADOR | forte, urgente, já no primeiro segundo | Na manhã de uma segunda-feira, a minha cidade inteira desapareceu.
+N02 | NARRADOR | mais baixo, pesado | Quarenta mil pessoas. Nenhum carro. Nenhum barulho. Só eu.
+T02 | NARRADOR (Teo em cena) | sem fôlego, quase chorando | Isso não tá acontecendo… isso não tá acontecendo…
+N03 | NARRADOR | misterioso, pausado | E o pior… ainda nem era o primeiro dia.
+N04 | NARRADOR | calmo, nostálgico | Na noite anterior, tudo era normal. Normal até demais.
+L01 | LIA | carinhosa, brincando | Teo, larga esse celular e vem comer. A comida não espera, filho.
+T03 | NARRADOR (Teo em cena) | preguiçoso, sorrindo | Já vou, mãe… só mais um minuto.
+L02 | LIA | rindo, depois carinhosa | Teu "um minuto" dura uma hora. Amanhã eu te acordo cedo, viu? E não reclama.
+N05 | NARRADOR | melancólico | Ela prometeu que ia me acordar. Foi a última coisa que ela me disse.
+T04 | NARRADOR (Teo em cena) | sonolento, confuso | Dez e quarenta e sete?… Mãe? Por que você não me acordou?
+N06 | NARRADOR | devagar, estranhando | A primeira coisa que eu percebi foi o silêncio. Não o silêncio de uma casa vazia. O silêncio de um mundo vazio.
+N07 | NARRADOR | tenso | A TV estava ligada. Sem sinal. Em todos os canais.
+N08 | NARRADOR | mais baixo | O café da mãe estava na mesa. Ainda quente.
+T05 | NARRADOR (Teo em cena) | chamando, inseguro | Mãe?… Mãe, cê tá no quintal?
+N09 | NARRADOR | suspense | E a porta da frente… estava aberta.
+T06 | NARRADOR (Teo em cena) | respiração acelerando | Atende… atende, mãe… por favor…
+N10 | NARRADOR | pesado | Chamou. Chamou. E caiu. Sem sinal. Sem internet. Nada.
+T07 | NARRADOR (Teo em cena) | tentando se acalmar, falando consigo mesmo | Calma, Teo. Calma. Ela foi no mercado. Tem explicação. Sempre tem explicação.
+N11 | NARRADOR | gancho interno | Eu repeti isso pra mim mesmo umas dez vezes. Até sair na rua.
+N12 | NARRADOR | sussurrado, impressionado | A rua parecia uma foto. Como se alguém tivesse apertado o pause no mundo… e esquecido de voltar.
+T08 | NARRADOR (Teo em cena) | gritando, a voz ecoa e volta | Ô DE CASA! SEU JORGE! DONA CÉLIA! ALGUÉM?!
+N13 | NARRADOR | amargo | O único que respondeu foi o eco da minha própria voz.
+N14 | NARRADOR | misterioso | A escola estava aberta. As mochilas, todas no lugar. Como se os alunos tivessem levantado… e simplesmente ido embora.
+N15 | NARRADOR | frio | E todos os relógios da escola estavam parados no mesmo horário. Três e trinta e três.
+T09 | NARRADOR (Teo em cena) | sussurrando | Três e trinta e três… da madrugada?
+T10 | NARRADOR (Teo em cena) | susto, depois respirando | AH! …é o vento. É só o vento. Meu Deus.
+N16 | NARRADOR | intrigado | No mercado, tudo estava no lugar. Comida, água, dinheiro no caixa. Ninguém tinha levado nada.
+N17 | NARRADOR | revelação baixa | Ou seja… ninguém fugiu. Eles simplesmente… sumiram.
+N18 | NARRADOR | gancho, tenso | Foi aí que eu ouvi. O primeiro som de vida desde que eu acordei.
+T11 | NARRADOR (Teo em cena) | esperançoso, correndo | Um cachorro?! Ei! EI! Aqui!
+N19 | NARRADOR | frio, pausado | O latido parou. E quando eu cheguei lá… tinha só a coleira. Ainda balançando.
+N20 | NARRADOR | mudando de tom, determinado | Eu tinha duas opções: sentar e chorar… ou começar a pensar.
+T12 | NARRADOR (Teo em cena) | falando consigo, listando | Água. Lanterna. Pilha. Comida que não estraga. Pensa, Teo, pensa…
+N21 | NARRADOR | honesto | Eu chorei um pouco também. Mas fiz as duas coisas.
+N22 | NARRADOR | esperança crescendo | Um orelhão. Daqueles antigos. E ele tinha linha.
+T13 | NARRADOR (Teo em cena) | rápido, nervoso, discando | Um-nove-zero… vai… vai…
+N23 | NARRADOR | suspense, devagar | Não chamou a polícia. Não deu ocupado. Só um chiado… e uma respiração. Do outro lado.
+T14 | NARRADOR (Teo em cena) | sussurrando, com medo | …alô? Quem tá aí?
+N24 | NARRADOR | choque seco | E a linha caiu.
+N25 | NARRADOR | emocionado | Aí o celular vibrou. Uma mensagem de voz. Da minha mãe. Enviada às três e trinta e três da manhã.
+L03 | LIA | mensagem gravada, preocupação real, cochichando rápido | Teo… filho, acorda… não, não acorda, fica aí. Fica no quarto. Tá acontecendo alguma coisa na rua, todo mundo tá saindo… eu vou ver o que é e já volto. Eu te amo. Não sai de casa, tá? Não sai.
+N26 | NARRADOR | quebrado, baixo | Ela não voltou.
+T15 | NARRADOR (Teo em cena) | chorando, segurando o choro | Por que você saiu, mãe… por que você saiu…
+N27 | NARRADOR | tenso, devagar | O sol começou a descer. E foi aí que eu entendi uma coisa que me gelou inteiro.
+N28 | NARRADOR | sussurrado | Se ninguém mais existe nessa cidade… ninguém vai acender as luzes.
+N29 | NARRADOR | gancho | E alguma coisa me dizia que eu não queria estar na rua quando ficasse escuro.
+N30 | NARRADOR | cansado, mais baixo | Eu tranquei tudo. Porta, janela, até o banheiro. Fiquei no escuro, só com a lanterna.
+T16 | NARRADOR (Teo em cena) | sussurrando pra si | Amanhã alguém aparece. Amanhã tudo volta ao normal. Tem que voltar.
+N31 | NARRADOR | pausado | Às onze e cinquenta, eu ouvi passos na rua.
+N32 | NARRADOR | sussurro tenso | Passos lentos. Parando… bem na frente da minha casa.
+N33 | NARRADOR | muito baixo | Mas não tinha ninguém lá fora.
+T17 | NARRADOR (Teo em cena) | quase sem voz | …quem tá aí?
+N34 | NARRADOR | impacto | Foi quando o rádio do meu avô ligou sozinho. Um rádio que não tinha pilha… fazia dez anos.
+R01 | RADIO | calma, séria, como quem já sabe tudo | Teo. Se você está me ouvindo… então você acordou de novo.
+T18 | NARRADOR (Teo em cena) | chocado, sussurrando | …de novo?
+R02 | RADIO | firme, pausada | Você não está sozinho nessa história. Nunca esteve. Mas preste atenção, porque eu só posso dizer uma vez.
+R03 | RADIO | lenta, com peso em cada palavra | Se você quer sobreviver ao sétimo dia… nunca saia depois da meia-noite.
+R04 | RADIO | mais baixo, quase um aviso pessoal | E não abra a porta. Pra ninguém. Nem pra quem tiver a voz de quem você ama.
+N35 | NARRADOR | arrepiado, devagar | Na parede da cozinha, o calendário. Seis dias riscados. Com a minha letra.
+N36 | NARRADOR | sussurrado | E no sétimo… alguém tinha escrito: não abra.
+T19 | NARRADOR (Teo em cena) | respiração travando | Eu nunca escrevi isso… eu nunca…
+L04 | LIA | atrás da porta, doce, normal demais, carinhosa | Teo? Filho… sou eu. Abre a porta pra mãe. Tá frio aqui fora.
+T20 | NARRADOR (Teo em cena) | sussurrando, chorando | …mãe?
+L05 | LIA | mais perto, voz ainda doce, mas ficando estranhamente calma | Eu voltei, filho. Igual eu prometi. Abre.
+N37 | NARRADOR | final, muito baixo, pausado | Era a voz dela. Do jeito que só ela falava.
+N38 | NARRADOR | último golpe, seco | Mas a minha mãe… nunca me chamou de filho daquele jeito.
+N39 | NARRADOR | sussurro, depois do preto | Dia um. Faltam seis.
