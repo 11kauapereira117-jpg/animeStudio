@@ -1,0 +1,1101 @@
+{
+ "duration": 67.72,
+ "source": "narracao_de.wav",
+ "method": "silencedetect (-35 dB, 0,3 s) + transcrição local (Whisper small) para conferir + cortes por velocidade; palavras proporcionais às letras",
+ "lines": [
+  {
+   "text": "In dieser Stadt schläft um Punkt Mitternacht jeder ein. Einfach so. Mitten im Satz.",
+   "start": 0.0,
+   "end": 4.793,
+   "words": [
+    {
+     "w": "In",
+     "start": 0.0,
+     "end": 0.157
+    },
+    {
+     "w": "dieser",
+     "start": 0.167,
+     "end": 0.532
+    },
+    {
+     "w": "Stadt",
+     "start": 0.556,
+     "end": 0.869
+    },
+    {
+     "w": "schläft",
+     "start": 0.889,
+     "end": 1.307
+    },
+    {
+     "w": "um",
+     "start": 1.334,
+     "end": 1.49
+    },
+    {
+     "w": "Punkt",
+     "start": 1.5,
+     "end": 1.814
+    },
+    {
+     "w": "Mitternacht",
+     "start": 1.834,
+     "end": 2.46
+    },
+    {
+     "w": "jeder",
+     "start": 2.5,
+     "end": 2.814
+    },
+    {
+     "w": "ein.",
+     "start": 2.834,
+     "end": 3.043
+    },
+    {
+     "w": "Einfach",
+     "start": 3.475,
+     "end": 3.856
+    },
+    {
+     "w": "so.",
+     "start": 3.881,
+     "end": 4.023
+    },
+    {
+     "w": "Mitten",
+     "start": 4.033,
+     "end": 4.366
+    },
+    {
+     "w": "im",
+     "start": 4.387,
+     "end": 4.53
+    },
+    {
+     "w": "Satz.",
+     "start": 4.54,
+     "end": 4.778
+    }
+   ],
+   "segs": [
+    [
+     0.0,
+     3.056,
+     "In dieser Stadt schläft um Punkt Mitternacht jeder ein.",
+     "In dieser Stadt schläft um Punkt Mitternacht jeder ein."
+    ],
+    [
+     3.475,
+     4.793,
+     "Einfach so. Mitten im Satz.",
+     "Einfach so, mitten im Satz."
+    ]
+   ]
+  },
+  {
+   "text": "Auf dem Sofa, auf der Straße... sogar beim Mülltrennen.",
+   "start": 5.25,
+   "end": 8.551,
+   "words": [
+    {
+     "w": "Auf",
+     "start": 5.25,
+     "end": 5.498
+    },
+    {
+     "w": "dem",
+     "start": 5.514,
+     "end": 5.762
+    },
+    {
+     "w": "Sofa,",
+     "start": 5.778,
+     "end": 6.089
+    },
+    {
+     "w": "auf",
+     "start": 6.108,
+     "end": 6.357
+    },
+    {
+     "w": "der",
+     "start": 6.373,
+     "end": 6.621
+    },
+    {
+     "w": "Straße...",
+     "start": 6.637,
+     "end": 7.071
+    },
+    {
+     "w": "sogar",
+     "start": 7.54,
+     "end": 7.788
+    },
+    {
+     "w": "beim",
+     "start": 7.804,
+     "end": 8.01
+    },
+    {
+     "w": "Mülltrennen.",
+     "start": 8.024,
+     "end": 8.519
+    }
+   ],
+   "segs": [
+    [
+     5.25,
+     7.099,
+     "Auf dem Sofa, auf der Straße...",
+     "Auf dem Sofa, auf der Straße."
+    ],
+    [
+     7.54,
+     8.551,
+     "sogar beim Mülltrennen.",
+     "So kann man Müll trennen."
+    ]
+   ]
+  },
+  {
+   "text": "Alle... außer Tel.",
+   "start": 9.335,
+   "end": 10.625,
+   "words": [
+    {
+     "w": "Alle...",
+     "start": 9.335,
+     "end": 9.739
+    },
+    {
+     "w": "außer",
+     "start": 9.765,
+     "end": 10.25
+    },
+    {
+     "w": "Tel.",
+     "start": 10.281,
+     "end": 10.604
+    }
+   ],
+   "segs": [
+    [
+     9.335,
+     10.625,
+     "Alle... außer Tel.",
+     "Alle außer Tee."
+    ]
+   ]
+  },
+  {
+   "text": "Jede Nacht lag er wach und zählte die Minuten. Ganz allein.",
+   "start": 11.371,
+   "end": 14.759,
+   "words": [
+    {
+     "w": "Jede",
+     "start": 11.371,
+     "end": 11.599
+    },
+    {
+     "w": "Nacht",
+     "start": 11.614,
+     "end": 11.888
+    },
+    {
+     "w": "lag",
+     "start": 11.905,
+     "end": 12.088
+    },
+    {
+     "w": "er",
+     "start": 12.099,
+     "end": 12.236
+    },
+    {
+     "w": "wach",
+     "start": 12.245,
+     "end": 12.473
+    },
+    {
+     "w": "und",
+     "start": 12.488,
+     "end": 12.671
+    },
+    {
+     "w": "zählte",
+     "start": 12.682,
+     "end": 13.002
+    },
+    {
+     "w": "die",
+     "start": 13.022,
+     "end": 13.205
+    },
+    {
+     "w": "Minuten.",
+     "start": 13.216,
+     "end": 13.582
+    },
+    {
+     "w": "Ganz",
+     "start": 14.192,
+     "end": 14.414
+    },
+    {
+     "w": "allein.",
+     "start": 14.428,
+     "end": 14.739
+    }
+   ],
+   "segs": [
+    [
+     11.371,
+     13.605,
+     "Jede Nacht lag er wach und zählte die Minuten.",
+     "Jede Nacht lag er wach und zählte die Minuten."
+    ],
+    [
+     14.192,
+     14.759,
+     "Ganz allein.",
+     "Ganz allein."
+    ]
+   ]
+  },
+  {
+   "text": "Bis er eines Nachts etwas hörte.",
+   "start": 15.759,
+   "end": 17.791,
+   "words": [
+    {
+     "w": "Bis",
+     "start": 15.759,
+     "end": 15.998
+    },
+    {
+     "w": "er",
+     "start": 16.013,
+     "end": 16.192
+    },
+    {
+     "w": "eines",
+     "start": 16.204,
+     "end": 16.562
+    },
+    {
+     "w": "Nachts",
+     "start": 16.585,
+     "end": 17.002
+    },
+    {
+     "w": "etwas",
+     "start": 17.029,
+     "end": 17.387
+    },
+    {
+     "w": "hörte.",
+     "start": 17.41,
+     "end": 17.768
+    }
+   ],
+   "segs": [
+    [
+     15.759,
+     17.791,
+     "Bis er eines Nachts etwas hörte.",
+     "bis er eines Nachts etwas hörte."
+    ]
+   ]
+  },
+  {
+   "text": "Vom Fenster aus sah er, wie die ganze Stadt aufstand... mit geschlossenen Augen.",
+   "start": 18.563,
+   "end": 23.097,
+   "words": [
+    {
+     "w": "Vom",
+     "start": 18.563,
+     "end": 18.805
+    },
+    {
+     "w": "Fenster",
+     "start": 18.82,
+     "end": 19.303
+    },
+    {
+     "w": "aus",
+     "start": 19.334,
+     "end": 19.575
+    },
+    {
+     "w": "sah",
+     "start": 19.591,
+     "end": 19.832
+    },
+    {
+     "w": "er,",
+     "start": 19.848,
+     "end": 20.029
+    },
+    {
+     "w": "wie",
+     "start": 20.04,
+     "end": 20.282
+    },
+    {
+     "w": "die",
+     "start": 20.297,
+     "end": 20.539
+    },
+    {
+     "w": "ganze",
+     "start": 20.554,
+     "end": 20.916
+    },
+    {
+     "w": "Stadt",
+     "start": 20.94,
+     "end": 21.302
+    },
+    {
+     "w": "aufstand...",
+     "start": 21.325,
+     "end": 21.868
+    },
+    {
+     "w": "mit",
+     "start": 22.229,
+     "end": 22.365
+    },
+    {
+     "w": "geschlossenen",
+     "start": 22.374,
+     "end": 22.85
+    },
+    {
+     "w": "Augen.",
+     "start": 22.88,
+     "end": 23.084
+    }
+   ],
+   "segs": [
+    [
+     18.563,
+     21.903,
+     "Vom Fenster aus sah er, wie die ganze Stadt aufstand...",
+     "Vom Fenster aus sah er wie die ganze Stadt aufstand."
+    ],
+    [
+     22.229,
+     23.097,
+     "mit geschlossenen Augen.",
+     "mit geschlossenen Augen."
+    ]
+   ]
+  },
+  {
+   "text": "Frau Cida, Herr Bento, Rui... und sogar seine Mutter.",
+   "start": 23.726,
+   "end": 27.044,
+   "words": [
+    {
+     "w": "Frau",
+     "start": 23.726,
+     "end": 24.051
+    },
+    {
+     "w": "Cida,",
+     "start": 24.072,
+     "end": 24.397
+    },
+    {
+     "w": "Herr",
+     "start": 24.417,
+     "end": 24.742
+    },
+    {
+     "w": "Bento,",
+     "start": 24.763,
+     "end": 25.153
+    },
+    {
+     "w": "Rui...",
+     "start": 25.178,
+     "end": 25.438
+    },
+    {
+     "w": "und",
+     "start": 25.454,
+     "end": 25.714
+    },
+    {
+     "w": "sogar",
+     "start": 25.731,
+     "end": 26.12
+    },
+    {
+     "w": "seine",
+     "start": 26.145,
+     "end": 26.535
+    },
+    {
+     "w": "Mutter.",
+     "start": 26.56,
+     "end": 27.015
+    }
+   ],
+   "segs": [
+    [
+     23.726,
+     27.044,
+     "Frau Cida, Herr Bento, Rui... und sogar seine Mutter.",
+     "Frau Sida, Herr Bento, Rui und zu Ka seine Mutter."
+    ]
+   ]
+  },
+  {
+   "text": "Alle schlafwandelten zum Marktplatz.",
+   "start": 27.576,
+   "end": 29.655,
+   "words": [
+    {
+     "w": "Alle",
+     "start": 27.576,
+     "end": 27.847
+    },
+    {
+     "w": "schlafwandelten",
+     "start": 27.865,
+     "end": 28.733
+    },
+    {
+     "w": "zum",
+     "start": 28.789,
+     "end": 29.006
+    },
+    {
+     "w": "Marktplatz.",
+     "start": 29.02,
+     "end": 29.617
+    }
+   ],
+   "segs": [
+    [
+     27.576,
+     29.655,
+     "Alle schlafwandelten zum Marktplatz.",
+     "Alle Schlaf wandelten zum Marktplatz."
+    ]
+   ]
+  },
+  {
+   "text": "Tel schlich hinterher, versteckt hinter den Mülltonnen.",
+   "start": 30.422,
+   "end": 32.713,
+   "words": [
+    {
+     "w": "Tel",
+     "start": 30.422,
+     "end": 30.582
+    },
+    {
+     "w": "schlich",
+     "start": 30.592,
+     "end": 30.911
+    },
+    {
+     "w": "hinterher,",
+     "start": 30.931,
+     "end": 31.33
+    },
+    {
+     "w": "versteckt",
+     "start": 31.355,
+     "end": 31.754
+    },
+    {
+     "w": "hinter",
+     "start": 31.78,
+     "end": 32.059
+    },
+    {
+     "w": "den",
+     "start": 32.077,
+     "end": 32.236
+    },
+    {
+     "w": "Mülltonnen.",
+     "start": 32.246,
+     "end": 32.685
+    }
+   ],
+   "segs": [
+    [
+     30.422,
+     32.713,
+     "Tel schlich hinterher, versteckt hinter den Mülltonnen.",
+     "Telschlich hinterher, versteckt hinter den Müllton."
+    ]
+   ]
+  },
+  {
+   "text": "Auf dem Marktplatz stellten sich alle vor dem Uhrturm auf.",
+   "start": 33.254,
+   "end": 36.089,
+   "words": [
+    {
+     "w": "Auf",
+     "start": 33.254,
+     "end": 33.438
+    },
+    {
+     "w": "dem",
+     "start": 33.45,
+     "end": 33.633
+    },
+    {
+     "w": "Marktplatz",
+     "start": 33.645,
+     "end": 34.15
+    },
+    {
+     "w": "stellten",
+     "start": 34.183,
+     "end": 34.596
+    },
+    {
+     "w": "sich",
+     "start": 34.623,
+     "end": 34.852
+    },
+    {
+     "w": "alle",
+     "start": 34.867,
+     "end": 35.097
+    },
+    {
+     "w": "vor",
+     "start": 35.111,
+     "end": 35.295
+    },
+    {
+     "w": "dem",
+     "start": 35.307,
+     "end": 35.491
+    },
+    {
+     "w": "Uhrturm",
+     "start": 35.502,
+     "end": 35.87
+    },
+    {
+     "w": "auf.",
+     "start": 35.893,
+     "end": 36.077
+    }
+   ],
+   "segs": [
+    [
+     33.254,
+     36.089,
+     "Auf dem Marktplatz stellten sich alle vor dem Uhrturm auf.",
+     "Auf dem Marktplatz stellten sich alle vor dem Urtorum auf."
+    ]
+   ]
+  },
+  {
+   "text": "Und ganz oben auf dem Turm... saß Bolinho. Sein Kater.",
+   "start": 36.686,
+   "end": 41.089,
+   "words": [
+    {
+     "w": "Und",
+     "start": 36.686,
+     "end": 36.926
+    },
+    {
+     "w": "ganz",
+     "start": 36.941,
+     "end": 37.241
+    },
+    {
+     "w": "oben",
+     "start": 37.26,
+     "end": 37.559
+    },
+    {
+     "w": "auf",
+     "start": 37.578,
+     "end": 37.818
+    },
+    {
+     "w": "dem",
+     "start": 37.833,
+     "end": 38.073
+    },
+    {
+     "w": "Turm...",
+     "start": 38.088,
+     "end": 38.388
+    },
+    {
+     "w": "saß",
+     "start": 39.043,
+     "end": 39.323
+    },
+    {
+     "w": "Bolinho.",
+     "start": 39.341,
+     "end": 39.9
+    },
+    {
+     "w": "Sein",
+     "start": 40.457,
+     "end": 40.727
+    },
+    {
+     "w": "Kater.",
+     "start": 40.744,
+     "end": 41.068
+    }
+   ],
+   "segs": [
+    [
+     36.686,
+     38.407,
+     "Und ganz oben auf dem Turm...",
+     "und ganz oben auf dem Turm."
+    ],
+    [
+     39.043,
+     39.936,
+     "saß Bolinho.",
+     "Sas Polinio"
+    ],
+    [
+     40.457,
+     41.089,
+     "Sein Kater.",
+     "sein Kater."
+    ]
+   ]
+  },
+  {
+   "text": "Bolinho miaute einmal... und alle verbeugten sich.",
+   "start": 41.873,
+   "end": 44.764,
+   "words": [
+    {
+     "w": "Bolinho",
+     "start": 41.873,
+     "end": 42.336
+    },
+    {
+     "w": "miaute",
+     "start": 42.365,
+     "end": 42.77
+    },
+    {
+     "w": "einmal...",
+     "start": 42.796,
+     "end": 43.2
+    },
+    {
+     "w": "und",
+     "start": 43.226,
+     "end": 43.458
+    },
+    {
+     "w": "alle",
+     "start": 43.472,
+     "end": 43.761
+    },
+    {
+     "w": "verbeugten",
+     "start": 43.78,
+     "end": 44.416
+    },
+    {
+     "w": "sich.",
+     "start": 44.456,
+     "end": 44.746
+    }
+   ],
+   "segs": [
+    [
+     41.873,
+     44.764,
+     "Bolinho miaute einmal... und alle verbeugten sich.",
+     "Bulinio mejauta einmal und alle verbeugten sich."
+    ]
+   ]
+  },
+  {
+   "text": "Einer nach dem anderen gab ihm einen Traum... und Bolinho sammelte sie in einem Glas.",
+   "start": 45.491,
+   "end": 50.004,
+   "words": [
+    {
+     "w": "Einer",
+     "start": 45.491,
+     "end": 45.801
+    },
+    {
+     "w": "nach",
+     "start": 45.821,
+     "end": 46.08
+    },
+    {
+     "w": "dem",
+     "start": 46.096,
+     "end": 46.303
+    },
+    {
+     "w": "anderen",
+     "start": 46.317,
+     "end": 46.73
+    },
+    {
+     "w": "gab",
+     "start": 46.757,
+     "end": 46.964
+    },
+    {
+     "w": "ihm",
+     "start": 46.977,
+     "end": 47.184
+    },
+    {
+     "w": "einen",
+     "start": 47.197,
+     "end": 47.508
+    },
+    {
+     "w": "Traum...",
+     "start": 47.527,
+     "end": 47.838
+    },
+    {
+     "w": "und",
+     "start": 47.858,
+     "end": 48.065
+    },
+    {
+     "w": "Bolinho",
+     "start": 48.078,
+     "end": 48.492
+    },
+    {
+     "w": "sammelte",
+     "start": 48.518,
+     "end": 48.984
+    },
+    {
+     "w": "sie",
+     "start": 49.013,
+     "end": 49.22
+    },
+    {
+     "w": "in",
+     "start": 49.233,
+     "end": 49.389
+    },
+    {
+     "w": "einem",
+     "start": 49.399,
+     "end": 49.709
+    },
+    {
+     "w": "Glas.",
+     "start": 49.729,
+     "end": 49.987
+    }
+   ],
+   "segs": [
+    [
+     45.491,
+     50.004,
+     "Einer nach dem anderen gab ihm einen Traum... und Bolinho sammelte sie in einem Glas.",
+     "Einer nach dem anderen gab ihm einen Traum und Bolinio sammelte sie in einem Glas."
+    ]
+   ]
+  },
+  {
+   "text": "Tel platzte heraus: „Bolinho?!\"",
+   "start": 50.694,
+   "end": 52.992,
+   "words": [
+    {
+     "w": "Tel",
+     "start": 50.694,
+     "end": 51.014
+    },
+    {
+     "w": "platzte",
+     "start": 51.034,
+     "end": 51.674
+    },
+    {
+     "w": "heraus:",
+     "start": 51.715,
+     "end": 52.275
+    },
+    {
+     "w": "„Bolinho?!\"",
+     "start": 52.311,
+     "end": 52.951
+    }
+   ],
+   "segs": [
+    [
+     50.694,
+     52.992,
+     "Tel platzte heraus: „Bolinho?!\"",
+     "Teh platzte heraus, Bolinio?"
+    ]
+   ]
+  },
+  {
+   "text": "Der ganze Platz erstarrte. Alle Köpfe drehten sich zu ihm... mit geschlossenen Augen.",
+   "start": 53.693,
+   "end": 58.068,
+   "words": [
+    {
+     "w": "Der",
+     "start": 53.693,
+     "end": 53.838
+    },
+    {
+     "w": "ganze",
+     "start": 53.848,
+     "end": 54.066
+    },
+    {
+     "w": "Platz",
+     "start": 54.08,
+     "end": 54.298
+    },
+    {
+     "w": "erstarrte.",
+     "start": 54.311,
+     "end": 54.675
+    },
+    {
+     "w": "Alle",
+     "start": 55.274,
+     "end": 55.482
+    },
+    {
+     "w": "Köpfe",
+     "start": 55.496,
+     "end": 55.746
+    },
+    {
+     "w": "drehten",
+     "start": 55.762,
+     "end": 56.095
+    },
+    {
+     "w": "sich",
+     "start": 56.116,
+     "end": 56.324
+    },
+    {
+     "w": "zu",
+     "start": 56.338,
+     "end": 56.463
+    },
+    {
+     "w": "ihm...",
+     "start": 56.471,
+     "end": 56.637
+    },
+    {
+     "w": "mit",
+     "start": 57.111,
+     "end": 57.261
+    },
+    {
+     "w": "geschlossenen",
+     "start": 57.27,
+     "end": 57.795
+    },
+    {
+     "w": "Augen.",
+     "start": 57.829,
+     "end": 58.054
+    }
+   ],
+   "segs": [
+    [
+     53.693,
+     54.698,
+     "Der ganze Platz erstarrte.",
+     "Der ganze Platz erstarte."
+    ],
+    [
+     55.274,
+     56.648,
+     "Alle Köpfe drehten sich zu ihm...",
+     "Alle Köpfe drehten sich zu ihm."
+    ],
+    [
+     57.111,
+     58.068,
+     "mit geschlossenen Augen.",
+     "mit geschlossenen Augen."
+    ]
+   ]
+  },
+  {
+   "text": "Bolinho sah Tel an... und sprach mit menschlicher Stimme:",
+   "start": 58.983,
+   "end": 61.989,
+   "words": [
+    {
+     "w": "Bolinho",
+     "start": 58.983,
+     "end": 59.45
+    },
+    {
+     "w": "sah",
+     "start": 59.48,
+     "end": 59.713
+    },
+    {
+     "w": "Tel",
+     "start": 59.728,
+     "end": 59.962
+    },
+    {
+     "w": "an...",
+     "start": 59.977,
+     "end": 60.152
+    },
+    {
+     "w": "und",
+     "start": 60.653,
+     "end": 60.797
+    },
+    {
+     "w": "sprach",
+     "start": 60.806,
+     "end": 61.057
+    },
+    {
+     "w": "mit",
+     "start": 61.073,
+     "end": 61.216
+    },
+    {
+     "w": "menschlicher",
+     "start": 61.226,
+     "end": 61.692
+    },
+    {
+     "w": "Stimme:",
+     "start": 61.722,
+     "end": 61.973
+    }
+   ],
+   "segs": [
+    [
+     58.983,
+     60.163,
+     "Bolinho sah Tel an...",
+     "Polinho-Sattel an"
+    ],
+    [
+     60.653,
+     61.989,
+     "und sprach mit menschlicher Stimme:",
+     "und sprach mit menschlicher Stimme."
+    ]
+   ]
+  },
+  {
+   "text": "„Deshalb schläfst du also nie...\"",
+   "start": 62.915,
+   "end": 64.336,
+   "words": [
+    {
+     "w": "„Deshalb",
+     "start": 62.915,
+     "end": 63.283
+    },
+    {
+     "w": "schläfst",
+     "start": 63.307,
+     "end": 63.722
+    },
+    {
+     "w": "du",
+     "start": 63.748,
+     "end": 63.886
+    },
+    {
+     "w": "also",
+     "start": 63.895,
+     "end": 64.125
+    },
+    {
+     "w": "nie...\"",
+     "start": 64.14,
+     "end": 64.324
+    }
+   ],
+   "segs": [
+    [
+     62.915,
+     64.336,
+     "„Deshalb schläfst du also nie...\"",
+     "Deshalb schläfst du also nie."
+    ]
+   ]
+  },
+  {
+   "text": "„Dich habe ich vergessen auszuschalten.\"",
+   "start": 64.789,
+   "end": 67.406,
+   "words": [
+    {
+     "w": "„Dich",
+     "start": 64.789,
+     "end": 65.113
+    },
+    {
+     "w": "habe",
+     "start": 65.133,
+     "end": 65.457
+    },
+    {
+     "w": "ich",
+     "start": 65.478,
+     "end": 65.737
+    },
+    {
+     "w": "vergessen",
+     "start": 65.753,
+     "end": 66.401
+    },
+    {
+     "w": "auszuschalten.\"",
+     "start": 66.442,
+     "end": 67.348
+    }
+   ],
+   "segs": [
+    [
+     64.789,
+     67.406,
+     "„Dich habe ich vergessen auszuschalten.\"",
+     "dich habe ich vergessen auszuschalten."
+    ]
+   ]
+  }
+ ]
+}

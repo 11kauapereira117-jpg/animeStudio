@@ -1,0 +1,1381 @@
+{
+ "duration": 74.784,
+ "source": "narracao_pt.mp3",
+ "method": "silencedetect (-35 dB, 0,3 s) + transcrição local (Whisper small) para conferir + cortes por velocidade; palavras proporcionais às letras",
+ "lines": [
+  {
+   "text": "Nessa cidade, à meia-noite em ponto, todo mundo cai no sono ao mesmo tempo.",
+   "start": 0.0,
+   "end": 5.012,
+   "words": [
+    {
+     "w": "Nessa",
+     "start": 0.0,
+     "end": 0.442
+    },
+    {
+     "w": "cidade,",
+     "start": 0.471,
+     "end": 0.987
+    },
+    {
+     "w": "à",
+     "start": 1.02,
+     "end": 1.167
+    },
+    {
+     "w": "meia-noite",
+     "start": 1.177,
+     "end": 1.914
+    },
+    {
+     "w": "em",
+     "start": 1.961,
+     "end": 2.182
+    },
+    {
+     "w": "ponto,",
+     "start": 2.196,
+     "end": 2.639
+    },
+    {
+     "w": "todo",
+     "start": 3.16,
+     "end": 3.389
+    },
+    {
+     "w": "mundo",
+     "start": 3.404,
+     "end": 3.679
+    },
+    {
+     "w": "cai",
+     "start": 3.696,
+     "end": 3.879
+    },
+    {
+     "w": "no",
+     "start": 3.891,
+     "end": 4.028
+    },
+    {
+     "w": "sono",
+     "start": 4.037,
+     "end": 4.266
+    },
+    {
+     "w": "ao",
+     "start": 4.281,
+     "end": 4.418
+    },
+    {
+     "w": "mesmo",
+     "start": 4.427,
+     "end": 4.702
+    },
+    {
+     "w": "tempo.",
+     "start": 4.72,
+     "end": 4.994
+    }
+   ],
+   "segs": [
+    [
+     0.0,
+     2.667,
+     "Nessa cidade, à meia-noite em ponto,",
+     "Nessa cidade, a meia-noite em ponto"
+    ],
+    [
+     3.16,
+     5.012,
+     "todo mundo cai no sono ao mesmo tempo.",
+     "Todo mundo cai no sono ao mesmo tempo."
+    ]
+   ]
+  },
+  {
+   "text": "Onde estiver: no sofá, na rua... até no meio de um sorvete.",
+   "start": 5.557,
+   "end": 9.643,
+   "words": [
+    {
+     "w": "Onde",
+     "start": 5.557,
+     "end": 5.749
+    },
+    {
+     "w": "estiver:",
+     "start": 5.762,
+     "end": 6.069
+    },
+    {
+     "w": "no",
+     "start": 6.498,
+     "end": 6.718
+    },
+    {
+     "w": "sofá,",
+     "start": 6.732,
+     "end": 7.1
+    },
+    {
+     "w": "na",
+     "start": 7.471,
+     "end": 7.683
+    },
+    {
+     "w": "rua...",
+     "start": 7.696,
+     "end": 7.979
+    },
+    {
+     "w": "até",
+     "start": 8.494,
+     "end": 8.66
+    },
+    {
+     "w": "no",
+     "start": 8.671,
+     "end": 8.795
+    },
+    {
+     "w": "meio",
+     "start": 8.803,
+     "end": 9.011
+    },
+    {
+     "w": "de",
+     "start": 9.024,
+     "end": 9.149
+    },
+    {
+     "w": "um",
+     "start": 9.157,
+     "end": 9.282
+    },
+    {
+     "w": "sorvete.",
+     "start": 9.289,
+     "end": 9.622
+    }
+   ],
+   "segs": [
+    [
+     5.557,
+     6.089,
+     "Onde estiver:",
+     "Onde estiver?"
+    ],
+    [
+     6.498,
+     7.123,
+     "no sofá,",
+     "Um sofá..."
+    ],
+    [
+     7.471,
+     7.997,
+     "na rua...",
+     "Na rua."
+    ],
+    [
+     8.494,
+     9.643,
+     "até no meio de um sorvete.",
+     "até no meio de um sorvete."
+    ]
+   ]
+  },
+  {
+   "text": "Todo mundo... menos o Tel.",
+   "start": 10.354,
+   "end": 12.238,
+   "words": [
+    {
+     "w": "Todo",
+     "start": 10.354,
+     "end": 10.557
+    },
+    {
+     "w": "mundo...",
+     "start": 10.569,
+     "end": 10.812
+    },
+    {
+     "w": "menos",
+     "start": 11.616,
+     "end": 11.908
+    },
+    {
+     "w": "o",
+     "start": 11.927,
+     "end": 12.024
+    },
+    {
+     "w": "Tel.",
+     "start": 12.031,
+     "end": 12.226
+    }
+   ],
+   "segs": [
+    [
+     10.354,
+     10.828,
+     "Todo mundo...",
+     "Todo mundo!"
+    ],
+    [
+     11.616,
+     12.238,
+     "menos o Tel.",
+     "menos o tel."
+    ]
+   ]
+  },
+  {
+   "text": "Toda noite ele ficava acordado, contando os minutos, sem ninguém pra conversar.",
+   "start": 12.924,
+   "end": 17.08,
+   "words": [
+    {
+     "w": "Toda",
+     "start": 12.924,
+     "end": 13.124
+    },
+    {
+     "w": "noite",
+     "start": 13.136,
+     "end": 13.376
+    },
+    {
+     "w": "ele",
+     "start": 13.391,
+     "end": 13.551
+    },
+    {
+     "w": "ficava",
+     "start": 13.561,
+     "end": 13.84
+    },
+    {
+     "w": "acordado,",
+     "start": 13.858,
+     "end": 14.217
+    },
+    {
+     "w": "contando",
+     "start": 14.714,
+     "end": 15.149
+    },
+    {
+     "w": "os",
+     "start": 15.177,
+     "end": 15.322
+    },
+    {
+     "w": "minutos,",
+     "start": 15.331,
+     "end": 15.718
+    },
+    {
+     "w": "sem",
+     "start": 15.743,
+     "end": 15.936
+    },
+    {
+     "w": "ninguém",
+     "start": 15.948,
+     "end": 16.335
+    },
+    {
+     "w": "pra",
+     "start": 16.36,
+     "end": 16.553
+    },
+    {
+     "w": "conversar.",
+     "start": 16.566,
+     "end": 17.049
+    }
+   ],
+   "segs": [
+    [
+     12.924,
+     14.24,
+     "Toda noite ele ficava acordado,",
+     "Toda noite ele ficava acordado."
+    ],
+    [
+     14.714,
+     17.08,
+     "contando os minutos, sem ninguém pra conversar.",
+     "Contando os minutos. Sem ninguém pra conversar."
+    ]
+   ]
+  },
+  {
+   "text": "Até que uma noite, ele ouviu um barulho lá fora.",
+   "start": 17.811,
+   "end": 20.205,
+   "words": [
+    {
+     "w": "Até",
+     "start": 17.811,
+     "end": 18.003
+    },
+    {
+     "w": "que",
+     "start": 18.015,
+     "end": 18.206
+    },
+    {
+     "w": "uma",
+     "start": 18.218,
+     "end": 18.41
+    },
+    {
+     "w": "noite,",
+     "start": 18.422,
+     "end": 18.71
+    },
+    {
+     "w": "ele",
+     "start": 18.728,
+     "end": 18.919
+    },
+    {
+     "w": "ouviu",
+     "start": 18.932,
+     "end": 19.219
+    },
+    {
+     "w": "um",
+     "start": 19.237,
+     "end": 19.381
+    },
+    {
+     "w": "barulho",
+     "start": 19.39,
+     "end": 19.773
+    },
+    {
+     "w": "lá",
+     "start": 19.798,
+     "end": 19.941
+    },
+    {
+     "w": "fora.",
+     "start": 19.95,
+     "end": 20.19
+    }
+   ],
+   "segs": [
+    [
+     17.811,
+     20.205,
+     "Até que uma noite, ele ouviu um barulho lá fora.",
+     "Até que uma noite, ele ouviu um barulho lá fora."
+    ]
+   ]
+  },
+  {
+   "text": "Da janela, viu a cidade inteira se levantar... de olhos fechados.",
+   "start": 20.853,
+   "end": 25.961,
+   "words": [
+    {
+     "w": "Da",
+     "start": 20.853,
+     "end": 21.022
+    },
+    {
+     "w": "janela,",
+     "start": 21.033,
+     "end": 21.429
+    },
+    {
+     "w": "viu",
+     "start": 21.856,
+     "end": 22.034
+    },
+    {
+     "w": "a",
+     "start": 22.045,
+     "end": 22.134
+    },
+    {
+     "w": "cidade",
+     "start": 22.14,
+     "end": 22.451
+    },
+    {
+     "w": "inteira",
+     "start": 22.89,
+     "end": 23.423
+    },
+    {
+     "w": "se",
+     "start": 23.457,
+     "end": 23.657
+    },
+    {
+     "w": "levantar...",
+     "start": 23.67,
+     "end": 24.27
+    },
+    {
+     "w": "de",
+     "start": 25.127,
+     "end": 25.258
+    },
+    {
+     "w": "olhos",
+     "start": 25.266,
+     "end": 25.527
+    },
+    {
+     "w": "fechados.",
+     "start": 25.544,
+     "end": 25.936
+    }
+   ],
+   "segs": [
+    [
+     20.853,
+     21.454,
+     "Da janela,",
+     "da janela."
+    ],
+    [
+     21.856,
+     22.471,
+     "viu a cidade",
+     "Viu a cidade?"
+    ],
+    [
+     22.89,
+     24.308,
+     "inteira se levantar...",
+     "inteira se levantar..."
+    ],
+    [
+     25.127,
+     25.961,
+     "de olhos fechados.",
+     "de olhos fechados."
+    ]
+   ]
+  },
+  {
+   "text": "A Dona Cida, o Seu Bento, o Rui... e até a mãe dele, a Dona Lia.",
+   "start": 26.628,
+   "end": 31.108,
+   "words": [
+    {
+     "w": "A",
+     "start": 26.628,
+     "end": 26.763
+    },
+    {
+     "w": "Dona",
+     "start": 26.772,
+     "end": 27.111
+    },
+    {
+     "w": "Cida,",
+     "start": 27.132,
+     "end": 27.471
+    },
+    {
+     "w": "o",
+     "start": 27.493,
+     "end": 27.628
+    },
+    {
+     "w": "Seu",
+     "start": 27.637,
+     "end": 27.908
+    },
+    {
+     "w": "Bento,",
+     "start": 27.925,
+     "end": 28.332
+    },
+    {
+     "w": "o",
+     "start": 28.358,
+     "end": 28.493
+    },
+    {
+     "w": "Rui...",
+     "start": 28.502,
+     "end": 28.773
+    },
+    {
+     "w": "e",
+     "start": 29.349,
+     "end": 29.424
+    },
+    {
+     "w": "até",
+     "start": 29.429,
+     "end": 29.579
+    },
+    {
+     "w": "a",
+     "start": 29.589,
+     "end": 29.664
+    },
+    {
+     "w": "mãe",
+     "start": 29.669,
+     "end": 29.819
+    },
+    {
+     "w": "dele,",
+     "start": 29.829,
+     "end": 30.017
+    },
+    {
+     "w": "a",
+     "start": 30.59,
+     "end": 30.679
+    },
+    {
+     "w": "Dona",
+     "start": 30.684,
+     "end": 30.906
+    },
+    {
+     "w": "Lia.",
+     "start": 30.92,
+     "end": 31.097
+    }
+   ],
+   "segs": [
+    [
+     26.628,
+     28.79,
+     "A Dona Cida, o Seu Bento, o Rui...",
+     "A donacida, o seu bento, o Rui."
+    ],
+    [
+     29.349,
+     30.029,
+     "e até a mãe dele,",
+     "e até a mãe dele."
+    ],
+    [
+     30.59,
+     31.108,
+     "a Dona Lia.",
+     "A dona Lê."
+    ]
+   ]
+  },
+  {
+   "text": "Todos caminhando, sonâmbulos, na direção da praça.",
+   "start": 31.787,
+   "end": 34.726,
+   "words": [
+    {
+     "w": "Todos",
+     "start": 31.787,
+     "end": 32.026
+    },
+    {
+     "w": "caminhando,",
+     "start": 32.041,
+     "end": 32.48
+    },
+    {
+     "w": "sonâmbulos,",
+     "start": 33.002,
+     "end": 33.577
+    },
+    {
+     "w": "na",
+     "start": 33.614,
+     "end": 33.771
+    },
+    {
+     "w": "direção",
+     "start": 33.781,
+     "end": 34.199
+    },
+    {
+     "w": "da",
+     "start": 34.225,
+     "end": 34.382
+    },
+    {
+     "w": "praça.",
+     "start": 34.392,
+     "end": 34.706
+    }
+   ],
+   "segs": [
+    [
+     31.787,
+     32.508,
+     "Todos caminhando,",
+     "Todos comendo."
+    ],
+    [
+     33.002,
+     34.726,
+     "sonâmbulos, na direção da praça.",
+     "Sonâmbulos na direção da praça."
+    ]
+   ]
+  },
+  {
+   "text": "O Tel foi atrás, na ponta dos pés, escondido atrás das lixeiras.",
+   "start": 35.424,
+   "end": 40.07,
+   "words": [
+    {
+     "w": "O",
+     "start": 35.424,
+     "end": 35.518
+    },
+    {
+     "w": "Tel",
+     "start": 35.524,
+     "end": 35.711
+    },
+    {
+     "w": "foi",
+     "start": 35.723,
+     "end": 35.911
+    },
+    {
+     "w": "atrás,",
+     "start": 35.923,
+     "end": 36.204
+    },
+    {
+     "w": "na",
+     "start": 36.587,
+     "end": 36.754
+    },
+    {
+     "w": "ponta",
+     "start": 36.764,
+     "end": 37.097
+    },
+    {
+     "w": "dos",
+     "start": 37.119,
+     "end": 37.341
+    },
+    {
+     "w": "pés,",
+     "start": 37.355,
+     "end": 37.577
+    },
+    {
+     "w": "escondido",
+     "start": 38.065,
+     "end": 38.715
+    },
+    {
+     "w": "atrás",
+     "start": 38.756,
+     "end": 39.146
+    },
+    {
+     "w": "das",
+     "start": 39.171,
+     "end": 39.431
+    },
+    {
+     "w": "lixeiras.",
+     "start": 39.448,
+     "end": 40.033
+    }
+   ],
+   "segs": [
+    [
+     35.424,
+     36.222,
+     "O Tel foi atrás,",
+     "O teu foi atrás."
+    ],
+    [
+     36.587,
+     37.591,
+     "na ponta dos pés,",
+     "na ponta dos pés."
+    ],
+    [
+     38.065,
+     40.07,
+     "escondido atrás das lixeiras.",
+     "escondido atrás das lixeiras."
+    ]
+   ]
+  },
+  {
+   "text": "Na praça, todos fizeram uma fila diante da torre do relógio.",
+   "start": 40.71,
+   "end": 44.096,
+   "words": [
+    {
+     "w": "Na",
+     "start": 40.71,
+     "end": 40.876
+    },
+    {
+     "w": "praça,",
+     "start": 40.887,
+     "end": 41.22
+    },
+    {
+     "w": "todos",
+     "start": 41.602,
+     "end": 41.883
+    },
+    {
+     "w": "fizeram",
+     "start": 41.901,
+     "end": 42.276
+    },
+    {
+     "w": "uma",
+     "start": 42.3,
+     "end": 42.488
+    },
+    {
+     "w": "fila",
+     "start": 42.5,
+     "end": 42.734
+    },
+    {
+     "w": "diante",
+     "start": 42.749,
+     "end": 43.077
+    },
+    {
+     "w": "da",
+     "start": 43.098,
+     "end": 43.239
+    },
+    {
+     "w": "torre",
+     "start": 43.248,
+     "end": 43.529
+    },
+    {
+     "w": "do",
+     "start": 43.547,
+     "end": 43.688
+    },
+    {
+     "w": "relógio.",
+     "start": 43.697,
+     "end": 44.072
+    }
+   ],
+   "segs": [
+    [
+     40.71,
+     41.241,
+     "Na praça,",
+     "Na praça?"
+    ],
+    [
+     41.602,
+     44.096,
+     "todos fizeram uma fila diante da torre do relógio.",
+     "Todos fizeram uma fila diante da torre do relógio."
+    ]
+   ]
+  },
+  {
+   "text": "E no alto da torre... estava o Bolinho. O gato dele.",
+   "start": 44.923,
+   "end": 48.5,
+   "words": [
+    {
+     "w": "E",
+     "start": 44.923,
+     "end": 45.011
+    },
+    {
+     "w": "no",
+     "start": 45.017,
+     "end": 45.149
+    },
+    {
+     "w": "alto",
+     "start": 45.158,
+     "end": 45.378
+    },
+    {
+     "w": "da",
+     "start": 45.392,
+     "end": 45.525
+    },
+    {
+     "w": "torre...",
+     "start": 45.533,
+     "end": 45.798
+    },
+    {
+     "w": "estava",
+     "start": 46.568,
+     "end": 46.825
+    },
+    {
+     "w": "o",
+     "start": 46.841,
+     "end": 46.914
+    },
+    {
+     "w": "Bolinho.",
+     "start": 46.919,
+     "end": 47.212
+    },
+    {
+     "w": "O",
+     "start": 47.85,
+     "end": 47.952
+    },
+    {
+     "w": "gato",
+     "start": 47.958,
+     "end": 48.213
+    },
+    {
+     "w": "dele.",
+     "start": 48.229,
+     "end": 48.484
+    }
+   ],
+   "segs": [
+    [
+     44.923,
+     45.815,
+     "E no alto da torre...",
+     "e no alto da torre."
+    ],
+    [
+     46.568,
+     47.231,
+     "estava o Bolinho.",
+     "Tava o bolinho."
+    ],
+    [
+     47.85,
+     48.5,
+     "O gato dele.",
+     "O gato dele."
+    ]
+   ]
+  },
+  {
+   "text": "O Bolinho miou uma vez... e todo mundo se curvou.",
+   "start": 49.268,
+   "end": 52.726,
+   "words": [
+    {
+     "w": "O",
+     "start": 49.268,
+     "end": 49.377
+    },
+    {
+     "w": "Bolinho",
+     "start": 49.384,
+     "end": 49.818
+    },
+    {
+     "w": "miou",
+     "start": 49.846,
+     "end": 50.117
+    },
+    {
+     "w": "uma",
+     "start": 50.135,
+     "end": 50.352
+    },
+    {
+     "w": "vez...",
+     "start": 50.366,
+     "end": 50.583
+    },
+    {
+     "w": "e",
+     "start": 51.353,
+     "end": 51.465
+    },
+    {
+     "w": "todo",
+     "start": 51.472,
+     "end": 51.753
+    },
+    {
+     "w": "mundo",
+     "start": 51.771,
+     "end": 52.108
+    },
+    {
+     "w": "se",
+     "start": 52.129,
+     "end": 52.297
+    },
+    {
+     "w": "curvou.",
+     "start": 52.308,
+     "end": 52.701
+    }
+   ],
+   "segs": [
+    [
+     49.268,
+     50.597,
+     "O Bolinho miou uma vez...",
+     "O bolinho humil uma vez."
+    ],
+    [
+     51.353,
+     52.726,
+     "e todo mundo se curvou.",
+     "E todo mundo se curvou."
+    ]
+   ]
+  },
+  {
+   "text": "Um por um, cada morador entregava um sonho... e o Bolinho guardava num pote.",
+   "start": 53.495,
+   "end": 58.024,
+   "words": [
+    {
+     "w": "Um",
+     "start": 53.495,
+     "end": 53.642
+    },
+    {
+     "w": "por",
+     "start": 53.652,
+     "end": 53.848
+    },
+    {
+     "w": "um,",
+     "start": 53.86,
+     "end": 54.008
+    },
+    {
+     "w": "cada",
+     "start": 54.504,
+     "end": 54.752
+    },
+    {
+     "w": "morador",
+     "start": 54.768,
+     "end": 55.165
+    },
+    {
+     "w": "entregava",
+     "start": 55.191,
+     "end": 55.687
+    },
+    {
+     "w": "um",
+     "start": 55.719,
+     "end": 55.868
+    },
+    {
+     "w": "sonho...",
+     "start": 55.877,
+     "end": 56.175
+    },
+    {
+     "w": "e",
+     "start": 56.692,
+     "end": 56.775
+    },
+    {
+     "w": "o",
+     "start": 56.781,
+     "end": 56.864
+    },
+    {
+     "w": "Bolinho",
+     "start": 56.87,
+     "end": 57.203
+    },
+    {
+     "w": "guardava",
+     "start": 57.225,
+     "end": 57.6
+    },
+    {
+     "w": "num",
+     "start": 57.624,
+     "end": 57.791
+    },
+    {
+     "w": "pote.",
+     "start": 57.802,
+     "end": 58.011
+    }
+   ],
+   "segs": [
+    [
+     53.495,
+     54.017,
+     "Um por um,",
+     "O um por um."
+    ],
+    [
+     54.504,
+     56.194,
+     "cada morador entregava um sonho...",
+     "Cada morador entregava um sonho."
+    ],
+    [
+     56.692,
+     58.024,
+     "e o Bolinho guardava num pote.",
+     "e o bolinho guardava num pote."
+    ]
+   ]
+  },
+  {
+   "text": "O Tel não aguentou: \"Bolinho?!\"",
+   "start": 58.726,
+   "end": 60.657,
+   "words": [
+    {
+     "w": "O",
+     "start": 58.726,
+     "end": 58.807
+    },
+    {
+     "w": "Tel",
+     "start": 58.813,
+     "end": 58.975
+    },
+    {
+     "w": "não",
+     "start": 58.986,
+     "end": 59.148
+    },
+    {
+     "w": "aguentou:",
+     "start": 59.159,
+     "end": 59.525
+    },
+    {
+     "w": "\"Bolinho?!\"",
+     "start": 60.207,
+     "end": 60.63
+    }
+   ],
+   "segs": [
+    [
+     58.726,
+     59.548,
+     "O Tel não aguentou:",
+     "O Teu não aguentou."
+    ],
+    [
+     60.207,
+     60.657,
+     "\"Bolinho?!\"",
+     "Bolinho."
+    ]
+   ]
+  },
+  {
+   "text": "A praça inteira parou. Todas as cabeças viraram pra ele... ainda de olhos fechados.",
+   "start": 61.389,
+   "end": 65.993,
+   "words": [
+    {
+     "w": "A",
+     "start": 61.389,
+     "end": 61.458
+    },
+    {
+     "w": "praça",
+     "start": 61.462,
+     "end": 61.669
+    },
+    {
+     "w": "inteira",
+     "start": 61.682,
+     "end": 61.958
+    },
+    {
+     "w": "parou.",
+     "start": 61.976,
+     "end": 62.183
+    },
+    {
+     "w": "Todas",
+     "start": 62.823,
+     "end": 63.088
+    },
+    {
+     "w": "as",
+     "start": 63.104,
+     "end": 63.237
+    },
+    {
+     "w": "cabeças",
+     "start": 63.245,
+     "end": 63.598
+    },
+    {
+     "w": "viraram",
+     "start": 63.62,
+     "end": 63.973
+    },
+    {
+     "w": "pra",
+     "start": 63.996,
+     "end": 64.172
+    },
+    {
+     "w": "ele...",
+     "start": 64.183,
+     "end": 64.36
+    },
+    {
+     "w": "ainda",
+     "start": 64.987,
+     "end": 65.223
+    },
+    {
+     "w": "de",
+     "start": 65.238,
+     "end": 65.357
+    },
+    {
+     "w": "olhos",
+     "start": 65.364,
+     "end": 65.601
+    },
+    {
+     "w": "fechados.",
+     "start": 65.616,
+     "end": 65.97
+    }
+   ],
+   "segs": [
+    [
+     61.389,
+     62.196,
+     "A praça inteira parou.",
+     "A praça inteira parou."
+    ],
+    [
+     62.823,
+     64.371,
+     "Todas as cabeças viraram pra ele...",
+     "Todas as cabeças viraram para ele."
+    ],
+    [
+     64.987,
+     65.993,
+     "ainda de olhos fechados.",
+     "ainda de olhos fechados."
+    ]
+   ]
+  },
+  {
+   "text": "O Bolinho olhou pro Tel... e falou, com voz de gente:",
+   "start": 66.769,
+   "end": 69.53,
+   "words": [
+    {
+     "w": "O",
+     "start": 66.769,
+     "end": 66.853
+    },
+    {
+     "w": "Bolinho",
+     "start": 66.859,
+     "end": 67.197
+    },
+    {
+     "w": "olhou",
+     "start": 67.218,
+     "end": 67.471
+    },
+    {
+     "w": "pro",
+     "start": 67.488,
+     "end": 67.657
+    },
+    {
+     "w": "Tel...",
+     "start": 67.667,
+     "end": 67.836
+    },
+    {
+     "w": "e",
+     "start": 68.347,
+     "end": 68.436
+    },
+    {
+     "w": "falou,",
+     "start": 68.442,
+     "end": 68.709
+    },
+    {
+     "w": "com",
+     "start": 68.726,
+     "end": 68.903
+    },
+    {
+     "w": "voz",
+     "start": 68.915,
+     "end": 69.093
+    },
+    {
+     "w": "de",
+     "start": 69.104,
+     "end": 69.238
+    },
+    {
+     "w": "gente:",
+     "start": 69.246,
+     "end": 69.513
+    }
+   ],
+   "segs": [
+    [
+     66.769,
+     67.847,
+     "O Bolinho olhou pro Tel...",
+     "O bolinho olhou para o tél."
+    ],
+    [
+     68.347,
+     69.53,
+     "e falou, com voz de gente:",
+     "e falou com voz de gente."
+    ]
+   ]
+  },
+  {
+   "text": "\"Então é por isso que você nunca dorme...\"",
+   "start": 70.224,
+   "end": 71.808,
+   "words": [
+    {
+     "w": "\"Então",
+     "start": 70.224,
+     "end": 70.459
+    },
+    {
+     "w": "é",
+     "start": 70.474,
+     "end": 70.552
+    },
+    {
+     "w": "por",
+     "start": 70.557,
+     "end": 70.714
+    },
+    {
+     "w": "isso",
+     "start": 70.724,
+     "end": 70.92
+    },
+    {
+     "w": "que",
+     "start": 70.933,
+     "end": 71.089
+    },
+    {
+     "w": "você",
+     "start": 71.099,
+     "end": 71.295
+    },
+    {
+     "w": "nunca",
+     "start": 71.308,
+     "end": 71.543
+    },
+    {
+     "w": "dorme...\"",
+     "start": 71.558,
+     "end": 71.793
+    }
+   ],
+   "segs": [
+    [
+     70.224,
+     71.808,
+     "\"Então é por isso que você nunca dorme...\"",
+     "Então é por isso que você nunca dorme."
+    ]
+   ]
+  },
+  {
+   "text": "\"Você é o único que eu esqueci de desligar.\"",
+   "start": 72.574,
+   "end": 74.387,
+   "words": [
+    {
+     "w": "\"Você",
+     "start": 72.574,
+     "end": 72.777
+    },
+    {
+     "w": "é",
+     "start": 72.79,
+     "end": 72.871
+    },
+    {
+     "w": "o",
+     "start": 72.876,
+     "end": 72.957
+    },
+    {
+     "w": "único",
+     "start": 72.962,
+     "end": 73.206
+    },
+    {
+     "w": "que",
+     "start": 73.221,
+     "end": 73.384
+    },
+    {
+     "w": "eu",
+     "start": 73.394,
+     "end": 73.516
+    },
+    {
+     "w": "esqueci",
+     "start": 73.524,
+     "end": 73.848
+    },
+    {
+     "w": "de",
+     "start": 73.869,
+     "end": 73.991
+    },
+    {
+     "w": "desligar.\"",
+     "start": 73.998,
+     "end": 74.364
+    }
+   ],
+   "segs": [
+    [
+     72.574,
+     74.387,
+     "\"Você é o único que eu esqueci de desligar.\"",
+     "Você é o único que eu esqueci de desligar."
+    ]
+   ]
+  }
+ ]
+}
