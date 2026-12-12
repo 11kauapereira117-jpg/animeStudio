@@ -132,6 +132,38 @@ export const GATO_ANIMALS: Record<string, AnimalLook> = {
   gatoR: { name: "Gato de rua", species: "cat", color: "#6a6258", color2: "#3c3630", markings: ["stripes"], eyes: 1.0, build: "slim" },
 };
 
+/** "O gato que voltava o tempo": o Bolinho com a coleira azul de sete estrelinhas douradas. */
+GATO_ANIMALS.bolinho = { ...GATO_ANIMALS.gato, collar: "#2f56c8" };
+/** Cor de cada estrelinha acesa (k = 1..7): cores únicas, para o pós-processamento apagar uma a uma. */
+export const ESTRELA_COR = (k: number) => `#ffd84${k}`;
+/** Halo de cada estrelinha acesa (some quando ela apaga). */
+export const BRILHO_COR = (k: number) => `#fff4c${k}`;
+/** Engrossa a coleira e põe as 7 estrelinhas ao longo dela (no desenho do próprio gato, presas ao pescoço). */
+function coleiraDeEstrelas(doc: ToonDoc): ToonDoc {
+  const d = doc as unknown as { art: Record<string, string> };
+  const nums = (d.art.collar.match(/M([-\d.]+) ([-\d.]+) L([-\d.]+) ([-\d.]+) L([-\d.]+) ([-\d.]+) L([-\d.]+) ([-\d.]+)/) ?? []).slice(1).map(Number);
+  if (nums.length < 8) return doc;
+  const [ax, ay, bx, by, cx, cy, dx, dy] = nums;
+  const p0 = [(ax + dx) / 2, (ay + dy) / 2], p1 = [(bx + cx) / 2, (by + cy) / 2];
+  const len = Math.hypot(p1[0] - p0[0], p1[1] - p0[1]), u = [(p1[0] - p0[0]) / len, (p1[1] - p0[1]) / len], n = [-u[1], u[0]];
+  const ext = 12, half = 9;
+  const A = [p0[0] - u[0] * ext, p0[1] - u[1] * ext], B = [p1[0] + u[0] * ext, p1[1] + u[1] * ext];
+  const P = (q: number[], k: number) => `${(q[0] + n[0] * k).toFixed(2)} ${(q[1] + n[1] * k).toFixed(2)}`;
+  const band = `<path d="M${P(A, -half)} L${P(B, -half)} L${P(B, half)} L${P(A, half)} Z" fill="palette(collar)" stroke="palette(ink)" stroke-width="2.4" stroke-linejoin="round"/>`;
+  const star = (x: number, y: number, r: number) => Array.from({ length: 10 }, (_, i) => {
+    const a = -Math.PI / 2 + (i * Math.PI) / 5, rr = i % 2 ? r * 0.45 : r;
+    return `${i ? "L" : "M"}${(x + rr * Math.cos(a)).toFixed(2)} ${(y + rr * Math.sin(a)).toFixed(2)}`;
+  }).join(" ") + " Z";
+  const L = len + 2 * ext;
+  const stars = Array.from({ length: 7 }, (_, i) => {
+    const s = (i + 0.5) / 7 * L;
+    const x = A[0] + u[0] * s, y = A[1] + u[1] * s;
+    return `<circle cx="${x.toFixed(2)}" cy="${y.toFixed(2)}" r="8.5" fill="${BRILHO_COR(i + 1)}" opacity="0.45"/><path d="${star(x, y, 5.6)}" fill="${ESTRELA_COR(i + 1)}" stroke="#6a4a08" stroke-width="0.9"/>`;
+  }).join("");
+  d.art.collar = band + stars;
+  return doc;
+}
+
 /** Todos os visuais conhecidos (o teste "O Bilhete" e os episódios). */
 export const ALL_LOOKS: Record<string, CartoonLook> = { ...LOOKS, ...ESPELHOS_LOOKS, ...GATO_LOOKS };
 
@@ -139,6 +171,7 @@ export const ALL_LOOKS: Record<string, CartoonLook> = { ...LOOKS, ...ESPELHOS_LO
 export function buildMixedCast(ids: string[]): Record<string, ToonDoc> {
   const out = buildCast({}, ids.filter((id) => !GATO_ANIMALS[id]));
   for (const id of ids) if (GATO_ANIMALS[id]) out[id] = animalCharacter(GATO_ANIMALS[id]) as unknown as ToonDoc;
+  if (out.bolinho) out.bolinho = coleiraDeEstrelas(out.bolinho);
   return out;
 }
 

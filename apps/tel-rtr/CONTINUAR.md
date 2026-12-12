@@ -193,3 +193,15 @@ Notas:
 - Sets sem TELCAM_LAYER não desenham under/over: por isso existe o `escola()`.
 - Clipe novo: `telRun`.
 - Parte 1 (c01–c12, quadros 0–7546) já tem todas as vozes; o resto depende das 25 falas que faltam.
+
+## 🐱 Gato do tempo — "O Gato Que Conseguia Voltar o Tempo" (Short vertical, 12/12)
+- Roteiro e pedido pronto pra Lovable: `roteiros/gatotempo.md`; falas: `roteiros/gatotempo_falas.txt` (16 falas: T01–T03, N01–N12, L01).
+- Vozes: Narrador = Puck, Teo = Fenrir (menino, diferente do narrador), Lia = Sulafat. **Ainda sem áudio** (créditos da Lovable acabaram em 12/12): a montagem usa durações estimadas.
+- Motor: `engine/sets_gatotempo.ts` (sala com relógio de pêndulo e fotos, quadrinha, rua com faixa; ônibus, copo que quebra/volta, pão, bola, gol, coxinha, coleira vazia, ondas do miado, rebobinar ◀◀ 10s); `story/gatotempo.ts`; o gato é `bolinho` (cast.ts: o Bolinho com coleira azul + 7 estrelinhas, cores únicas `#ffd841..7`; `SceneFx.raw` em post.ts apaga as estrelinhas por tempo).
+- Como regenerar (quando as vozes chegarem em `public/gatotempo/<código>.mp3`):
+  1. `python3 engine/vozes_gatotempo.py`
+  2. `npx tsx engine/build_gatotempo.ts --stills` (tem que dar "validação: sem erros")
+  3. `REMOTION_BROWSER=/opt/pw-browsers/chromium_headless_shell npx remotion render TelGatoTempo out/gatotempo/limpo.mp4 --muted --timeout=240000 --concurrency=4 --log=error`
+  4. `python3 engine/som_gatotempo.py out/gatotempo/timeline.json` (vozes.wav, narrador.wav, teo.wav, dona_lia.wav, voice_timeline.json, mix_trilha_efeitos.wav)
+  5. `python3 engine/legendas_gatotempo.py out/gatotempo/timeline.json` (legendas.ass amarelas + legendas.srt)
+  6. `python3 engine/finalizar_gatotempo.py out/gatotempo` (final_pt, sem legenda, M&E pra dublagem alemã, 3 cortes, qc.json)

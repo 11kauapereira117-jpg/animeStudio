@@ -25,6 +25,8 @@ export interface SceneFx {
   over?: (t: number) => string;
   /** Por cima de tudo, em coordenadas de tela 1080×1920. */
   screen?: (t: number) => string;
+  /** Mexe no SVG do quadro inteiro (ex.: apagar as estrelinhas da coleira, que têm cores próprias). */
+  raw?: (svg: string, t: number) => string;
   /** Efeitos presos a um ator (o pão nas costas do gato, o giro, cópias do desenho). */
   actors?: Record<string, ActorFx>;
 }
@@ -99,6 +101,7 @@ const hash = (s: string) => [...s].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >
 export function postFrame(raw: string, opts: { fx?: SceneFx; t: number; kind?: ShotKind; chars?: Record<string, string> }): string {
   let svg = castFix(fixFrameSvg(raw), opts.chars ?? {});
   const fx = opts.fx ?? {};
+  if (fx.raw) svg = fx.raw(svg, opts.t);
   if (fx.actors) svg = actorFx(svg, fx.actors, opts.t, cameraOf(svg)?.M ?? null);
   // 2. reflexos saem do lugar
   const refl: Record<string, string> = {};
