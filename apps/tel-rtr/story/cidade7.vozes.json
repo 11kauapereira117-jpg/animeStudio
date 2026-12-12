@@ -1,0 +1,478 @@
+[
+{
+"code": "T01",
+"voz": "NARRADOR",
+"text": "MÃÃE! ALGUÉM?! TEM ALGUÉM AÍ?!",
+"dur": 3.936,
+"real": true
+},
+{
+"code": "N01",
+"voz": "NARRADOR",
+"text": "Na manhã de uma segunda-feira, a minha cidade inteira desapareceu.",
+"dur": 4.728,
+"real": true
+},
+{
+"code": "N02",
+"voz": "NARRADOR",
+"text": "Quarenta mil pessoas. Nenhum carro. Nenhum barulho. Só eu.",
+"dur": 6.576,
+"real": true
+},
+{
+"code": "T02",
+"voz": "NARRADOR",
+"text": "Isso não tá acontecendo… isso não tá acontecendo…",
+"dur": 4.608,
+"real": true
+},
+{
+"code": "N03",
+"voz": "NARRADOR",
+"text": "E o pior… ainda nem era o primeiro dia.",
+"dur": 3.576,
+"real": true
+},
+{
+"code": "N04",
+"voz": "NARRADOR",
+"text": "Na noite anterior, tudo era normal. Normal até demais.",
+"dur": 5.544,
+"real": true
+},
+{
+"code": "L01",
+"voz": "LIA",
+"text": "Teo, larga esse celular e vem comer. A comida não espera, filho.",
+"dur": 4.824,
+"real": true
+},
+{
+"code": "T03",
+"voz": "NARRADOR",
+"text": "Já vou, mãe… só mais um minuto.",
+"dur": 3.168,
+"real": true
+},
+{
+"code": "L02",
+"voz": "LIA",
+"text": "Teu \"um minuto\" dura uma hora. Amanhã eu te acordo cedo, viu? E não reclama.",
+"dur": 5.688,
+"real": true
+},
+{
+"code": "N05",
+"voz": "NARRADOR",
+"text": "Ela prometeu que ia me acordar. Foi a última coisa que ela me disse.",
+"dur": 4.656,
+"real": true
+},
+{
+"code": "T04",
+"voz": "NARRADOR",
+"text": "Dez e quarenta e sete?… Mãe? Por que você não me acordou?",
+"dur": 6.384,
+"real": true
+},
+{
+"code": "N06",
+"voz": "NARRADOR",
+"text": "A primeira coisa que eu percebi foi o silêncio. Não o silêncio de uma casa vazia. O silêncio de um mundo vazio.",
+"dur": 10.248,
+"real": true
+},
+{
+"code": "N07",
+"voz": "NARRADOR",
+"text": "A TV estava ligada. Sem sinal. Em todos os canais.",
+"dur": 4.584,
+"real": true
+},
+{
+"code": "N08",
+"voz": "NARRADOR",
+"text": "O café da mãe estava na mesa. Ainda quente.",
+"dur": 3.888,
+"real": true
+},
+{
+"code": "T05",
+"voz": "NARRADOR",
+"text": "Mãe?… Mãe, cê tá no quintal?",
+"dur": 5.616,
+"real": true
+},
+{
+"code": "N09",
+"voz": "NARRADOR",
+"text": "E a porta da frente… estava aberta.",
+"dur": 2.808,
+"real": true
+},
+{
+"code": "T06",
+"voz": "NARRADOR",
+"text": "Atende… atende, mãe… por favor…",
+"dur": 3.648,
+"real": true
+},
+{
+"code": "N10",
+"voz": "NARRADOR",
+"text": "Chamou. Chamou. E caiu. Sem sinal. Sem internet. Nada.",
+"dur": 7.944,
+"real": true
+},
+{
+"code": "T07",
+"voz": "NARRADOR",
+"text": "Calma, Teo. Calma. Ela foi no mercado. Tem explicação. Sempre tem explicação.",
+"dur": 5.616,
+"real": true
+},
+{
+"code": "N11",
+"voz": "NARRADOR",
+"text": "Eu repeti isso pra mim mesmo umas dez vezes. Até sair na rua.",
+"dur": 5.856,
+"real": true
+},
+{
+"code": "N12",
+"voz": "NARRADOR",
+"text": "A rua parecia uma foto. Como se alguém tivesse apertado o pause no mundo… e esquecido de voltar.",
+"dur": 7.488,
+"real": true
+},
+{
+"code": "T08",
+"voz": "NARRADOR",
+"text": "Ô DE CASA! SEU JORGE! DONA CÉLIA! ALGUÉM?!",
+"dur": 4.944,
+"real": true
+},
+{
+"code": "N13",
+"voz": "NARRADOR",
+"text": "O único que respondeu foi o eco da minha própria voz.",
+"dur": 3.864,
+"real": true
+},
+{
+"code": "N14",
+"voz": "NARRADOR",
+"text": "A escola estava aberta. As mochilas, todas no lugar. Como se os alunos tivessem levantado… e simplesmente ido embora.",
+"dur": 9.696,
+"real": true
+},
+{
+"code": "N15",
+"voz": "NARRADOR",
+"text": "E todos os relógios da escola estavam parados no mesmo horário. Três e trinta e três.",
+"dur": 8.616,
+"real": true
+},
+{
+"code": "T09",
+"voz": "NARRADOR",
+"text": "Três e trinta e três… da madrugada?",
+"dur": 3.648,
+"real": true
+},
+{
+"code": "T10",
+"voz": "NARRADOR",
+"text": "AH! …é o vento. É só o vento. Meu Deus.",
+"dur": 7.944,
+"real": true
+},
+{
+"code": "N16",
+"voz": "NARRADOR",
+"text": "No mercado, tudo estava no lugar. Comida, água, dinheiro no caixa. Ninguém tinha levado nada.",
+"dur": 8.496,
+"real": true
+},
+{
+"code": "N17",
+"voz": "NARRADOR",
+"text": "Ou seja… ninguém fugiu. Eles simplesmente… sumiram.",
+"dur": 6.024,
+"real": true
+},
+{
+"code": "N18",
+"voz": "NARRADOR",
+"text": "Foi aí que eu ouvi. O primeiro som de vida desde que eu acordei.",
+"dur": 5.544,
+"real": true
+},
+{
+"code": "T11",
+"voz": "NARRADOR",
+"text": "Um cachorro?! Ei! EI! Aqui!",
+"dur": 3.744,
+"real": true
+},
+{
+"code": "N19",
+"voz": "NARRADOR",
+"text": "O latido parou. E quando eu cheguei lá… tinha só a coleira. Ainda balançando.",
+"dur": 7.656,
+"real": true
+},
+{
+"code": "N20",
+"voz": "NARRADOR",
+"text": "Eu tinha duas opções: sentar e chorar… ou começar a pensar.",
+"dur": 5.424,
+"real": true
+},
+{
+"code": "T12",
+"voz": "NARRADOR",
+"text": "Água. Lanterna. Pilha. Comida que não estraga. Pensa, Teo, pensa…",
+"dur": 5.304,
+"real": true
+},
+{
+"code": "N21",
+"voz": "NARRADOR",
+"text": "Eu chorei um pouco também. Mas fiz as duas coisas.",
+"dur": 4.248,
+"real": true
+},
+{
+"code": "N22",
+"voz": "NARRADOR",
+"text": "Um orelhão. Daqueles antigos. E ele tinha linha.",
+"dur": 5.616,
+"real": true
+},
+{
+"code": "T13",
+"voz": "NARRADOR",
+"text": "Um-nove-zero… vai… vai…",
+"dur": 1.896,
+"real": true
+},
+{
+"code": "N23",
+"voz": "NARRADOR",
+"text": "Não chamou a polícia. Não deu ocupado. Só um chiado… e uma respiração. Do outro lado.",
+"dur": 8.904,
+"real": true
+},
+{
+"code": "T14",
+"voz": "NARRADOR",
+"text": "…alô? Quem tá aí?",
+"dur": 2.568,
+"real": true
+},
+{
+"code": "N24",
+"voz": "NARRADOR",
+"text": "E a linha caiu.",
+"dur": 1.536,
+"real": true
+},
+{
+"code": "N25",
+"voz": "NARRADOR",
+"text": "Aí o celular vibrou. Uma mensagem de voz. Da minha mãe. Enviada às três e trinta e três da manhã.",
+"dur": 9.384,
+"real": true
+},
+{
+"code": "L03",
+"voz": "LIA",
+"text": "Teo… filho, acorda… não, não acorda, fica aí. Fica no quarto. Tá acontecendo alguma coisa na rua, todo mundo tá saindo… eu vou ver o que é e já volto. Eu te amo. Não sai de casa, tá? Não sai.",
+"dur": 15.984,
+"real": true
+},
+{
+"code": "N26",
+"voz": "NARRADOR",
+"text": "Ela não voltou.",
+"dur": 2.304,
+"real": true
+},
+{
+"code": "T15",
+"voz": "NARRADOR",
+"text": "Por que você saiu, mãe… por que você saiu…",
+"dur": 4.51,
+"real": false
+},
+{
+"code": "N27",
+"voz": "NARRADOR",
+"text": "O sol começou a descer. E foi aí que eu entendi uma coisa que me gelou inteiro.",
+"dur": 7.99,
+"real": false
+},
+{
+"code": "N28",
+"voz": "NARRADOR",
+"text": "Se ninguém mais existe nessa cidade… ninguém vai acender as luzes.",
+"dur": 5.38,
+"real": false
+},
+{
+"code": "N29",
+"voz": "NARRADOR",
+"text": "E alguma coisa me dizia que eu não queria estar na rua quando ficasse escuro.",
+"dur": 7.12,
+"real": false
+},
+{
+"code": "N30",
+"voz": "NARRADOR",
+"text": "Eu tranquei tudo. Porta, janela, até o banheiro. Fiquei no escuro, só com a lanterna.",
+"dur": 7.12,
+"real": false
+},
+{
+"code": "T16",
+"voz": "NARRADOR",
+"text": "Amanhã alguém aparece. Amanhã tudo volta ao normal. Tem que voltar.",
+"dur": 5.38,
+"real": false
+},
+{
+"code": "N31",
+"voz": "NARRADOR",
+"text": "Às onze e cinquenta, eu ouvi passos na rua.",
+"dur": 4.51,
+"real": false
+},
+{
+"code": "N32",
+"voz": "NARRADOR",
+"text": "Passos lentos. Parando… bem na frente da minha casa.",
+"dur": 4.51,
+"real": false
+},
+{
+"code": "N33",
+"voz": "NARRADOR",
+"text": "Mas não tinha ninguém lá fora.",
+"dur": 3.21,
+"real": false
+},
+{
+"code": "T17",
+"voz": "NARRADOR",
+"text": "…quem tá aí?",
+"dur": 1.9,
+"real": false
+},
+{
+"code": "N34",
+"voz": "NARRADOR",
+"text": "Foi quando o rádio do meu avô ligou sozinho. Um rádio que não tinha pilha… fazia dez anos.",
+"dur": 8.43,
+"real": false
+},
+{
+"code": "R01",
+"voz": "RADIO",
+"text": "Teo. Se você está me ouvindo… então você acordou de novo.",
+"dur": 5.38,
+"real": false
+},
+{
+"code": "T18",
+"voz": "NARRADOR",
+"text": "…de novo?",
+"dur": 1.47,
+"real": false
+},
+{
+"code": "R02",
+"voz": "RADIO",
+"text": "Você não está sozinho nessa história. Nunca esteve. Mas preste atenção, porque eu só posso dizer uma vez.",
+"dur": 8.43,
+"real": false
+},
+{
+"code": "R03",
+"voz": "RADIO",
+"text": "Se você quer sobreviver ao sétimo dia… nunca saia depois da meia-noite.",
+"dur": 5.82,
+"real": false
+},
+{
+"code": "R04",
+"voz": "RADIO",
+"text": "E não abra a porta. Pra ninguém. Nem pra quem tiver a voz de quem você ama.",
+"dur": 7.99,
+"real": false
+},
+{
+"code": "N35",
+"voz": "NARRADOR",
+"text": "Na parede da cozinha, o calendário. Seis dias riscados. Com a minha letra.",
+"dur": 6.25,
+"real": false
+},
+{
+"code": "N36",
+"voz": "NARRADOR",
+"text": "E no sétimo… alguém tinha escrito: não abra.",
+"dur": 4.08,
+"real": false
+},
+{
+"code": "T19",
+"voz": "NARRADOR",
+"text": "Eu nunca escrevi isso… eu nunca…",
+"dur": 3.21,
+"real": false
+},
+{
+"code": "L04",
+"voz": "LIA",
+"text": "Teo? Filho… sou eu. Abre a porta pra mãe. Tá frio aqui fora.",
+"dur": 6.25,
+"real": false
+},
+{
+"code": "T20",
+"voz": "NARRADOR",
+"text": "…mãe?",
+"dur": 1.03,
+"real": false
+},
+{
+"code": "L05",
+"voz": "LIA",
+"text": "Eu voltei, filho. Igual eu prometi. Abre.",
+"dur": 3.64,
+"real": false
+},
+{
+"code": "N37",
+"voz": "NARRADOR",
+"text": "Era a voz dela. Do jeito que só ela falava.",
+"dur": 4.95,
+"real": false
+},
+{
+"code": "N38",
+"voz": "NARRADOR",
+"text": "Mas se a minha mãe tinha mesmo voltado… por que ela não usou a chave?",
+"dur": 7.12,
+"real": false
+},
+{
+"code": "N39",
+"voz": "NARRADOR",
+"text": "Dia um. Faltam seis.",
+"dur": 2.34,
+"real": false
+}
+]

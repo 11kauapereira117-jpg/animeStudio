@@ -180,3 +180,16 @@ Cada frase começa junto com a frase original, então as cenas e os efeitos cont
 - Teste: voz **Puck**, modelo `google/gemini-3.8-flash-tts`, pt-BR, custou 0,9 crédito. A Lovable avisa que é só parecida com a voz da meia-noite (não dá pra saber qual voz foi usada no chat). Pronúncia: escrever "Tel" com instrução /tɛw/ ("Téu"), senão sai "Theo".
 - ✅ Voz Puck APROVADA pelo dono (12/12). Usar sempre nas narrações pt. Reserva: dono gera no chat da Lovable e manda o mp3.
 - **Cidade7 ep1 (vídeo longo):** roteiro em `roteiros/cidade7dias_ep1.md`, falas em `roteiros/cidade7dias_ep1_falas.txt`. Vozes: Puck (narrador e Teo), Sulafat (Lia), Gacrux (rádio). A Lovable gerou 43 das 68 falas em `cidade7/<código>.mp3` e os créditos acabaram em 12/12 (3,49 gastos). **Faltam:** R01–R04, L04, L05, T15–T20 e N26–N39 (verificar a lista no projeto). A Lovable marcou L01, L02, N08, T05, N09, T07, N12 e N16 como "divergentes" (provavelmente só porque a transcrição ouviu "Theo"); ouvir antes de refazer. O zip não tem link de download, então baixar arquivo por arquivo.
+
+### Cidade7 — como regenerar (vídeo longo 16:9)
+1. `python3 engine/vozes_cidade7.py`: lê os mp3 de public/cidade7 e escreve as durações em story/cidade7.vozes.json.
+2. `npx tsx apps/tel-rtr/engine/build_cidade7.ts [--stills]`: valida e escreve out/cidade7/timeline.json. Rodar da raiz do repositório.
+3. `REMOTION_BROWSER=/opt/pw-browsers/chromium_headless_shell npx remotion render TelCidade7 out/cidade7/limpo.mp4 --muted --timeout=240000 --concurrency=4 [--frames=a-b]`
+4. `python3 engine/som_cidade7.py out/cidade7/timeline.json`: gera vozes.wav e mix_trilha_efeitos.wav.
+5. `python3 engine/mixar_final.py out/cidade7/limpo.mp4 out/cidade7/vozes.wav out/cidade7/mix_trilha_efeitos.wav - out/cidade7/final.mp4` (sem legenda queimada).
+
+Notas:
+- A tela é 16:9 via `engine/viewport.ts` (setViewport), e os cenários continuam 1080×1920.
+- Sets sem TELCAM_LAYER não desenham under/over: por isso existe o `escola()`.
+- Clipe novo: `telRun`.
+- Parte 1 (c01–c12, quadros 0–7546) já tem todas as vozes; o resto depende das 25 falas que faltam.

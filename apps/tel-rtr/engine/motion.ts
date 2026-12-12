@@ -75,6 +75,8 @@ interface WalkStyle {
 }
 
 const NATURAL: WalkStyle = { lift: 30, bob: 7.5, swing: 30, lean: 3.5, sway: 1.4, elbow: -17, elbowAmp: 13, head: 1.6 };
+/** Corrida: joelho alto, tronco bem inclinado, braços dobrados batendo forte. */
+const RUN: WalkStyle = { lift: 62, bob: 13, swing: 58, lean: 11, sway: 1.8, elbow: -78, elbowAmp: 22, head: 2.4 };
 const BOUNCY: WalkStyle = { lift: 34, bob: 10, swing: 40, lean: 1.5, sway: 2.4, elbow: -24, elbowAmp: 16, head: 3.2 };
 
 /** Caminhada contínua com o mesmo passo (`stride`) e cadência da caminhada do kit — o motor calcula a velocidade dos pés com isso. */
@@ -201,6 +203,7 @@ export function addTelClips(doc: ToonDoc): ToonDoc {
   const walk = clips.walk;
   clips.telWalk = walkClip(walk, NATURAL);
   clips.telStrut = walkClip(walk, BOUNCY);
+  clips.telRun = walkClip(walk, RUN);
   clips.telIdle = idleClip();
 
   // susto: recua o tronco, um pulinho, braços na defensiva (pose do "scared" do kit)

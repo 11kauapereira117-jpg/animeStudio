@@ -11,6 +11,7 @@ import { TelVideo } from "./TelVideo";
 import { EspelhosVideo, espelhosProduction } from "./EspelhosVideo";
 import { GatoVideo, gatoProduction } from "./GatoVideo";
 import { MeiaNoiteVideo, MeiaNoiteVideoDE, meianoite } from "./MeiaNoiteVideo";
+import { Cidade7Video, cidade7 } from "./Cidade7Video";
 
 const timings = timingsJson as unknown as Timings;
 const production = buildProduction(bilheteStory(timings), buildCast(), timings, { duration: DURATION });
@@ -57,6 +58,14 @@ export const RemotionRoot = () => (
       fps={meianoite("de").prod.fps}
       width={meianoite("de").prod.width}
       height={meianoite("de").prod.height}
+    />
+    <Composition
+      id="TelCidade7"
+      component={Cidade7Video}
+      durationInFrames={Math.round(cidade7().prod.duration * cidade7().prod.fps)}
+      fps={cidade7().prod.fps}
+      width={cidade7().prod.width}
+      height={cidade7().prod.height}
     />
   </>
 );
