@@ -76,6 +76,12 @@ Outras entregas:
 ## Pendências
 
 1. ~~Postar o gato~~: publicado. Conferir os links do TikTok e do Facebook (postId acima).
+   **Gato v2 (só TikTok, 12/12):** o primeiro post do gato entregou pouco no TikTok e o dono pediu
+   para reeditar. `engine/reeditar_gato.py <video_publicado.mp4>` gera `out/gato/v2/tel-gato-v2.mp4`
+   com o gancho no clímax, zooms rápidos e exportação a ~12 Mbps (o post antigo era uma cópia
+   624×1120 e o TikTok acusou qualidade baixa). O áudio vem do vídeo publicado.
+   Postado com postId `b1f629a8-8256-4c7f-a68d-2cda01ef2512`. Ver o link com `vidiq_social_post_status`.
+   Pelo vidIQ não dá para escolher a capa de vídeo no TikTok; a capa é o 1º quadro (o gancho).
 2. ~~Facebook do espelhos~~: publicado, https://www.facebook.com/reel/1724423945877868
 3. **Segunda conta do TikTok (alemão):** o plano grátis do vidIQ só aceita 1 conta do TikTok.
    Decisão do dono: **ele mesmo posta a versão alemã**. Eu só entrego o vídeo pronto.
