@@ -143,50 +143,74 @@ export function maquinaEpisode(): Episode {
   const LX = 250; // o ladrão em pé, à esquerda da máquina, olhando para ela
   const TX = 1240; // o Teo à direita da máquina
 
-  // ================================================================== 1 · GANCHO: levaram a máquina INTEIRA
+  // ================================================================== 1 · GANCHO: a máquina cria pernas e foge
   {
     const a = cur;
     seq(0.12, "N01", 0.25);
     const b = cur;
-    const tTeo = w("N01", 9) - 0.08, tBum = w("N01", 13);
-    const x0 = 2100, x1 = -900, t0 = a, dur = tTeo - a + 1.2;
-    const lx = (t: number) => walkX(x0, x1, t0, dur, t);
-    // salgadinhos que caem da máquina pelo caminho (aparecem quando o ladrão passa)
-    const quedas = [1500, 980, 520, 80].map((x, i) => ({ x, i }));
+    const tUp = a + 0.1, tGo = a + 0.42; // brotam as pernas (quadro 3) · sai correndo
+    const tTeo = w("N01", 9) - 0.12, tBum = w("N01", 13);
+    const x0 = MAQ.x, x1 = 3600, dur = 2.9;
+    const lx = (t: number) => (t < tGo ? x0 : walkX(x0, x1, tGo, dur, t));
+    const tFuga = r3(a + 1.75);
+    const TEO0 = 120, TEO1 = 470;
+    // pacotes que pulam da máquina enquanto ela corre (caem atrás dela)
+    const quedas = [1000, 1350, 1700, 2100].map((x, i) => ({ x, i }));
+    // a máquina "de pé" por cima do ladrão: cobre do joelho para cima; só sobram as pernas
+    const SC = 0.77; // 1 unidade do personagem = 1,3 px → a máquina fica com o mesmo tamanho da de verdade
+    const maqPernas = (t: number) => {
+      const u = ramp(t, tUp, tUp + 0.09);
+      const pulo = t >= tUp && t < tUp + 0.2 ? -60 * Math.sin(((t - tUp) / 0.2) * Math.PI) : 0;
+      const corre = t > tGo ? 10 * Math.abs(Math.sin((t - tGo) * 13)) : 0;
+      const sq = t >= tUp && t < tUp + 0.08 ? 0.93 : 1;
+      const rot = t > tGo ? 4 * Math.min(1, (t - tGo) / 0.3) + 1.5 * Math.sin((t - tGo) * 13) : 0;
+      const fuga = t > tGo + 0.25;
+      return `<g transform="translate(0 ${(-200 * u + pulo - corre).toFixed(1)}) rotate(${rot.toFixed(2)}) scale(${SC} ${(SC * sq).toFixed(3)})">${maquina(0, 0, { t, acesa: true, ...(fuga ? { display: "SOCORRO", displayCor: "#ff6a6a" } : {}), falta: quedas.filter(({ x }) => lx(t) >= x).map(({ i }) => [3, 6, 9, 13][i]) })}</g>`;
+    };
     scene({
-      id: "m01", title: "Gancho: levaram a máquina inteira", desc: "À noite, o ladrão sai correndo com a máquina de salgadinho INTEIRA por cima da cabeça, derrubando pacotes. O Teo chega e só sobrou a marca na parede.",
+      id: "m01", title: "Gancho: a máquina cria pernas e foge", desc: "À noite, a máquina de salgadinho levanta sozinha: brotam duas pernas de tênis vermelho e ela sai correndo pela rua, cuspindo pacotes. O Teo chega com a moeda na mão e só sobrou a marca na parede.",
       set: noite, start: a, end: b,
-      actors: [{ id: "ladrao", x: x0, face: "left" }, { id: "tel", x: 980, face: "left" }],
+      actors: [{ id: "ladrao", x: x0, face: "right" }, { id: "tel", x: TEO0, face: "right" }],
       acting: [
-        walk("ladrao", t0, x1, dur, "telRun"), gest("ladrao", t0, "telCarry", 30, { fadeIn: 0.01 }), ...ex("ladrao", a, "convencido", 0),
-        ...ex("tel", a, "neutro", 0), look("tel", tTeo, [MAQ.x, MAQ.base - 500]), ...ex("tel", tTeo + 0.1, "choque", 0.1), gest("tel", tBum - 0.1, "telStartle", 1.4),
+        gest("ladrao", a, "telCarry", 30, { fadeIn: 0.01 }), ...ex("ladrao", a, "convencido", 0), walk("ladrao", tGo, x1, dur, "telRun"),
+        ...ex("tel", a, "tranquila", 0), walk("tel", tTeo - 0.35, TEO1, 0.8), look("tel", tTeo + 0.35, [MAQ.x, MAQ.base - 500]),
+        ...ex("tel", tTeo + 0.45, "confuso", 0.15), ...ex("tel", tBum - 0.05, "choque", 0.08), gest("tel", tBum - 0.08, "telStartle", 1.3),
       ],
       shots: [
-        { at: a, kind: "detalhe", on: ["ladrao"], pose: D(x0, 640, 1.3), follow: "ladrao", offsetX: -230, label: "detalhe — o ladrão correndo com a máquina INTEIRA na cabeça" },
-        { at: w("N01", 4) - 0.05, kind: "geral", on: ["ladrao"], follow: "ladrao", offsetX: -200, offsetY: -260, label: "geral — a máquina passando pela rua, pacotes caindo" },
-        { at: tTeo, kind: "detalhe", pose: D(MAQ.x + 120, MAQ.base - 420, 0.95), to: { zoom: 1.12, y: MAQ.base - 470 }, label: "geral — o Teo e a marca da máquina na parede" },
+        { at: a, kind: "detalhe", pose: D(MAQ.x + 40, MAQ.base - 340, 0.92), label: "detalhe — a máquina na parede… levanta, brotam pernas" },
+        { at: tGo + 0.3, kind: "geral", on: ["ladrao"], follow: "ladrao", offsetX: 230, offsetY: -110, label: "geral — a máquina correndo pela rua com as pernas, cuspindo pacotes" },
+        { at: tFuga, kind: "detalhe", pose: D(lx(tFuga) + 700, MAQ.base - 380, 0.85), label: "geral — a câmera fica: a máquina atravessa e some no fim da rua" },
+        { at: tTeo, kind: "detalhe", pose: D(TEO1 + 120, MAQ.base - 560, 1.22), to: { zoom: 1.4, y: MAQ.base - 600 }, label: "médio — o Teo chega com a moeda: só sobrou a marca" },
       ],
       under: (t) => {
-        const marca = `<rect x="${MAQ.x - 280}" y="${MAQ.base - 1000}" width="560" height="1000" rx="18" fill="#a85a4a" opacity="0.55" stroke="#f4e8d8" stroke-width="6" stroke-dasharray="22 14"/>` +
-          [-240, 240].map((dx) => `<circle cx="${MAQ.x + dx}" cy="${MAQ.base - 8}" r="10" fill="#2a1a1a"/>`).join("");
+        const marca = `<rect x="${MAQ.x - 280}" y="${MAQ.base - 1000}" width="560" height="1000" rx="18" fill="#a85a4a" opacity="0.55" stroke="#f4e8d8" stroke-width="6" stroke-dasharray="22 14"/>`;
         const pac = quedas.map(({ x, i }) => {
-          // momento em que o ladrão passa por x
-          let tp = t0;
-          for (let k = 0; k < 200; k++) { const tt = t0 + (k / 200) * dur; if (lx(tt) <= x) { tp = tt; break; } }
-          const u = (t - tp) / 0.45;
+          let tp = -1;
+          for (let k = 0; k < 300; k++) { const tt = tGo + (k / 300) * dur; if (lx(tt) >= x) { tp = tt; break; } }
+          if (tp < 0) return "";
+          const u = (t - tp) / 0.5;
           if (u < 0) return "";
-          const y = u < 1 ? lerp(FLOOR - 700, FLOOR + 30, u * u) : FLOOR + 30 - 40 * Math.abs(Math.sin((u - 1) * 6)) * Math.exp(-(u - 1) * 3);
-          return salgadinho(x - 40 * Math.min(1, u), y, 0.9, u < 1 ? 220 * u : 85, ["#e84a3a", "#f2c230", "#3a8ad8", "#4ab06a"][i]);
+          const xx = x - 260 - 120 * Math.min(1, u);
+          const y = u < 1 ? lerp(FLOOR - 520, FLOOR + 30, u * u) - 160 * Math.sin(u * Math.PI) : FLOOR + 30 - 40 * Math.abs(Math.sin((u - 1) * 6)) * Math.exp(-(u - 1) * 3);
+          return salgadinho(xx, y, 0.9, u < 1 ? -260 * u : -95, ["#e84a3a", "#f2c230", "#3a8ad8", "#4ab06a"][i]);
         }).join("");
-        return marca + pac;
+        // a moeda do Teo voa da mão e cai tilintando
+        const um = (t - tBum) / 0.75;
+        const cx = TEO1 + 70 + 90 * Math.min(1, Math.max(0, um));
+        const cy = um < 0 ? -9999 : um < 1 ? FLOOR - 470 - 260 * Math.sin(um * Math.PI) + 500 * um * um : FLOOR - 14;
+        const coin = um >= 0 ? moeda(cx, cy, 22, 0, um * 900) : "";
+        // nuvenzinhas de poeira atrás dos tênis
+        const pe = t > tGo ? [0, 1, 2].map((k) => { const tk = t - 0.12 * k; return tk > tGo ? `<circle cx="${(lx(tk) - 90 - 40 * k).toFixed(1)}" cy="${FLOOR - 20 - 10 * k}" r="${(26 + 14 * k).toFixed(1)}" fill="#cfc6d8" opacity="${(0.45 - 0.13 * k).toFixed(2)}"/>` : ""; }).join("") : "";
+        return marca + pac + pe + coin;
       },
-      actors_fx: { ladrao: { overlay: (t) => maquinaDeitada(t) }, tel: { hide: (t) => t < tTeo - 0.05 } },
-      shake: (t) => junta(tremor(t, a, tTeo - 0.05, 7), soco(t, tBum, 0.16, 22), chicote(t, a, b, 1, false, true)),
-      screen: (t) => flash(1 - ramp(t, a, a + 0.18)),
+      actors_fx: { ladrao: { overlay: maqPernas }, tel: { hide: (t) => t < tTeo - 0.4 } },
+      shake: (t) => junta(soco(t, tUp, 0.12, 14), tremor(t, tGo, tTeo - 0.05, 6), soco(t, tBum, 0.18, 24), chicote(t, a, b, 1, false, true)),
+      screen: (t) => flash(0.5 * (1 - ramp(t, a, a + 0.12))) + onoma("?!", pr(t, tUp, tUp + 0.6), 860, 520, "#ffd84a", 120, 8) + onoma("VRUUUM!", pr(t, tGo + 0.3, tGo + 1.4), 560, 560, "#ff8a3a", 104, -6) + onoma("TLIM", pr(t, tBum + 0.55, tBum + 1.1), 700, 1250, "#ffe27a", 70, 0),
     });
     cue([
-      { at: a, type: "noiteRua", dur: b - a, gain: 0.3 }, { at: a, type: "corrida", dur: tTeo - a, gain: 0.55 }, { at: a, type: "latas", dur: tTeo - a, gain: 0.45 },
-      ...quedas.map((_, i) => ({ at: a + 0.6 + i * 0.75, type: "pacote", gain: 0.5 })), { at: tBum, type: "impacto", gain: 0.85 }, { at: b - 0.12, type: "whoosh", gain: 0.5 },
+      { at: a, type: "noiteRua", dur: b - a, gain: 0.3 }, { at: tUp, type: "toim", gain: 0.6 }, { at: tGo, type: "corrida", dur: tTeo - tGo, gain: 0.6 }, { at: tGo, type: "latas", dur: tTeo - tGo, gain: 0.4 },
+      { at: tGo + 0.25, type: "whoosh", gain: 0.55 }, ...quedas.map((_, i) => ({ at: tGo + 0.75 + i * 0.4, type: "pacote", gain: 0.5 })),
+      { at: tBum, type: "impacto", gain: 0.85 }, { at: tBum + 0.6, type: "tlim", gain: 0.55 }, { at: b - 0.12, type: "whoosh", gain: 0.5 },
     ]);
     music(a, tTeo, "furtivo");
     music(tTeo, b, "batida");
@@ -210,24 +234,48 @@ export function maquinaEpisode(): Episode {
         { at: a, kind: "detalhe", pose: D(MAQ.x + 300, MAQ.base - 60, 3.0), to: { zoom: 3.6, x: MAQ.x + 290 }, label: "detalhe — o parafuso entrando no chão (BRRRR)" },
         { at: w("N02", 5), kind: "detalhe", pose: D(MAQ.x + 220, MAQ.base - 520, 1.0), to: { zoom: 1.1 }, label: "geral — máquina parafusada, o Teo satisfeito" },
       ],
-      under: (t) => M({ t, parafusos: t < tB0 ? 0.001 : t < tB1 ? lin(t, tB0, tB1) : 2 }) + poeira(MAQ.x + 300, MAQ.base, lin(t, tB0, tB1 + 0.3), 7),
+      under: (t) => M({ t, parafusos: t < tB0 ? 0.001 : t < tB1 ? lin(t, tB0, tB1) : 2 }) + poeira(MAQ.x + 330, MAQ.base, lin(t, tB0, tB1 + 0.3), 3),
+      over: (t) => {
+        // a parafusadeira na mão do Teo, a ponta em cima da cantoneira (só enquanto parafusa)
+        if (t > tB1 + 0.15) return "";
+        const vib = t > tB0 && t < tB1 ? 2.5 * Math.sin(t * 90) : 0;
+        const gira = (t * 40) % 1;
+        return `<g transform="translate(${(MAQ.x + 300 + vib).toFixed(1)} ${MAQ.base - 34}) rotate(19) scale(1.3)">` +
+          `<rect x="-5" y="-70" width="10" height="70" fill="#9aa4b0"/>` +
+          [0, 1, 2].map((k) => `<rect x="-5" y="${(-70 + ((gira + k / 3) % 1) * 66).toFixed(1)}" width="10" height="4" fill="#5a6470"/>`).join("") +
+          `<rect x="-16" y="-104" width="32" height="38" rx="6" fill="#2a2a30"/>` +
+          `<rect x="-34" y="-196" width="68" height="96" rx="16" fill="#f2c230" stroke="#2a2a30" stroke-width="6"/>` +
+          `<rect x="-12" y="-150" width="40" height="120" rx="12" fill="#2a2a30" transform="rotate(-24 8 -150)"/>` +
+          `<rect x="-20" y="-186" width="40" height="18" rx="5" fill="#2a2a30"/></g>`;
+      },
       screen: (t) => onoma("BRRRRR!", pr(t, tB0, tB1), 760, 560, "#ffd84a", 110, -6) + onoma("PRONTO!", pr(t, tPronto, tPronto + 1.3), 540, 420, "#5af08a", 100, 6),
       shake: (t) => junta(chicote(t, a, tNoite, 1, true, false), tremor(t, tB0, tB1, 6)),
     });
     // à noite: o ladrão tenta levantar e não sai do lugar
+    const tSolta = w("N02", 8) - 0.05, tChao = tSolta + 0.24;
     scene({
-      id: "m02b", title: "Agora ninguém carrega", desc: "À noite o ladrão tenta levantar a máquina parafusada: nada.",
+      id: "m02b", title: "Agora ninguém carrega", desc: "À noite o ladrão abraça a máquina parafusada e puxa com tudo: nada. A mão escorrega e ele voa de costas no chão — PLOFT.",
       set: noite, start: tNoite, end: b,
       actors: [{ id: "ladrao", x: LX + 70, face: "right" }],
-      acting: [...ex("ladrao", tNoite, "careta", 0), gest("ladrao", tNoite, "telLift", 30, { fadeIn: 0.05 })],
-      shots: [{ at: tNoite, kind: "detalhe", pose: D(MAQ.x - 140, MAQ.base - 520, 1.0), to: { zoom: 1.16, x: MAQ.x - 200 }, label: "geral — o ladrão puxa e a máquina nem se mexe" }],
-      under: (t) => M({ t, parafusos: 2, acesa: true, tilt: 0.4 * Math.sin(t * 30) }),
-      over: (t) => `<path d="M${LX + 200} ${FLOOR - 780} q-10 30 0 40 q10 -10 0 -40" fill="#9ad8ff" opacity="${(0.5 + 0.5 * Math.sin(t * 8)).toFixed(2)}"/>`,
-      shake: (t) => tremor(t, tNoite, b, 4),
+      acting: [
+        ...ex("ladrao", tNoite, "careta", 0), gest("ladrao", tNoite, "telLift", r3(tSolta - tNoite), { fadeIn: 0.05 }),
+        ...ex("ladrao", tSolta, "susto", 0.06), gest("ladrao", tSolta, "telStartle", 1.6), ...ex("ladrao", tChao + 0.25, "confuso", 0.2),
+      ],
+      shots: [
+        { at: tNoite, kind: "detalhe", pose: D(MAQ.x - 180, MAQ.base - 520, 1.15), label: "geral — o ladrão puxa com tudo e a máquina nem se mexe" },
+        { at: tSolta, kind: "detalhe", pose: D(MAQ.x - 380, MAQ.base - 190, 0.9), label: "geral — a mão escorrega: ele voa de costas no chão (PLOFT)" },
+      ],
+      under: (t) => M({ t, parafusos: 2, acesa: true, tilt: t < tSolta ? 0.5 * Math.sin(t * 30) : 0 }),
+      over: (t) => (t < tSolta ? `<path d="M${LX + 200} ${FLOOR - 780} q-10 30 0 40 q10 -10 0 -40" fill="#9ad8ff" opacity="${(0.5 + 0.5 * Math.sin(t * 8)).toFixed(2)}"/>` : "") +
+        (t > tChao ? tontura(LX - 420, FLOOR - 190, t, Math.min(1, (t - tChao) / 0.2)) + poeira(LX - 200, FLOOR, lin(t, tChao, tChao + 0.5), 6) : ""),
+      actors_fx: { ladrao: { pivot: [0, -40], spin: (t) => { if (t < tSolta) return 0; const u = (t - tSolta) / (tChao - tSolta); return u < 1 ? -82 * u * u : -82 + 6 * Math.sin((t - tChao) * 22) * Math.exp(-(t - tChao) * 8); } } },
+      screen: (t) => onoma("PLOFT!", pr(t, tChao, tChao + 1.0), 600, 800, "#ffd84a", 120, -8),
+      shake: (t) => junta(tremor(t, tNoite, tSolta, 5), soco(t, tChao, 0.14, 26)),
     });
     cue([
       { at: a, type: "ruaDia", dur: tNoite - a, gain: 0.3 }, { at: tB0, type: "parafusadeira", dur: tB1 - tB0, gain: 0.7 }, { at: tPronto, type: "ding", gain: 0.6 },
-      { at: tNoite, type: "noiteRua", dur: b - tNoite, gain: 0.3 }, { at: tNoite + 0.1, type: "esforco", dur: b - tNoite - 0.1, gain: 0.5 }, { at: tNoite + 0.1, type: "rangido", dur: b - tNoite - 0.1, gain: 0.4 },
+      { at: tNoite, type: "noiteRua", dur: b - tNoite, gain: 0.3 }, { at: tNoite + 0.1, type: "esforco", dur: tSolta - tNoite - 0.1, gain: 0.55 }, { at: tNoite + 0.1, type: "rangido", dur: tSolta - tNoite - 0.1, gain: 0.4 },
+      { at: tSolta, type: "whoosh", gain: 0.5 }, { at: tChao, type: "impacto", gain: 0.8 }, { at: tChao + 0.3, type: "piu", gain: 0.45 },
     ]);
     music(a, tNoite, "invento");
     music(tNoite, b, "furtivo");
