@@ -12,7 +12,8 @@ Reedição do "gato com manteiga" para o TikTok (v2): mesma narração e mesmas 
 
   python3 engine/reeditar_gato.py <video_publicado.mp4>
 Usa out/gato/limpo.mp4 (render limpo 1080×1920), out/gato/legendas_tiktok.ass e out/gato/timeline.json.
-Escreve out/gato/v2/tel-gato-v2.mp4.
+Escreve out/gato/v2/tel-gato-v2.mp4 em qualidade de envio para o TikTok: 1080×1920, 30 fps, H.264 High
+a ~12 Mbps (o TikTok recomprime; o arquivo de origem com bitrate alto é o que evita o aviso de qualidade baixa).
 """
 import json
 import re
@@ -135,8 +136,9 @@ assf = str(V2 / "legendas_v2.ass").replace(":", r"\:")
 out = V2 / "tel-gato-v2.mp4"
 run("-i", str(V2 / "video_v2.mp4"), "-i", str(V2 / "audio_v2.wav"), "-filter_complex",
     f"[0:v]ass={assf}[v];[1:a]volume={gain:.2f}dB,alimiter=limit=0.84:attack=2:release=50:level=false[a]",
-    "-map", "[v]", "-map", "[a]", "-c:v", "libx264", "-crf", "18", "-preset", "medium", "-pix_fmt", "yuv420p",
-    "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", "-shortest", str(out))
+    "-map", "[v]", "-map", "[a]", "-c:v", "libx264", "-preset", "slow", "-tune", "animation", "-profile:v", "high", "-level", "4.2",
+    "-b:v", "12M", "-maxrate", "16M", "-bufsize", "24M", "-r", "30", "-g", "60", "-pix_fmt", "yuv420p",
+    "-c:a", "aac", "-b:a", "256k", "-ar", "48000", "-movflags", "+faststart", "-shortest", str(out))
 m = subprocess.run(["ffmpeg", "-hide_banner", "-i", str(out), "-af", "ebur128=peak=true", "-f", "null", "-"], capture_output=True, text=True)
 print(json.dumps({"saida": str(out), "gancho_s": H, "punches": [round(p, 2) for p in PUNCH],
                   "LUFS": float(re.findall(r"I:\s+(-?[\d.]+) LUFS", m.stderr)[-1]), "pico_dBFS": float(re.findall(r"Peak:\s+(-?[\d.]+) dBFS", m.stderr)[-1])}))
