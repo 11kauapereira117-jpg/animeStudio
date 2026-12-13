@@ -12,7 +12,7 @@
 import { type TelSet, INK, ln, rect, rnd, range, thin } from "./sets";
 import { TELCAM_LAYER } from "./post";
 import { FLOOR } from "./sets_meianoite";
-import { jamal } from "./motion";
+import { contatoJamal, jamal } from "./motion";
 
 export { FLOOR };
 const f = (x: number) => +x.toFixed(1);
@@ -47,6 +47,8 @@ export interface GigState {
   costas?: boolean;
   /** Cor do contorno de luz (contraluz do sol baixo, à esquerda); "" = sem. */
   rim?: string;
+  /** Peso/inércia (braços e cabeça atrasados, pouso esmaga). Padrão: ligado. */
+  inercia?: boolean;
 }
 
 const PELO = "#232838", PELO2 = "#151926", PELO3 = "#3a4258", OUTL = "#07080d", RIM = "#9fb6e8";
@@ -71,6 +73,14 @@ function passoGig(passo: number, t: number) {
   }
 }
 
+/** Mola no tempo (inércia de um corpo enorme): segue `alvo(t)` com atraso, passa do ponto e assenta. */
+function molaT(alvo: (t: number) => number, t: number, hz: number, zeta: number, janela = 1.4): number {
+  const dt = 1 / 120, w = 2 * Math.PI * hz;
+  let x = alvo(t - janela), v = 0;
+  for (let u = t - janela; u < t; u += dt) { const a = w * w * (alvo(u) - x) - 2 * zeta * w * v; v += a * dt; x += v * dt; }
+  return x;
+}
+
 /** Franja de pelo arrepiado em volta de um contorno (lista de pontos fechada): pontas para fora. */
 function franja(pts: [number, number][], comp: number, seed: number): string {
   const n = pts.length, cx = pts.reduce((a, p) => a + p[0], 0) / n, cy = pts.reduce((a, p) => a + p[1], 0) / n;
@@ -92,7 +102,17 @@ const elipse = (cx: number, cy: number, rx: number, ry: number, n = 28): [number
  */
 export function gigantao(x: number, y: number, h: number, st: GigState): string {
   const k = h / 1000, t = st.t;
-  const ps = passoGig(st.passo ?? 0, t);
+  const passo = st.passo ?? 0;
+  const ps0 = passoGig(passo, t);
+  // peso: braços e cabeça chegam atrasados e passam do ponto; o pouso do passinho esmaga o corpo
+  const ps = st.inercia === false ? ps0 : {
+    ...ps0,
+    aE: molaT((u) => passoGig(passo, u).aE, t, 1.9, 0.38), aD: molaT((u) => passoGig(passo, u).aD, t, 1.9, 0.38),
+    dE: molaT((u) => passoGig(passo, u).dE, t, 1.5, 0.34), dD: molaT((u) => passoGig(passo, u).dD, t, 1.5, 0.34),
+    rot: molaT((u) => passoGig(passo, u).rot, t, 2.6, 0.5),
+  };
+  const cabRot = st.inercia === false ? 0 : molaT((u) => passoGig(passo, u).rot, t, 1.3, 0.3) - ps.rot;
+  const pouso = passo === 6 ? contatoJamal((((t / 2) % 1) + 1) % 1) : 0;
   const humor = st.humor ?? "feliz";
   const curva = (st.curva ?? 0) + 6; // sempre um pouco corcunda
   const [ox, oy] = st.olhar ?? [0, 0];
@@ -173,8 +193,9 @@ export function gigantao(x: number, y: number, h: number, st: GigState): string 
     `<path d="M100 -900 Q122 -850 100 -800" stroke="${RIM}" stroke-width="7" fill="none" opacity="0.5"/>`;
   const sombra = `<ellipse cx="0" cy="0" rx="260" ry="40" fill="#000" opacity="0.25"/>`;
   const peV = st.pe ?? ps.pe, peE = Math.max(0, peV) * (st.pe !== undefined ? 160 : 70), peD = Math.max(0, -peV) * (st.pe !== undefined ? 160 : 70);
-  const corpo = `<g transform="translate(${f(ps.dx)} ${f(-ps.bob)}) rotate(${f(ps.rot + curva)} 0 -420)">` +
-    braco(-1, ps.aE, ps.dE, false) + tr + `<g transform="translate(0 -885) scale(1.28) translate(0 850)">${cabeca}</g>` + braco(1, aD, dD, mao > 0.5) + `</g>`;
+  const sq = 1 - 0.07 * pouso + 0.03 * (passo === 6 ? jamal((((t / 2) % 1) + 1) % 1).pulo : 0);
+  const corpo = `<g transform="translate(${f(ps.dx)} ${f(-ps.bob + 22 * pouso)}) translate(0 -420) scale(${(1 / Math.sqrt(sq)).toFixed(3)} ${sq.toFixed(3)}) translate(0 420) rotate(${f(ps.rot + curva)} 0 -420)">` +
+    braco(-1, ps.aE, ps.dE, false) + tr + `<g transform="rotate(${f(cabRot * 1.6)} 0 -760) translate(0 -885) scale(1.28) translate(0 850)">${cabeca}</g>` + braco(1, aD, dD, mao > 0.5) + `</g>`;
   const rim = st.rim ?? "#ffb26b";
   const rimDef = rim ? `<filter id="${id}r" x="-15%" y="-15%" width="130%" height="130%"><feOffset in="SourceAlpha" dx="16" dy="12" result="o"/><feComposite in="SourceAlpha" in2="o" operator="out" result="e"/><feGaussianBlur in="e" stdDeviation="2.5" result="eb"/><feFlood flood-color="${rim}"/><feComposite in2="eb" operator="in" result="rim"/><feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="rim"/></feMerge></filter>` : "";
   return `<g transform="translate(${f(x)} ${f(y)}) scale(${k.toFixed(4)})">${defs}${rimDef ? `<defs>${rimDef}</defs>` : ""}${sombra}<g${rim ? ` filter="url(#${id}r)"` : ""}><g transform="translate(${f(ps.dx * 0.5)} 0)">${perna(-1, peE)}${perna(1, peD)}</g>${corpo}</g></g>`;
