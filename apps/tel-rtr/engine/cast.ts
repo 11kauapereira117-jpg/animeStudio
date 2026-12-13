@@ -132,6 +132,9 @@ export const GATO_ANIMALS: Record<string, AnimalLook> = {
   gatoR: { name: "Gato de rua", species: "cat", color: "#6a6258", color2: "#3c3630", markings: ["stripes"], eyes: 1.0, build: "slim" },
 };
 
+/** "Nessa cidade, todo mundo dança": o Caramelo, o cachorro que também dança. */
+GATO_ANIMALS.cao = { name: "Caramelo", species: "dog", color: "#d89a4a", color2: "#fbe6c8", markings: ["belly", "muzzle", "socks"], eyes: 1.15 };
+
 /** "O gato que voltava o tempo": o Bolinho com a coleira azul de sete estrelinhas douradas. */
 GATO_ANIMALS.bolinho = { ...GATO_ANIMALS.gato, collar: "#2f56c8" };
 /** Cor de cada estrelinha acesa (k = 1..7): cores únicas, para o pós-processamento apagar uma a uma. */
@@ -175,8 +178,27 @@ export const MAQUINA_LOOKS: Record<string, CartoonLook> = {
   },
 };
 
+/**
+ * "Nessa cidade, todo mundo dança": a Vó do Teo (personagem original) — baixinha, cabelo branco em coque,
+ * óculos, cardigã verde-água por cima de vestido de bolinhas lilás, sapatilha; e o noivo e o dentista das piadas.
+ */
+export const DANCA_LOOKS: Record<string, CartoonLook> = {
+  vo: {
+    name: "Vó do Teo", build: "elder", female: true, tall: 0.9, skin: "#e3b08a", hair: "bun", hairColor: "#eeeae4", wrinkles: true, glasses: true, earrings: true, accent: "#e86a8a",
+    top: "cardigan", topColor: "#6ac0b0", top2: "#b79ad9", bottom: "longSkirt", bottomColor: "#9a7cc0", shoes: "dress", shoeColor: "#6a4a5a",
+  },
+  noivo: {
+    name: "O noivo", build: "man", tall: 1.04, skin: "#c98f6a", hair: "slick", hairColor: "#1e1716",
+    top: "blazer", topColor: "#24212a", top2: "#f4f1ea", tie: "#d8342f", bottom: "pants", bottomColor: "#24212a", shoes: "dress", shoeColor: "#111",
+  },
+  dentista: {
+    name: "A dentista", build: "woman", female: true, tall: 1.02, skin: "#f0c9a6", hair: "ponytail", hairColor: "#6a3f26", glasses: true,
+    top: "blazer", topColor: "#f7f7f2", top2: "#6ac0e0", bottom: "pants", bottomColor: "#6ac0e0", shoes: "sneakers", shoeColor: "#f7f7f2",
+  },
+};
+
 /** Todos os visuais conhecidos (o teste "O Bilhete" e os episódios). */
-export const ALL_LOOKS: Record<string, CartoonLook> = { ...LOOKS, ...ESPELHOS_LOOKS, ...GATO_LOOKS, ...MAQUINA_LOOKS };
+export const ALL_LOOKS: Record<string, CartoonLook> = { ...LOOKS, ...ESPELHOS_LOOKS, ...GATO_LOOKS, ...MAQUINA_LOOKS, ...DANCA_LOOKS };
 
 /** Gatos e cartuns de um elenco misto. */
 export function buildMixedCast(ids: string[]): Record<string, ToonDoc> {

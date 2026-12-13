@@ -193,6 +193,28 @@ function gesture(g: GestureSpec): ClipDef {
   return { duration: r2(T), loop: false, clear: g.clear ?? false, tracks };
 }
 
+/**
+ * O passo do Jamal na fase p (0..1 de um ciclo de 2 s): `lado` (-1..1, para onde o corpo vai) e `pulo` (0..1, o
+ * quique de cada passo). 1ª metade: direita, esquerda, DIREITA (e segura); 2ª metade: o espelho.
+ */
+export function jamal(p: number): { lado: number; pulo: number } {
+  const h = p < 0.5 ? 1 : -1, q = (p % 0.5) / 0.5; // q: 0..1 dentro da metade
+  const alvos = [h, -h, h], i = Math.min(2, Math.floor(q / 0.2)), u = q < 0.6 ? (q % 0.2) / 0.2 : 1;
+  const de = i === 0 ? -h : alvos[i - 1], para = q < 0.6 ? alvos[i] : h;
+  const e = u * u * (3 - 2 * u);
+  return { lado: de + (para - de) * Math.min(1, e * 1.6), pulo: q < 0.6 ? Math.sin(Math.PI * u) : 0.15 * Math.sin(Math.PI * (q - 0.6) / 0.4) };
+}
+
+/** Dança em laço: cada canal é uma função da fase (0..1) do ciclo de T s (textos = variante fixa de mão). */
+function danceClip(T: number, f: Record<string, (ph: number) => number | string>, n = 28): ClipDef {
+  const tracks: Tracks = {};
+  for (const [ch, fn] of Object.entries(f)) {
+    const v0 = fn(0);
+    tracks[ch] = typeof v0 === "string" ? [[0, v0], [T, v0]] : cyc(T, (p) => fn(p) as number, n);
+  }
+  return { duration: T, loop: true, tracks };
+}
+
 const pick = (p: Record<string, number | string>, keep: (k: string) => boolean, k = 1) =>
   Object.fromEntries(Object.entries(p).filter(([c]) => keep(c)).map(([c, v]) => [c, typeof v === "number" ? v * k : v]));
 const arms = (c: string) => /armF|armB|handF|handB|parts\.hand/.test(c);
@@ -397,6 +419,50 @@ export function addTelClips(doc: ToonDoc): ToonDoc {
     antic: 0.04, attack: 0.25, over: 0.05, settle: 0.15, hold: 30,
     alive: { "bones.root.x": [2.5, 14], "bones.armF1.rotation": [3, 14] },
   });
+  // ---------------------------------------------------------------- "Nessa cidade, todo mundo dança"
+  // as 4 danças da cidade e a 5ª (a da vó). Ciclos em laço de T s = 2 batidas (120 bpm → T = 1).
+  const S = (ph: number, k = 1, d = 0) => Math.sin(TAU * (ph * k + d));
+  const beat = (ph: number, k = 2) => Math.abs(Math.sin(Math.PI * ph * k)); // 0 no tempo, 1 no meio
+  // braços pelo lado (spread, como o "cheer"/"dance" do kit): F positivo, B negativo; turn dobra o cotovelo para cima
+  clips.telDance1 = danceClip(1, { // braços pro alto, um de cada vez; quadril quica a cada batida
+    "bones.armF1.spread": (p) => 125 + 40 * S(p), "bones.armF1.rotation": () => 6, "bones.armF2.rotation": (p) => -25 - 15 * S(p), "bones.armF2.turn": () => -70,
+    "bones.armB1.spread": (p) => -125 + 40 * S(p), "bones.armB1.rotation": () => 6, "bones.armB2.rotation": (p) => -25 + 15 * S(p), "bones.armB2.turn": () => 70,
+    "bones.hips.y": (p) => 12 * (1 - beat(p)), "bones.body.rotation": (p) => 5 * S(p), "bones.head.rotation": (p) => 7 * S(p, 1, 0.1),
+    "ik.footF.y": (p) => -14 * Math.max(0, S(p)), "ik.footB.y": (p) => -14 * Math.max(0, -S(p)),
+  });
+  clips.telDance2 = danceClip(1, { // passinho pro lado, braços balançando abertos
+    "bones.root.x": (p) => 26 * S(p), "bones.root.y": (p) => -9 * beat(p),
+    "bones.armF1.spread": (p) => 55 + 30 * S(p), "bones.armF2.rotation": () => -45, "bones.armF2.turn": () => -70,
+    "bones.armB1.spread": (p) => -55 + 30 * S(p), "bones.armB2.rotation": () => -45, "bones.armB2.turn": () => 70,
+    "bones.body.rotation": (p) => 7 * S(p, 1, 0.25), "bones.head.rotation": (p) => -6 * S(p, 1, 0.25),
+    "ik.footF.y": (p) => -18 * Math.max(0, S(p)), "ik.footB.y": (p) => -18 * Math.max(0, -S(p)),
+  });
+  const q4 = (p: number) => Math.floor(p * 4) % 4;
+  clips.telDance3 = danceClip(1, { // robô: tudo em degrau
+    "bones.armF1.spread": (p) => [90, 90, 40, 40][q4(p)], "bones.armF2.rotation": (p) => [-90, -10, -90, -10][q4(p)], "bones.armF2.turn": () => -75,
+    "bones.armB1.spread": (p) => [-40, -40, -90, -90][q4(p)], "bones.armB2.rotation": (p) => [-10, -90, -10, -90][q4(p)], "bones.armB2.turn": () => 75,
+    "bones.head.rotation": (p) => [9, 0, -9, 0][q4(p)], "bones.body.rotation": (p) => [0, 3, 0, -3][q4(p)], "bones.hips.y": (p) => (q4(p) % 2 ? 7 : 0),
+  }, 32);
+  clips.telDance4 = danceClip(1, { // remexe: braços abertos em W, quadril e tronco de um lado pro outro
+    "bones.armF1.spread": () => 70, "bones.armF2.rotation": (p) => -70 - 20 * S(p, 2), "bones.armF2.turn": () => -80,
+    "bones.armB1.spread": () => -70, "bones.armB2.rotation": (p) => -70 + 20 * S(p, 2), "bones.armB2.turn": () => 80,
+    "bones.body.rotation": (p) => 11 * S(p), "bones.hips.y": (p) => 10 + 10 * S(p, 2), "bones.root.x": (p) => 12 * S(p), "bones.head.rotation": (p) => -8 * S(p),
+  });
+  clips.telDance5 = danceClip(1, { // a quinta (a da vó): um braço esticado pro céu com o dedo, o outro batendo asa, agachado, cabeça de galinha
+    "bones.armF1.spread": () => 168, "bones.armF2.rotation": (p) => -4 + 6 * S(p, 2), "parts.handF.variant": () => "point",
+    "bones.armB1.spread": (p) => -35 - 45 * beat(p, 4), "bones.armB2.rotation": (p) => -100 + 25 * beat(p, 4), "bones.armB2.turn": () => 75,
+    "bones.hips.y": (p) => 28 + 8 * beat(p), "bones.root.x": (p) => 18 * S(p), "bones.head.rotation": (p) => 13 * S(p, 2), "bones.body.rotation": (p) => 7 + 5 * S(p),
+    "ik.footF.y": (p) => -22 * Math.max(0, S(p, 2)),
+  }, 40);
+  // passinho do Jamal (brega funk): pés de um lado pro outro em 3 passos ("um, dois… um, dois, três") e as mãos
+  // acompanhando os pés, baixas e esticadas para o lado do passo; depois o mesmo espelhado. Ciclo de 2 s.
+  clips.telJamal = danceClip(2, {
+    "bones.root.x": (p) => 30 * jamal(p).lado, "bones.root.y": (p) => -10 * jamal(p).pulo, "bones.hips.y": (p) => 8 + 8 * jamal(p).pulo,
+    "bones.armF1.spread": (p) => 40 + 45 * jamal(p).lado, "bones.armF1.rotation": (p) => -25 - 15 * jamal(p).pulo, "bones.armF2.rotation": () => -12,
+    "bones.armB1.spread": (p) => -40 + 45 * jamal(p).lado, "bones.armB1.rotation": (p) => -25 - 15 * jamal(p).pulo, "bones.armB2.rotation": () => -12,
+    "bones.body.rotation": (p) => -6 * jamal(p).lado, "bones.head.rotation": (p) => 5 * jamal(p).lado,
+    "ik.footF.y": (p) => -16 * jamal(p).pulo * (jamal(p).lado > 0 ? 1 : 0.2), "ik.footB.y": (p) => -16 * jamal(p).pulo * (jamal(p).lado < 0 ? 1 : 0.2),
+  }, 64);
   clips.telDoze = gesture({
     pose: { "bones.head.rotation": 22, "bones.body.rotation": 5, "bones.hips.y": 5, "bones.armF1.rotation": 6, "bones.armB1.rotation": 6 },
     antic: 0, attack: 0.5, over: 0.04, settle: 0.3, hold: 30,

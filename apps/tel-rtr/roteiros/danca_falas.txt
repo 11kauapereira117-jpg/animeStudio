@@ -1,0 +1,22 @@
+N01 | NARRADOR | - | Nessa cidade, todo mundo dança.
+N02 | NARRADOR | - | Tanto que até ele copia a gente.
+N03 | NARRADOR | - | E quando ele fica entediado… ele fica com fome.
+N04 | NARRADOR | - | Então sempre tem alguém dançando. De dia e de noite.
+N05 | NARRADOR | - | Seis da manhã, os padeiros. Meio-dia, todo mundo. Duas da manhã, o turno da noite.
+N06 | NARRADOR | - | Até o noivo, no meio do casamento.
+N07 | NARRADOR | - | Até o dentista, no meio da obturação.
+N08 | NARRADOR | - | Até o cachorro.
+N09 | NARRADOR | - | Ano passado o seu Zé da banca parou por uma música só.
+N10 | NARRADOR | - | A gente tinha uma praça.
+N11 | NARRADOR | - | Minha vó me ensinou as quatro danças.
+N12 | NARRADOR | - | E uma quinta… que ela me fez prometer que ele nunca ia ver.
+N13 | NARRADOR | - | Aí, na terça, a vó morreu.
+N14 | NARRADOR | - | A cidade inteira foi no velório. Até o turno da noite.
+N15 | VIZINHO | - | Sinto muito, Teo.
+N16 | NARRADOR | - | Pera… quem tá dançando?
+N17 | NARRADOR | - | Ninguém.
+N18 | NARRADOR | - | A gente tentou as quatro. Ele bocejou.
+N19 | NARRADOR | - | Então eu quebrei a promessa.
+N20 | NARRADOR | - | Ele nunca tinha visto aquela. Ele parou… e copiou.
+N21 | NARRADOR | - | Ele sempre copiou a gente lá do morro. Pra quinta… ele chegou mais perto.
+N22 | NARRADOR | - | Nessa cidade, todo mundo dança. Agora ele quer dançar com a gente.
