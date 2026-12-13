@@ -1,0 +1,34 @@
+NARRAÇÃO COMPLETA — "Como o caixa eletrônico sabe que a nota é falsa"
+Voz: masculina, adulta, grave, calma, tom de documentário curto de curiosidade (estilo "você sabia?").
+Ritmo: natural e firme (NÃO lento), leve suspense. Deixe ~meio segundo de silêncio entre cada parágrafo.
+Duração ideal: 55 a 62 segundos.
+
+Esse homem tentou depositar uma nota falsa no caixa eletrônico.
+
+E a máquina percebeu em menos de um segundo. Mas como?
+
+A primeira nota, ele imprimiu numa impressora comum. Cor certa. Tamanho certo.
+
+Só que, lá dentro, a nota passa por uma luz ultravioleta.
+
+Papel comum brilha azul nessa luz. O papel do dinheiro, não. Ele fica apagado.
+
+Recusada.
+
+Então ele consegue um papel que não brilha.
+
+Mas parte da tinta do dinheiro é magnética. Um sensor lê esse desenho invisível, como um código de barras escondido.
+
+A nota dele não tem nada ali. Recusada.
+
+Aí ele tenta outro truque: colar pedaços de uma nota verdadeira na falsa.
+
+Só que dois roletes medem a espessura da nota, ponto por ponto. Qualquer camada a mais aparece na hora.
+
+Por último, uma câmera infravermelha fotografa a nota.
+
+Nessa luz, parte do desenho do dinheiro de verdade simplesmente some. Na cópia, nada some.
+
+E a nota suspeita? Ela não volta. Fica presa lá dentro... com o depósito registrado no nome dele.
+
+Ele queria ganhar cem reais. E acabou entregando o próprio nome.

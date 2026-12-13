@@ -1,0 +1,15 @@
+N01 | NARRADOR | - | Esse homem tentou depositar uma nota falsa no caixa eletrônico.
+N02 | NARRADOR | - | E a máquina percebeu em menos de um segundo. Mas como?
+N03 | NARRADOR | - | A primeira nota, ele imprimiu numa impressora comum. Cor certa. Tamanho certo.
+N04 | NARRADOR | - | Só que, lá dentro, a nota passa por uma luz ultravioleta.
+N05 | NARRADOR | - | Papel comum brilha azul nessa luz. O papel do dinheiro, não. Ele fica apagado.
+N06 | NARRADOR | - | Recusada.
+N07 | NARRADOR | - | Então ele consegue um papel que não brilha.
+N08 | NARRADOR | - | Mas parte da tinta do dinheiro é magnética. Um sensor lê esse desenho invisível, como um código de barras escondido.
+N09 | NARRADOR | - | A nota dele não tem nada ali. Recusada.
+N10 | NARRADOR | - | Aí ele tenta outro truque: colar pedaços de uma nota verdadeira na falsa.
+N11 | NARRADOR | - | Só que dois roletes medem a espessura da nota, ponto por ponto. Qualquer camada a mais aparece na hora.
+N12 | NARRADOR | - | Por último, uma câmera infravermelha fotografa a nota.
+N13 | NARRADOR | - | Nessa luz, parte do desenho do dinheiro de verdade simplesmente some. Na cópia, nada some.
+N14 | NARRADOR | - | E a nota suspeita? Ela não volta. Fica presa lá dentro... com o depósito registrado no nome dele.
+N15 | NARRADOR | - | Ele queria ganhar cem reais. E acabou entregando o próprio nome.
