@@ -595,3 +595,111 @@ export function esquinaFrente(t: number): string {
     // chão perto da câmera, mais escuro (profundidade)
     `<defs><linearGradient id="eqC" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#1a1030" stop-opacity="0.45"/></linearGradient></defs><rect x="0" y="1450" width="1080" height="470" fill="url(#eqC)"/>`;
 }
+
+// ------------------------------------------------------------------------------------------------
+// Interiores e lugares do meio da história (N06–N15)
+// ------------------------------------------------------------------------------------------------
+
+export type Interior = "igreja" | "dentista" | "vo" | "voVazia" | "velorio";
+
+/** Um interior simples (parede + piso em perspectiva + decoração), com a luz de cada lugar. */
+export function interior(tipo: Interior): TelSet {
+  const X0 = -900, X1 = 2000, Y = FLOOR;
+  const P: Record<Interior, { parede: string; parede2: string; piso: string; linha: string; luz: string; grade: [string, number] }> = {
+    igreja: { parede: "#f4ead8", parede2: "#e6d6bc", piso: "#b86a4a", linha: "#a05a3e", luz: "#fff2c8", grade: ["#ffd8a0", 0.08] },
+    dentista: { parede: "#cfeaf2", parede2: "#b4dbe8", piso: "#e8eef0", linha: "#c8d4d8", luz: "#ffffff", grade: ["#a0e0ff", 0.05] },
+    vo: { parede: "#f2c894", parede2: "#e0a870", piso: "#9a6a44", linha: "#7a5034", luz: "#ffd890", grade: ["#ff9a40", 0.18] },
+    voVazia: { parede: "#8a94a0", parede2: "#6e7884", piso: "#5a5650", linha: "#4a4640", luz: "#cfd8e8", grade: ["#304060", 0.3] },
+    velorio: { parede: "#5a6270", parede2: "#4a5260", piso: "#3a3c44", linha: "#2e3038", luz: "#c8d0e0", grade: ["#203048", 0.35] },
+  };
+  const c = P[tipo];
+  const parede = rect(X0 - 400, -1400, X1 - X0 + 800, Y + 1400 - 380, c.parede) + rect(X0 - 400, Y - 380, X1 - X0 + 800, 380, c.parede2, ln);
+  const piso = rect(X0 - 400, Y, X1 - X0 + 800, 1200, c.piso) +
+    range(30).map((i) => `<path d="M${X0 - 400 + i * 120} ${Y} L${X0 - 700 + i * 140} ${Y + 1200}" stroke="${c.linha}" stroke-width="4"/>`).join("") +
+    range(7).map((r) => `<path d="M${X0 - 400} ${Y + 30 + r * r * 24} H${X1 + 400}" stroke="${c.linha}" stroke-width="4"/>`).join("");
+  let deco = "";
+  if (tipo === "igreja") {
+    deco = range(3).map((i) => { const x = -300 + i * 760; return `<path d="M${x} ${Y - 500} V${Y - 1100} Q${x + 130} ${Y - 1330} ${x + 260} ${Y - 1100} V${Y - 500} Z" fill="#9ad0f0" ${ln}/><path d="M${x + 130} ${Y - 1230} V${Y - 500} M${x} ${Y - 850} H${x + 260}" stroke="${INK}" stroke-width="8"/><path d="M${x + 20} ${Y - 520} L${x + 120} ${Y - 1090}" stroke="#fff" stroke-width="18" opacity="0.4"/>`; }).join("") +
+      `<path d="M300 ${Y} V${Y - 900} Q600 ${Y - 1250} 900 ${Y - 900} V${Y}" fill="none" stroke="#f0f0f0" stroke-width="60"/>` +
+      range(14).map((i) => { const u = i / 13, a = Math.PI * u, x = 600 - 300 * Math.cos(a), y = Y - 900 - 330 * Math.sin(a) + (i % 2) * 10; return `<circle cx="${f(x)}" cy="${f(y)}" r="46" fill="${["#f2a0b8", "#fff", "#f6d0e0"][i % 3]}" ${thin}/>`; }).join("") +
+      range(12).map((i) => `<circle cx="${i < 6 ? 260 + (i % 2) * 40 : 940 - (i % 2) * 40}" cy="${Y - 140 - (i % 6) * 130}" r="40" fill="${["#f2a0b8", "#fff", "#f6d0e0"][i % 3]}" ${thin}/>`).join("") +
+      rect(-900, Y - 160, 900, 160, "#7a4a32", ln) + rect(1300, Y - 160, 900, 160, "#7a4a32", ln);
+  } else if (tipo === "dentista") {
+    deco = rect(-200, Y - 1150, 420, 300, "#fff", ln) + `<path d="M-160 ${Y - 1100} h340 M-160 ${Y - 1040} h260 M-160 ${Y - 980} h300" stroke="#9ab" stroke-width="16"/>` +
+      `<path d="M10 ${Y - 1310} q60 -60 120 0 q-10 110 -60 120 q-50 -10 -60 -120 z" fill="#fff" ${ln}/>` +
+      // cadeira de dentista
+      `<path d="M1150 ${Y} V${Y - 260} M1050 ${Y} H1250" stroke="#8a98a8" stroke-width="40" stroke-linecap="round"/>` +
+      `<path d="M820 ${Y - 300} H1400 Q1440 ${Y - 300} 1460 ${Y - 360} L1560 ${Y - 760} Q1570 ${Y - 800} 1530 ${Y - 810} L1480 ${Y - 820} Q1440 ${Y - 820} 1430 ${Y - 780} L1350 ${Y - 420} H840 Q790 ${Y - 420} 790 ${Y - 360} Q790 ${Y - 300} 820 ${Y - 300} Z" fill="#3aa0b8" ${ln}/>` +
+      `<path d="M1500 ${Y - 1350} V${Y - 1050} L1300 ${Y - 900}" stroke="#8a98a8" stroke-width="22" fill="none"/><ellipse cx="1280" cy="${Y - 880}" rx="110" ry="60" fill="#fff8c0" ${ln}/>`;
+  } else if (tipo === "vo" || tipo === "voVazia") {
+    const vz = tipo === "voVazia";
+    deco = // janela, cortina, quadro, abajur, poltrona de balanço
+      rect(-500, Y - 1150, 520, 560, vz ? "#4a5a70" : "#9ad8f0", ln) + `<path d="M-240 ${Y - 1150} V${Y - 590} M-500 ${Y - 870} H20" stroke="${INK}" stroke-width="10"/>` +
+      (vz ? range(24).map((i) => `<path d="M${-480 + rnd(i, 81) * 480} ${Y - 1130 + rnd(i, 82) * 500} l-10 40" stroke="#cfe0f0" stroke-width="4" opacity="0.8"/>`).join("") : "") +
+      `<path d="M-560 ${Y - 1200} Q-520 ${Y - 900} -560 ${Y - 560} H-460 Q-430 ${Y - 900} -460 ${Y - 1200} Z" fill="${vz ? "#6a5060" : "#c84a5a"}" ${ln}/>` +
+      `<path d="M1500 ${Y - 1300} Q1470 ${Y - 900} 1520 ${Y - 420} H2000 V${Y - 1300} Z" fill="${vz ? "#6a5060" : "#c84a5a"}" ${ln}/>` +
+      rect(560, Y - 1180, 300, 360, "#8a5a3a", ln) + rect(590, Y - 1150, 240, 300, vz ? "#9aa4b0" : "#f6e7c8", ln) +
+      `<circle cx="710" cy="${Y - 1040}" r="60" fill="${vz ? "#b0b8c4" : "#eeeae4"}" ${thin}/><path d="M650 ${Y - 870} q60 -90 120 0" fill="${vz ? "#8a94a0" : "#6ac0b0"}" ${thin}/>` +
+      `<path d="M1180 ${Y} V${Y - 520} M1100 ${Y - 520} h160 l-40 -160 h-80 z" stroke="${INK}" stroke-width="10" fill="${vz ? "#9a9480" : "#ffe6a0"}"/>` +
+      `<path d="M1500 ${Y + 20} Q1700 ${Y + 60} 1900 ${Y + 20}" stroke="#6a4a3a" stroke-width="26" fill="none"/>` +
+      `<path d="M1560 ${Y} V${Y - 420} Q1700 ${Y - 520} 1840 ${Y - 420} V${Y} M1540 ${Y - 220} H1860" stroke="#6a4a3a" stroke-width="26" fill="none" stroke-linecap="round"/>` +
+      rect(1580, Y - 260, 240, 60, vz ? "#7a6a70" : "#9a7cc0", ln);
+  } else if (tipo === "velorio") {
+    deco = range(3).map((i) => { const x = -300 + i * 760; return rect(x, Y - 1150, 280, 520, "#2a3448", ln) + range(20).map((k) => `<path d="M${x + 10 + rnd(k + i * 20, 91) * 260} ${Y - 1140 + rnd(k + i * 20, 92) * 480} l-8 36" stroke="#b8c8e0" stroke-width="4" opacity="0.7"/>`).join(""); }).join("") +
+      // foto da vó com moldura e flores
+      rect(520, Y - 980, 260, 320, "#3a2a20", ln) + rect(545, Y - 955, 210, 270, "#f6e7c8") + `<circle cx="650" cy="${Y - 860}" r="56" fill="#eeeae4" ${thin}/><path d="M594 ${Y - 900} q56 -70 112 0" fill="#eeeae4" ${thin}/><circle cx="628" cy="${Y - 860}" r="16" fill="none" stroke="${INK}" stroke-width="4"/><circle cx="672" cy="${Y - 860}" r="16" fill="none" stroke="${INK}" stroke-width="4"/><path d="M600 ${Y - 690} q50 -80 100 0" fill="#6ac0b0" ${thin}/>` +
+      `<path d="M530 ${Y - 990} l240 0" stroke="#111" stroke-width="22"/>` +
+      rect(400, Y - 640, 500, 300, "#4a3a34", ln) + range(16).map((i) => `<circle cx="${420 + (i % 8) * 64}" cy="${Y - 650 - Math.floor(i / 8) * 40}" r="34" fill="${["#f2f2f2", "#e8d8f0", "#fff6d8"][i % 3]}" ${thin}/>`).join("") +
+      range(4).map((i) => `<rect x="${330 + i * 200}" y="${Y - 440}" width="20" height="140" fill="#f4f0e0"/><ellipse cx="${340 + i * 200}" cy="${Y - 450}" rx="10" ry="18" fill="#ffcc4a"/>`).join("");
+  }
+  return {
+    id: `in_${tipo}`,
+    background: c.parede,
+    floor: FLOOR,
+    bounds: [X0 - 400, -1400, X1 + 400, 2700],
+    marks: { centro: 600 },
+    layers: [
+      { id: "parede", z: -100, art: parede + deco },
+      { id: "piso", z: -90, art: piso },
+      TELCAM_LAYER,
+    ] as TelSet["layers"],
+    props: [],
+    lighting: { lights: [{ id: "l", type: "point", x: 600, y: -300, radius: 2000, glow: 0.18, color: c.luz }, { id: "key", type: "directional", angle: -30, glow: 0 }], shading: { light: "key", color: "#2a2a4a", opacity: 0.26, rim: c.luz, rimOpacity: 0.45, offset: 5 }, grade: { color: c.grade[0], opacity: c.grade[1] }, vignette: { color: "#100818", opacity: tipo === "velorio" || tipo === "voVazia" ? 0.6 : 0.3 } } as Light,
+  };
+}
+
+/** A banca do seu Zé (cena da praça; pés em x, chão PR.casasY+... use y = FLOOR). */
+export function banca(x: number, y = FLOOR, tombada = 0): string {
+  return `<g transform="rotate(${f(-80 * tombada)} ${x + 260} ${y})">` + rect(x - 260, y - 620, 520, 620, "#3a8a5a", ln) + `<path d="M${x - 320} ${y - 620} L${x - 260} ${y - 760} H${x + 260} L${x + 320} ${y - 620} Z" fill="#e84a3a" ${ln}/>` +
+    range(6).map((i) => `<path d="M${x - 320 + i * 107} ${y - 620} l53 -140" stroke="#fff" stroke-width="22"/>`).join("") +
+    range(8).map((i) => rect(x - 230 + (i % 4) * 115, y - 560 + Math.floor(i / 4) * 170, 95, 140, ["#f2c230", "#fff", "#7ab0dc", "#f29a8a"][i % 4], thin)).join("") +
+    rect(x - 260, y - 220, 520, 40, "#2a6a4a", ln) + txt(x, y - 650, "BANCA DO ZÉ", 54, "#fff") + `</g>`;
+}
+
+/** A cratera onde era a praça (cena: centro x, chão y). */
+export function cratera(x: number, y: number, t: number): string {
+  const fumaca = range(6).map((i) => { const u = ((t * 0.25 + i / 6) % 1); return `<circle cx="${f(x - 400 + i * 160 + 60 * Math.sin(u * 5 + i))}" cy="${f(y - 80 - 700 * u)}" r="${f(80 + 160 * u)}" fill="#8a8a90" opacity="${f(0.45 * (1 - u))}"/>`; }).join("");
+  return `<ellipse cx="${x}" cy="${y + 60}" rx="900" ry="170" fill="#4a3a30" ${ln}/><ellipse cx="${x}" cy="${y + 80}" rx="760" ry="120" fill="#241a16"/>` +
+    range(14).map((i) => `<path d="M${f(x - 950 + rnd(i, 95) * 1900)} ${f(y + 40 + rnd(i, 96) * 60)} l30 -50 l40 30 l-20 40 z" fill="#7a6a5a" ${thin}/>`).join("") + fumaca;
+}
+
+/** Chuva (tela). */
+export function chuva(t: number, n = 70, a = 0.55): string {
+  return range(n).map((i) => { const u = ((t * 2.2 + rnd(i, 97)) % 1), x = rnd(i, 98) * 1200 - 60 + 120 * u; return `<path d="M${f(x)} ${f(-100 + 2100 * u)} l-24 90" stroke="#cfe0f0" stroke-width="4" opacity="${a}"/>`; }).join("") +
+    `<rect width="1080" height="1920" fill="#203048" opacity="0.18"/>`;
+}
+
+/** Guarda-chuva preto (cena), cabo em (x, y). */
+export function guardaChuva(x: number, y: number, s = 1): string {
+  return `<g transform="translate(${x} ${y}) scale(${s})"><path d="M0 0 V-420" stroke="${INK}" stroke-width="12"/><path d="M-240 -380 Q0 -620 240 -380 Q180 -410 120 -380 Q60 -410 0 -380 Q-60 -410 -120 -380 Q-180 -410 -240 -380 Z" fill="#14161c" ${ln}/><path d="M-120 -470 Q0 -580 60 -560" stroke="#5a6070" stroke-width="8" fill="none"/></g>`;
+}
+
+/** Filtro de lembrança (tela): tom quente de foto antiga + vinheta redonda. */
+export function lembranca(): string {
+  return `<defs><radialGradient id="lbV" cx="0.5" cy="0.45" r="0.75"><stop offset="0.55" stop-color="#3a1a08" stop-opacity="0"/><stop offset="1" stop-color="#3a1a08" stop-opacity="0.75"/></radialGradient></defs><rect width="1080" height="1920" fill="#ffb060" opacity="0.16"/><rect width="1080" height="1920" fill="url(#lbV)"/>`;
+}
+
+/** Mini placa da escala (tela), no alto. */
+export function placaMini(k: number, entra: number): string {
+  return `<g transform="translate(270 -40) scale(0.5)">${placaEscala(k, entra)}</g>`;
+}
