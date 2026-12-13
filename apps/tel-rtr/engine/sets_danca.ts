@@ -120,12 +120,19 @@ export function gigantao(x: number, y: number, h: number, st: GigState): string 
   const id = `g${Math.round(x)}${Math.round(y)}`;
   const defs = `<defs><linearGradient id="${id}c" x1="0" y1="0" x2="1" y2="0.3"><stop offset="0" stop-color="${PELO2}"/><stop offset="0.65" stop-color="${PELO}"/><stop offset="1" stop-color="${PELO3}"/></linearGradient>` +
     `<radialGradient id="${id}o"><stop offset="0" stop-color="#fff6a0"/><stop offset="0.55" stop-color="#ffcc2a"/><stop offset="1" stop-color="#e08a10"/></radialGradient>` +
-    `<radialGradient id="${id}h"><stop offset="0" stop-color="#ffd23a" stop-opacity="0.55"/><stop offset="1" stop-color="#ffd23a" stop-opacity="0"/></radialGradient></defs>`;
+    `<radialGradient id="${id}h"><stop offset="0" stop-color="#ffd23a" stop-opacity="0.55"/><stop offset="1" stop-color="#ffd23a" stop-opacity="0"/></radialGradient>` +
+    // volume 3D: luz de cima-esquerda, sombra própria embaixo-direita, um rebote frio na borda
+    `<radialGradient id="${id}v" cx="0.34" cy="0.28" r="0.8"><stop offset="0" stop-color="#6e7a9c"/><stop offset="0.3" stop-color="${PELO3}"/><stop offset="0.62" stop-color="${PELO}"/><stop offset="0.88" stop-color="${PELO2}"/><stop offset="1" stop-color="#2a3350"/></radialGradient>` +
+    `<radialGradient id="${id}e" cx="0.4" cy="0.35" r="0.7"><stop offset="0" stop-color="#fffbd0"/><stop offset="0.35" stop-color="#ffd84a"/><stop offset="0.8" stop-color="#e8900e"/><stop offset="1" stop-color="#8a4a08"/></radialGradient>` +
+    `<linearGradient id="${id}d" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffaf0"/><stop offset="1" stop-color="#b8a88e"/></linearGradient>` +
+    `<radialGradient id="${id}m" cx="0.5" cy="0.2" r="0.9"><stop offset="0" stop-color="#5a0a14"/><stop offset="1" stop-color="#120204"/></radialGradient>` +
+    `<filter id="${id}b" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="14"/></filter></defs>`;
   // pernas compridas (joelho para a frente), um pé sobe no ritmo
   const perna = (lado: -1 | 1, sobe: number) => {
     const hx = lado * 70, kx = lado * 95 + 30, ky = -230 - sobe * 0.6, fx = lado * 85, fy = -sobe;
     const d = `M${hx} -420 Q${f(kx + 40)} ${f(ky)} ${f(kx)} ${f(ky)} L${f(fx)} ${f(fy - 10)}`;
     return `<path d="${d}" stroke="${OUTL}" stroke-width="74" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" stroke="${PELO}" stroke-width="58" fill="none" stroke-linecap="round" stroke-linejoin="round"/>` +
+      `<path d="${d}" stroke="${PELO2}" stroke-width="22" fill="none" stroke-linecap="round" transform="translate(14 6)" opacity="0.9"/><path d="${d}" stroke="#5a6480" stroke-width="10" fill="none" stroke-linecap="round" transform="translate(-14 -4)" opacity="0.8"/>` +
       `<path d="M${f(fx - 40)} ${f(fy)} L${f(fx + 70)} ${f(fy)} l18 -6 M${f(fx + 30)} ${f(fy)} l26 8 M${f(fx)} ${f(fy)} l20 10" stroke="${OUTL}" stroke-width="22" stroke-linecap="round"/>`;
   };
   // braço comprido de garras: ombro → cotovelo → mão (ângulo 0 = pendurado, 180 = para cima)
@@ -142,42 +149,48 @@ export function gigantao(x: number, y: number, h: number, st: GigState): string 
       return `<path d="M${f(Hh[0])} ${f(Hh[1])} Q${f(qx)} ${f(qy)} ${f(px)} ${f(py)}" stroke="${OUTL}" stroke-width="20" fill="none" stroke-linecap="round"/><path d="M${f(Hh[0])} ${f(Hh[1])} Q${f(qx)} ${f(qy)} ${f(px)} ${f(py)}" stroke="#d8d0c0" stroke-width="8" fill="none" stroke-linecap="round" stroke-dasharray="0 ${f(L * 0.7)} ${f(L)}"/>`;
     }).join("");
     const pelos = range(5).map((i) => { const u = 0.15 + i * 0.16, px = S[0] + (E[0] - S[0]) * u, py = S[1] + (E[1] - S[1]) * u; return `<path d="M${f(px)} ${f(py)} l${f(-lado * 30)} ${f(28 + 10 * rnd(i, 4))}" stroke="${PELO}" stroke-width="16" stroke-linecap="round"/>`; }).join("");
-    return `<path d="${d}" stroke="${OUTL}" stroke-width="64" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" stroke="${PELO}" stroke-width="48" fill="none" stroke-linecap="round" stroke-linejoin="round"/>${pelos}<circle cx="${f(Hh[0])}" cy="${f(Hh[1])}" r="36" fill="${PELO2}" stroke="${OUTL}" stroke-width="8"/>${garras}`;
+    return `<path d="${d}" stroke="${OUTL}" stroke-width="64" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" stroke="${PELO}" stroke-width="48" fill="none" stroke-linecap="round" stroke-linejoin="round"/>` +
+      `<path d="${d}" stroke="${PELO2}" stroke-width="18" fill="none" stroke-linecap="round" stroke-linejoin="round" transform="translate(11 6)" opacity="0.9"/><path d="${d}" stroke="#5a6480" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round" transform="translate(-11 -5)" opacity="0.8"/>${pelos}<circle cx="${f(Hh[0])}" cy="${f(Hh[1])}" r="36" fill="${PELO2}" stroke="${OUTL}" stroke-width="8"/>${garras}`;
   };
   const mao = st.mao ?? 0;
   const aD = mao > 0 ? ps.aD + (75 - ps.aD) * mao : ps.aD, dD = mao > 0 ? ps.dD + (-15 - ps.dD) * mao : ps.dD;
   // tronco peludo
   const tronco = elipse(0, -580, 175, 210, 30);
-  const tr = `<path d="${franja(tronco, 60, 31)}" fill="url(#${id}c)" stroke="${OUTL}" stroke-width="9" stroke-linejoin="round"/>` +
+  const tr = `<path d="${franja(tronco, 60, 31)}" fill="url(#${id}v)" stroke="${OUTL}" stroke-width="9" stroke-linejoin="round"/>` +
+    `<ellipse cx="10" cy="-735" rx="150" ry="60" fill="#000" opacity="0.45" filter="url(#${id}b)"/>` +
+    range(10).map((i) => { const xx = -150 + rnd(i, 71) * 160, yy = -740 + rnd(i, 72) * 260; return `<path d="M${f(xx)} ${f(yy)} q${f(-8 + 16 * rnd(i, 73))} 22 ${f(-4 + 8 * rnd(i, 74))} 44" stroke="#7a86a8" stroke-width="4" fill="none" opacity="0.55" stroke-linecap="round"/>`; }).join("") +
     range(14).map((i) => { const xx = -120 + rnd(i, 41) * 240, yy = -720 + rnd(i, 42) * 280; return `<path d="M${f(xx)} ${f(yy)} q${f(10 - 20 * rnd(i, 43))} 30 ${f(-6 + 12 * rnd(i, 44))} 60" stroke="${PELO3}" stroke-width="6" fill="none" opacity="0.7" stroke-linecap="round"/>`; }).join("") +
     `<path d="M150 -720 Q190 -580 150 -430" stroke="${RIM}" stroke-width="10" fill="none" opacity="0.55" stroke-linecap="round"/>`;
   // cabeça: oval peludo, galhos secos, olhos e o sorriso
   const cab = elipse(0, -850, 118, 100, 22);
   const galho = (lado: -1 | 1) => {
     const d = `M${lado * 50} -930 Q${lado * 80} -1010 ${lado * 70} -1060 M${lado * 72} -1000 Q${lado * 130} -1030 ${lado * 150} -1080 M${lado * 66} -1040 Q${lado * 40} -1080 ${lado * 30} -1110 M${lado * 120} -1040 L${lado * 175} -1040`;
-    return `<path d="${d}" stroke="${OUTL}" stroke-width="30" fill="none" stroke-linecap="round"/><path d="${d}" stroke="#4a3a2e" stroke-width="16" fill="none" stroke-linecap="round"/>`;
+    return `<path d="${d}" stroke="${OUTL}" stroke-width="30" fill="none" stroke-linecap="round"/><path d="${d}" stroke="#4a3a2e" stroke-width="16" fill="none" stroke-linecap="round"/><path d="${d}" stroke="#8a6a50" stroke-width="5" fill="none" stroke-linecap="round" transform="translate(-4 -3)"/>`;
   };
   const olho = (cx: number) => {
     const cy = -880, r = 32;
-    const fecha = pisca ? 1 : humor === "tedio" ? 0.55 : humor === "boceja" ? 0.8 : humor === "fome" ? 0.25 : 0;
+    const fecha = pisca ? 1 : humor === "tedio" ? 0.45 : humor === "boceja" ? 0.5 : humor === "fome" ? 0.25 : 0;
     const arreg = humor === "surpresa" ? 1.3 : 1;
     const pupW = humor === "surpresa" ? 3 : humor === "fome" ? 5 : 8;
     // pálpebra pesada: a metade de cima do olho, com a borda de baixo curva (pelo da cabeça)
     const rx = r * arreg + 3, ry = r * arreg * 0.82 + 3, yb = cy - ry + 2 * ry * fecha;
-    const lid = fecha > 0 ? `<path d="M${f(cx - rx)} ${f(Math.min(cy, yb))} A${f(rx)} ${f(ry)} 0 0 1 ${f(cx + rx)} ${f(Math.min(cy, yb))} ${fecha > 0.5 ? `L${f(cx + rx * Math.sqrt(Math.max(0, 1 - ((yb - cy) / ry) ** 2)))} ${f(yb)}` : ""} Q${f(cx)} ${f(yb + 8)} ${f(cx - rx * (fecha > 0.5 ? Math.sqrt(Math.max(0, 1 - ((yb - cy) / ry) ** 2)) : 1))} ${f(fecha > 0.5 ? yb : Math.min(cy, yb))} Z" fill="${PELO2}" stroke="${OUTL}" stroke-width="6" stroke-linejoin="round"/>` : "";
-    return `<circle cx="${cx}" cy="${cy}" r="${f(r * 2.6)}" fill="url(#${id}h)"/><ellipse cx="${cx}" cy="${cy}" rx="${f(r * arreg)}" ry="${f(r * arreg * 0.82)}" fill="url(#${id}o)" stroke="${OUTL}" stroke-width="7"/>` +
-      `<ellipse cx="${f(cx + ox * 14)}" cy="${f(cy + oy * 10)}" rx="${pupW}" ry="${f(r * 0.7)}" fill="${OUTL}"/>${lid}`;
+    const lid = fecha > 0 ? `<path d="M${f(cx - rx)} ${f(Math.min(cy, yb))} A${f(rx)} ${f(ry)} 0 0 1 ${f(cx + rx)} ${f(Math.min(cy, yb))} ${fecha > 0.5 ? `L${f(cx + rx * Math.sqrt(Math.max(0, 1 - ((yb - cy) / ry) ** 2)))} ${f(yb)}` : ""} Q${f(cx)} ${f(yb + 8)} ${f(cx - rx * (fecha > 0.5 ? Math.sqrt(Math.max(0, 1 - ((yb - cy) / ry) ** 2)) : 1))} ${f(fecha > 0.5 ? yb : Math.min(cy, yb))} Z" fill="${PELO3}" stroke="${OUTL}" stroke-width="7" stroke-linejoin="round"/><path d="M${f(cx - rx * 0.7)} ${f(Math.min(cy, yb) - ry * 0.35)} Q${f(cx)} ${f(Math.min(cy, yb) - ry * 0.75)} ${f(cx + rx * 0.7)} ${f(Math.min(cy, yb) - ry * 0.35)}" stroke="#7a86a8" stroke-width="5" fill="none" opacity="0.7"/>` : "";
+    return `<circle cx="${cx}" cy="${cy}" r="${f(r * 2.6)}" fill="url(#${id}h)"/><ellipse cx="${cx}" cy="${cy + 4}" rx="${f(r * arreg + 10)}" ry="${f(r * arreg * 0.82 + 9)}" fill="#05060a" opacity="0.7"/>` +
+      `<ellipse cx="${cx}" cy="${cy}" rx="${f(r * arreg)}" ry="${f(r * arreg * 0.82)}" fill="url(#${id}e)" stroke="${OUTL}" stroke-width="7"/>` +
+      `<ellipse cx="${f(cx + ox * 14)}" cy="${f(cy + oy * 10)}" rx="${pupW}" ry="${f(r * 0.7)}" fill="${OUTL}"/>` +
+      `<path d="M${f(cx - r * 0.85)} ${f(cy - r * 0.2)} A${f(r * 0.9)} ${f(r * 0.72)} 0 0 1 ${f(cx + r * 0.85)} ${f(cy - r * 0.2)}" stroke="#7a3a06" stroke-width="6" fill="none" opacity="0.45"/>` +
+      `<ellipse cx="${f(cx - r * 0.38)}" cy="${f(cy - r * 0.38)}" rx="${f(r * 0.2)}" ry="${f(r * 0.13)}" fill="#fff" opacity="0.95" transform="rotate(-25 ${f(cx - r * 0.38)} ${f(cy - r * 0.38)})"/><circle cx="${f(cx + r * 0.35)}" cy="${f(cy + r * 0.35)}" r="${f(r * 0.07)}" fill="#fff" opacity="0.7"/>${lid}`;
   };
   const dentes = (y0: number, y1: number, n: number, larg: number) => range(n).map((i) => {
     const xx = -larg + ((i + 0.5) * 2 * larg) / n, cur = Math.abs(xx) / larg;
     const yy0 = y0 - 22 * cur * cur;
-    return `<path d="M${f(xx - (larg / n) * 0.95)} ${f(yy0)} L${f(xx)} ${f(yy0 + (y1 - y0) * (1 - 0.35 * cur))} L${f(xx + (larg / n) * 0.95)} ${f(yy0)} Z" fill="#ece4d2" stroke="${OUTL}" stroke-width="3"/>`;
+    return `<path d="M${f(xx - (larg / n) * 0.95)} ${f(yy0)} L${f(xx)} ${f(yy0 + (y1 - y0) * (1 - 0.35 * cur))} L${f(xx + (larg / n) * 0.95)} ${f(yy0)} Z" fill="url(#${id}d)" stroke="${OUTL}" stroke-width="3"/>`;
   }).join("");
   const bo = humor === "boceja" ? Math.max(0.6, st.boca ?? 1) : st.boca ?? 0;
   let boca: string;
   if (bo > 0.05) {
     const ab = 40 + 150 * bo;
-    boca = `<path d="M-100 -820 Q0 ${f(-820 + ab * 1.4)} 100 -820 Q0 -835 -100 -820 Z" fill="#1a0306" stroke="${OUTL}" stroke-width="7"/>` + dentes(-826, -790, 9, 96) +
+    boca = `<path d="M-100 -820 Q0 ${f(-820 + ab * 1.4)} 100 -820 Q0 -835 -100 -820 Z" fill="url(#${id}m)" stroke="${OUTL}" stroke-width="7"/>` + dentes(-826, -790, 9, 96) +
       `<ellipse cx="0" cy="${f(-822 + ab * 0.42)}" rx="${f(30 + 22 * bo)}" ry="${f(10 + 16 * bo)}" fill="#7a1a2a"/>`;
   } else if (humor === "tedio") {
     boca = `<path d="M-90 -808 Q0 -800 90 -808" stroke="${OUTL}" stroke-width="9" fill="none" stroke-linecap="round"/>`;
@@ -185,11 +198,11 @@ export function gigantao(x: number, y: number, h: number, st: GigState): string 
     boca = `<ellipse cx="0" cy="-790" rx="30" ry="40" fill="#1a0306" stroke="${OUTL}" stroke-width="7"/>`;
   } else {
     // o sorriso de orelha a orelha (fome: com baba e língua comprida)
-    boca = `<path d="M-112 -836 Q0 -735 112 -836 Q0 -800 -112 -836 Z" fill="#1a0306" stroke="${OUTL}" stroke-width="7"/>` + dentes(-830, -800, 13, 104) +
+    boca = `<path d="M-112 -836 Q0 -735 112 -836 Q0 -800 -112 -836 Z" fill="url(#${id}m)" stroke="${OUTL}" stroke-width="7"/>` + dentes(-830, -800, 13, 104) +
       (humor === "fome" ? `<path d="M40 -790 q30 60 6 130 q-14 18 -26 -4 q10 -60 -6 -110 z" fill="#9a2a3a" stroke="${OUTL}" stroke-width="6"/><path d="M-60 -786 q4 40 -2 70" stroke="#cfe4f0" stroke-width="7" opacity="0.8" stroke-linecap="round"/>` +
         (() => { const u = (t * 0.55) % 1; return `<path d="M-62 -716 q2 ${f(30 * u)} 0 ${f(40 + 120 * u)}" stroke="#cfe4f0" stroke-width="6" opacity="0.75" stroke-linecap="round"/><ellipse cx="-62" cy="${f(-670 + 120 * u + 30 * u * u)}" rx="9" ry="13" fill="#e4f2fa" opacity="${f(0.9 - 0.4 * u)}"/>`; })() : "");
   }
-  const cabeca = `<path d="${franja(cab, 34, 57)}" fill="url(#${id}c)" stroke="${OUTL}" stroke-width="8" stroke-linejoin="round"/>` + galho(-1) + galho(1) + (st.costas ? "" : olho(-48) + olho(48) + boca) +
+  const cabeca = `<path d="${franja(cab, 34, 57)}" fill="url(#${id}v)" stroke="${OUTL}" stroke-width="8" stroke-linejoin="round"/>` + galho(-1) + galho(1) + (st.costas ? "" : olho(-48) + olho(48) + boca) +
     `<path d="M100 -900 Q122 -850 100 -800" stroke="${RIM}" stroke-width="7" fill="none" opacity="0.5"/>`;
   const sombra = `<ellipse cx="0" cy="0" rx="260" ry="40" fill="#000" opacity="0.25"/>`;
   const peV = st.pe ?? ps.pe, peE = Math.max(0, peV) * (st.pe !== undefined ? 160 : 70), peD = Math.max(0, -peV) * (st.pe !== undefined ? 160 : 70);
@@ -562,4 +575,23 @@ export function suor(x: number, y: number, u: number): string {
   if (u <= 0) return "";
   const yy = y + 60 * ((u * 1.3) % 1);
   return `<path d="M${f(x)} ${f(yy - 34)} q22 30 0 46 q-22 -16 0 -46 z" fill="#9ad8f4" stroke="#0b0a12" stroke-width="5"/>`;
+}
+
+/** Primeiro plano do plano de baixo (P1): poste à esquerda e quina de casa à direita, desfocados (moldura de esquina). Tela. */
+export function esquinaFrente(t: number): string {
+  const sway = 4 * Math.sin(t * 2);
+  return `<defs><filter id="eqB" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="8"/></filter>` +
+    `<linearGradient id="eqW" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#c8704a"/><stop offset="0.25" stop-color="#8a3e2e"/><stop offset="1" stop-color="#4a2028"/></linearGradient></defs>` +
+    `<g filter="url(#eqB)">` +
+    // poste
+    `<rect x="40" y="-40" width="58" height="2000" fill="#22222c"/><rect x="40" y="-40" width="16" height="2000" fill="#ffb26b" opacity="0.55"/>` +
+    `<path d="M70 180 q0 -90 150 -90 h40" stroke="#22222c" stroke-width="30" fill="none"/><path d="M230 70 h110 l-25 60 h-60 z" fill="#2a2a34"/>` +
+    // quina da casa à direita, com janela e vaso de planta
+    `<path d="M905 -40 L1120 -40 L1120 1960 L870 1960 Z" fill="url(#eqW)"/>` +
+    `<rect x="935" y="760" width="200" height="300" fill="#2a1a24"/><rect x="935" y="760" width="200" height="300" fill="none" stroke="#e8d0b0" stroke-width="18"/>` +
+    `<rect x="915" y="1060" width="230" height="34" fill="#e8d0b0"/>` +
+    `<g transform="rotate(${sway.toFixed(1)} 1000 1060)"><ellipse cx="985" cy="1015" rx="70" ry="60" fill="#3e8a4a"/><ellipse cx="1030" cy="990" rx="50" ry="45" fill="#56b066"/><circle cx="960" cy="985" r="16" fill="#e84a5a"/><circle cx="1015" cy="965" r="14" fill="#f2c230"/></g>` +
+    `</g>` +
+    // chão perto da câmera, mais escuro (profundidade)
+    `<defs><linearGradient id="eqC" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#1a1030" stop-opacity="0.45"/></linearGradient></defs><rect x="0" y="1450" width="1080" height="470" fill="url(#eqC)"/>`;
 }

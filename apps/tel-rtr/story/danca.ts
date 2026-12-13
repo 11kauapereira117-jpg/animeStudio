@@ -12,7 +12,7 @@ import { EXPR, expr } from "../engine/acting";
 import type { ActorFx, SceneFx, Shake } from "../engine/post";
 import type { ActorDef, SceneStory, Timings } from "../engine/production";
 import type { ShotDef } from "../engine/shots";
-import { FLOOR, GIG3, PR, ROSTO, bandeirinhasFrente, camVoo, cidade3D, gigantao, janelaFrente, nevoaPraca, notas, nucaBia, nuvemPassa, ombroGig, pernasFrente, placaEscala, poeira, poste, praca, pracaFrente, proj, silhueta, sombraVarre, toCam, type Cam3, type GigState } from "../engine/sets_danca";
+import { FLOOR, GIG3, PR, ROSTO, bandeirinhasFrente, camVoo, cidade3D, gigantao, janelaFrente, nevoaPraca, notas, nucaBia, nuvemPassa, ombroGig, esquinaFrente, placaEscala, poeira, poste, praca, pracaFrente, proj, silhueta, sombraVarre, toCam, type Cam3, type GigState } from "../engine/sets_danca";
 import { jamal } from "../engine/motion";
 import { flash, onoma } from "../engine/sets_maquina";
 import VOZES from "./danca.vozes.json";
@@ -184,7 +184,7 @@ export function dancaEpisode(): Episode {
       screen: (t) => {
         const c = cam(t), q = toCam(c, [POS.x, 0, POS.z]), [fx, fy] = proj(c, q), s = 900 / q[2];
         const k = junta({ rot: 6 * (1 - ramp(t, a, b)) }, decai(t, tPisa, 22, 0.12));
-        return tela(cidade3D(c, t, gst(t), POS, true) + poeira(fx, fy, s * 4.5, (t - tPisa) / 0.9), k) + sombraVarre(lin(t, a + 0.15, b + 0.4), 0.3) + pernasFrente(t);
+        return tela(cidade3D(c, t, gst(t), POS, true) + poeira(fx, fy, s * 4.5, (t - tPisa) / 0.9), k) + sombraVarre(lin(t, a + 0.15, b + 0.4), 0.3) + esquinaFrente(t);
       },
     });
     cue([{ at: 0, type: "vento", dur: b, gain: 0.3 }, { at: tPisa, type: "pisada", gain: 1 }, { at: tPisa + 0.04, type: "chacoalho", gain: 0.35 }, { at: tPisa, type: "impacto", gain: 0.35 }]);
@@ -257,7 +257,7 @@ export function dancaEpisode(): Episode {
     scene({
       id: "d03b", title: "…ele fica…", desc: "Super close nos olhos: a pálpebra cai e o bocejo começa. Silêncio.",
       set: tarde, start: t7, end: t8, actors: [], acting: [],
-      shots: [{ at: t7, kind: "detalhe", pose: D(GX, GFACE - 190, 1.75), to: { zoom: 1.82 }, label: "P7 super close nos olhos — bocejo" }],
+      shots: [{ at: t7, kind: "detalhe", pose: D(GX, GFACE - 120, 1.75), to: { zoom: 1.82 }, label: "P7 super close nos olhos — bocejo" }],
       under: (t) => gigantao(GX, PR.gigY, PR.gigH, { t, passo: 0, humor: t < t7 + (t8 - t7) * 0.35 ? "tedio" : "boceja", boca: ramp(t, t7 + (t8 - t7) * 0.3, t8) }) + pracaFrente(t),
       screen: (t) => nuvemPassa(1) + `<rect width="1080" height="1920" fill="#ffb060" opacity="0.08"/>`,
       shake: (t) => tremor(t, t8 - 0.45, t8, 4),
