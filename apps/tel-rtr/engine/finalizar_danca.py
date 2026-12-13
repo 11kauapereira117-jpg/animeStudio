@@ -45,7 +45,11 @@ def main():
         run(["npx", "remotion", "render", "TelDanca", str(LIMPO), "--muted", "--codec=h264", "--crf=1", "--pixel-format=yuv444p",
              "--timeout=240000", "--concurrency=4", "--log=error"], cwd=APP,
             env={**__import__("os").environ, "REMOTION_BROWSER": "/opt/pw-browsers/chromium_headless_shell"})
-    run(["ffmpeg", "-y", "-loglevel", "error", "-i", LIMPO.name, "-i", "mix_trilha_efeitos.wav", "-vf", VF,
+    run(["ffmpeg", "-y", "-loglevel", "error", "-i", LIMPO.name, "-i", "mix_trilha_efeitos.wav", "-i", "vozes.wav", "-vf", VF,
+         # narração por cima da trilha: a música abaixa sozinha quando alguém fala (sidechain)
+         "-filter_complex", "[2:a]asplit=2[v1][v2];[1:a][v1]sidechaincompress=threshold=0.02:ratio=8:attack=15:release=350[m];"
+         "[m]volume=0.75[mm];[v2]volume=1.5[vv];[mm][vv]amix=inputs=2:normalize=0,alimiter=limit=0.94[a]",
+         "-map", "0:v", "-map", "[a]",
          "-c:v", "libx264", "-crf", "17", "-preset", "slow", "-tune", "animation", "-x264-params", "aq-mode=3:deblock=-1,-1",
          "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", "-shortest", FINAL.name], cwd=OUT)
     dur = subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(FINAL)]).decode().strip()
