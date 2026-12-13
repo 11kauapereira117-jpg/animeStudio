@@ -24,6 +24,13 @@ EPISODIOS = {
         "titulo": ["SE PARAR DE DANÇAR…", "ELE TE COME"],
         "fim": "PARTE 2 →",
     },
+    # seu Zé e a praça comida → a vó e a quinta dança → a vó morre → "quem tá dançando? Ninguém."
+    2: {
+        "gancho": (65.0, 66.3),
+        "trecho": (30.476, 62.636),
+        "titulo": ["A VÓ SABIA COMO PARAR ELE…", "MAS MORREU"],
+        "fim": "PARTE 3 →",
+    },
 }
 
 ACAB = "unsharp=5:5:0.55:5:5:0.0,noise=c0s=6:c0f=t+u:c1s=0:c2s=0,vignette=angle=PI/5:mode=forward,eq=saturation=1.06"
@@ -38,9 +45,11 @@ def ts(s: float) -> str:
 def ass(ep: dict, dur: float, g: float) -> str:
     t1, t2 = ep["titulo"]
     fim = ep["fim"]
-    st = ("Style: T1,Inter Black,92,&H00FFFFFF,&H00FFFFFF,&H00140A0A,&H90000000,0,0,0,0,100,100,1,0,1,9,4,8,50,50,170,1\n"
-          "Style: T2,Inter Black,150,&H002ED8FF,&H00FFFFFF,&H00100808,&H90000000,0,0,0,0,100,100,1,0,1,12,5,8,50,50,290,1\n"
-          "Style: F,Inter Black,150,&H002ED8FF,&H00FFFFFF,&H00100808,&H90000000,0,0,0,0,100,100,1,0,1,12,5,8,50,50,330,1\n")
+    # tamanho que cabe em 980 px (Inter Black: ~0,66 em por letra maiúscula)
+    cabe = lambda txt, mx: min(mx, int(980 / (0.66 * max(1, len(txt)))))
+    st = (f"Style: T1,Inter Black,{cabe(t1, 92)},&H00FFFFFF,&H00FFFFFF,&H00140A0A,&H90000000,0,0,0,0,100,100,1,0,1,9,4,8,50,50,170,1\n"
+          f"Style: T2,Inter Black,{cabe(t2, 150)},&H002ED8FF,&H00FFFFFF,&H00100808,&H90000000,0,0,0,0,100,100,1,0,1,12,5,8,50,50,290,1\n"
+          f"Style: F,Inter Black,{cabe(fim, 150)},&H002ED8FF,&H00FFFFFF,&H00100808,&H90000000,0,0,0,0,100,100,1,0,1,12,5,8,50,50,330,1\n")
     fim_t = dur - 1.6
     ev = [
         # título: entra num estalo (escala 130% -> 100%) e fica até o bicho aparecer inteiro
