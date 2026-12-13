@@ -97,7 +97,8 @@ for gi, g in enumerate(groups):
         a = w["start"]
         b = g[k + 1]["start"] if k + 1 < len(g) else g_end
         pop = "{\\fad(50,0)}" if k == 0 else ""
-        events.append(f"Dialogue: 0,{ts(a)},{ts(b)},Gato,,0,0,0,,{pop}" + " ".join(styled(x, j == k) for j, x in enumerate(g)))
+        mv = 380 if any(x0 - 0.05 <= a < x1 for x0, x1 in tl.get("legenda_baixa", [])) else 0
+        events.append(f"Dialogue: 0,{ts(a)},{ts(b)},Gato,,0,0,{mv},,{pop}" + " ".join(styled(x, j == k) for j, x in enumerate(g)))
     srt.append(f"{gi + 1}\n{srt_ts(g[0]['start'])} --> {srt_ts(g_end)}\n{' '.join(x['w'] for x in g)}\n")
 
 header = f"""[Script Info]

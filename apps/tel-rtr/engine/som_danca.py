@@ -436,6 +436,8 @@ def render_sfx():
         if c["type"] == "silencio":
             mute.append((c["at"], c["at"] + c.get("dur", 0.5)))
             continue
+        if c["type"] == "abafa":
+            continue
         fn = SFX.get(c["type"])
         if fn is None:
             print("  (sem som para", c["type"], ")")
@@ -599,6 +601,16 @@ def main():
     fx, mute = render_sfx()
     print("trilha…")
     mu = render_music()
+    # trechos de música abafada (passa-baixa, com transição de 60 ms)
+    for c in tl["sfx"]:
+        if c["type"] != "abafa":
+            continue
+        i, j = int(c["at"] * SR), int((c["at"] + c.get("dur", 1)) * SR)
+        bb, aa = signal.butter(2, 500 / (SR / 2))
+        seg = signal.lfilter(bb, aa, mu[i:j], axis=0) * 0.8
+        k = min(int(0.06 * SR), (j - i) // 3)
+        env = np.ones(j - i); env[:k] = np.linspace(0, 1, k); env[-k:] = np.linspace(1, 0, k)
+        mu[i:j] = mu[i:j] * (1 - env[:, None]) + seg * env[:, None]
     mix = fx[:N] + mu[:N]
     for a, b in mute:
         i, j = int(a * SR), int(b * SR)

@@ -41,6 +41,12 @@ export interface GigState {
   mao?: number;
   /** 0..1: bocejo aberto. */
   boca?: number;
+  /** Força o pé: >0 levanta o pé esquerdo, <0 o direito (0..1) — para a pisada. */
+  pe?: number;
+  /** De costas (sem olhos nem boca): para o plano por cima do ombro dele. */
+  costas?: boolean;
+  /** Cor do contorno de luz (contraluz do sol baixo, à esquerda); "" = sem. */
+  rim?: string;
 }
 
 const PELO = "#232838", PELO2 = "#151926", PELO3 = "#3a4258", OUTL = "#07080d", RIM = "#9fb6e8";
@@ -160,22 +166,25 @@ export function gigantao(x: number, y: number, h: number, st: GigState): string 
   } else {
     // o sorriso de orelha a orelha (fome: com baba e língua comprida)
     boca = `<path d="M-112 -836 Q0 -735 112 -836 Q0 -800 -112 -836 Z" fill="#1a0306" stroke="${OUTL}" stroke-width="7"/>` + dentes(-830, -800, 13, 104) +
-      (humor === "fome" ? `<path d="M40 -790 q30 60 6 130 q-14 18 -26 -4 q10 -60 -6 -110 z" fill="#9a2a3a" stroke="${OUTL}" stroke-width="6"/><path d="M-60 -786 q4 40 -2 70" stroke="#cfe4f0" stroke-width="7" opacity="0.8" stroke-linecap="round"/>` : "");
+      (humor === "fome" ? `<path d="M40 -790 q30 60 6 130 q-14 18 -26 -4 q10 -60 -6 -110 z" fill="#9a2a3a" stroke="${OUTL}" stroke-width="6"/><path d="M-60 -786 q4 40 -2 70" stroke="#cfe4f0" stroke-width="7" opacity="0.8" stroke-linecap="round"/>` +
+        (() => { const u = (t * 0.55) % 1; return `<path d="M-62 -716 q2 ${f(30 * u)} 0 ${f(40 + 120 * u)}" stroke="#cfe4f0" stroke-width="6" opacity="0.75" stroke-linecap="round"/><ellipse cx="-62" cy="${f(-670 + 120 * u + 30 * u * u)}" rx="9" ry="13" fill="#e4f2fa" opacity="${f(0.9 - 0.4 * u)}"/>`; })() : "");
   }
-  const cabeca = `<path d="${franja(cab, 34, 57)}" fill="url(#${id}c)" stroke="${OUTL}" stroke-width="8" stroke-linejoin="round"/>` + galho(-1) + galho(1) + olho(-48) + olho(48) + boca +
+  const cabeca = `<path d="${franja(cab, 34, 57)}" fill="url(#${id}c)" stroke="${OUTL}" stroke-width="8" stroke-linejoin="round"/>` + galho(-1) + galho(1) + (st.costas ? "" : olho(-48) + olho(48) + boca) +
     `<path d="M100 -900 Q122 -850 100 -800" stroke="${RIM}" stroke-width="7" fill="none" opacity="0.5"/>`;
   const sombra = `<ellipse cx="0" cy="0" rx="260" ry="40" fill="#000" opacity="0.25"/>`;
-  const peE = Math.max(0, ps.pe) * 70, peD = Math.max(0, -ps.pe) * 70;
+  const peV = st.pe ?? ps.pe, peE = Math.max(0, peV) * (st.pe !== undefined ? 160 : 70), peD = Math.max(0, -peV) * (st.pe !== undefined ? 160 : 70);
   const corpo = `<g transform="translate(${f(ps.dx)} ${f(-ps.bob)}) rotate(${f(ps.rot + curva)} 0 -420)">` +
     braco(-1, ps.aE, ps.dE, false) + tr + `<g transform="translate(0 -885) scale(1.28) translate(0 850)">${cabeca}</g>` + braco(1, aD, dD, mao > 0.5) + `</g>`;
-  return `<g transform="translate(${f(x)} ${f(y)}) scale(${k.toFixed(4)})">${defs}${sombra}<g transform="translate(${f(ps.dx * 0.5)} 0)">${perna(-1, peE)}${perna(1, peD)}</g>${corpo}</g>`;
+  const rim = st.rim ?? "#ffb26b";
+  const rimDef = rim ? `<filter id="${id}r" x="-15%" y="-15%" width="130%" height="130%"><feOffset in="SourceAlpha" dx="16" dy="12" result="o"/><feComposite in="SourceAlpha" in2="o" operator="out" result="e"/><feGaussianBlur in="e" stdDeviation="2.5" result="eb"/><feFlood flood-color="${rim}"/><feComposite in2="eb" operator="in" result="rim"/><feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="rim"/></feMerge></filter>` : "";
+  return `<g transform="translate(${f(x)} ${f(y)}) scale(${k.toFixed(4)})">${defs}${rimDef ? `<defs>${rimDef}</defs>` : ""}${sombra}<g${rim ? ` filter="url(#${id}r)"` : ""}><g transform="translate(${f(ps.dx * 0.5)} 0)">${perna(-1, peE)}${perna(1, peD)}</g>${corpo}</g></g>`;
 }
 
 // ------------------------------------------------------------------------------------------------
 // A cidade vista do alto (3D)
 // ------------------------------------------------------------------------------------------------
 
-type V3 = [number, number, number];
+export type V3 = [number, number, number];
 export interface Cam3 { x: number; y: number; z: number; pitch: number; f?: number }
 
 const CASA_CORES = ["#f2c75a", "#7ab0dc", "#f29a8a", "#9ad8a8", "#f6e7a8", "#c8a0e0", "#f2b05a", "#a0d0e8", "#fff4e6"];
@@ -202,13 +211,13 @@ const CASAS: Casa[] = (() => {
 })();
 
 /** Ponto do mundo → câmera (x, y para cima, z = profundidade). */
-function toCam(c: Cam3, p: V3): V3 {
+export function toCam(c: Cam3, p: V3): V3 {
   const rx = p[0] - c.x, ry = p[1] - c.y, rz = p[2] - c.z;
   const s = Math.sin(c.pitch), co = Math.cos(c.pitch);
   return [rx, ry * co + rz * s, -ry * s + rz * co];
 }
 const NEAR = 30;
-function proj(c: Cam3, q: V3): [number, number] {
+export function proj(c: Cam3, q: V3): [number, number] {
   const F = c.f ?? 1000;
   return [540 + (F * q[0]) / q[2], 960 - (F * q[1]) / q[2]];
 }
@@ -251,8 +260,14 @@ export const GIG3 = { x: 380, z: 6400, h: 2700 };
  * A cidade do alto, vista pela câmera `c` (mundo: x para a direita, y para cima, z para a frente).
  * `gig`: estado do Gigantão (null = não aparece). `gigPos` muda onde ele está (para ele chegar perto no final).
  */
-export function cidade3D(c: Cam3, t: number, gig: GigState | null, gigPos: { x: number; z: number; h: number } = GIG3): string {
-  const ceu = `<defs><linearGradient id="dcCeu" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4aa8ec"/><stop offset="0.7" stop-color="#bfe6fb"/><stop offset="1" stop-color="#f4fbff"/></linearGradient></defs><rect x="-40" y="-40" width="1160" height="2000" fill="url(#dcCeu)"/>`;
+export function cidade3D(c: Cam3, t: number, gig: GigState | null, gigPos: { x: number; z: number; h: number } = GIG3, tarde = false): string {
+  const hz = proj(c, toCam(c, [c.x, 0, c.z + 60000]))[1];
+  const ceu = tarde
+    ? `<defs><linearGradient id="dcCeuT" gradientUnits="userSpaceOnUse" x1="0" y1="${f(hz - 1500)}" x2="0" y2="${f(hz)}"><stop offset="0" stop-color="#2c4f96"/><stop offset="0.55" stop-color="#d98a7a"/><stop offset="0.85" stop-color="#ffb877"/><stop offset="1" stop-color="#ffe2a8"/></linearGradient>` +
+      `<radialGradient id="dcSol"><stop offset="0" stop-color="#fff8dc"/><stop offset="0.25" stop-color="#ffe7a0" stop-opacity="0.9"/><stop offset="1" stop-color="#ffb060" stop-opacity="0"/></radialGradient></defs><rect x="-40" y="-40" width="1160" height="2000" fill="url(#dcCeuT)"/>` +
+      (() => { const q = toCam(c, [-2600, 700, 12000]); if (q[2] < NEAR) return ""; const [sx, sy] = proj(c, q); return `<circle cx="${f(sx)}" cy="${f(sy)}" r="520" fill="url(#dcSol)"/><circle cx="${f(sx)}" cy="${f(sy)}" r="70" fill="#fff6d8"/>`; })()
+    : `<defs><linearGradient id="dcCeu" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4aa8ec"/><stop offset="0.7" stop-color="#bfe6fb"/><stop offset="1" stop-color="#f4fbff"/></linearGradient></defs><rect x="-40" y="-40" width="1160" height="2000" fill="url(#dcCeu)"/>`;
+  const haze = tarde ? `<defs><linearGradient id="dcHz" gradientUnits="userSpaceOnUse" x1="0" y1="${f(hz - 900)}" x2="0" y2="${f(hz + 250)}"><stop offset="0" stop-color="#ffd7a0" stop-opacity="0"/><stop offset="0.75" stop-color="#ffd7a0" stop-opacity="0.42"/><stop offset="1" stop-color="#ffe6c0" stop-opacity="0.15"/></linearGradient></defs><rect x="-40" y="-40" width="1160" height="2000" fill="url(#dcHz)"/>` : "";
   // horizonte (onde o chão bem longe cruza a tela)
   const nuvens = range(5).map((i) => {
     const q = toCam(c, [-3000 + i * 1500, 2600 + rnd(i, 3) * 700, 9000]);
@@ -260,7 +275,7 @@ export function cidade3D(c: Cam3, t: number, gig: GigState | null, gigPos: { x: 
     const [sx, sy] = proj(c, q), s = 1000 / q[2];
     return `<g opacity="0.95"><ellipse cx="${f(sx)}" cy="${f(sy)}" rx="${f(420 * s)}" ry="${f(120 * s)}" fill="#fff"/><ellipse cx="${f(sx - 160 * s)}" cy="${f(sy + 30 * s)}" rx="${f(240 * s)}" ry="${f(90 * s)}" fill="#fff"/></g>`;
   }).join("");
-  const chao = poly3(c, [[-9000, 0, -3000], [9000, 0, -3000], [9000, 0, 12000], [-9000, 0, 12000]], "#7cc47a");
+  const chao = poly3(c, [[-9000, 0, -3000], [9000, 0, -3000], [9000, 0, 12000], [-9000, 0, 12000]], tarde ? "#8cb866" : "#7cc47a");
   // morro atrás da cidade: faixa curva de pontos
   const morroPts = (zz: number, alt: number, larg: number): V3[] => [...range(25).map((i) => { const xx = -larg + (2 * larg * i) / 24; return [xx, alt * (1 - (xx / larg) ** 2), zz] as V3; }), [larg, 0, zz], [-larg, 0, zz]];
   const morroLonge = poly3(c, morroPts(7600, 900, 5200), "#5aa86a");
@@ -317,8 +332,8 @@ export function cidade3D(c: Cam3, t: number, gig: GigState | null, gigPos: { x: 
   }
   for (const g of gente) { const zc = toCam(c, g.p)[2]; if (zc >= NEAR) itens.push({ z: zc, svg: () => bonequinho(c, g.p, g.i, t) }); }
   itens.sort((a, b) => b.z - a.z);
-  const nevoa = `<rect x="-40" y="-40" width="1160" height="2000" fill="#cfe9fb" opacity="0.06"/>`;
-  return ceu + nuvens + chao + morroLonge + (longe ? gigSvg + morro : morro + gigSvg) + ruas + fonte + itens.map((i) => i.svg()).join("") + nevoa;
+  const nevoa = tarde ? `<rect x="-40" y="-40" width="1160" height="2000" fill="#ff9a50" opacity="0.10"/>` : `<rect x="-40" y="-40" width="1160" height="2000" fill="#cfe9fb" opacity="0.06"/>`;
+  return ceu + nuvens + chao + morroLonge + (longe ? gigSvg + morro : morro + gigSvg) + haze + ruas + fonte + itens.map((i) => i.svg()).join("") + nevoa;
 }
 
 /** A câmera do gancho: alto e longe (u = 0) → baixinho, na entrada da praça (u = 1). */
@@ -334,19 +349,22 @@ export function camVoo(u: number): Cam3 {
 /** Onde ficam as coisas na praça (cena): o Gigantão de fundo e a linha das casas. */
 export const PR = { gigX: 1100, gigY: 1050, gigH: 2300, casasY: 1340 };
 
-export function praca(noite = false): TelSet {
+export function praca(noite = false, tarde = false): TelSet {
   const X0 = -1400, X1 = 2600;
-  const c = noite ? { sky0: "#0a1030", sky1: "#2a3a6a", morro: "#1e3a3a", morro2: "#284a44" } : { sky0: "#4aa8ec", sky1: "#e8f6fc", morro: "#4c9a5c", morro2: "#5aa86a" };
-  const sky = `<defs><linearGradient id="prSky${noite ? "N" : "D"}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c.sky0}"/><stop offset="1" stop-color="${c.sky1}"/></linearGradient></defs>` +
-    rect(X0 - 800, -2400, X1 - X0 + 1600, 3800, `url(#prSky${noite ? "N" : "D"})`) +
+  const c = noite ? { sky0: "#0a1030", sky1: "#2a3a6a", morro: "#1e3a3a", morro2: "#284a44" } : tarde ? { sky0: "#2c4f96", sky1: "#ffc489", morro: "#3f7a50", morro2: "#5f8a5a" } : { sky0: "#4aa8ec", sky1: "#e8f6fc", morro: "#4c9a5c", morro2: "#5aa86a" };
+  const sk = noite ? "N" : tarde ? "T" : "D";
+  const sky = `<defs><linearGradient id="prSky${sk}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c.sky0}"/>${tarde ? `<stop offset="0.6" stop-color="#d98a7a"/>` : ""}<stop offset="1" stop-color="${c.sky1}"/></linearGradient>` +
+    `<radialGradient id="prSol"><stop offset="0" stop-color="#fff8dc"/><stop offset="0.25" stop-color="#ffe7a0" stop-opacity="0.9"/><stop offset="1" stop-color="#ffb060" stop-opacity="0"/></radialGradient></defs>` +
+    rect(X0 - 800, -2400, X1 - X0 + 1600, 3800, `url(#prSky${sk})`) +
+    (tarde ? `<circle cx="-300" cy="560" r="900" fill="url(#prSol)"/><circle cx="-300" cy="560" r="120" fill="#fff6d8"/>` : noite ? `<circle cx="1100" cy="-1250" r="520" fill="#f4f0dc" opacity="0.18"/><circle cx="1100" cy="-1250" r="380" fill="#f4f0dc"/><circle cx="980" cy="-1330" r="60" fill="#e4dcc4"/><circle cx="1220" cy="-1150" r="40" fill="#e4dcc4"/>` : "") +
     range(6).map((i) => `<path d="M${X0 + i * 700 + rnd(i, 7) * 200} ${-1300 + rnd(i, 8) * 500} q 80 -60 180 -12 q 80 -50 150 12 q 80 0 90 40 z" fill="#fff" opacity="${noite ? 0.15 : 0.9}"/>`).join("");
   const morro = `<path d="M${X0 - 800} ${PR.casasY} L${X0 - 800} 900 Q 300 300 1100 700 Q 1900 300 ${X1 + 800} 950 L${X1 + 800} ${PR.casasY} Z" fill="${c.morro2}"/>` +
     `<path d="M${X0 - 800} ${PR.casasY} Q 200 820 1100 900 Q 2000 820 ${X1 + 800} ${PR.casasY} Z" fill="${c.morro}" ${ln}/>`;
-  const chao = rect(X0 - 400, PR.casasY, X1 - X0 + 800, 1400, noite ? "#5a5060" : "#e8d8b8") +
+  const chao = rect(X0 - 400, PR.casasY, X1 - X0 + 800, 1400, noite ? "#5a5060" : tarde ? "#e8c8a0" : "#e8d8b8") +
     range(60).map((i) => `<path d="M${X0 - 400 + i * 80} ${PR.casasY} L${X0 - 400 + i * 80 - 120} ${PR.casasY + 1400}" stroke="${noite ? "#4a4050" : "#d8c4a0"}" stroke-width="4"/>`).join("") +
     range(8).map((r) => `<path d="M${X0 - 400} ${PR.casasY + 40 + r * r * 22} H${X1 + 400}" stroke="${noite ? "#4a4050" : "#d8c4a0"}" stroke-width="4"/>`).join("");
   return {
-    id: noite ? "pracaNoite" : "praca",
+    id: noite ? "pracaNoite" : tarde ? "pracaTarde" : "praca",
     background: c.sky1,
     floor: FLOOR,
     bounds: [X0, -2400, X1, 2500],
@@ -360,7 +378,9 @@ export function praca(noite = false): TelSet {
     props: [],
     lighting: (noite
       ? { lights: [{ id: "lua", type: "point", x: 600, y: -800, radius: 2000, glow: 0.2, color: "#cfd8ff" }, { id: "key", type: "directional", angle: -30, glow: 0 }], shading: { light: "key", color: "#10183a", opacity: 0.34, rim: "#9ab0ff", rimOpacity: 0.45, offset: 6 }, grade: { color: "#2a3a8a", opacity: 0.3 }, vignette: { color: "#03050f", opacity: 0.6 } }
-      : { lights: [{ id: "sun", type: "point", x: 1200, y: -800, radius: 2200, glow: 0.22, color: "#fff2c0" }, { id: "key", type: "directional", angle: 35, glow: 0 }], shading: { light: "key", color: "#4a5a8a", opacity: 0.22, rim: "#fff3d6", rimOpacity: 0.5, offset: 5 }, grade: { color: "#ffe0a0", opacity: 0.07 }, vignette: { color: "#203048", opacity: 0.22 } }) as Light,
+      : tarde
+        ? { lights: [{ id: "sun", type: "point", x: -300, y: 560, radius: 2600, glow: 0.3, color: "#ffd090" }, { id: "key", type: "directional", angle: -40, glow: 0 }], shading: { light: "key", color: "#3a4a8a", opacity: 0.3, rim: "#ffb26b", rimOpacity: 0.75, offset: 7 }, grade: { color: "#ff9a50", opacity: 0.12 }, vignette: { color: "#1a1030", opacity: 0.32 } }
+        : { lights: [{ id: "sun", type: "point", x: 1200, y: -800, radius: 2200, glow: 0.22, color: "#fff2c0" }, { id: "key", type: "directional", angle: 35, glow: 0 }], shading: { light: "key", color: "#4a5a8a", opacity: 0.22, rim: "#fff3d6", rimOpacity: 0.5, offset: 5 }, grade: { color: "#ffe0a0", opacity: 0.07 }, vignette: { color: "#203048", opacity: 0.22 } }) as Light,
   };
 }
 
@@ -414,4 +434,111 @@ export function notas(t: number, x: number, y: number, n = 5): string {
     const u = ((t * 0.7 + i / n) % 1), xx = x + 120 * Math.sin(i * 2.1 + u * 4), yy = y - 500 * u;
     return `<g opacity="${(1 - u).toFixed(2)}" transform="translate(${f(xx)} ${f(yy)}) rotate(${f(-15 + 30 * Math.sin(i))})"><ellipse cx="0" cy="0" rx="22" ry="16" fill="${INK}"/><path d="M20 -2 V-70 q20 10 30 30" stroke="${INK}" stroke-width="7" fill="none"/></g>`;
   }).join("");
+}
+
+// ------------------------------------------------------------------------------------------------
+// Luz, profundidade e molduras (plano dos 15 s iniciais: roteiros/danca_plano15.md)
+// ------------------------------------------------------------------------------------------------
+
+/** Névoa entre o Gigantão (fundo) e as casas (meio), em coordenadas de cena da praça. */
+export function nevoaPraca(noite = false, k = 1): string {
+  const c = noite ? "#3a5a9a" : "#ffd7a0";
+  return `<defs><linearGradient id="nvP${noite ? "N" : "T"}" gradientUnits="userSpaceOnUse" x1="0" y1="-1600" x2="0" y2="${PR.casasY}"><stop offset="0" stop-color="${c}" stop-opacity="0"/><stop offset="0.7" stop-color="${c}" stop-opacity="${f(0.32 * k)}"/><stop offset="1" stop-color="${c}" stop-opacity="${f(0.5 * k)}"/></linearGradient></defs><rect x="-2400" y="-1600" width="5600" height="${PR.casasY + 1600}" fill="url(#nvP${noite ? "N" : "T"})"/>`;
+}
+
+/** A sombra do Gigantão varrendo a tela (u: 0..1 posição da borda), opacidade a. Tela. */
+export function sombraVarre(u: number, a = 0.32, inclin = 260): string {
+  const x = -600 + 2200 * u;
+  return `<defs><linearGradient id="sbV" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#1a1030" stop-opacity="${a}"/><stop offset="0.85" stop-color="#1a1030" stop-opacity="${a}"/><stop offset="1" stop-color="#1a1030" stop-opacity="0"/></linearGradient></defs>` +
+    `<path d="M-200 -50 L${f(x)} -50 L${f(x - inclin)} 1970 L-200 1970 Z" fill="url(#sbV)"/>`;
+}
+
+/** Pernas de dois dançarinos em primeiro plano (vista do chão), cortadas na borda, desfocadas. Tela. */
+export function pernasFrente(t: number): string {
+  const perna = (x: number, cor: string, sapato: string, fase: number, esp: number) => {
+    const j = jamal((((t / 2 + fase) % 1) + 1) % 1), dx = 70 * j.lado, up = 50 * j.pulo;
+    return `<g transform="translate(${f(x + dx)} ${f(-up)})"><path d="M-110 1100 L-150 1820 L-20 1820 L-10 1100 Z M20 1100 L40 1820 L170 1820 L120 1100 Z" fill="${cor}" stroke="#0b0a12" stroke-width="10"/>` +
+      `<path d="M-190 1820 q-10 -70 50 -70 h120 q40 0 40 70 z M10 1820 q-10 -70 50 -70 h120 q40 0 50 70 z" fill="${sapato}" stroke="#0b0a12" stroke-width="10"/></g>`;
+  };
+  return `<defs><filter id="pfB"><feGaussianBlur stdDeviation="9"/></filter><linearGradient id="pfL" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity="0.25"/></linearGradient></defs>` +
+    `<g filter="url(#pfB)" opacity="0.97">${perna(-90, "#2a3a6a", "#e84a3a", 0, 0)}${perna(1060, "#5a2a4a", "#f2c230", 0.02, 0)}</g><rect x="0" y="1500" width="1080" height="420" fill="url(#pfL)"/>`;
+}
+
+/** Nuvem de poeira no pé do Gigantão (tela: x, y do pé; s escala; u 0..1 desde a pisada). */
+export function poeira(x: number, y: number, s: number, u: number): string {
+  if (u < 0 || u > 1) return "";
+  return range(9).map((i) => {
+    const a = Math.PI * (0.05 + 0.9 * (i / 8)), r = (60 + 260 * ease(u)) * s, rr = (40 + 90 * u) * s * (0.7 + 0.6 * rnd(i, 61));
+    return `<circle cx="${f(x - Math.cos(a) * r * 1.6)}" cy="${f(y - Math.sin(a) * r * 0.5)}" r="${f(rr)}" fill="#e8c8a0" opacity="${f(0.75 * (1 - u))}"/>`;
+  }).join("");
+}
+
+/** Ombro e galho do Gigantão em primeiro plano, de costas (plano por cima do ombro). Tela; sai pra cima-esquerda com u. */
+export function ombroGig(t: number, u: number): string {
+  const dx = -700 * ease(u), dy = -900 * ease(u);
+  return `<defs><filter id="ogB"><feGaussianBlur stdDeviation="${f(3 + 6 * u)}"/></filter></defs><g filter="url(#ogB)" transform="translate(${f(dx)} ${f(dy)})">${gigantao(-260, 2750, 2600, { t, passo: 0, costas: true, curva: 14, rim: "#ffb26b" })}</g>`;
+}
+
+/** Fileira de bandeirinhas enorme em primeiro plano, no alto da tela (moldura), desfocada. */
+export function bandeirinhasFrente(t: number): string {
+  const cores = ["#e84a3a", "#f2c230", "#3a8ad8", "#4ab06a", "#f08a3a", "#d84ab0"];
+  const flags = range(9).map((k) => {
+    const u = (k + 0.5) / 9, bx = -80 + 1240 * u, by = 40 + 150 * Math.sin(u * Math.PI) + 10 * Math.sin(t * 5 + k);
+    return `<path d="M${f(bx - 62)} ${f(by)} h124 v150 l-62 -46 l-62 46 z" fill="${cores[k % 6]}" stroke="#0b0a12" stroke-width="6"/>`;
+  }).join("");
+  return `<defs><filter id="bfB"><feGaussianBlur stdDeviation="7"/></filter></defs><g filter="url(#bfB)"><path d="M-80 40 Q540 340 1160 40" stroke="#0b0a12" stroke-width="10" fill="none"/>${flags}</g>`;
+}
+
+/** Batente de janela escuro em primeiro plano (tela): só o vão da janela fica aberto. */
+export function janelaFrente(): string {
+  const x0 = 150, y0 = 330, x1 = 930, y1 = 1330;
+  return `<defs><linearGradient id="jfP" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3a2a3a"/><stop offset="1" stop-color="#140e18"/></linearGradient></defs>` +
+    `<path fill-rule="evenodd" d="M-20 -20 H1100 V1940 H-20 Z M${x0} ${y0} H${x1} V${y1} H${x0} Z" fill="url(#jfP)"/>` +
+    `<rect x="${x0 - 30}" y="${y0 - 30}" width="${x1 - x0 + 60}" height="${y1 - y0 + 60}" fill="none" stroke="#6a4a3a" stroke-width="40"/>` +
+    `<rect x="${(x0 + x1) / 2 - 14}" y="${y0}" width="28" height="${y1 - y0}" fill="#6a4a3a"/><rect x="${x0}" y="${(y0 + y1) / 2 - 14}" width="${x1 - x0}" height="28" fill="#6a4a3a"/>` +
+    `<rect x="${x0 - 60}" y="${y1 + 20}" width="${x1 - x0 + 120}" height="50" rx="10" fill="#7a5a4a" stroke="#0b0a12" stroke-width="6"/>` +
+    `<path d="M${x0 - 10} ${y0 - 10} q120 380 30 ${y1 - y0 + 20} H${x0 - 10} Z" fill="#c84a5a" opacity="0.95"/>` +
+    `<path d="M${x0} ${y0} L${x0 + 300} ${y0} L${x0} ${y0 + 500} Z" fill="#fff" opacity="0.06"/>`;
+}
+
+/** Nuca e ombro da Bia em primeiro plano (embaixo à esquerda), desfocados; `olha` 0..1 inclina pra cima. Tela. */
+export function nucaBia(olha: number): string {
+  const r = -12 * olha;
+  return `<defs><filter id="nbB"><feGaussianBlur stdDeviation="10"/></filter></defs><g filter="url(#nbB)" transform="translate(260 1940) rotate(${f(r)}) translate(-260 -1940)">` +
+    `<path d="M-120 1960 Q-100 1560 260 1520 Q640 1560 660 1960 Z" fill="#f4f4f4" stroke="#0b0a12" stroke-width="10"/>` +
+    range(4).map((i) => `<path d="M${-110 + i * 30} ${1700 + i * 60} Q260 ${1640 + i * 60} ${640 - i * 10} ${1700 + i * 60}" stroke="#2a9a8a" stroke-width="34" fill="none"/>`).join("") +
+    `<ellipse cx="270" cy="${f(1330 - 30 * olha)}" rx="230" ry="260" fill="#f2c75a" stroke="#0b0a12" stroke-width="10"/>` +
+    range(7).map((i) => `<path d="M${90 + i * 60} ${f(1120 - 30 * olha + Math.abs(i - 3) * 20)} Q${100 + i * 58} ${f(1340 - 30 * olha)} ${80 + i * 62} ${f(1560 - 30 * olha - Math.abs(i - 3) * 25)}" stroke="#d8a840" stroke-width="12" fill="none" stroke-linecap="round"/>`).join("") +
+    `<ellipse cx="270" cy="${f(1180 - 30 * olha)}" rx="70" ry="50" fill="#e84a8a" stroke="#0b0a12" stroke-width="8"/><path d="M270 ${f(1210 - 30 * olha)} q60 140 20 300 q-40 -20 -50 -80 q-10 -100 30 -220 z" fill="#f2c75a" stroke="#0b0a12" stroke-width="8"/></g>`;
+}
+
+/** Sombra de nuvem passando (u: 0..1) + queda de luz. Tela. */
+export function nuvemPassa(u: number): string {
+  if (u <= 0) return "";
+  const x = -1200 + 2400 * u;
+  return `<defs><radialGradient id="npR"><stop offset="0.5" stop-color="#102040" stop-opacity="0.34"/><stop offset="1" stop-color="#102040" stop-opacity="0"/></radialGradient></defs>` +
+    `<rect x="0" y="0" width="1080" height="1920" fill="#203060" opacity="${f(0.16 * clamp(u * 2.5))}"/><ellipse cx="${f(x)}" cy="960" rx="1300" ry="1500" fill="url(#npR)"/>`;
+}
+
+/** O Gigantão de noite: silhueta preta, só os olhos acesos. */
+export function silhueta(svg: string): string {
+  return svg.replace(/#232838|#151926|#3a4258|#4a3a2e|#ece4d2|#d8d0c0|#9fb6e8|#07080d/g, "#04050a");
+}
+
+/** Poste da praça com poça de luz no chão (cena) e a sombra dura de quem está embaixo. */
+export function poste(x: number, quem: number): string {
+  const y = FLOOR;
+  return `<defs><radialGradient id="psL"><stop offset="0" stop-color="#ffe9a0" stop-opacity="0.55"/><stop offset="1" stop-color="#ffe9a0" stop-opacity="0"/></radialGradient><radialGradient id="psC"><stop offset="0" stop-color="#ffe9a0" stop-opacity="0.22"/><stop offset="1" stop-color="#ffe9a0" stop-opacity="0"/></radialGradient></defs>` +
+    `<path d="M${x - 110} ${y - 1180} L${quem - 520} ${y + 60} L${quem + 520} ${y + 60} Z" fill="url(#psC)"/>` +
+    `<ellipse cx="${quem}" cy="${y + 10}" rx="560" ry="120" fill="url(#psL)"/>` +
+    `<ellipse cx="${quem + 160}" cy="${y + 14}" rx="200" ry="28" fill="#000" opacity="0.5"/>` +
+    `<rect x="${x - 16}" y="${y - 1200}" width="32" height="1200" fill="#1a1a24" stroke="#000" stroke-width="6"/><path d="M${x} ${y - 1200} q0 -60 -110 -60" stroke="#1a1a24" stroke-width="22" fill="none"/>` +
+    `<path d="M${x - 170} ${y - 1250} h120 l-20 50 h-80 z" fill="#2a2a34" stroke="#000" stroke-width="6"/><ellipse cx="${x - 110}" cy="${y - 1196}" rx="44" ry="12" fill="#fff3c0"/>`;
+}
+
+/** Gotinha de suor (tela). */
+export function suor(x: number, y: number, u: number): string {
+  if (u <= 0) return "";
+  const yy = y + 60 * ((u * 1.3) % 1);
+  return `<path d="M${f(x)} ${f(yy - 34)} q22 30 0 46 q-22 -16 0 -46 z" fill="#9ad8f4" stroke="#0b0a12" stroke-width="5"/>`;
 }

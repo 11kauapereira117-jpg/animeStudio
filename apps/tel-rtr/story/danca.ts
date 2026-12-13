@@ -12,7 +12,8 @@ import { EXPR, expr } from "../engine/acting";
 import type { ActorFx, SceneFx, Shake } from "../engine/post";
 import type { ActorDef, SceneStory, Timings } from "../engine/production";
 import type { ShotDef } from "../engine/shots";
-import { FLOOR, PR, ROSTO, camVoo, cidade3D, gigantao, notas, placaEscala, praca, pracaFrente, type GigState } from "../engine/sets_danca";
+import { FLOOR, GIG3, PR, ROSTO, bandeirinhasFrente, camVoo, cidade3D, gigantao, janelaFrente, nevoaPraca, notas, nucaBia, nuvemPassa, ombroGig, pernasFrente, placaEscala, poeira, poste, praca, pracaFrente, proj, silhueta, sombraVarre, toCam, type Cam3, type GigState } from "../engine/sets_danca";
+import { jamal } from "../engine/motion";
 import { flash, onoma } from "../engine/sets_maquina";
 import VOZES from "./danca.vozes.json";
 
@@ -57,6 +58,8 @@ export interface Episode {
   voices: { code: string; voz: string; start: number; dur: number; real: boolean; fx: string }[];
   /** Palavras destacadas nas legendas. */
   destaques: string[];
+  /** Trechos em que a legenda desce (closes de boca/olho). */
+  legBaixa?: [number, number][];
 }
 
 // ---- câmera viva: tranco, soco de zoom e chicote
@@ -147,88 +150,167 @@ export function dancaEpisode(): Episode {
     };
   };
 
-  // ================================================================== 1 · GANCHO: a câmera voa sobre a cidade até a praça
+  // Plano dos 15 s iniciais: roteiros/danca_plano15.md (P1–P11). Fim de tarde: sol baixo atrás do morro, à esquerda.
+  const tarde = () => praca(false, true);
+  const fundoT = (st: GigState, t0 = 0, nv = 1) => (t: number) => gigantao(PR.gigX, PR.gigY, PR.gigH, { ...st, t: t - t0 }) + nevoaPraca(false, nv) + pracaFrente(t);
+  /** Tranco/zoom aplicado num desenho de tela (as cenas só de tela não passam pelo `shake`). */
+  const tela = (svg: string, k: Shake | null) => {
+    if (!k) return svg;
+    const z = (k.zoom ?? 1) * (1 + Math.max(Math.abs(k.x ?? 0) / 540, Math.abs(k.y ?? 0) / 960) + Math.abs(k.rot ?? 0) * 0.03);
+    const blur = k.blur ?? 0;
+    return `${blur > 0.3 ? `<defs><filter id="tlW"><feGaussianBlur stdDeviation="${blur.toFixed(1)}"/></filter></defs>` : ""}<g${blur > 0.3 ? ' filter="url(#tlW)"' : ""} transform="translate(${(540 + (k.x ?? 0)).toFixed(1)} ${(960 + (k.y ?? 0)).toFixed(1)}) rotate(${(k.rot ?? 0).toFixed(2)}) scale(${z.toFixed(4)}) translate(-540 -960)">${svg}</g>`;
+  };
+  /** Zoom seco que segura: 1 → `amp` em `d` s a partir de t0. */
+  const snap = (t: number, t0: number, amp: number, d = 0.13): Shake | null => (t < t0 ? null : { zoom: 1 + (amp - 1) * ease((t - t0) / d), blur: t - t0 < d ? 10 * (1 - (t - t0) / d) : 0 });
+  /** Tremor que decai a partir de t0. */
+  const decai = (t: number, t0: number, amp: number, tau = 0.3): Shake | null => {
+    if (t < t0 || t > t0 + tau * 4) return null;
+    const k = Math.exp(-(t - t0) / tau);
+    return { x: amp * k * Math.sin(t * 71), y: amp * 0.7 * k * Math.cos(t * 59), rot: 0.6 * k * Math.sin(t * 41) };
+  };
+  const legBaixa: [number, number][] = [];
+
+  // ================================================================== P1 · de baixo: o bicho pisa (0 → "todo")
   {
-    seq(0.35, "N01", 0.9);
-    const a = 0, b = cur;
+    seq(0.4, "N01", 0.1);
+    const a = 0, b = w("N01", 2) - 0.05, tPisa = 0.4;
+    const POS = { x: 300, z: 3300, h: 4300 };
+    const cam = (t: number): Cam3 => ({ x: 0, y: 70, z: -700 + 140 * lin(t, a, b), pitch: -((10 + 6 * ramp(t, a, b)) * Math.PI) / 180, f: 900 });
+    const gst = (t: number): GigState => ({ t, passo: 0, pe: t < tPisa ? 1 - ease(t / tPisa) : 0, curva: 4 + 8 * ramp(t, tPisa, b), olhar: [0, 0.9] });
     scene({
-      id: "d01", title: "Nessa cidade, todo mundo dança", desc: "Plano aéreo contínuo: a câmera desce sobre os telhados até a praça, onde todo mundo dança; atrás do morro, o Gigantão dança junto.",
-      set: dia, start: a, end: b, actors: [], acting: [],
-      shots: [{ at: a, kind: "detalhe", pose: D(600, 960, 1), label: "aéreo — a câmera voa sobre a cidade até a praça" }],
-      screen: (t) => cidade3D(camVoo(Math.min(1, t / (b - 0.05))), t, { t, passo: 1 }) + notas(t, 540, 1150, 4),
+      id: "d01", title: "Nessa cidade…", desc: "Vista do chão, rente aos pés de quem dança: no fim da rua o bicho do morro, enorme, pisa e se inclina sobre a cidade.",
+      set: tarde, start: a, end: b, actors: [], acting: [],
+      shots: [{ at: a, kind: "detalhe", pose: D(600, 960, 1), label: "P1 de baixo — o bicho pisa no fim da rua" }],
+      screen: (t) => {
+        const c = cam(t), q = toCam(c, [POS.x, 0, POS.z]), [fx, fy] = proj(c, q), s = 900 / q[2];
+        const k = junta({ rot: 6 * (1 - ramp(t, a, b)) }, decai(t, tPisa, 22, 0.12));
+        return tela(cidade3D(c, t, gst(t), POS, true) + poeira(fx, fy, s * 4.5, (t - tPisa) / 0.9), k) + sombraVarre(lin(t, a + 0.15, b + 0.4), 0.3) + pernasFrente(t);
+      },
     });
-    cue([{ at: 0, type: "m_swish", gain: 0.5 }, { at: 0.05, type: "vento", dur: b - 0.2, gain: 0.35 }, { at: b - 0.3, type: "m_swish", gain: 0.5 }]);
-    music(0, b, "danca");
+    cue([{ at: 0, type: "vento", dur: b, gain: 0.3 }, { at: tPisa, type: "pisada", gain: 1 }, { at: tPisa + 0.04, type: "chacoalho", gain: 0.35 }, { at: tPisa, type: "impacto", gain: 0.35 }]);
+    music(tPisa, b, "brega");
+
+    // ================================================================ P2 · por cima do ombro dele: mergulho até a praça
+    const a2 = b, b2 = e("N01") + 0.1, tDanca = w("N01", 4);
+    scene({
+      id: "d01b", title: "…todo mundo dança", desc: "Por cima do ombro do bicho, a câmera mergulha na cidade minúscula até a praça; zoom de chicote no \"dança\".",
+      set: tarde, start: a2, end: b2, actors: [], acting: [],
+      shots: [{ at: a2, kind: "detalhe", pose: D(600, 960, 1), label: "P2 por cima do ombro — mergulho até a praça" }],
+      screen: (t) => {
+        const u = lin(t, a2, b2), c = camVoo(0.05 + 0.95 * u * u);
+        const k = junta(snap(t, tDanca, 1.5, 0.15), { zoom: 1 + 0.1 * lin(t, tDanca + 0.15, b2) });
+        return tela(cidade3D(c, t, null, GIG3, true) + notas(t, 540, 1150, 4), k) + ombroGig(t, ramp(t, a2, a2 + (b2 - a2) * 0.8));
+      },
+    });
+    cue([{ at: a2, type: "m_swish", gain: 0.55 }, { at: tDanca, type: "m_thwip", gain: 0.5 }, { at: tDanca, type: "impacto", gain: 0.3 }]);
+    music(a2, b2, "brega");
   }
 
-  // ================================================================== 2 · até ele copia a gente
+  // ================================================================== P3–P5 · tanto que até ELE copia a gente
   {
     const a = cur;
-    seq("N02", 0.15);
-    const b = cur, tEle = w("N02", 3) - 0.05;
+    seq(0.35, "N02", 0.15);
+    const b = cur, t4 = w("N02", 2) - 0.05, tEle = w("N02", 3) - 0.03, t5 = w("N02", 4) + 0.2;
     const r = roda(a, b, [], true);
+    const pulo = (t: number) => jamal((((t - a) / 2) % 1 + 1) % 1).pulo;
     scene({
-      id: "d02", title: "Até ele copia a gente", desc: "A praça inteira no passinho do Jamal… e lá atrás o Gigantão faz o passinho igualzinho, no mesmo tempo.",
-      set: dia, start: a, end: b, actors: r.actors, acting: r.acting,
-      shots: [
-        { at: a, kind: "detalhe", pose: D(1020, 960, 0.52), label: "geral — a praça inteira no passinho do Jamal" },
-        { at: tEle, kind: "detalhe", pose: D(GX, GFACE + 560, 0.6), to: { zoom: 0.66 }, label: "detalhe — o Gigantão faz o passinho do Jamal igualzinho" },
-      ],
-      under: fundo({ t: 0, passo: 6 }, false, a),
-      screen: (t) => onoma("IGUALZINHO!", (t - tEle - 0.3) / 1.1, 540, 1150, "#ffd84a", 96, -6),
-      shake: (t) => soco(t, tEle, 0.08, 10),
+      id: "d02", title: "Tanto que…", desc: "A praça inteira no passinho do Jamal, com as bandeirinhas na frente; o bicho lá atrás, na névoa.",
+      set: tarde, start: a, end: t4, actors: r.actors, acting: r.acting,
+      shots: [{ at: a, kind: "detalhe", pose: D(1060, 960, 0.52), to: { x: 990 }, label: "P3 geral — a praça no passinho do Jamal" }],
+      under: fundoT({ t: 0, passo: 6 }, a),
+      screen: (t) => bandeirinhasFrente(t),
+      shake: (t) => ({ zoom: 1 + 0.012 * pulo(t) }),
     });
-    cue([{ at: tEle, type: "m_boing1", gain: 0.5 }, { at: tEle + 0.3, type: "m_risos", gain: 0.3 }]);
+    scene({
+      id: "d02b", title: "…até ele…", desc: "Pela janela de uma casa: o bicho fazendo o mesmo passo; zoom seco no \"ele\".",
+      set: tarde, start: t4, end: t5, actors: [], acting: [],
+      shots: [{ at: t4, kind: "detalhe", pose: D(GX, 140, 0.6), label: "P4 pela janela — o bicho no mesmo passo" }],
+      under: fundoT({ t: 0, passo: 6 }, a, 0.6),
+      screen: () => janelaFrente(),
+      shake: (t) => snap(t, tEle, 1.25, 0.13),
+    });
+    scene({
+      id: "d02c", title: "…copia a gente", desc: "Close de baixo: o bicho sorrindo, indo pro lado no passinho; IGUALZINHO!",
+      set: tarde, start: t5, end: b, actors: [], acting: [],
+      shots: [{ at: t5, kind: "detalhe", pose: D(GX, GFACE + 470, 0.82), to: { zoom: 0.86 }, label: "P5 close de baixo — IGUALZINHO" }],
+      under: fundoT({ t: 0, passo: 6 }, a, 0.25),
+      screen: (t) => onoma("IGUALZINHO!", (t - t5 - 0.15) / 1.0, 540, 1180, "#ffd84a", 96, -6),
+      shake: (t) => junta({ x: -70 * jamal((((t - a) / 2) % 1 + 1) % 1).lado }, chicote(t, t5, b, 1, true, false), soco(t, t5 + 0.15, 0.06, 10)),
+    });
+    cue([{ at: tEle - 0.07, type: "silencio", dur: 0.07 }, { at: tEle, type: "m_boing1", gain: 0.55 }, { at: t5, type: "m_swish", gain: 0.45 }, { at: t5 + 0.15, type: "impacto", gain: 0.3 }, { at: t5 + 0.2, type: "m_risos", gain: 0.3 }]);
     music(a, b, "brega");
   }
 
-  // ================================================================== 3 · entediado → com fome
+  // ================================================================== P6–P8 · e quando ele fica entediado… ele fica com FOME
   {
     const a = cur;
-    seq("N03", 0.15);
-    const b = cur, tTed = w("N03", 3), tFome = w("N03", 5) - 0.05;
-    const hum = (t: number): GigState["humor"] => (t < tTed - 0.05 ? "tedio" : t < tFome ? "boceja" : "fome");
+    seq(0.1, "N03", 0.5);
+    const b = cur, tTed = w("N03", 4), t7 = w("N03", 4) + 0.3, t8 = w("N03", 7) - 0.05, tFome = w("N03", 8) - 0.03;
+    const r = roda(a, b, ["bia"], true);
     scene({
-      id: "d03", title: "Entediado… com fome", desc: "O Gigantão para de dançar, boceja enorme… e lambe os beiços olhando pra praça.",
-      set: dia, start: a, end: b, actors: [], acting: [],
-      shots: [
-        { at: a, kind: "detalhe", pose: D(GX, GFACE + 200, 0.85), to: { zoom: 0.98 }, label: "detalhe — o Gigantão entediado, bocejando" },
-        { at: tFome, kind: "detalhe", pose: D(GX, GFACE + 60, 1.5), to: { zoom: 1.62 }, label: "close — o Gigantão com fome, lambendo os beiços" },
-      ],
-      under: (t) => gigantao(GX, PR.gigY, PR.gigH, { t, passo: 0, humor: hum(t), olhar: t >= tFome ? [-0.4, 0.8] : [0, 0], boca: t >= tTed - 0.05 && t < tFome ? ramp(t, tTed - 0.05, tTed + 0.4) : 0 }) + pracaFrente(t),
-      screen: (t) => onoma("NHAC?", (t - tFome - 0.25) / 1.0, 760, 1180, "#ff6a8a", 104, 8),
-      shake: (t) => junta(soco(t, tFome, 0.12, 16), tremor(t, tTed, tTed + 0.6, 4)),
+      id: "d03", title: "E quando ele fica entediado…", desc: "Por cima do ombro da Bia: ela para no meio do passo e olha pra cima; uma nuvem passa e a luz cai.",
+      set: tarde, start: a, end: t7, actors: r.actors, acting: r.acting,
+      shots: [{ at: a, kind: "detalhe", pose: D(1000, 260, 0.6), to: { zoom: 0.65 }, label: "P6 por cima do ombro da Bia — o bicho entediado" }],
+      under: (t) => gigantao(GX, PR.gigY, PR.gigH, { t, passo: t < a + 0.5 ? 6 : 0, humor: "tedio", olhar: [0, 0.5] }) + nevoaPraca() + pracaFrente(t),
+      screen: (t) => nuvemPassa(lin(t, a + 0.2, t7 + 0.3)) + nucaBia(ramp(t, a + 0.15, a + 0.6)),
     });
-    cue([{ at: a, type: "m_scratch", gain: 0.45 }, { at: tTed, type: "bocejo", dur: 1.0, gain: 0.7 }, { at: tFome, type: "m_reveal", gain: 0.6 }, { at: tFome + 0.25, type: "lambida", gain: 0.6 }]);
-    music(a, tTed, "danca");
+    scene({
+      id: "d03b", title: "…ele fica…", desc: "Super close nos olhos: a pálpebra cai e o bocejo começa. Silêncio.",
+      set: tarde, start: t7, end: t8, actors: [], acting: [],
+      shots: [{ at: t7, kind: "detalhe", pose: D(GX, GFACE - 190, 1.75), to: { zoom: 1.82 }, label: "P7 super close nos olhos — bocejo" }],
+      under: (t) => gigantao(GX, PR.gigY, PR.gigH, { t, passo: 0, humor: t < t7 + (t8 - t7) * 0.35 ? "tedio" : "boceja", boca: ramp(t, t7 + (t8 - t7) * 0.3, t8) }) + pracaFrente(t),
+      screen: (t) => nuvemPassa(1) + `<rect width="1080" height="1920" fill="#ffb060" opacity="0.08"/>`,
+      shake: (t) => tremor(t, t8 - 0.45, t8, 4),
+    });
+    scene({
+      id: "d03c", title: "…com FOME", desc: "Super close na boca: dentes, língua e uma gota de baba; crash zoom no \"fome\". NHAC?",
+      set: tarde, start: t8, end: b, actors: [], acting: [],
+      shots: [{ at: t8, kind: "detalhe", pose: D(GX, GFACE + 200, 1.45), label: "P8 super close na boca — FOME" }],
+      under: (t) => gigantao(GX, PR.gigY, PR.gigH, { t, passo: 0, humor: "fome", olhar: [-0.4, 0.8], rim: "#ff4a3a" }) + pracaFrente(t),
+      screen: (t) => nuvemPassa(1) + onoma("NHAC?", (t - tFome - 0.2) / 1.0, 780, 1240, "#ff6a8a", 104, 8),
+      shake: (t) => junta(snap(t, tFome, 1.35, 0.1), decai(t, tFome, 24, 0.12)),
+    });
+    legBaixa.push([t7, b]);
+    cue([{ at: tTed - 0.1, type: "m_scratch", gain: 0.45 }, { at: a, type: "abafa", dur: t7 - a }, { at: t7 + 0.1, type: "bocejo", dur: 1.0, gain: 0.75 }, { at: tFome, type: "impacto", gain: 0.5 }, { at: tFome, type: "m_reveal", gain: 0.5 }, { at: tFome + 0.15, type: "lambida", gain: 0.65 }]);
+    music(a, t7, "brega");
   }
 
-  // ================================================================== 4 · então sempre tem alguém dançando (dia → noite)
+  // ================================================================== P9–P11 · então sempre tem alguém dançando. De dia… e de noite.
   {
     const a = cur;
-    seq("N04", 0.15);
-    const b = cur, tNoite = w("N04", 6) - 0.05;
+    seq("N04", 0.6);
+    const b = cur, t10 = w("N04", 5) - 0.05, tNoite = w("N04", 8) - 0.05;
+    const rr = roda(a, b);
     scene({
-      id: "d04", title: "Sempre tem alguém dançando", desc: "O Teo, dançando no meio da praça, encara a câmera; de dia… e de noite.",
-      set: dia, start: a, end: tNoite,
-      actors: [{ id: "tel", x: 1000, face: "right" }, ...roda(a, b).actors],
-      acting: [...ex("tel", a, "alegria", 0), gest("tel", a, "telDance2", r3(b - a + 1), { fadeIn: 0.05 }), ...roda(a, b).acting],
-      shots: [{ at: a, kind: "medio", on: ["tel"], label: "médio — o Teo dançando: sempre tem alguém dançando" }],
-      under: fundo({ t: 0, passo: 2 }),
-      shake: (t) => chicote(t, a, tNoite, 1, false, true),
+      id: "d04", title: "Então sempre tem alguém dançando", desc: "O Teo dançando forte, mas olhando pra trás, nervoso; a sombra do bicho cobre metade dele.",
+      set: tarde, start: a, end: t10,
+      actors: [{ id: "tel", x: 1000, face: "left" }],
+      acting: [...ex("tel", a, "semGraca", 0), gest("tel", a, "telDance2", r3(b - a + 1), { fadeIn: 0.05 }), look("tel", a + 0.35, [1500, -400])],
+      shots: [{ at: a, kind: "medio", on: ["tel"], label: "P9 médio — o Teo dançando, nervoso" }],
+      under: fundoT({ t: 0, passo: 2 }),
+      screen: (t) => sombraVarre(0.5, 0.3, -500),
+      shake: (t) => ({ x: 10 * Math.sin(t * 7.3), y: 12 * Math.abs(Math.sin(t * Math.PI * 2)), rot: 0.4 * Math.sin(t * 3.1) }),
     });
     scene({
-      id: "d04b", title: "De noite também", desc: "A mesma praça de noite: o turno da noite dançando com lanterna, o Gigantão de olhos acesos.",
+      id: "d04b", title: "De dia…", desc: "Inserto rente ao chão: pés dançando na calçada; termina num chicote que vira a noite.",
+      set: tarde, start: t10, end: tNoite, actors: rr.actors, acting: rr.acting,
+      shots: [{ at: t10, kind: "detalhe", pose: D(400, FLOOR - 110, 3.2), to: { x: 600 }, label: "P10 inserto — pés dançando" }],
+      under: fundoT({ t: 0, passo: 2 }),
+      shake: (t) => chicote(t, t10, tNoite, 1, false, true),
+    });
+    scene({
+      id: "d04c", title: "…e de noite", desc: "Noite: o fiscal dançando sozinho embaixo do poste, bocejando; no morro, a silhueta do bicho contra a lua, só os olhos acesos.",
       set: noite, start: tNoite, end: b,
       actors: [{ id: "fiscal", x: 1000, face: "right" }],
       acting: [...ex("fiscal", tNoite, "semGraca", 0), gest("fiscal", tNoite - 0.3, "telDance4", r3(b - tNoite + 1), { fadeIn: 0.05 })],
-      shots: [{ at: tNoite, kind: "medio", on: ["fiscal"], label: "médio — de noite, o turno da noite dançando" }],
-      under: fundo({ t: 0, passo: 4 }, true),
+      shots: [{ at: tNoite, kind: "detalhe", pose: D(1050, 620, 0.6), to: { zoom: 0.52 }, label: "P11 geral noturna — o fiscal e a silhueta" }],
+      under: (t) => `<circle cx="${GX + 330}" cy="${GFACE - 260}" r="560" fill="#f4f0dc" opacity="0.12"/><circle cx="${GX + 330}" cy="${GFACE - 260}" r="400" fill="#f4f0dc"/><circle cx="${GX + 220}" cy="${GFACE - 340}" r="60" fill="#e0d8c0"/>` + silhueta(gigantao(GX, PR.gigY, PR.gigH, { t, passo: 4, rim: "#a8b8ff" })) + nevoaPraca(true) + pracaFrente(t, true) + poste(1190, 1000),
       shake: (t) => chicote(t, tNoite, b, 1, true, false),
     });
-    cue([{ at: tNoite - 0.12, type: "m_swish", gain: 0.5 }, { at: tNoite, type: "grilos", dur: b - tNoite, gain: 0.3 }]);
+    cue([{ at: t10, type: "m_thwip", gain: 0.35 }, { at: tNoite - 0.12, type: "m_swish", gain: 0.55 }, { at: tNoite, type: "grilos", dur: b - tNoite, gain: 0.35 }, { at: tNoite + 0.6, type: "bocejo", dur: 0.8, gain: 0.3 }]);
     music(a, b, "danca");
   }
+  ep.legBaixa = legBaixa;
 
   ep.duration = r3(cur);
   ep.timings.duration = ep.duration;

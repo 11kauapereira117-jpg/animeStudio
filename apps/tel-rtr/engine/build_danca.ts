@@ -47,7 +47,7 @@ if (!only) {
     scenes: EP.stories.map((s, i) => ({ n: i + 1, id: s.id, start: +s.start.toFixed(3), end: +s.end.toFixed(3), ...EP.sceneInfo[s.id] })),
     shots: prod.shots.map((s, i) => ({ n: i + 1, start: +s.at.toFixed(3), end: +s.end.toFixed(3), kind: s.kind, label: s.label })),
     voices: EP.voices,
-    music: EP.music,
+    music: EP.music, legenda_baixa: EP.legBaixa ?? [],
     sfx: [...EP.sfx].sort((a, b) => a.at - b.at),
   };
   writeFileSync(join(OUT, "timeline.json"), JSON.stringify(timeline, null, 1));
