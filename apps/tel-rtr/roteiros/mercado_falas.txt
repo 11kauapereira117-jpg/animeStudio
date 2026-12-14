@@ -1,0 +1,15 @@
+N01 | NARRADOR | gancho, calmo | Lembra dele? O cara da nota falsa. Agora ele tentou enganar o caixa do mercado.
+N02 | NARRADOR | - | Aquele que você mesmo passa as compras. E ele não pagou nada a mais... Mas como foi pego?
+N03 | NARRADOR | - | Primeiro, ele pegou uma picanha e digitou o código da banana. Banana é barata.
+N04 | NARRADOR | - | Só que a balança sabe quanto pesa uma banana. E uma picanha de um quilo e meio não pesa como três bananas.
+N05 | NARRADOR | - | Bloqueado.
+N06 | NARRADOR | - | Então ele nem passou o produto. Colocou direto na sacola.
+N07 | NARRADOR | - | Mas embaixo da sacola tem outra balança. Ela espera o peso de cada coisa que você passou.
+N08 | NARRADOR | - | Apareceu peso que não foi passado. Bloqueado de novo.
+N09 | NARRADOR | - | Aí ele colou o código de barras de um pacote de bala em cima da picanha.
+N10 | NARRADOR | - | Só que tem uma câmera em cima do caixa. Ela não lê o código, ela olha o produto.
+N11 | NARRADOR | - | E aquilo claramente não é uma bala.
+N12 | NARRADOR | - | Por último, ele escondeu a picanha na mochila e foi direto pra saída.
+N13 | NARRADOR | - | Só que a etiqueta da carne tem uma antena minúscula. E a porta tem duas antenas esperando por ela.
+N14 | NARRADOR | - | E aquele vídeo da câmera em cima do caixa? Agora é usado pra treinar os funcionários.
+N15 | NARRADOR | - | Ele queria economizar oitenta reais. E virou professor.
