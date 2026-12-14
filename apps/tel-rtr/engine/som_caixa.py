@@ -9,7 +9,8 @@ from scipy import signal
 
 SR = 48000
 APP = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-OUT = os.path.join(APP, "out/caixa")
+PROJ = os.environ.get("PROJ", "caixa")
+OUT = os.path.join(APP, f"out/{PROJ}")
 tl = json.load(open(os.path.join(OUT, "timeline.json")))
 DUR = tl["video"]["duration"]; N = int(DUR * SR) + SR
 rng = np.random.default_rng(7)
@@ -87,6 +88,28 @@ def s_chuva(d):
     return fade(x, 0.5, 0.8)
 def s_porta(d=0): t = T(0.9); return 0.3 * bp(noise(0.9), 200, 1200) * np.exp(-t * 4) + 0.3 * np.sin(2 * np.pi * 80 * t) * np.exp(-t * 8)
 
+# ---- efeitos do ímã (PROJ=ima)
+def s_ambDia(d):  # saguão de dia: rumor de rua leve
+    return fade(0.05 * lp(noise(d), 700) + 0.02 * bp(noise(d), 1500, 4000), 0.1, 0.4)
+def s_clang(d=0):  # metal pesado batendo: parciais inarmônicas
+    t = T(1.6); x = sum(a * np.sin(2 * np.pi * f * t) * np.exp(-t * k) for f, a, k in [(180, .5, 3), (412, .35, 4), (733, .3, 5), (1190, .2, 7), (1876, .15, 9)])
+    return 0.8 * x + 0.5 * hp(noise(1.6), 2000) * np.exp(-t * 30)
+def s_esforco(d):  # corda rangendo
+    t = T(d); return fade(0.15 * bp(noise(d), 300, 900) * (0.5 + 0.5 * np.sin(2 * np.pi * 7 * t)), 0.05, 0.1)
+def s_zumbido(d):  # campo magnético: zumbido 60 Hz
+    t = T(d); return fade(0.1 * (np.sin(2 * np.pi * 60 * t) + 0.5 * np.sin(2 * np.pi * 120 * t) + 0.3 * np.sign(np.sin(2 * np.pi * 60 * t)) * 0.2), 0.2, 0.3)
+def s_mola(d=0): t = T(0.5); return 0.4 * np.sin(2 * np.pi * (300 + 200 * np.sin(2 * np.pi * 9 * t)) * t) * np.exp(-t * 7)
+def s_metal(d=0): t = T(0.8); return 0.5 * sum(np.sin(2 * np.pi * f * t) * np.exp(-t * 6) for f in (95, 230, 510)) + 0.2 * lp(noise(0.8), 800) * np.exp(-t * 12)
+def s_guindaste(d):  # motor hidráulico grave
+    t = T(d); return fade(0.2 * lp(noise(d), 250) + 0.08 * np.sin(2 * np.pi * (55 + 5 * np.sin(t)) * t), 0.3, 0.4)
+def s_tremor(d):  # máquina chacoalhando
+    t = T(d); return fade(0.35 * bp(noise(d), 80, 600) * (0.6 + 0.4 * np.sign(np.sin(2 * np.pi * 6.4 * t))), 0.05, 0.2)
+def s_alarme(d):  # sirene alternando
+    t = T(d); f = np.where((t * 2.5) % 1 < 0.5, 960, 720); return fade(0.22 * np.sign(np.sin(2 * np.pi * np.cumsum(f) / SR)) * 0.5 + 0.1 * np.sin(2 * np.pi * np.cumsum(f) / SR), 0.02, 0.6)
+def s_tinta(d=0): t = T(0.7); return 0.5 * lp(noise(0.7), 1500) * np.exp(-t * 6) + 0.4 * np.sin(2 * np.pi * 70 * t) * np.exp(-t * 10)
+def s_loja(d): return fade(0.04 * bp(noise(d), 300, 3000), 0.2, 0.3)
+def s_apaga(d=0): t = T(0.6); f = 2000 - 1800 * t / 0.6; return 0.2 * np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-t * 2)
+
 FX = {k[2:]: v for k, v in globals().items() if k.startswith("s_")}
 mix = np.zeros(N)
 for c in tl["sfx"]:
@@ -131,7 +154,7 @@ bed = mix + music
 # ---- vozes
 vo = np.zeros(N)
 for v in tl["voices"]:
-    base = os.path.join(APP, "public/caixa", v["code"])
+    base = os.path.join(APP, f"public/{PROJ}", v["code"])
     p = next((base + e for e in (".wav", ".mp3") if os.path.exists(base + e)), None)
     if not p: print("sem voz:", v["code"]); continue
     raw = subprocess.check_output(["ffmpeg", "-v", "error", "-i", p, "-ac", "1", "-ar", str(SR), "-f", "f32le", "-"])

@@ -1,0 +1,13 @@
+N01 | NARRADOR | - | Se você grudar um ímã gigante num caixa eletrônico, ele gruda. Mas o dinheiro não vem junto.
+N02 | NARRADOR | - | Porque a nota é de papel. E papel não liga pra ímã.
+N03 | NARRADOR | - | Só que a tinta de muitas notas tem um pouquinho de ferro. Pendurada num fio, a nota até se mexe perto de um ímã forte.
+N04 | NARRADOR | - | Mas lá dentro, o dinheiro fica preso em gavetas, apertado por molas, atrás de um cofre de aço grosso.
+N05 | NARRADOR | - | O ímã gruda na porta do cofre... e para por aí.
+N06 | NARRADOR | - | Então você arruma um ímã maior. Daqueles de ferro-velho, que levantam um carro inteiro.
+N07 | NARRADOR | - | Aí o caixa até balança. Só que ele é chumbado no chão.
+N08 | NARRADOR | - | E tem sensor de vibração. Balançou, o alarme dispara, e as câmeras já estão gravando.
+N09 | NARRADOR | - | E se arrancarem o cofre? Um sistema lá dentro solta tinta e mancha todas as notas.
+N10 | NARRADOR | - | E ninguém aceita nota manchada.
+N11 | NARRADOR | - | No fim, o único que perdeu alguma coisa foi você.
+N12 | NARRADOR | - | Porque o ímã apagou a tarja do seu cartão. Só o chip ainda funciona.
+N13 | NARRADOR | - | Qual a gente testa agora? Comenta aí.
