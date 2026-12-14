@@ -459,6 +459,17 @@ export function addTelClips(doc: ToonDoc): ToonDoc {
     pose: { "bones.armF1.rotation": -28, "bones.armF1.spread": 8, "bones.armF2.rotation": -62, "bones.armB1.rotation": -24, "bones.armB1.spread": -8, "bones.armB2.rotation": -64, "bones.body.rotation": -5, "bones.head.rotation": 2 },
     antic: 0, attack: 0.15, over: 0.03, settle: 0.1, hold: 30,
   });
+  // olhar o cartão na mão, na altura do peito (cabeça baixa)
+  clips.telLookCard = gesture({
+    pose: { "bones.armF1.rotation": -38, "bones.armF1.spread": 10, "bones.armF2.rotation": -78, "bones.head.rotation": 9, "bones.body.rotation": 3 },
+    antic: 0.04, attack: 0.25, over: 0.05, settle: 0.15, hold: 30,
+    alive: { "bones.armF1.rotation": [1.2, 1.5] },
+  });
+  // mostrar o cartão para a câmera, na altura do peito (cabeça erguida)
+  clips.telCardChest = gesture({
+    pose: { "bones.armF1.rotation": -45, "bones.armF1.spread": 22, "bones.armF2.rotation": -75, "bones.head.rotation": -2 },
+    antic: 0.04, attack: 0.25, over: 0.05, settle: 0.15, hold: 30,
+  });
   // puxar com força algo grudado à frente: corpo jogado para trás, joelhos dobrados, tremendo
   clips.telTug = gesture({
     pose: { "bones.armF1.rotation": -70, "bones.armF1.spread": 8, "bones.armF2.rotation": -10, "bones.armB1.rotation": -68, "bones.armB1.spread": -8, "bones.armB2.rotation": -12, "bones.body.rotation": -9, "bones.head.rotation": -4, "bones.hips.y": 16 },
