@@ -1,0 +1,122 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head>
+<body><script type="module">
+// Teste 3D (three.js, grátis): caixa eletrônico de dia numa calçada brasileira + boneco estilo manequim.
+import * as THREE from "./vendor/three.module.js";
+const W = 1080, H = 1920;
+const r = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+r.setSize(W, H); r.setPixelRatio(1);
+r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFSoftShadowMap;
+r.toneMapping = THREE.ACESFilmicToneMapping; r.toneMappingExposure = 1.05;
+r.outputColorSpace = THREE.SRGBColorSpace;
+document.body.appendChild(r.domElement);
+const scene = new THREE.Scene();
+scene.background = new THREE.Color("#cfe3f2");
+scene.fog = new THREE.Fog("#bcd6ea", 18, 45);
+const cam = new THREE.PerspectiveCamera(38, W / H, 0.1, 100);
+
+// ---- luz de dia
+scene.add(new THREE.HemisphereLight("#dbe9ff", "#8a7a66", 1.1));
+const sol = new THREE.DirectionalLight("#fff1dc", 2.6);
+sol.position.set(-6, 10, 7); sol.castShadow = true;
+sol.shadow.mapSize.set(2048, 2048); Object.assign(sol.shadow.camera, { left: -8, right: 8, top: 8, bottom: -8 });
+sol.shadow.bias = -0.0005; sol.shadow.radius = 4;
+scene.add(sol);
+
+const M = (c, o = {}) => new THREE.MeshStandardMaterial({ color: c, roughness: 0.7, metalness: 0, ...o });
+const add = (geo, mat, x, y, z, parent = scene) => { const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); m.castShadow = m.receiveShadow = true; parent.add(m); return m; };
+const tex = (w, h, draw) => { const c = document.createElement("canvas"); c.width = w; c.height = h; draw(c.getContext("2d"), w, h); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t; };
+
+
+// ---- casa brasileira: varanda de lajota, parede verde-clara, janela com grade
+const lajota = tex(512, 512, (g, w, h) => { for (let i = 0; i < 8; i++) for (let j = 0; j < 8; j++) { g.fillStyle = `hsl(12, ${45 + ((i * 7 + j * 3) % 9)}%, ${40 + ((i * 5 + j) % 7)}%)`; g.fillRect(i * 64, j * 64, 62, 62); } g.fillStyle = "#d8cfc0"; for (let i = 0; i <= 8; i++) { g.fillRect(i * 64 - 1, 0, 3, h); g.fillRect(0, i * 64 - 1, w, 3); } });
+lajota.wrapS = lajota.wrapT = THREE.RepeatWrapping; lajota.repeat.set(6, 3);
+add(new THREE.BoxGeometry(12, 0.3, 4), M("#fff", { map: lajota, roughness: 0.6 }), 0, -0.15, 0);
+add(new THREE.BoxGeometry(12, 0.3, 6), M("#8a8f70", { roughness: 1 }), 0, -0.45, 5);
+add(new THREE.BoxGeometry(12, 5, 0.3), M("#b9d6c2"), 0, 2.5, -2);
+add(new THREE.BoxGeometry(12, 0.9, 0.32), M("#6f9a86"), 0, 0.45, -1.99);
+add(new THREE.BoxGeometry(1.8, 1.4, 0.1), M("#3a4048", { roughness: 0.2, metalness: 0.3 }), -1.6, 2.1, -1.83);
+for (let i = 0; i < 8; i++) add(new THREE.BoxGeometry(0.03, 1.4, 0.03), M("#2a2a2a"), -2.4 + i * 0.23, 2.1, -1.76);
+add(new THREE.BoxGeometry(1.0, 2.3, 0.1), M("#8a5a3a"), 1.4, 1.15, -1.83);
+add(new THREE.BoxGeometry(0.4, 0.3, 0.2), M("#e0e0e0"), 2.6, 2.2, -1.8);
+
+// ---- gato rajado (formas simples, bem proporcionado)
+const pelo = tex(256, 256, (g, w, h) => { g.fillStyle = "#9a8f84"; g.fillRect(0, 0, w, h); g.fillStyle = "#4a423c"; for (let i = 0; i < 9; i++) { g.beginPath(); g.ellipse(i * 30, h / 2, 6, 140, 0, 0, 7); g.fill(); } });
+const MP = M("#fff", { map: pelo, roughness: 0.85 }), MB = M("#e9e2d8", { roughness: 0.9 });
+const gato = new THREE.Group(); scene.add(gato);
+const corpo = new THREE.Group(); gato.add(corpo);
+const tronco = add(new THREE.CapsuleGeometry(0.085, 0.22, 8, 16), MP, 0, 0, 0, corpo); tronco.rotation.x = Math.PI / 2;
+const barriga = add(new THREE.CapsuleGeometry(0.07, 0.16, 8, 12), MB, 0, -0.03, 0, corpo); barriga.rotation.x = Math.PI / 2;
+const cabeca = new THREE.Group(); cabeca.position.set(0, 0.07, 0.2); corpo.add(cabeca);
+const cb = add(new THREE.SphereGeometry(0.075, 24, 18), MP, 0, 0, 0, cabeca); cb.scale.set(1.1, 0.95, 1);
+add(new THREE.SphereGeometry(0.04, 16, 12), MB, 0, -0.025, 0.055, cabeca);
+for (const s of [-1, 1]) { const o = add(new THREE.ConeGeometry(0.03, 0.06, 4), MP, s * 0.045, 0.075, -0.005, cabeca); o.rotation.z = -s * 0.3;
+  add(new THREE.SphereGeometry(0.014, 12, 10), M("#c8b040", { roughness: 0.2 }), s * 0.03, 0.015, 0.068, cabeca); add(new THREE.SphereGeometry(0.007, 8, 8), M("#111"), s * 0.03, 0.015, 0.08, cabeca); }
+add(new THREE.SphereGeometry(0.008, 8, 8), M("#c77"), 0, -0.005, 0.083, cabeca);
+const pernas = []; for (const [x, z] of [[-0.05, 0.12], [0.05, 0.12], [-0.05, -0.12], [0.05, -0.12]]) { const p = new THREE.Group(); p.position.set(x, -0.03, z); corpo.add(p); add(new THREE.CapsuleGeometry(0.022, 0.09, 6, 10), MP, 0, -0.06, 0, p); add(new THREE.SphereGeometry(0.025, 10, 8), MB, 0, -0.115, 0.008, p); pernas.push(p); }
+const rabo = []; let pai = corpo; for (let i = 0; i < 6; i++) { const seg = new THREE.Group(); seg.position.set(0, i ? 0 : 0.03, i ? -0.045 : -0.19); pai.add(seg); add(new THREE.CapsuleGeometry(0.017 - i * 0.0015, 0.03, 4, 8), MP, 0, 0, -0.02, seg).rotation.x = Math.PI / 2; rabo.push(seg); pai = seg; }
+const ALT = 0.15; // altura do corpo em pé
+
+// ---- o "você": nosso boneco (boné vermelho, camiseta azul)
+// ---- boneco estilo manequim (corpo de cápsulas, rosto simples)
+function boneco(cores) {
+  const b = new THREE.Group();
+  const pele = M(cores.pele, { roughness: 0.55 }), cam_ = M(cores.camisa), bermuda = M(cores.bermuda), preto = M("#1a1a1a", { roughness: 0.3 });
+  const cap = (r, l) => new THREE.CapsuleGeometry(r, l, 8, 16);
+  // pernas
+  for (const s of [-1, 1]) { add(cap(0.09, 0.5), pele, s * 0.13, 0.42, 0, b); add(cap(0.11, 0.28), bermuda, s * 0.13, 0.82, 0, b); add(new THREE.BoxGeometry(0.16, 0.05, 0.3), M("#2f6fd6"), s * 0.13, 0.03, 0.05, b); }
+  add(new THREE.BoxGeometry(0.46, 0.22, 0.28), bermuda, 0, 1.0, 0, b);
+  // tronco (camiseta) e braços
+  const tronco = add(cap(0.24, 0.42), cam_, 0, 1.38, 0, b); tronco.scale.set(1.05, 1, 0.68);
+  for (const s of [-1, 1]) { const ombro = new THREE.Group(); ombro.position.set(s * 0.3, 1.62, 0); b.add(ombro); ombro.rotation.z = s * 0.12;
+    add(cap(0.085, 0.18), cam_, 0, -0.12, 0, ombro); add(cap(0.07, 0.42), pele, 0, -0.42, 0, ombro); add(new THREE.SphereGeometry(0.085, 16, 12), pele, 0, -0.7, 0, ombro); b.userData["braco" + s] = ombro; }
+  // cabeça
+  add(cap(0.06, 0.08), pele, 0, 1.78, 0, b);
+  const cab = new THREE.Group(); cab.position.set(0, 2.0, 0); b.add(cab);
+  const k = add(new THREE.SphereGeometry(0.2, 32, 24), pele, 0, 0, 0, cab); k.scale.set(0.92, 1.08, 0.98);
+  for (const s of [-1, 1]) { add(new THREE.SphereGeometry(0.028, 16, 12), preto, s * 0.075, 0.03, 0.18, cab); add(new THREE.BoxGeometry(0.08, 0.018, 0.02), M("#2a1c14"), s * 0.075, 0.1, 0.185, cab).rotation.z = s * -0.15; }
+  add(new THREE.BoxGeometry(0.08, 0.015, 0.02), M("#6a2a24"), 0, -0.09, 0.19, cab);
+  add(new THREE.SphereGeometry(0.03, 12, 10), pele, 0, -0.02, 0.205, cab);
+  // boné
+  const bone = add(new THREE.SphereGeometry(0.21, 32, 16, 0, Math.PI * 2, 0, Math.PI / 2), M(cores.bone), 0, 0.06, 0, cab);
+  add(new THREE.BoxGeometry(0.3, 0.025, 0.2), M(cores.bone), 0, 0.07, 0.24, cab);
+  void bone;
+  b.userData.cab = cab;
+  return b;
+}
+
+const voce = boneco({ pele: "#c99a76", camisa: "#3f88c5", bermuda: "#c8b48a", bone: "#d24a40" });
+scene.add(voce); voce.position.set(0, 0, 0);
+const bE = voce.userData["braco-1"], bD = voce.userData["braco1"];
+const ez = (u) => { u = Math.max(0, Math.min(1, u)); return u * u * (3 - 2 * u); };
+const L = (a, b, u) => a + (b - a) * u;
+const T1 = 1.6, TSOLTA = 1.95, TCAI = 0.44, TANDA = 3.0;
+window.frame = (t) => {
+  // braços segurando o gato na frente da cintura; soltam em TSOLTA
+  const solta = ez((t - TSOLTA) / 0.25);
+  for (const [b, s] of [[bE, -1], [bD, 1]]) { b.rotation.x = L(-0.85, -0.3, solta); b.rotation.z = s * L(-0.35, 0.12, solta); }
+  voce.userData.cab.rotation.x = L(0.35, 0.55, solta); // olha para o gato
+  // gato: de barriga pra cima na mão → cai girando → cai de pé → anda
+  const yMao = 1.08, zMao = 0.42;
+  if (t < TSOLTA) { gato.position.set(0, yMao + 0.01 * Math.sin(t * 6), zMao); corpo.rotation.set(0, Math.PI / 2, Math.PI); cabeca.rotation.set(0.2 * Math.sin(t * 3), 0, 0); }
+  else if (t < TSOLTA + TCAI) {
+    const u = (t - TSOLTA) / TCAI; gato.position.set(0, L(yMao, ALT, u * u), zMao + 0.15 * u);
+    corpo.rotation.set(0, Math.PI / 2, Math.PI * (1 - ez(u * 1.3))); cabeca.rotation.set(0, 0, Math.PI * 0.4 * (1 - ez(u * 2)) * 0);
+  } else {
+    const k = t - TSOLTA - TCAI, sq = Math.exp(-k * 12);
+    corpo.rotation.set(0, Math.PI / 2, 0); corpo.scale.set(1, 1 - 0.25 * sq, 1 + 0.1 * sq);
+    const anda = Math.max(0, t - TANDA);
+    gato.position.set(anda * 0.45, ALT - 0.04 * sq + 0.006 * Math.abs(Math.sin(anda * 9)), zMao + 0.15);
+  }
+  // pernas e rabo
+  const anda = Math.max(0, t - TANDA), fase = anda * 9;
+  pernas.forEach((p, i) => { p.rotation.x = anda > 0 ? 0.5 * Math.sin(fase + (i === 0 || i === 3 ? 0 : Math.PI)) : (t > TSOLTA && t < TSOLTA + TCAI ? -0.6 : 0.15 * Math.sin(t * 5 + i)); });
+  rabo.forEach((s, i) => { s.rotation.x = (t < TSOLTA + TCAI ? 0.25 : -0.35) + 0.12 * Math.sin(t * 4 - i * 0.7); s.rotation.y = 0.15 * Math.sin(t * 3 - i * 0.6); });
+  // câmera: plano 1 = geral de frente (leve aproximação); plano 2 = baixo, de lado, nas pernas
+  if (t < T1) { const c = ez(t / T1); cam.position.set(0.25, 1.25, L(4.4, 3.8, c)); cam.lookAt(0, 1.05, 0); }
+  else { const c = ez((t - T1) / 3.4); cam.position.set(L(-1.7, -1.4, c), 0.32, L(1.9, 1.6, c)); cam.lookAt(L(0.1, 0.5, c), 0.42, 0.45); }
+  r.render(scene, cam);
+};
+window.frame(0);
+window.PRONTO = true;
+</script></body></html>
