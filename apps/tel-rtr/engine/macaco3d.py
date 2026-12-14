@@ -4,6 +4,7 @@ Rua de bairro realista, casas, hatch vermelho estilo Gol (sem marca) com o pneu 
 Uso:  python macaco3d.py [saida_dir] [--frame N] [--res 720]
 """
 import math
+import os
 import sys
 
 import bpy  # noqa: I001 (bpy antes de bmesh)
@@ -299,7 +300,7 @@ def camera():
     tr.target, tr.track_axis, tr.up_axis = alvo, "TRACK_NEGATIVE_Z", "UP_Y"
     n = int(FPS * DUR)
     # travelling lento: plano geral 3/4 traseiro -> aproxima do pneu murcho
-    for f, cp, ap in ((1, (4.6, -4.4, 1.05), (0.6, 0.6, 0.95)), (n, (2.9, -2.5, 0.55), (1.25, -0.6, 0.32))):
+    for f, cp, ap in ((1, (4.6, -4.4, 1.05), (0.6, 0.6, 0.95)), (n, (2.0, -3.6, 0.8), (1.55, -0.9, 0.45))):
         cam.location, alvo.location = cp, ap
         cam.keyframe_insert("location", frame=f)
         alvo.keyframe_insert("location", frame=f)
@@ -315,6 +316,11 @@ cenario()
 carro()
 luz()
 camera()
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "3d"))
+import boneco3d  # noqa: E402
+
+# você: parado olhando o pneu, depois se ajoelha para consertar
+boneco3d.add_boneco([(1, "Idle_Loop", 0, 1), (34, "Fixing_Kneeling", 0, 1)], loc=(1.95, -1.3, 0), rot_z=math.radians(-120), camisa=(0.55, 0.36, 0.03), calca=(0.015, 0.025, 0.07))
 
 r = sc.render
 r.engine = "CYCLES"
