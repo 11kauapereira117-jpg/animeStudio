@@ -458,6 +458,8 @@ export function addTelClips(doc: ToonDoc): ToonDoc {
   clips.telHoldFront = gesture({
     pose: { "bones.armF1.rotation": -28, "bones.armF1.spread": 8, "bones.armF2.rotation": -62, "bones.armB1.rotation": -24, "bones.armB1.spread": -8, "bones.armB2.rotation": -64, "bones.body.rotation": -5, "bones.head.rotation": 2 },
     antic: 0, attack: 0.15, over: 0.03, settle: 0.1, hold: 30,
+    // peso nas mãos: os braços cedem e voltam a cada passo, o tronco compensa (nada travado)
+    alive: { "bones.armF1.rotation": [3, 1.9], "bones.armB1.rotation": [3, 1.9], "bones.armF2.rotation": [4, 1.9], "bones.armB2.rotation": [4, 1.9], "bones.body.rotation": [1.5, 1.9], "bones.head.rotation": [1.5, 0.9] },
   });
   // olhar o cartão na mão, na altura do peito (cabeça baixa)
   clips.telLookCard = gesture({

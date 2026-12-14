@@ -118,7 +118,7 @@ export function mesaReal(topo = 250): string {
  * Macro da tinta da nota "no microscópio": fibras do papel, a tinta do número e os grãos de óxido de ferro
  * dentro dela; `alinha` 0…1 gira os grãos para o ímã (vindo da direita).
  */
-export function tintaMacro(t: number, k: number, alinha: number): string {
+export function tintaMacro(t: number, k: number, alinha: number, destaque = 0): string {
   const papel = `<rect x="-1400" y="-1400" width="2800" height="2800" fill="#d9e3e2"/><rect x="-1400" y="-1400" width="2800" height="2800" fill="#d9e3e2" filter="url(#rPapel)"/>` +
     range(140).map((i) => { const x = -1300 + rnd(i, 4) * 2600, y = -1300 + rnd(i, 5) * 2600, a = rnd(i, 6) * 6.28, L = 60 + rnd(i, 7) * 160; return `<path d="M${f(x)} ${f(y)} q${f(Math.cos(a) * L * 0.5)} ${f(Math.sin(a) * L * 0.5 + 20)} ${f(Math.cos(a) * L)} ${f(Math.sin(a) * L)}" stroke="#b9c9c8" stroke-width="5" fill="none" opacity="0.8"/>`; }).join("");
   const tinta = `<path d="M-700 -500 C-300 -620 300 -560 760 -420 L700 520 C300 600 -300 620 -760 480 Z" fill="#3c6f80" opacity="0.92"/><path d="M-700 -500 C-300 -620 300 -560 760 -420 L700 520 C300 600 -300 620 -760 480 Z" fill="#3c6f80" filter="url(#rPapel)"/>`;
@@ -128,7 +128,15 @@ export function tintaMacro(t: number, k: number, alinha: number): string {
     return `<g transform="translate(${f(x)} ${f(y)}) rotate(${f(a)})"><rect x="${f(-L)}" y="${f(-w / 2)}" width="${f(2 * L)}" height="${f(w)}" rx="${f(w / 2)}" fill="#141617"/><rect x="${f(-L * 0.7)}" y="${f(-w / 2 + 1.5)}" width="${f(L * 0.8)}" height="2.5" fill="#8a9298" opacity="0.7"/></g>`;
   }).join("");
   const lente = `<rect x="-1400" y="-1400" width="2800" height="2800" fill="url(#rVinheta)"/>`;
-  return papel + tinta + `<g opacity="${f(k)}">${graos}</g>` + lente;
+  // destaque progressivo: um anel amarelo em volta de cada grão, um depois do outro
+  const aneis = destaque > 0 ? range(220).filter((i) => i % 19 === 0).map((i, j) => {
+    const u = clamp(destaque * 13 - j * 1.0); if (u <= 0) return "";
+    const x = -680 + rnd(i, 8) * 1380, y = -460 + rnd(i, 9) * 920;
+    return `<circle cx="${f(x)}" cy="${f(y)}" r="${f(lerp(90, 46, ease(u)))}" fill="none" stroke="#ffd24a" stroke-width="9" opacity="${f(ease(u))}"/>`;
+  }).join("") : "";
+  // o campo do ímã entrando pela direita (quando os grãos começam a virar)
+  const campo = alinha > 0 ? range(7).map((i) => `<path d="M1500 ${-450 + i * 150} H-1500" stroke="#e8f8ff" stroke-width="7" stroke-dasharray="40 30" stroke-dashoffset="${f(t * 260)}" opacity="${f(0.75 * clamp(alinha * 2))}"/>`).join("") : "";
+  return papel + tinta + `<g opacity="${f(k)}">${graos}</g>` + aneis + campo + lente;
 }
 
 // ------------------------------------------------------------------------------------------------ cofre
@@ -244,4 +252,20 @@ export function rotulo(px: number, py: number, lx: number, ly: number, txt: stri
   const linha = `<path d="M${f(ax)} ${f(ay)} L${f(ex)} ${f(ey)}" stroke="#000" stroke-width="${f(11 * s)}" stroke-linecap="round" opacity="0.55"/><path d="M${f(ax)} ${f(ay)} L${f(ex)} ${f(ey)}" stroke="${cor}" stroke-width="${f(5.5 * s)}" stroke-linecap="round"/>`;
   const texto = `<text x="${f(lx)}" y="${f(ly)}" font-family="Inter" font-weight="800" font-size="${f(fs)}" text-anchor="middle" fill="${cor}" stroke="#000" stroke-width="${f(11 * s)}" stroke-linejoin="round" paint-order="stroke" opacity="${f(clamp(k * 3))}">${txt}</text>`;
   return `<g>${linha}${ponta}${texto}</g>`;
+}
+
+// ------------------------------------------------------------------------------------------------ chip por dentro
+/**
+ * O chip do cartão de perto: os contatos dourados (k 0…1) ficam transparentes e mostram o microcircuito de silício
+ * embaixo, com as trilhas acendendo — um pequeno computador, sem nenhuma parte magnética.
+ */
+export function chipMacro(t: number, abre: number): string {
+  const fundo = `<rect x="-3000" y="-3000" width="6000" height="6000" fill="#1f5f8f"/><rect x="-3000" y="-3000" width="6000" height="6000" fill="url(#rLuz)"/>`;
+  const die = `<rect x="-260" y="-260" width="520" height="520" rx="10" fill="#22262b" stroke="#0c0e10" stroke-width="8"/>` +
+    range(12).map((i) => `<path d="M-230 ${-220 + i * 40} H${-60 + (i % 3) * 90} V${-200 + ((i * 7) % 11) * 38} H230" stroke="#3fd0ff" stroke-width="5" fill="none" opacity="${f(0.25 + 0.75 * clamp(abre * 2 - 1 + Math.sin(t * 6 + i) * 0.3))}"/>`).join("") +
+    range(9).map((i) => `<rect x="${-200 + (i % 3) * 150}" y="${-200 + Math.floor(i / 3) * 150}" width="90" height="90" rx="6" fill="#2f353b" stroke="#6ad8ff" stroke-width="3" opacity="0.9"/>`).join("");
+  const pads = `<g opacity="${f(1 - 0.8 * ease(clamp(abre)))}"><rect x="-430" y="-340" width="860" height="680" rx="70" fill="#d9b44a"/>` +
+    `<path d="M-430 -110 H430 M-430 110 H430 M-140 -340 V340 M140 -340 V340" stroke="#a7852a" stroke-width="18"/><rect x="-430" y="-340" width="860" height="680" rx="70" fill="url(#rLuz)"/></g>`;
+  const fios = range(8).map((i) => { const a = (i / 8) * 6.283, x = Math.cos(a) * 260, y = Math.sin(a) * 260; return `<path d="M${f(x)} ${f(y)} Q${f(x * 1.3)} ${f(y * 1.1)} ${f(x * 1.55)} ${f(y * 1.25)}" stroke="#e8c56a" stroke-width="5" fill="none" opacity="${f(ease(clamp(abre)))}"/>`; }).join("");
+  return fundo + die + fios + pads;
 }

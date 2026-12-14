@@ -9,7 +9,7 @@ import { C, DEFS, H, W, cam, clamp, ease, flash, lerp, mao, nota, osciloscopio, 
 import { DEFS_IMA, balcao, cartao, faiscas, ferroVelho, ima, salaDia, textoGrande } from "../engine/arte_ima";
 import type { ActionDef, PropDef } from "@anime-studio/core";
 import { atorNoMundo, personagemSerio } from "../engine/ator_kit";
-import { DEFS_REAL, rotulo, campoReal, chumbadoresReal, cofreReal, imaReal, mesaReal, tarjaReal, tintaMacro } from "../engine/real_ima";
+import { DEFS_REAL, chipMacro, rotulo, campoReal, chumbadoresReal, cofreReal, imaReal, mesaReal, tarjaReal, tintaMacro } from "../engine/real_ima";
 import VOZES from "./ima.vozes.json";
 
 interface Voz { code: string; text: string; dur: number; words?: [number, number][] }
@@ -45,6 +45,8 @@ const LOOK = {
   top: "shirt", topColor: "#6f8aa6", bottom: "pants", bottomColor: "#2e3240", shoes: "dress", shoeColor: "#2a2020",
 } as never;
 
+/** Ressalva científica pequena no topo da tela (não cobre a animação). */
+const ressalva = (txt: string, k: number) => k <= 0 ? "" : `<g opacity="${clamp(k * 1.5).toFixed(3)}"><rect x="${(540 - txt.length * 11.5 - 30).toFixed(0)}" y="150" width="${(txt.length * 23 + 60).toFixed(0)}" height="76" rx="38" fill="#000" opacity="0.55"/><text x="540" y="201" font-family="Inter" font-weight="700" font-size="40" fill="#fff" text-anchor="middle">${txt}</text></g>`;
 export function episode() {
   const V = new Map((VOZES as Voz[]).map((v) => [v.code, v]));
   const ep = { title: "Se você grudar um ímã gigante no caixa eletrônico", duration: 0, planos: [] as Plano[], palavras: [] as { w: string; start: number; end: number }[], semLegenda: [] as [number, number][], sfx: [] as Cue[], voices: [] as { code: string; start: number; dur: number }[], music: [] as { from: number; to: number; mood: string }[] };
@@ -94,8 +96,9 @@ export function episode() {
   const homem = atorNoMundo("m", DOC, script, { wx: -1500, wy: PISO, alt: 1500, face: "right", props: PROPS });
   const mundo = (t: number, o = {}) => salaDia(t, o) + homem.svg(t);
 
-  plano(0, tBate, "ele chega carregando o ímã", (t) => { const m = mao(t, 5); return cam(mundo(t), lerp(-1250, -700, ease(t / tBate)) + m.x, -700 + m.y, 0.8, m.r); });
-  plano(tBate, tBate + 0.7, "close no contato: CLANG", (t) => cam(mundo(t) + faiscas(45, -840, (t - tBate) / 0.35, 6), -150 + soco(t, tBate, 22), -800, 1.7) + flash(0.35 * (1 - lin(t, tBate, tBate + 0.12))));
+  // câmera perto do ímã e do caixa: acompanha o ímã chegando (o caixa entra no quadro), sem faísca nem flash
+  plano(0, tBate, "ele chega carregando o ímã (perto do ímã e do caixa)", (t) => { const m = mao(t, 4), u = t / tBate; return cam(mundo(t), lerp(-1150, -250, u) + m.x, lerp(-780, -800, u) + m.y, lerp(1.15, 1.3, ease(u)), m.r); });
+  plano(tBate, tBate + 0.7, "close no contato: os polos encostam no painel", (t) => cam(mundo(t), -120, -820, lerp(1.9, 2.05, lin(t, tBate, tBate + 0.7))));
   plano(tBate + 0.7, tMas, "ele puxa, o ímã não sai", (t) => { const m = mao(t, 6); return cam(mundo(t), -560 + m.x, -760 + m.y, 1.05, m.r); });
   plano(tMas, tNao, "close na boca de saque: vazia", (t) => cam(salaDia(t, { tela: "SAQUE?", telaCor: "#ffd24a" }) + homem.svg(t), 60, lerp(-700, -680, lin(t, tMas, tNao)), 2.0));
   plano(tNao, fim, "reação: desconfiado", (t) => cam(mundo(t), PX + 60, -1180, 1.9));
@@ -122,10 +125,13 @@ export function episode() {
   seq("N03", 0.15);
   {
     const a = s("N03") - 0.05, b = cur, tFerro = w("N03", 11), tFio = w("N03", 12), tMexe = w("N03", 19);
-    plano(a, tFio - 0.05, "macro — a tinta da nota tem partículas de ferro (zoom no número)", (t) => {
-      const m = mao(t, 3), k = ease(lin(t, w("N03", 3), tFerro + 0.2));
-      const z = ease(lin(t, a, w("N03", 3)));
-      return `<g opacity="${(1 - z).toFixed(3)}">${cam(fundoLiso("#e7e2d8") + nota(0, 0, 1400, 0, { sombra: false }), lerp(0, 330, z) + m.x, m.y, lerp(0.75, 1.4, z), m.r)}</g><g opacity="${z.toFixed(3)}">${cam(tintaMacro(t, k, 0) + rotulo(120, 60, 150, -330, "grãos de ferro", lin(t, tFerro - 0.3, tFerro + 0.1), 1.3) + rotulo(-150, -200, -60, -600, "tinta da nota", lin(t, a + 0.6, a + 1.0), 1.3), 150 + m.x, m.y, lerp(1.2, 1.45, ease(lin(t, a, tFio))), m.r)}</g>`;
+    plano(a, tFio - 0.05, "macro — zoom contínuo no número; os grãos de ferro da tinta aparecem um a um e viram com o campo", (t) => {
+      const m = mao(t, 3), t3 = w("N03", 3), z = ease(lin(t, a, t3 + 0.25)), troca = ease(lin(t, t3 - 0.1, t3 + 0.25));
+      const k = ease(lin(t, t3, t3 + 0.5)), dest = lin(t, t3 + 0.3, tFerro - 0.2), al = lin(t, tFerro - 0.2, tFio - 0.05);
+      const nota0 = cam(fundoLiso("#e7e2d8") + nota(0, 0, 1400, 0, { sombra: false }), lerp(0, 330, z) + m.x, m.y, lerp(0.75, 3.0, z), m.r);
+      const zm = lerp(1.0, 1.35, ease(lin(t, t3, tFio)));
+      const macro = cam(tintaMacro(t, k, al, dest) + rotulo(120, 60, 150, -330, "grão de óxido de ferro", lin(t, t3 + 0.5, t3 + 0.9), zm, "#ffd24a") + rotulo(-150, 200, 0, 330, "tinta da nota", lin(t, t3 + 0.2, t3 + 0.6), zm) + rotulo(760, 300, 330, 560, "campo do ímã →", lin(t, tFerro - 0.1, tFerro + 0.25), zm, "#bfeaff"), 150 + m.x, m.y, zm, m.r);
+      return `<g opacity="${(1 - troca).toFixed(3)}">${nota0}</g><g opacity="${troca.toFixed(3)}">${macro}</g>` + ressalva("ex.: o dólar americano usa tinta magnética", lin(t, t3 + 0.6, t3 + 1.0));
     }, 1580);
     plano(tFio - 0.05, b, "a nota pendurada num fio inclina quando o ímã chega perto", (t) => {
       const m = mao(t, 3), chega = ease(lin(t, tFio + 0.3, tMexe)), puxa = ease(lin(t, tMexe - 0.4, tMexe + 0.5));
@@ -146,15 +152,22 @@ export function episode() {
       const u = ease(lin(t, a, tGav - 0.3)), x = ease(lin(t, a + 0.6, tGav - 0.1));
       return `<g opacity="${(1 - x).toFixed(3)}">${cam(salaDia(t, {}), 0, lerp(-900, -450, u), lerp(0.75, 1.5, u))}</g><g opacity="${x.toFixed(3)}">${cam(cofreReal(t, { gav: 0 }), 0, -150, 0.6)}</g>`;
     });
-    plano(tGav - 0.05, tMola - 0.05, "as gavetas (cassetes) entram uma a uma no cofre", (t) =>
-      cam(cofreReal(t, { gav: lin(t, tGav - 0.05, tMola - 0.2) }) + rotulo(300, -640, 380, -1150, "gaveta (cassete)", lin(t, tGav + 0.3, tGav + 0.7), 0.6) + rotulo(-120, -60, -100, 400, "notas em pé", lin(t, tGav + 0.6, tGav + 1.0), 0.6), 0, -150, 0.6), 1640);
+    plano(tGav - 0.05, tMola - 0.05, "as gavetas (cassetes) entram uma a uma no cofre; cada uma acende ao travar", (t) => {
+      const g = lin(t, tGav - 0.05, tMola - 0.2);
+      const trava = [-520, -150, 220].map((y, i) => { const u = clamp(g * 3 - i - 1) > 0 ? clamp((g * 3 - i - 1) * 4) : 0; return u > 0 ? `<rect x="-552" y="${y - 172}" width="1104" height="344" rx="16" fill="none" stroke="#ffd24a" stroke-width="12" opacity="${(0.9 * (1 - u * 0.7)).toFixed(3)}"/>` : ""; }).join("");
+      return cam(cofreReal(t, { gav: g }) + trava + rotulo(300, -640, 380, -1150, "gaveta (cassete)", lin(t, tGav + 0.3, tGav + 0.7), 0.6) + rotulo(-120, -60, -100, 400, "notas em pé", lin(t, tGav + 0.6, tGav + 1.0), 0.6), 0, -150, lerp(0.6, 0.68, lin(t, tGav, tMola))) + ressalva("em muitos modelos de caixa", lin(t, tGav + 0.2, tGav + 0.5));
+    }, 1640);
     plano(tMola - 0.05, tCofre - 0.05, "zoom na gaveta: a mola empurra a pilha conforme as notas saem", (t) => {
       const z = ease(lin(t, tMola - 0.05, tMola + 0.4));
-      return cam(cofreReal(t, { saque: Math.max(0, (t - tMola - 0.3) * 2.6) }) + rotulo(-430, -150, -520, -322, "mola", lin(t, tMola + 0.3, tMola + 0.6), 1.1, "#ffd27a") + rotulo(-60, -40, 60, 200, "empurra as notas", lin(t, tMola + 0.6, tMola + 0.9), 1.1), lerp(0, -150, z), lerp(-150, -150, z), lerp(0.6, 1.15, z));
+      const sq = Math.max(0, (t - tMola - 0.3) * 2.6), px = -300 + Math.floor(sq) * 11 + 11 * ease(sq % 1);
+      const brilhoMola = sq > 0 ? `<rect x="-500" y="-210" width="${(px + 474).toFixed(0)}" height="120" rx="40" fill="#ffd24a" opacity="${(0.22 + 0.12 * Math.sin(t * 12)).toFixed(3)}"/>` : "";
+      return cam(cofreReal(t, { saque: sq }) + brilhoMola + rotulo(-430, -150, -520, -322, "mola", lin(t, tMola + 0.3, tMola + 0.6), 1.1, "#ffd27a") + rotulo(-60, -40, 60, 200, "empurra as notas", lin(t, tMola + 0.6, tMola + 0.9), 1.1), lerp(0, -150, z), lerp(-150, -150, z), lerp(0.6, 1.15, z));
     }, 1640);
     plano(tCofre - 0.05, b, "zoom para fora: as paredes de aço grosso brilham", (t) => {
       const z = ease(lin(t, tCofre - 0.05, tCofre + 0.4));
-      return cam(cofreReal(t, { saque: 0, aco: lin(t, tCofre, tCofre + 0.3), espessura: lin(t, tCofre + 0.2, tCofre + 0.5) }) + rotulo(455, -150, 520, 760, "cartucho de tinta", lin(t, tCofre + 0.4, tCofre + 0.8), 0.6, "#ff9ad0"), 0, -200, lerp(0.75, 0.55, z));
+      const tr = ease(lin(t, tCofre + 0.5, tCofre + 0.9));
+      const trincos = [-700, -350, 0, 350].map((y) => `<rect x="${(600 + 200 * tr).toFixed(0)}" y="${y - 28}" width="230" height="56" rx="10" fill="url(#rCromo)" stroke="#3a4146" stroke-width="4"/>`).join("") + `<rect x="700" y="-900" width="40" height="1500" fill="#4d565c"/>`;
+      return cam(cofreReal(t, { saque: 0, aco: lin(t, tCofre, tCofre + 0.3), espessura: lin(t, tCofre + 0.2, tCofre + 0.5) }) + trincos + rotulo(800 + 200 * tr, -350, 760, -1150, "trincos de aço", lin(t, tCofre + 0.6, tCofre + 1.0), 0.6, "#ffd27a") + rotulo(455, -150, 300, 760, "cartucho de tinta", lin(t, tCofre + 0.4, tCofre + 0.8), 0.6, "#ff9ad0"), 150, -200, lerp(0.75, 0.55, z));
     }, 1640);
     cue({ at: tGav - 0.3, type: "whoosh", gain: 0.35 }, ...[0, 1, 2].map((i) => ({ at: tGav + i * (tMola - tGav - 0.2) / 3, type: "metal", gain: 0.35 })), { at: tMola + 0.3, type: "mola", gain: 0.45 }, { at: tCofre, type: "metal", gain: 0.6 });
   }
@@ -164,10 +177,11 @@ export function episode() {
   {
     const a = s("N05") - 0.05, b = cur, tPara = w("N05", 7);
     plano(a, b, "o ímã gruda na parede de aço; o campo fica na chapa e não chega nas notas", (t) => {
-      const k = ease(lin(t, a, a + 0.4));
-      return cam(cofreReal(t, {}) + campoReal(-1060, -150, 0.9, -90, k, t, { po: true, corte: 395 }) + `<g opacity="${k.toFixed(3)}"><path d="M-690 48 C-600 30 -600 -330 -690 -348" stroke="#7fd6ff" stroke-width="40" fill="none" opacity="0.45" filter="url(#rBlur6)"/><path d="M-690 48 C-610 30 -610 -330 -690 -348" stroke="#e8f8ff" stroke-width="8" fill="none" stroke-dasharray="26 18" stroke-dashoffset="${(t * 160).toFixed(0)}"/></g>` + imaReal(-1060, -150, 0.9, -90) + rotulo(-718, 48, -900, 560, "polo N", lin(t, a + 0.3, a + 0.6), 0.65, "#ff9a8a") + rotulo(-718, -348, -900, -860, "polo S", lin(t, a + 0.4, a + 0.7), 0.65, "#9ac4ff") + rotulo(-640, -150, -330, -1050, "o campo fica na chapa", lin(t, a + 0.8, a + 1.2), 0.65, "#bfeaff") + rotulo(0, -150, -150, 700, "não chega nas notas", lin(t, tPara - 0.2, tPara + 0.2), 0.65), -420, -150, lerp(0.75, 0.62, k)) + selo(false, lin(t, tPara, tPara + 0.3), 760, 600);
+      const enc = a + 0.35, uu = clamp((t - a) / (enc - a)), ix = t < enc ? -1060 - 650 * (1 - uu * uu) : -1060; // atração: acelera até encostar
+      const k = ease(lin(t, enc, enc + 0.45));
+      return cam(cofreReal(t, {}) + campoReal(ix, -150, 0.9, -90, k, t, { po: true, corte: 395 }) + `<g opacity="${k.toFixed(3)}"><path d="M-690 48 C-600 30 -600 -330 -690 -348" stroke="#7fd6ff" stroke-width="40" fill="none" opacity="0.45" filter="url(#rBlur6)"/><path d="M-690 48 C-610 30 -610 -330 -690 -348" stroke="#e8f8ff" stroke-width="8" fill="none" stroke-dasharray="26 18" stroke-dashoffset="${(t * 160).toFixed(0)}"/></g>` + imaReal(ix, -150, 0.9, -90) + rotulo(ix + 342, 48, -900, 560, "polo N", lin(t, a + 0.3, a + 0.6), 0.65, "#ff9a8a") + rotulo(ix + 342, -348, -900, -860, "polo S", lin(t, a + 0.4, a + 0.7), 0.65, "#9ac4ff") + rotulo(-640, -150, -330, -1050, "o campo fica na chapa", lin(t, a + 0.8, a + 1.2), 0.65, "#bfeaff") + rotulo(0, -150, -150, 700, "não chega nas notas", lin(t, tPara - 0.2, tPara + 0.2), 0.65), -420, -150, lerp(0.75, 0.62, k)) + selo(false, lin(t, tPara, tPara + 0.3), 760, 600);
     }, 1640);
-    cue({ at: a, type: "clang", gain: 0.45 }, { at: a, type: "zumbido", dur: b - a, gain: 0.25 }, { at: tPara, type: "bipRuim", gain: 0.4 });
+    cue({ at: a + 0.35, type: "clang", gain: 0.45 }, { at: a + 0.35, type: "zumbido", dur: b - a, gain: 0.25 }, { at: tPara, type: "bipRuim", gain: 0.4 });
   }
 
   // ================================================================ 6 · ímã de ferro-velho (escala absurda)
@@ -199,7 +213,7 @@ export function episode() {
       undefined, undefined);
     plano(tSo - 0.05, b, "corte no piso: chumbadores de aço presos no concreto seguram a base", (t) => {
       const m = mao(t, 3), puxa = Math.max(0, Math.sin((t - tSo) * 16)) * (1 - lin(t, b - 0.6, b)), tilt = 0.8 * puxa;
-      return cam(chumbadoresReal(t, puxa, tilt) + rotulo(-250, -500, -250, -800, "base do caixa", lin(t, tSo, tSo + 0.3), 0.9) + rotulo(330, -137, 330, -760, "chumbador de aço", lin(t, tSo + 0.25, tSo + 0.55), 0.9, "#ffd27a") + rotulo(-150, 330, -300, 520, "concreto", lin(t, tSo + 0.5, tSo + 0.8), 0.9), m.x, -120 + m.y, lerp(0.85, 0.95, lin(t, tSo, b)), m.r) + seta(540, 640, -90, puxa, "#ff5a4a", 140);
+      return cam(chumbadoresReal(t, puxa, tilt) + rotulo(-250, -500, -250, -800, "base do caixa", lin(t, tSo, tSo + 0.3), 0.9) + rotulo(330, -137, 330, -760, "chumbador de aço", lin(t, tSo + 0.25, tSo + 0.55), 0.9, "#ffd27a") + rotulo(-150, 330, -300, 520, "concreto", lin(t, tSo + 0.5, tSo + 0.8), 0.9), m.x, -120 + m.y, lerp(0.85, 0.95, lin(t, tSo, b)), m.r) + seta(540, 640, -90, puxa, "#ff5a4a", 140) + ressalva("na maioria das instalações", lin(t, tSo + 0.1, tSo + 0.4));
     }, 1720);
     cue({ at: a + 0.2, type: "tremor", dur: tSo - a - 0.2, gain: 0.6 }, { at: tSo + 0.1, type: "metal", gain: 0.7 });
     music(a - 7, b, "tenso");
@@ -214,7 +228,7 @@ export function episode() {
       const sensor = `<g transform="translate(440 -690)"><rect x="-90" y="-60" width="180" height="120" rx="14" fill="#2a3036" stroke="#9aa4aa" stroke-width="6"/><path d="M0 -50 V${(10 + sh).toFixed(1)}" stroke="#c9d0d4" stroke-width="4"/><circle cx="${(sh * 2).toFixed(1)}" cy="20" r="18" fill="#e0a63a"/><circle cx="60" cy="-36" r="10" fill="${amp > 0.5 ? "#ff3b30" : "#3a5a3a"}"/></g>`;
       const z = ease(lin(t, a, a + 0.5));
       return cam(cofreReal(t, {}) + sensor + rotulo(440, -750, 380, -1000, "sensor de vibração", lin(t, a + 0.5, a + 0.9), 1.9, "#ffd27a"), lerp(0, 380, z) + sh, lerp(-150, -620, z), lerp(0.6, 1.9, z)) +
-        osciloscopio(90, 1250, 900, 300, (u) => (u < 0.55 ? 0.05 * Math.sin(u * 80) : 0.85 * Math.sin(u * 90) * Math.min(1, (u - 0.55) * 5)), lin(t, a, tAl - 0.05), "#ff5a4a", "");
+        osciloscopio(90, 1250, 900, 300, (u) => (u < 0.55 ? 0.05 * Math.sin(u * 80) : 0.85 * Math.sin(u * 90) * Math.min(1, (u - 0.55) * 5)), lin(t, a, tAl - 0.05), "#ff5a4a", "") + ressalva("muitos caixas têm sensores assim", lin(t, a + 0.4, a + 0.7));
     }, 1700);
     const v8 = voce(tAl - 0.05, [{ at: 0.05, action: "play", clip: "telStartle", duration: 6, layer: 1, fadeIn: 0.08 }, { at: 0.05, action: "pose", control: "emotion", value: "scared", duration: 0.12 }], { wx: -1000 });
     naSala(tAl - 0.05, tCam - 0.05, "alarme: luz vermelha, você olha para a sirene", [-700, -1200, 0.85], [-700, -1230, 0.9], () => ({ alarme: true, tela: "ALARME", telaCor: C.vermelho }),
@@ -239,7 +253,7 @@ export function episode() {
     }, 1700);
     plano(tSist - 0.05, b, "close na gaveta: o cartucho estoura e a tinta se espalha pelas notas", (t) => {
       const k = lin(t, tTinta - 0.1, b - 0.2);
-      return cam(cofreReal(t, { cartucho: lin(t, tTinta - 0.1, tTinta + 0.6), manchado: k }) + rotulo(455, -240, 330, -620, "cartucho de tinta", lin(t, tSist + 0.1, tSist + 0.5) * (1 - lin(t, tTinta + 0.3, tTinta + 0.5)), 1.15, "#ff9ad0") + rotulo(60, -150, 150, 300, "tinta permanente", lin(t, tTinta + 0.4, tTinta + 0.8), 1.15, "#ff9ad0"), lerp(150, 120, k), -150, 1.15 + 0.05 * k + soco(t, tTinta, 0.02)) + seta(1010, 960, 180, lin(t, tSist + 0.1, tSist + 0.4) * (1 - lin(t, tTinta, tTinta + 0.2)), "#c64aa0", 110);
+      return cam(cofreReal(t, { cartucho: lin(t, tTinta - 0.1, tTinta + 0.6), manchado: k }) + rotulo(455, -240, 330, -620, "cartucho de tinta", lin(t, tSist + 0.1, tSist + 0.5) * (1 - lin(t, tTinta + 0.3, tTinta + 0.5)), 1.15, "#ff9ad0") + rotulo(60, -150, 150, 300, "tinta permanente", lin(t, tTinta + 0.4, tTinta + 0.8), 1.15, "#ff9ad0"), lerp(150, 120, k), -150, 1.15 + 0.05 * k + soco(t, tTinta, 0.02)) + seta(1010, 960, 180, lin(t, tSist + 0.1, tSist + 0.4) * (1 - lin(t, tTinta, tTinta + 0.2)), "#c64aa0", 110) + ressalva("no Brasil, exigido por lei (13.654/2018)", lin(t, tTinta + 0.2, tTinta + 0.5));
     }, 1600);
     cue({ at: a + 0.2, type: "guindaste", dur: tSist - a, gain: 0.4 }, { at: tTinta, type: "tinta", gain: 0.8 });
     music(a, b + 3, "suspense");
@@ -251,7 +265,7 @@ export function episode() {
     const a = s("N10") - 0.05, b = cur, tNing = w("N10", 1);
     plano(a, b, "na loja: a atendente olha a nota manchada e recusa", (t) => {
       const art = balcao(t, lin(t, tNing, tNing + 0.3)) + nota(0, -760, 420, 8, { sombra: true }) + `<g opacity="0.85">${Array.from({ length: 7 }, (_, i) => `<circle cx="${-150 + i * 50}" cy="${-760 + (i % 2) * 40}" r="${28 + i * 5}" fill="#b0307a"/>`).join("")}</g>`;
-      return cam(art, 0, lerp(-850, -880, lin(t, a, b)), lerp(0.85, 0.95, lin(t, a, b))) + selo(false, lin(t, tNing + 0.4, tNing + 0.7), 860, 1350);
+      return cam(art, 0, lerp(-850, -880, lin(t, a, b)), lerp(0.85, 0.95, lin(t, a, b))) + selo(false, lin(t, tNing + 0.4, tNing + 0.7), 860, 1350) + ressalva("o banco não troca nota manchada por antifurto", lin(t, tNing + 0.5, tNing + 0.8));
     }, 1640);
     cue({ at: a, type: "loja", dur: b - a, gain: 0.35 }, { at: tNing + 0.4, type: "bipRuim", gain: 0.5 });
   }
@@ -272,7 +286,7 @@ export function episode() {
     const a = s("N12") - 0.05, b = cur, tApag = w("N12", 3), tTarja = w("N12", 5), tChip = w("N12", 9);
     plano(a, tTarja - 0.05, "o verso do cartão perto do ímã", (t) => {
       const u = ease(lin(t, a, tApag));
-      return cam(fundoLiso("#e9e4da") + cartao(0, 0, 1, -4, "verso", 0) + campoReal(lerp(-900, 0, u), -620, 0.5, 0, u, t) + imaReal(lerp(-900, 0, u), -620, 0.5, 0) + rotulo(260, -150, 330, -420, "tarja magnética", lin(t, a + 0.3, a + 0.7), 0.95, "#ffd27a"), 0, -120, 0.95);
+      return cam(fundoLiso("#e9e4da") + cartao(0, 0, 1, -4, "verso", 0) + campoReal(lerp(-900, 0, u), -620, 0.5, 0, u, t) + imaReal(lerp(-900, 0, u), -620, 0.5, 0) + rotulo(260, -150, 330, -420, "tarja magnética", lin(t, a + 0.3, a + 0.7), 0.95, "#ffd27a"), 0, -120, 0.95) + ressalva("só ímã forte apaga; o de geladeira, quase nunca", lin(t, a + 0.5, a + 0.8));
     }, 1560);
     plano(tTarja - 0.05, tChip - 0.05, "macro da tarja: os ímãs minúsculos que guardam os dados ficam todos iguais", (t) => {
       const k = ease(lin(t, tTarja, tChip - 0.3)), ix = lerp(-1150, 1150, k);
@@ -286,15 +300,16 @@ export function episode() {
   }
 
   // ================================================================ 13 · pergunta final
-  seq("N13", 1.1);
+  // ================================================================ 13 · descoberta final: o chip por dentro (sem chamada para comentar)
   {
-    const a = s("N13") - 0.05, b = cur;
+    const a = cur; cur = r3(cur + 2.4); const b = cur;
+    plano(a, b, "descoberta: o chip é um microcircuito — não guarda nada em ímã", (t) => {
+      const u = lin(t, a, b - 0.4), ab = ease(lin(t, a + 0.25, a + 1.0));
+      return cam(chipMacro(t, ab) + rotulo(150, -150, 250, -620, "microcircuito", lin(t, a + 0.9, a + 1.25), 1.15, "#6ad8ff"), 0, -60, lerp(1.0, 1.15, ease(u))) +
+        textoGrande(["O CHIP NÃO USA ÍMÃ"], lin(t, a + 1.1, a + 1.4), 1450, 74) + preto(lin(t, b - 0.25, b));
+    }, 1700);
     ep.semLegenda.push([a, b]);
-    const v13 = voce(a, [{ at: 0, action: "grab", prop: "cartao", anchor: "hand" }, { at: 0, action: "play", clip: "telCardChest", duration: 30, layer: 1, fadeIn: 0.01 }, { at: 0, action: "pose", control: "emotion", value: "smug", duration: 0 }, { at: 0.1, action: "pose", control: "view", value: "front", duration: 0.3 }], { wx: -1000 });
-    naSala(a, b, "você de frente com o cartão na mão: qual a gente testa agora?", [-1000, -1100, 1.0], [-1000, -1150, 1.08], () => ({}),
-      (t) => v13(t),
-      (t) => textoGrande(["QUAL A GENTE", "!TESTA AGORA?"], lin(t, a + 0.1, a + 0.4), 330, 92) + textoGrande(["COMENTA AÍ"], lin(t, w("N13", 5), w("N13", 5) + 0.3), 1650, 80) + preto(lin(t, b - 0.4, b)));
-    cue({ at: a, type: "ambDia", dur: b - a, gain: 0.35 }, { at: a + 0.1, type: "tique", gain: 0.5 });
+    cue({ at: a, type: "whoosh", gain: 0.3 }, { at: a + 1.1, type: "bipBom", gain: 0.45 });
   }
 
   ep.duration = r3(cur);
