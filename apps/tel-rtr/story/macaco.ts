@@ -197,14 +197,14 @@ export function episode() {
     const v = voce(a, [act(0, "telPump"), emo(0, "determined"), emo(b - a - 0.6, "smug")], xj + 820, "left", maos);
     const sobe = (t: number) => 220 * Math.floor(lin(t, a, b) * 6) / 6 + 30 * ease((lin(t, a, b) * 6) % 1);
     naRua(a, b, "você bombeando o macaco amarelo; a traseira sobe em degraus", [xj + 500, -450, 0.72], [xj + 450, -480, 0.68], (t) =>
-      carro(0, { murcho: 1, ergue: sobe(t) }) + macacoGarrafa(xj, sobe(t) * 0.55, ang(t)) + v(t));
+      macacoGarrafa(xj, sobe(t) * 0.55, ang(t)) + carro(0, { murcho: 1, ergue: sobe(t) }) + v(t));
     for (let k = a + 0.2; k < b; k += 1.25) cue({ at: k, type: "bomba", gain: 0.4 });
     music(a, b + 8, "final"); }
 
   // 14 · o nome + escalada: caminhão, avião, lava-jato
   seq("N14", 0.2);
   { const a = s("N14") - 0.05, b = cur, tCam = w("N14", 18), tAv = w("N14", 20), tLav = w("N14", 22);
-    naRua(a, tCam - 0.1, "o carro erguido; o nome aparece", [XT, -600, 0.9], [XT, -650, 0.95], (t) => carro(0, { murcho: 1, ergue: 220 }) + macacoGarrafa(XT + 380, 121, -45),
+    naRua(a, tCam - 0.1, "o carro erguido; o nome aparece", [XT, -600, 0.9], [XT, -650, 0.95], (t) => macacoGarrafa(XT + 380, 121, -45) + carro(0, { murcho: 1, ergue: 220 }),
       (t) => textoGrande(["MACACO", "HIDRÁULICO"], lin(t, a + 0.3, a + 0.6), 230, 120, "#ffe14a"));
     naRua(tCam - 0.1, tAv - 0.05, "um caminhão subindo", [0, -700, 0.3], [0, -750, 0.32], (t) => caminhao(0, 300 * ease(lin(t, tCam, tAv))));
     naRua(tAv - 0.05, tLav - 0.1, "um avião subindo", [0, -1000, 0.25], [0, -1050, 0.26], (t) => aviao(0, 300 * ease(lin(t, tAv, tLav))));
@@ -214,12 +214,12 @@ export function episode() {
   // 15 · virada: o estepe também murcho
   seq("N15", 0.2);
   { const a = s("N15") - 0.05, tEst = w("N15", 7), tMur = w("N15", 12); const b = r3(cur + 1.4); cur = b;
-    const ec = [XT + 850, PISO_M - 640 - 161];
-    const v = voce(a, [emo(0, "happy"), emo(tMur - a, "blank")], XT + 1100, "left", [{ t: tEst - a, f: [ec[0] - 150, ec[1] + 40], b: [ec[0] + 150, ec[1] + 20], blend: 0.2 }]);
+    const ec = [XT + 1010, PISO_M - 640 - 161];
+    const v = voce(a, [emo(0, "happy"), emo(tMur - a, "blank")], XT + 1100, "left", [{ t: tEst - a, f: [ec[0] - 175, ec[1] - 40], b: [ec[0] + 175, ec[1] - 40], blend: 0.2 }]);
     naRua(a, tMur - 0.05, "a roda furada fora; você pega o estepe", [XT + 700, -450, 0.75], [XT + 750, -480, 0.8], (t) =>
-      carro(0, { ergue: 220, semRodaTras: true }) + macacoGarrafa(XT + 380, 121, -45) + estepe(XT + 200, PISO_M, 1, 1) + v(t) + (t > tEst ? estepe(XT + 850, PISO_M - 640, 0.7, 0) : ""));
+      macacoGarrafa(XT + 380, 121, -45) + carro(0, { ergue: 220, semRodaTras: true }) + estepe(XT + 200, PISO_M, 1, 1) + v(t) + (t > tEst ? estepe(ec[0], PISO_M - 640, 0.7, 0) : ""));
     naRua(tMur - 0.05, b, "close: o estepe murcha na mão dele", [XT + 1000, -650, 1.3], [XT + 1000, -680, 1.4], (t) =>
-      carro(0, { ergue: 220, semRodaTras: true }) + v(t) + estepe(XT + 850, PISO_M - 640, 0.7, lin(t, tMur, tMur + 0.9)), (t) => preto(lin(t, b - 0.3, b)));
+      carro(0, { ergue: 220, semRodaTras: true }) + v(t) + estepe(ec[0], PISO_M - 640, 0.7, lin(t, tMur, tMur + 0.9)), (t) => preto(lin(t, b - 0.3, b)));
     cue({ at: tMur, type: "ar", dur: 1.0, gain: 0.8 }, { at: tMur + 0.5, type: "triste", gain: 0.6 }); }
 
   ep.duration = r3(cur);
