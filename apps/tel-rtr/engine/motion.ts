@@ -454,6 +454,17 @@ export function addTelClips(doc: ToonDoc): ToonDoc {
     antic: 0.04, attack: 0.25, over: 0.05, settle: 0.15, hold: 30,
     alive: { "bones.root.x": [2.5, 14], "bones.armF1.rotation": [3, 14] },
   });
+  // ---------------------------------------------------------------- "Explica Aí!" (ímã): segurar algo pesado à frente, com os dois braços
+  clips.telHoldFront = gesture({
+    pose: { "bones.armF1.rotation": -28, "bones.armF1.spread": 8, "bones.armF2.rotation": -62, "bones.armB1.rotation": -24, "bones.armB1.spread": -8, "bones.armB2.rotation": -64, "bones.body.rotation": -5, "bones.head.rotation": 2 },
+    antic: 0, attack: 0.15, over: 0.03, settle: 0.1, hold: 30,
+  });
+  // puxar com força algo grudado à frente: corpo jogado para trás, joelhos dobrados, tremendo
+  clips.telTug = gesture({
+    pose: { "bones.armF1.rotation": -70, "bones.armF1.spread": 8, "bones.armF2.rotation": -10, "bones.armB1.rotation": -68, "bones.armB1.spread": -8, "bones.armB2.rotation": -12, "bones.body.rotation": -9, "bones.head.rotation": -4, "bones.hips.y": 16 },
+    antic: 0.05, attack: 0.2, over: 0.05, settle: 0.1, hold: 30,
+    alive: { "bones.body.rotation": [2.5, 9], "bones.head.rotation": [2, 9] },
+  });
   // ---------------------------------------------------------------- "Nessa cidade, todo mundo dança"
   // as 4 danças da cidade e a 5ª (a da vó). Ciclos em laço de T s = 2 batidas (120 bpm → T = 1).
   const S = (ph: number, k = 1, d = 0) => Math.sin(TAU * (ph * k + d));
