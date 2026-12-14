@@ -21,9 +21,13 @@ const LOOK = {
 } as never;
 let DOC: ReturnType<typeof personagemSerio> | null = null;
 /** O "você": script em tempo local (0 = a), pés em (wx, PISO_M). */
-function voce(a: number, script: Record<string, unknown>[], wx: number, face: "left" | "right" = "left") {
+/** maos: as duas mãos vão a pontos do MUNDO (IK), por chave de tempo local; null solta. */
+type Maos = { t: number; f: [number, number] | null; b: [number, number] | null; blend?: number }[];
+function voce(a: number, script: Record<string, unknown>[], wx: number, face: "left" | "right" = "left", maos: Maos = []) {
   DOC ??= personagemSerio(LOOK);
-  const at = atorNoMundo("m", DOC, script.map((x) => ({ actor: "m", ...x })) as unknown as ActionDef[], { wx, wy: PISO_M, alt: 1500, face, props: [] as PropDef[] });
+  const k = 1500 / 600, loc = (p: [number, number] | null) => (p ? [540 + (p[0] - wx) / k, 1500 + (p[1] - PISO_M) / k] : null);
+  const reach = maos.flatMap((m) => [{ at: m.t, action: "reach", chain: "handF", target: loc(m.f), duration: m.blend ?? 0.25 }, { at: m.t, action: "reach", chain: "handB", target: loc(m.b), duration: m.blend ?? 0.25 }]);
+  const at = atorNoMundo("m", DOC, [...script, ...reach].map((x) => ({ actor: "m", ...x })) as unknown as ActionDef[], { wx, wy: PISO_M, alt: 1500, face, props: [] as PropDef[] });
   return (t: number) => at.svg(Math.max(0, t - a));
 }
 const act = (at: number, clip: string, extra: Record<string, unknown> = {}) => ({ at, action: "play", clip, duration: 30, layer: 1, fadeIn: 0.15, ...extra });
@@ -73,8 +77,8 @@ export function episode() {
   // 2 · na força: não mexe
   seq("N02", 0.15);
   { const a = s("N02") - 0.05, b = cur, t1 = w("N02", 6), tNem = w("N02", 11);
-    const v = voce(a, [act(0, "telLiftCar"), emo(0, "determined"), emo(tNem - a, "annoyed")], 1900);
-    naRua(a, tNem - 0.05, "você tenta levantar a traseira na mão", [1300, -500, 0.75], [1350, -520, 0.8], (t) => carro(0, { murcho: 1, tremor: 3 * Math.sin(t * 60) * lin(t, a + 0.3, a + 0.6) }) + v(t) + setaForca(1700, -250, -90, 260, lin(t, a + 0.4, a + 0.8), "#ff3b30", 34) + setaForca(400, -1100, 90, 420, lin(t, t1, t1 + 0.4), "#6a8cff", 50),
+    const v = voce(a, [act(0, "telLiftCar"), emo(0, "determined"), emo(tNem - a, "annoyed")], 1880, "left", [{ t: 0.15, f: [1690, 80], b: [1660, 70], blend: 0.35 }]);
+    naRua(a, tNem - 0.05, "você tenta levantar a traseira na mão", [1300, -500, 0.75], [1350, -520, 0.8], (t) => carro(0, { murcho: 1, tremor: 3 * Math.sin(t * 60) * lin(t, a + 0.3, a + 0.6) }) + v(t) + setaForca(400, -1100, 90, 420, lin(t, t1, t1 + 0.4), "#6a8cff", 50),
       (t) => placaNum(540, 520, "1 TONELADA", lin(t, t1, t1 + 0.4), "#ffffff", 120));
     naRua(tNem - 0.05, b, "close: a cara de esforço", [1830, -750, 1.9], [1830, -760, 2.05], (t) => carro(0, { murcho: 1 }) + v(t));
     cue({ at: a + 0.3, type: "esforco", dur: tNem - a - 0.3, gain: 0.5 }, { at: t1, type: "pop", gain: 0.4 }); }
@@ -85,7 +89,7 @@ export function episode() {
   const ponta = (len: number) => { const dx = pf.x - pc.x, dy = pf.y - pc.y, L0 = Math.hypot(dx, dy); return { x: pc.x + (dx / L0) * len, y: pc.y + (dy / L0) * len }; };
   { const a = s("N03") - 0.05, b = cur, tAl = w("N03", 9), tLonge = w("N03", 13);
     const pe = ponta(2500);
-    const v = voce(a, [act(0, "telLeverDown"), emo(0, "determined")], pe.x + 150);
+    const v = voce(a, [act(0, "telLeverDown"), emo(0, "determined")], pe.x + 150, "left", [{ t: 0.3, f: [pe.x + 10, pe.y - 10], b: [pe.x + 50, pe.y - 20], blend: 0.3 }]);
     naRua(a, b, "o cano apoiado no tijolo; você empurra a ponta", [2850, -350, 0.4], [2900, -380, 0.42], (t) => {
       const k = lin(t, a, a + 0.5);
       return carro(0, { murcho: 1 }) + tijolos(pf.x, PISO_M, 4) + (k > 0 ? cano(pc.x, pc.y, lerp(pc.x, pe.x, ease(k)), lerp(pc.y, pe.y, ease(k))) : "") + v(t) +
@@ -98,8 +102,8 @@ export function episode() {
   // 4 · precisaria de 10 m — e um carro buzina
   seq("N04", 0.2);
   { const a = s("N04") - 0.05, b = cur, tDez = w("N04", 8), tRua = w("N04", 13);
-    const v = voce(a, [act(0, "telLeverDown"), emo(0, "determined"), emo(tRua - a, "flustered")], ponta(2500).x + 150);
-    naRua(a, b, "zoom out: o cano cresce até 10 m e trava a rua; um carro buzina", [2900, -380, 0.42], [5200, -1600, 0.14], (t) => {
+    const v = voce(a, [act(0, "telLeverDown"), emo(0, "determined"), emo(tRua - a, "flustered")], ponta(2500).x + 150, "left", [{ t: 0, f: [ponta(2500).x + 10, ponta(2500).y - 10], b: [ponta(2500).x + 50, ponta(2500).y - 20], blend: 0.01 }]);
+    naRua(a, b, "zoom out: o cano cresce até 10 m e trava a rua; um carro buzina", [2900, -380, 0.42], [6100, -1250, 0.105], (t) => {
       const len = lerp(2500, 8600, ease(lin(t, a + 0.3, tDez + 0.4))), pe = ponta(len);
       const outro = lerp(14000, 7600, ease(lin(t, tDez, tRua)));
       return carro(0, { murcho: 1 }) + tijolos(pf.x, PISO_M, 4) + cano(pc.x, pc.y, pe.x, pe.y, 46 + 100 * lin(t, a, tDez)) + `<g transform="translate(${(pe.x - ponta(2500).x).toFixed(0)} ${(pe.y - ponta(2500).y).toFixed(0)})">${v(t)}</g>` + `<g transform="translate(${outro.toFixed(0)} 0) scale(-1 1)">${carro(0, { cor: "#3a8fd5" })}</g>`;
@@ -139,7 +143,7 @@ export function episode() {
   seq("N08", 0.15);
   { const a = s("N08") - 0.05, b = cur, tA = w("N08", 4), tVinte = w("N08", 6), tF = w("N08", 11);
     noCorte(a, b, "vista de cima: 20 círculos finos cabem no largo; o pistão largo empurra com força 20×", [-60, -300, 0.6], [-60, -200, 0.66], (t) =>
-      corte(t, { carga: 1, desce: 0.12, pressao: 0.6, sobe: 6 * lin(t, tF, b) }) + areas(-330, -1000, lin(t, tA - 0.2, tA + 0.2), lin(t, tA, tVinte + 0.3)) +
+      corte(t, { carga: 0, desce: 0.12, pressao: 0.6, sobe: 6 * lin(t, tF, b) }) + areas(-330, -1000, lin(t, tA - 0.2, tA + 0.2), lin(t, tA, tVinte + 0.3)) +
       placaNum(-330, -1280, "ÁREA ×20", lin(t, tVinte, tVinte + 0.3), "#ffe14a", 120) + setaForca(260, -700, -90, 650, lin(t, tF, tF + 0.4), "#3ad06a", 90) + placaNum(420, -1450, "FORÇA ×20", lin(t, tF + 0.1, tF + 0.4), "#3ad06a", 110));
     cue({ at: tA, type: "pop", gain: 0.3 }, { at: tVinte, type: "bipBom", gain: 0.35 }, { at: tF, type: "whoosh", gain: 0.3 }); }
 
@@ -147,7 +151,7 @@ export function episode() {
   seq("N09", 0.15);
   { const a = s("N09") - 0.05, b = cur, tCabo = w("N09", 2), tDez = w("N09", 8), tDuz = w("N09", 12);
     noCorte(a, b, "o cabo da bomba aparece (alavanca): ×10; depois 20 × 10 = 200", [-350, -150, 0.55], [-330, -150, 0.57], (t) =>
-      corte(t, { carga: 1, desce: 0.12, cabo: lin(t, tCabo - 0.2, tCabo + 0.2), caboAng: 4 * Math.sin(t * 3) }) +
+      corte(t, { carga: 0, desce: 0.12, cabo: lin(t, tCabo - 0.2, tCabo + 0.2), caboAng: 4 * Math.sin(t * 3) }) +
       rotulo(-900, -520, -700, -1150, "cabo = alavanca", lin(t, tCabo, tCabo + 0.4), 0.62, "#ffd27a") + placaNum(-1000, -380, "×10", lin(t, tDez, tDez + 0.3), "#ffe14a", 150),
       (t) => textoGrande(["20 × 10 = 200×"], lin(t, tDuz - 0.1, tDuz + 0.2), 360, 110, "#ffe14a"));
     cue({ at: tCabo, type: "metal", gain: 0.35 }, { at: tDez, type: "pop", gain: 0.35 }, { at: tDuz, type: "bipBom", gain: 0.45 }); }
@@ -167,7 +171,7 @@ export function episode() {
   { const a = s("N11") - 0.05, b = cur, tF = w("N11", 6), tG = w("N11", 11);
     noCorte(a, b, "réguas: o fino desce 20 cm, o largo sobe 1 cm", [-350, -150, 0.55], [-330, -150, 0.57], (t) => {
       const d = ease(lin(t, tF - 0.3, b - 0.3));
-      return corte(t, { carga: 1, desce: 0.1 + 0.85 * d, sobe: 18 * d, pressao: 0.5, cabo: 1, caboAng: 30 * d }) +
+      return corte(t, { carga: 0, desce: 0.1 + 0.85 * d, sobe: 18 * d, pressao: 0.5, cabo: 1, caboAng: 30 * d }) +
         regua(-700, -380 + 36, -380 + 36 + 306 * d, "20 cm", lin(t, tF - 0.2, tF + 0.2)) + regua(520, -870, -870 - 18 * d - 4, "1 cm", lin(t, tG - 0.2, tG + 0.2), "#3ad06a");
     }, (t) => placaNum(540, 420, "PEGADINHA", lin(t, a + 0.2, a + 0.5) * (1 - lin(t, tF, tF + 0.2)), "#ff6a1f", 120));
     cue({ at: a + 0.2, type: "pop", gain: 0.3 }, { at: tF, type: "tique", gain: 0.4 }, { at: tG, type: "tique", gain: 0.4 }); }
@@ -178,7 +182,7 @@ export function episode() {
     const ciclo = (t: number) => (Math.sin((t - a) * Math.PI * 1.6) + 1) / 2; // 0 = cabo em cima
     noCorte(a, b, "close na válvula: a bolinha abre quando o óleo vai e fecha quando quer voltar", [-300, 0, 0.55], [-160, 450, 1.25], (t) => {
       const c = ciclo(t), indo = Math.cos((t - a) * Math.PI * 1.6) > 0;
-      return corte(t, { carga: 1, desce: 0.1 + 0.5 * c, sobe: 20 + 6 * (t - a), pressao: 0.4, cabo: 1, caboAng: 30 * c, valvula: lin(t, tBol - 0.3, tBol), abre: indo ? 1 : 0, fluxo: indo ? 1 : 0 }) +
+      return corte(t, { carga: 0, desce: 0.1 + 0.5 * c, sobe: 20 + 6 * (t - a), pressao: 0.4, cabo: 1, caboAng: 30 * c, valvula: lin(t, tBol - 0.3, tBol), abre: indo ? 1 : 0, fluxo: indo ? 1 : 0 }) +
         rotulo(-20, 555, 250, 1050, "bolinha de metal", lin(t, tBol, tBol + 0.4), 1.0, "#ffe14a") + (t > tVolta ? placaNum(-20, 400, "✕", lin(t, tVolta, tVolta + 0.2), "#ff3b30", 160) : "");
     });
     for (let k = a + 0.3; k < b; k += 1.25) cue({ at: k, type: "bomba", gain: 0.4 });
@@ -187,17 +191,20 @@ export function episode() {
   // 13 · na rua: bombeando, o carro sobe aos pouquinhos
   seq("N13", 0.15);
   { const a = s("N13") - 0.05, b = cur, xj = XT + 380;
-    const v = voce(a, [act(0, "telPump"), emo(0, "determined"), emo(b - a - 0.6, "smug")], xj + 850);
+    const ang = (t: number) => -58 + 26 * ((Math.sin((t - a) * Math.PI * 1.6) + 1) / 2);
+    const ponta = (t: number, d = 0): [number, number] => { const r = (ang(t) * Math.PI) / 180; return [xj + 180 + (540 + d) * Math.cos(r), PISO_M - 125 + (540 + d) * Math.sin(r)]; };
+    const maos: Maos = []; for (let u = 0; u < b - a + 0.5; u += 1 / 15) maos.push({ t: u, f: ponta(a + u, 10), b: ponta(a + u, -40), blend: u === 0 ? 0.3 : 1 / 15 });
+    const v = voce(a, [act(0, "telPump"), emo(0, "determined"), emo(b - a - 0.6, "smug")], xj + 820, "left", maos);
     const sobe = (t: number) => 220 * Math.floor(lin(t, a, b) * 6) / 6 + 30 * ease((lin(t, a, b) * 6) % 1);
     naRua(a, b, "você bombeando o macaco amarelo; a traseira sobe em degraus", [xj + 500, -450, 0.72], [xj + 450, -480, 0.68], (t) =>
-      carro(0, { murcho: 1, ergue: sobe(t) }) + macacoGarrafa(xj, sobe(t) * 0.55, -18 + 22 * ((Math.sin((t - a) * Math.PI * 1.6) + 1) / 2)) + v(t));
+      carro(0, { murcho: 1, ergue: sobe(t) }) + macacoGarrafa(xj, sobe(t) * 0.55, ang(t)) + v(t));
     for (let k = a + 0.2; k < b; k += 1.25) cue({ at: k, type: "bomba", gain: 0.4 });
     music(a, b + 8, "final"); }
 
   // 14 · o nome + escalada: caminhão, avião, lava-jato
   seq("N14", 0.2);
-  { const a = s("N14") - 0.05, b = cur, tCam = w("N14", 18), tAv = w("N14", 19), tLav = w("N14", 21);
-    naRua(a, tCam - 0.1, "o carro erguido; o nome aparece", [XT, -600, 0.9], [XT, -650, 0.95], (t) => carro(0, { murcho: 1, ergue: 220 }) + macacoGarrafa(XT + 380, 121, -18),
+  { const a = s("N14") - 0.05, b = cur, tCam = w("N14", 18), tAv = w("N14", 20), tLav = w("N14", 22);
+    naRua(a, tCam - 0.1, "o carro erguido; o nome aparece", [XT, -600, 0.9], [XT, -650, 0.95], (t) => carro(0, { murcho: 1, ergue: 220 }) + macacoGarrafa(XT + 380, 121, -45),
       (t) => textoGrande(["MACACO", "HIDRÁULICO"], lin(t, a + 0.3, a + 0.6), 230, 120, "#ffe14a"));
     naRua(tCam - 0.1, tAv - 0.05, "um caminhão subindo", [0, -700, 0.3], [0, -750, 0.32], (t) => caminhao(0, 300 * ease(lin(t, tCam, tAv))));
     naRua(tAv - 0.05, tLav - 0.1, "um avião subindo", [0, -1000, 0.25], [0, -1050, 0.26], (t) => aviao(0, 300 * ease(lin(t, tAv, tLav))));
@@ -207,9 +214,10 @@ export function episode() {
   // 15 · virada: o estepe também murcho
   seq("N15", 0.2);
   { const a = s("N15") - 0.05, tEst = w("N15", 7), tMur = w("N15", 12); const b = r3(cur + 1.4); cur = b;
-    const v = voce(a, [act(0, "telHoldFront"), emo(0, "happy"), emo(tMur - a, "blank")], XT + 1100);
+    const ec = [XT + 850, PISO_M - 640 - 161];
+    const v = voce(a, [emo(0, "happy"), emo(tMur - a, "blank")], XT + 1100, "left", [{ t: tEst - a, f: [ec[0] - 150, ec[1] + 40], b: [ec[0] + 150, ec[1] + 20], blend: 0.2 }]);
     naRua(a, tMur - 0.05, "a roda furada fora; você pega o estepe", [XT + 700, -450, 0.75], [XT + 750, -480, 0.8], (t) =>
-      carro(0, { ergue: 220, semRodaTras: true }) + macacoGarrafa(XT + 380, 121, -18) + estepe(XT + 200, PISO_M, 1, 1) + v(t) + (t > tEst ? estepe(XT + 850, PISO_M - 640, 0.7, 0) : ""));
+      carro(0, { ergue: 220, semRodaTras: true }) + macacoGarrafa(XT + 380, 121, -45) + estepe(XT + 200, PISO_M, 1, 1) + v(t) + (t > tEst ? estepe(XT + 850, PISO_M - 640, 0.7, 0) : ""));
     naRua(tMur - 0.05, b, "close: o estepe murcha na mão dele", [XT + 1000, -650, 1.3], [XT + 1000, -680, 1.4], (t) =>
       carro(0, { ergue: 220, semRodaTras: true }) + v(t) + estepe(XT + 850, PISO_M - 640, 0.7, lin(t, tMur, tMur + 0.9)), (t) => preto(lin(t, b - 0.3, b)));
     cue({ at: tMur, type: "ar", dur: 1.0, gain: 0.8 }, { at: tMur + 0.5, type: "triste", gain: 0.6 }); }

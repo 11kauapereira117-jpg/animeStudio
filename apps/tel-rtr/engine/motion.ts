@@ -480,19 +480,19 @@ export function addTelClips(doc: ToonDoc): ToonDoc {
   });
   // ---------------------------------------------------------------- "Explica Aí!" (macaco): levantar o carro na força, empurrar o cano, bombear
   clips.telLiftCar = gesture({
-    pose: { "bones.armF1.rotation": -40, "bones.armF1.spread": 6, "bones.armF2.rotation": -40, "bones.armB1.rotation": -38, "bones.armB1.spread": -6, "bones.armB2.rotation": -42, "bones.body.rotation": 24, "bones.head.rotation": -14, "bones.hips.y": 60 },
+    pose: { "bones.armF1.rotation": -40, "bones.armF1.spread": 6, "bones.armF2.rotation": -40, "bones.armB1.rotation": -38, "bones.armB1.spread": -6, "bones.armB2.rotation": -42, "bones.body.rotation": 24, "bones.head.rotation": -14, "bones.hips.y": 140 },
     antic: 0.06, attack: 0.3, over: 0.04, settle: 0.1, hold: 30,
-    alive: { "bones.body.rotation": [2.5, 11], "bones.head.rotation": [2, 11], "bones.hips.y": [4, 11] },
+    alive: { "bones.body.rotation": [1.2, 0.8], "bones.head.rotation": [1, 0.7] },
   });
   clips.telLeverDown = gesture({
     pose: { "bones.armF1.rotation": -20, "bones.armF1.spread": 4, "bones.armF2.rotation": -8, "bones.armB1.rotation": -18, "bones.armB1.spread": -4, "bones.armB2.rotation": -10, "bones.body.rotation": 30, "bones.head.rotation": -12, "bones.hips.y": 34 },
     antic: 0.05, attack: 0.3, over: 0.04, settle: 0.1, hold: 30,
-    alive: { "bones.body.rotation": [3, 10], "bones.hips.y": [5, 10] },
+    alive: { "bones.body.rotation": [1.2, 0.8] },
   });
   clips.telPump = gesture({
     pose: { "bones.armF1.rotation": -35, "bones.armF1.spread": 6, "bones.armF2.rotation": -30, "bones.armB1.rotation": -33, "bones.armB1.spread": -6, "bones.armB2.rotation": -32, "bones.body.rotation": 26, "bones.head.rotation": -8, "bones.hips.y": 70 },
     antic: 0.04, attack: 0.25, over: 0.04, settle: 0.1, hold: 30,
-    alive: { "bones.armF1.rotation": [16, 1.25], "bones.armB1.rotation": [16, 1.25], "bones.body.rotation": [5, 1.25], "bones.hips.y": [8, 1.25] },
+    alive: { "bones.body.rotation": [4, 0.8], "bones.hips.y": [6, 0.8] },
   });
   // ---------------------------------------------------------------- "Nessa cidade, todo mundo dança"
   // as 4 danças da cidade e a 5ª (a da vó). Ciclos em laço de T s = 2 batidas (120 bpm → T = 1).
