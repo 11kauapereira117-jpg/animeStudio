@@ -326,3 +326,5 @@ export function quadro(ep: Episodio, t: number): string {
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">${DEFS}${cinza}<rect width="${W}" height="${H}" fill="${C.fundo}"/>${p.draw(t)}${pw ? legenda(pw.w, (t - pw.start) / 0.12, p.capY) : ""}</svg>`;
 }
 void mix; void txt;
+
+export const episode = caixaEpisode;

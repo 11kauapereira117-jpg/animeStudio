@@ -4,7 +4,8 @@
    python3 engine/finalizar_caixa.py"""
 import os, subprocess
 APP = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-D = os.path.join(APP, "out/caixa")
+PROJ = os.environ.get("PROJ", "caixa")
+D = os.path.join(APP, f"out/{PROJ}")
 VF = "noise=alls=3:allf=t,vignette=angle=0.55,format=yuv420p"
 AF = ("[2:a]asplit=2[v1][v2];[1:a][v1]sidechaincompress=threshold=0.03:ratio=6:attack=15:release=350[m];"
       "[m]volume=0.8[mm];[v2]volume=1.6[vv];[mm][vv]amix=inputs=2:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=11[a]")

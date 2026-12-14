@@ -6,6 +6,7 @@ mais próximo. Fala sem áudio: duração ESTIMADA (2,6 palavras/s + 0,4 s), rea
    python3 engine/vozes_danca.py"""
 import json, os, re, subprocess
 APP = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+PROJ = os.environ.get("PROJ", "caixa")
 
 def voiced(aud, dur):
     log = subprocess.run(["ffmpeg", "-v", "info", "-i", aud, "-af", "silencedetect=n=-35dB:d=0.1", "-f", "null", "-"], capture_output=True, text=True).stderr
@@ -64,14 +65,14 @@ def align(txt, aud, dur):
     return out
 
 out = []
-for ln in open(os.path.join(APP, "roteiros/caixa_falas.txt"), encoding="utf-8"):
+for ln in open(os.path.join(APP, f"roteiros/{PROJ}_falas.txt"), encoding="utf-8"):
     if not ln.strip(): continue
     code, voz, _dir, txt = [x.strip() for x in ln.split("|", 3)]
-    aud = next((p for p in (os.path.join(APP, "public/caixa", code + e) for e in (".mp3", ".wav")) if os.path.exists(p)), None)
+    aud = next((p for p in (os.path.join(APP, f"public/{PROJ}", code + e) for e in (".mp3", ".wav")) if os.path.exists(p)), None)
     if aud:
         d = float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", aud]))
         out.append({"code": code, "voz": voz, "text": txt, "dur": round(d, 3), "real": True, "words": align(txt, aud, d)})
     else:
         out.append({"code": code, "voz": voz, "text": txt, "dur": round(len(txt.split()) / 2.6 + 0.4, 2), "real": False})
-json.dump(out, open(os.path.join(APP, "story/caixa.vozes.json"), "w"), ensure_ascii=False, indent=0)
+json.dump(out, open(os.path.join(APP, f"story/{PROJ}.vozes.json"), "w"), ensure_ascii=False, indent=0)
 print(len(out), "falas;", sum(o["real"] for o in out), "com áudio;", round(sum(o["dur"] for o in out), 1), "s de voz")

@@ -10,19 +10,20 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { cpus } from "node:os";
-import { caixaEpisode, quadro } from "../story/caixa";
+const PROJ = process.env.PROJ ?? "caixa";
+const { episode, quadro } = await import(`../story/${PROJ}.ts`);
 
 const arg = (k: string) => (process.argv.includes(k) ? process.argv[process.argv.indexOf(k) + 1] : null);
 const APP = join(dirname(fileURLToPath(import.meta.url)), "..");
-const OUT = join(APP, "out", "caixa");
+const OUT = join(APP, "out", PROJ);
 mkdirSync(OUT, { recursive: true });
-const EP = caixaEpisode();
+const EP = episode();
 const FPS = 30, FRAMES = Math.round(EP.duration * FPS);
 
 for (const p of EP.planos) console.log(`${p.a.toFixed(2).padStart(6)}–${p.b.toFixed(2).padStart(6)}  ${p.nome}`);
 console.log(`duração ${EP.duration.toFixed(2)} s, ${FRAMES} quadros, ${EP.planos.length} planos`);
 writeFileSync(join(OUT, "timeline.json"), JSON.stringify({
-  title: "Como o caixa eletrônico sabe que a nota é falsa", video: { width: 1080, height: 1920, fps: FPS, duration: EP.duration, frames: FRAMES },
+  title: EP.title ?? PROJ, video: { width: 1080, height: 1920, fps: FPS, duration: EP.duration, frames: FRAMES },
   voices: EP.voices, sfx: [...EP.sfx].sort((a, b) => a.at - b.at), music: EP.music, words: EP.palavras, planos: EP.planos.map(({ a, b, nome }) => ({ a, b, nome })),
 }, null, 1));
 

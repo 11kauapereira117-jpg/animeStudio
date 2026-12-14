@@ -5,8 +5,9 @@ escreve public/caixa/N01.wav…N15.wav (apaga as vozes provisórias). Depois rod
    python3 engine/cortar_narracao_caixa.py <narracao.mp3|wav>"""
 import os, re, subprocess, sys
 APP = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+PROJ = os.environ.get("PROJ", "caixa")
 src = sys.argv[1]
-falas = [l.split("|", 3) for l in open(os.path.join(APP, "roteiros/caixa_falas.txt"), encoding="utf-8") if l.strip()]
+falas = [l.split("|", 3) for l in open(os.path.join(APP, f"roteiros/{PROJ}_falas.txt"), encoding="utf-8") if l.strip()]
 codes = [f[0].strip() for f in falas]; texts = [f[3].strip() for f in falas]
 dur = float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", src]))
 log = subprocess.run(["ffmpeg", "-v", "info", "-i", src, "-af", "silencedetect=n=-38dB:d=0.18", "-f", "null", "-"], capture_output=True, text=True).stderr
@@ -30,7 +31,7 @@ def best(i, j):  # i: próxima fala a cortar, j: primeira pausa disponível
     return max(a, b, key=lambda x: x[0])
 cuts = [inner[j] for j in best(0, 0)[1]]
 bounds = [max(0.0, v0 - 0.08)] + [c for p in cuts for c in (p[0] + 0.08, p[1] - 0.08)] + [min(dur, v1 + 0.15)]
-d = os.path.join(APP, "public/caixa"); os.makedirs(d, exist_ok=True)
+d = os.path.join(APP, f"public/{PROJ}"); os.makedirs(d, exist_ok=True)
 for f in os.listdir(d):
     if re.match(r"N\d+\.(wav|mp3)$", f): os.remove(os.path.join(d, f))
 for k, c in enumerate(codes):
