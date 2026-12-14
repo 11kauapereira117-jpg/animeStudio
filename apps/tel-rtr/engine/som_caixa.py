@@ -110,6 +110,22 @@ def s_tinta(d=0): t = T(0.7); return 0.5 * lp(noise(0.7), 1500) * np.exp(-t * 6)
 def s_loja(d): return fade(0.04 * bp(noise(d), 300, 3000), 0.2, 0.3)
 def s_apaga(d=0): t = T(0.6); f = 2000 - 1800 * t / 0.6; return 0.2 * np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-t * 2)
 
+# ---- macaco hidráulico
+def s_ar(d=1.0):  # pneu esvaziando: chiado que vai morrendo
+    t = T(d); return 0.35 * bp(noise(d), 2500, 9000) * np.exp(-t * 2.2 / d) * np.minimum(1, t / 0.03)
+def s_buzina(d=0.6):  # buzina de carro: dois tons
+    t = T(d); x = np.sign(np.sin(2 * np.pi * 400 * t)) + np.sign(np.sin(2 * np.pi * 500 * t)); return 0.18 * lp(x, 2500) * env(len(t), 0.01, 0.08)
+def s_bomba(d=0):  # golpe do cabo da bomba: clique metálico + óleo
+    t = T(0.3); return 0.5 * sum(np.sin(2 * np.pi * f * t) for f in (620, 1450)) * np.exp(-t * 30) / 2 + 0.25 * lp(noise(0.3), 600) * np.exp(-t * 14)
+def s_pop(d=0):  # algo aparecendo
+    t = T(0.18); f = 500 + 900 * t / 0.18; return 0.3 * np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-t * 18)
+def s_triste(d=0):  # trombone "uó uó"
+    out = []
+    for f0, dd in ((233, 0.35), (220, 0.35), (207, 0.35), (196, 0.9)):
+        t = T(dd); f = f0 * (1 + 0.012 * np.sin(2 * np.pi * 6 * t)) * (1 - (0.06 * t / dd if dd > 0.5 else 0))
+        x = sum(np.sin(2 * np.pi * np.cumsum(f * k) / SR) / k for k in (1, 2, 3, 4)); out.append(0.22 * lp(x, 1800) * env(len(t), 0.02, 0.08))
+    return np.concatenate(out)
+
 FX = {k[2:]: v for k, v in globals().items() if k.startswith("s_")}
 mix = np.zeros(N)
 for c in tl["sfx"]:
