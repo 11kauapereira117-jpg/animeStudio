@@ -63,3 +63,25 @@ Volume: todos a −14 LUFS e sem silêncio (nenhuma pausa >0,4 s). Nisso já ace
 - Se você esquentar o celular no micro-ondas pra carregar… (por que explode)
 - Se você tentar roubar a bike compartilhada… (como o GPS e a trava pegam)
 - Se você colar fita no código de barras do mercado…
+
+## Estudo 2 (14/12): +6 vídeos do HOWCOME
+| tema | duração | cortes | s/plano |
+|---|---|---|---|
+| etiqueta antifurto | 103,6 s | 36 | 2,9 |
+| tanque de peixe + amoreira (lama vira adubo) | 92,9 s | 26 | 3,6 |
+| bate-estaca (prego → martelo a diesel) | 85,8 s | 26 | 3,3 |
+| casa subterrânea no deserto | 114,5 s | 37 | 3,1 |
+| levantar carro (alavanca → macaco hidráulico) | 111,1 s | 53 | 2,1 |
+| máquina de escrever (carimbo → teclas → rolo) | 115,0 s | 49 | 2,3 |
+| engrenagens 10× em cadeia (11 bilhões de anos) | 123,5 s | 44 | 2,8 |
+
+**A fórmula de verdade é "Se você QUISER fazer X…", não "E se der errado".** O espectador tem um objetivo, tenta do
+jeito ingênuo, não dá certo ou é lento demais, e aí a máquina real é "inventada" passo a passo, uma peça por vez
+(prego → estaca → martelo → peso que cai → martelo a diesel). Cada passo resolve o problema do passo anterior.
+- 85–124 s: todos passam de 1 min com folga.
+- Explicação em **corte transparente**: tubo/cilindro de vidro, óleo laranja brilhando, ar azul, camadas de terra.
+  Close grande na peça, com rótulo pequeno só quando precisa.
+- Personagem aparece nas tentativas ingênuas (fazendo força, suando), e some nos closes da máquina.
+- Escalada por números (10× → 1000× → 11 bilhões de anos) ou por tamanho (1 tanque → vila inteira em vista aérea).
+- Final: virada de humor do dia a dia (grupo do zap "AMANHÃ MUTIRÃO 7H"), ou um número absurdo.
+- Marca HOWCOME nos objetos (café, garrafa de óleo, martelo, parede). Céu azul, de dia, sempre claro.
