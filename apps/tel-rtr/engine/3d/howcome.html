@@ -1,0 +1,124 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head>
+<body><script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script><script type="module">
+// Estilo "manequim em cenário real": cenário 3D com texturas e luz de sol, personagem de pele lisa e roupa simples,
+// andar vindo de captura de movimento (retarget do Xbot). 1080×1920, window.frame(t).
+import * as THREE from "three";
+import { GLTFLoader } from "./vendor/jsm/loaders/GLTFLoader.js";
+import { RGBELoader } from "./vendor/jsm/loaders/RGBELoader.js";
+import * as SU from "./vendor/jsm/utils/SkeletonUtils.js";
+const Q = new URLSearchParams(location.search);
+const r = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+r.setSize(1080, 1920); r.setPixelRatio(1); document.body.appendChild(r.domElement);
+r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFSoftShadowMap; r.outputColorSpace = THREE.SRGBColorSpace;
+r.toneMapping = THREE.ACESFilmicToneMapping; r.toneMappingExposure = 1.0;
+const scene = new THREE.Scene(); scene.background = new THREE.Color("#cfe3f2");
+const cam = new THREE.PerspectiveCamera(35, 1080 / 1920, 0.05, 200);
+const pm = new THREE.PMREMGenerator(r); scene.environment = pm.fromEquirectangular(await new RGBELoader().loadAsync("assets/quarry_01_1k.hdr")).texture; scene.environmentIntensity = 0.45;
+scene.add(new THREE.HemisphereLight("#dfeeff", "#8a7a62", 0.5));
+const sol = new THREE.DirectionalLight("#fff0d6", 3.2); sol.position.set(-5, 8, 6); sol.castShadow = true;
+sol.shadow.mapSize.set(2048, 2048); Object.assign(sol.shadow.camera, { left: -5, right: 5, top: 5, bottom: -5, far: 30 }); sol.shadow.radius = 3; sol.shadow.bias = -0.0003; scene.add(sol);
+// ---------- texturas procedurais (canvas): ruído, ladrilho, reboco
+const rnd = (() => { let s = 7; return () => ((s = (s * 16807) % 2147483647) / 2147483647); })();
+function tex(w, h, desenha, rep = [1, 1]) { const cv = document.createElement("canvas"); cv.width = w; cv.height = h; desenha(cv.getContext("2d"), w, h); const t = new THREE.CanvasTexture(cv); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(...rep); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t; }
+const ruido = (g, w, h, n, a) => { for (let i = 0; i < n; i++) { g.fillStyle = `rgba(${rnd() < 0.5 ? "0,0,0" : "255,255,255"},${a * rnd()})`; g.fillRect(rnd() * w, rnd() * h, 1 + rnd() * 3, 1 + rnd() * 3); } };
+const piso = tex(1024, 1024, (g, w) => { const n = 4, s = w / n; for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) { const v = 205 + rnd() * 18; g.fillStyle = `rgb(${v},${v - 18},${v - 40})`; g.fillRect(i * s, j * s, s, s); g.globalAlpha = 0.25; for (let k = 0; k < 40; k++) { g.fillStyle = `rgba(150,120,90,${0.1 * rnd()})`; g.beginPath(); g.ellipse(i * s + rnd() * s, j * s + rnd() * s, 10 + rnd() * 50, 5 + rnd() * 20, rnd() * 3, 0, 7); g.fill(); } g.globalAlpha = 1; } g.strokeStyle = "#8f8070"; g.lineWidth = 6; for (let i = 0; i <= n; i++) { g.beginPath(); g.moveTo(i * s, 0); g.lineTo(i * s, w); g.moveTo(0, i * s); g.lineTo(w, i * s); g.stroke(); } ruido(g, w, w, 30000, 0.12); }, [4, 4]);
+const reboco = (cor) => tex(512, 512, (g, w) => { g.fillStyle = cor; g.fillRect(0, 0, w, w); ruido(g, w, w, 40000, 0.06); for (let k = 0; k < 25; k++) { g.fillStyle = `rgba(80,60,40,${0.04 * rnd()})`; g.beginPath(); g.ellipse(rnd() * w, rnd() * w, 30 + rnd() * 90, 20 + rnd() * 60, 0, 0, 7); g.fill(); } }, [3, 2]);
+const metal = tex(256, 256, (g, w) => { g.fillStyle = "#a9b1b8"; g.fillRect(0, 0, w, w); for (let y = 0; y < w; y++) { g.fillStyle = `rgba(255,255,255,${0.08 * rnd()})`; g.fillRect(0, y, w, 1); } });
+const Std = (o) => new THREE.MeshStandardMaterial({ roughness: 0.8, ...o });
+const add = (geo, mat, x, y, z, par = scene) => { const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); m.castShadow = m.receiveShadow = true; par.add(m); return m; };
+// ---------- sala: piso, paredes (verde-água embaixo, branco em cima), janela com sol, porta
+const chao = add(new THREE.PlaneGeometry(10, 10), Std({ map: piso, roughness: 0.45 }), 0, 0, 0); chao.rotation.x = -Math.PI / 2;
+add(new THREE.BoxGeometry(10, 1.1, 0.2), Std({ map: reboco("#5fa8a0") }), 0, 0.55, -2.2); add(new THREE.BoxGeometry(10, 2.4, 0.2), Std({ map: reboco("#ece6da") }), 0, 2.3, -2.2);
+add(new THREE.BoxGeometry(10, 0.05, 0.24), Std({ color: "#3f7d76" }), 0, 1.1, -2.18);
+const lado = add(new THREE.BoxGeometry(0.2, 3.5, 10), Std({ map: reboco("#ece6da") }), -2.6, 1.75, 2.5);
+add(new THREE.BoxGeometry(0.22, 1.1, 10), Std({ map: reboco("#5fa8a0") }), -2.59, 0.55, 2.5);
+const ceu = new THREE.Mesh(new THREE.PlaneGeometry(1.6, 1.5), new THREE.MeshBasicMaterial({ color: "#bfe0f5" })); ceu.position.set(-2.48, 1.9, 0.6); ceu.rotation.y = Math.PI / 2; scene.add(ceu);
+for (const [w, h, d, y, z] of [[0.12, 1.6, 0.1, 1.9, -0.2], [0.12, 1.6, 0.1, 1.9, 1.4], [0.12, 0.1, 1.7, 2.7, 0.6], [0.12, 0.1, 1.7, 1.1, 0.6], [0.12, 1.6, 0.06, 1.9, 0.6]]) add(new THREE.BoxGeometry(w, h, d), Std({ color: "#5a3a26", roughness: 0.6 }), -2.47, y, z);
+const porta = add(new THREE.BoxGeometry(0.95, 2.15, 0.08), Std({ color: "#6b4226", roughness: 0.55 }), 1.7, 1.075, -2.08); add(new THREE.SphereGeometry(0.035), Std({ color: "#d4b04a", metalness: 1, roughness: 0.3 }), 1.32, 1.05, -2.03);
+// placa EXPLICA AÍ!
+const placa = tex(512, 256, (g) => { g.fillStyle = "#ff7a1a"; g.fillRect(0, 0, 512, 256); g.fillStyle = "#fff"; g.font = "900 110px Inter, sans-serif"; g.textAlign = "center"; g.fillText("EXPLICA", 256, 118); g.fillText("AÍ!", 256, 228); });
+const pl = add(new THREE.BoxGeometry(1.0, 0.5, 0.04), [Std({ color: "#ddd" }), Std({ color: "#ddd" }), Std({ color: "#ddd" }), Std({ color: "#ddd" }), Std({ map: placa, roughness: 0.5 }), Std({ color: "#ddd" })], 0, 2.85, -2.08);
+// caixa eletrônico (inox escovado, tela acesa)
+const atm = new THREE.Group(); atm.position.set(0, 0, -1.75); scene.add(atm);
+add(new THREE.BoxGeometry(0.7, 1.65, 0.65), Std({ map: metal, metalness: 0.85, roughness: 0.32 }), 0, 0.825, 0, atm);
+add(new THREE.BoxGeometry(0.74, 0.22, 0.7), Std({ color: "#1f2326", roughness: 0.5 }), 0, 1.76, 0, atm);
+add(new THREE.BoxGeometry(0.72, 0.03, 0.68), Std({ color: "#ff7a1a", roughness: 0.5 }), 0, 1.64, 0, atm);
+add(new THREE.BoxGeometry(0.5, 0.36, 0.04), Std({ color: "#15191c", roughness: 0.3 }), 0, 1.36, 0.33, atm);
+const tela = new THREE.Mesh(new THREE.PlaneGeometry(0.44, 0.3), new THREE.MeshBasicMaterial({ color: "#45c1d6" })); tela.position.set(0, 1.36, 0.352); atm.add(tela);
+for (let i = 0; i < 4; i++) for (let j = 0; j < 3; j++) add(new THREE.BoxGeometry(0.06, 0.04, 0.02), Std({ color: "#e8ebee", roughness: 0.4 }), -0.08 + j * 0.08, 1.06 - i * 0.055, 0.33, atm);
+add(new THREE.BoxGeometry(0.38, 0.05, 0.03), Std({ color: "#0d0f11" }), 0, 0.86, 0.33, atm);
+// planta
+add(new THREE.CylinderGeometry(0.2, 0.15, 0.45, 20), Std({ color: "#9a5333", roughness: 0.7 }), -1.9, 0.225, -1.6);
+for (let i = 0; i < 9; i++) { const f = add(new THREE.ConeGeometry(0.05, 0.9, 5), Std({ color: i % 2 ? "#3f7436" : "#4f8a42", roughness: 0.7 }), -1.9 + Math.sin(i * 2.1) * 0.08, 0.85, -1.6 + Math.cos(i * 2.1) * 0.08); f.rotation.set(Math.cos(i * 2.1) * 0.4, 0, -Math.sin(i * 2.1) * 0.4); }
+// ímã (vermelho, polos de aço)
+const ima = new THREE.Group(); scene.add(ima);
+{ const tinta = Std({ color: "#cf2a22", roughness: 0.35, metalness: 0.1 }), aco = Std({ color: "#d0d6db", metalness: 1, roughness: 0.22 });
+  const arco = add(new THREE.TorusGeometry(0.15, 0.06, 16, 32, Math.PI), tinta, 0, 0, 0, ima); arco.rotation.set(Math.PI / 2, 0, 0);
+  for (const s of [-1, 1]) { add(new THREE.BoxGeometry(0.12, 0.12, 0.2), tinta, 0.15 * s, 0, -0.1, ima); add(new THREE.BoxGeometry(0.122, 0.122, 0.07), aco, 0.15 * s, 0, -0.235, ima); } }
+// ---------- personagem: corpo real, acabamento "manequim" (pele lisa, roupa de cor sólida)
+const gl = await new GLTFLoader().loadAsync("assets/rpm.glb"), teo = gl.scene; scene.add(teo);
+const cor = { Wolf3D_Head: "#c99572", Wolf3D_Body: "#c99572", Wolf3D_Outfit_Top: "#2f6fae", Wolf3D_Outfit_Bottom: "#26324a", Wolf3D_Outfit_Footwear: "#2a2a2a", Mesh: "#2a1d16" };
+let malha = null;
+teo.traverse((o) => { if (!o.isMesh) return; o.castShadow = o.receiveShadow = true; o.frustumCulled = false; if (o.name === "Wolf3D_Beard") o.visible = false;
+  if (cor[o.name]) o.material = Std({ color: cor[o.name], roughness: o.name.includes("Outfit") ? 0.85 : 0.55 });
+  if (o.isSkinnedMesh && !malha && o.name === "Wolf3D_Body") malha = o; });
+// retarget do andar (Xbot / captura de movimento) para o esqueleto do personagem
+const xb = await new GLTFLoader().loadAsync("assets/Xbot.glb");
+let xMesh = null; xb.scene.traverse((o) => { if (o.isSkinnedMesh && !xMesh) xMesh = o; });
+// retarget manual: rotação de cada osso no mundo = (fonte animada × fonte em T⁻¹) × alvo em T
+const xBones = {}; xb.scene.traverse((o) => { if (o.isBone) xBones[o.name.replace("mixamorig:", "").replace("mixamorig", "")] = o; });
+const xMixer = new THREE.AnimationMixer(xb.scene);
+const xWalk = xMixer.clipAction(xb.animations.find((a) => a.name === "walk")), xIdle = xMixer.clipAction(xb.animations.find((a) => a.name === "idle")); xWalk.play(); xIdle.play();
+xb.scene.updateMatrixWorld(true);
+const qsT = {}; for (const n in xBones) qsT[n] = xBones[n].getWorldQuaternion(new THREE.Quaternion());
+malha.skeleton.pose(); teo.updateMatrixWorld(true);
+const qtT = {}, ordem = []; malha.skeleton.bones.forEach((b) => { qtT[b.name] = b.getWorldQuaternion(new THREE.Quaternion()); ordem.push(b); });
+const qTmp = new THREE.Quaternion(), qPar = new THREE.Quaternion(), qTeo0 = new THREE.Quaternion();
+function aplicaAnim(t, wWalk) {
+  xWalk.setEffectiveWeight(wWalk); xIdle.setEffectiveWeight(1 - wWalk); xMixer.setTime(t); xb.scene.updateMatrixWorld(true);
+  teo.getWorldQuaternion(qTeo0);
+  for (const b of ordem) { const xs = xBones[b.name]; if (!xs) continue;
+    const delta = xs.getWorldQuaternion(qTmp).multiply(qsT[b.name].clone().invert());
+    const alvo = qTeo0.clone().multiply(delta).multiply(qtT[b.name]);
+    b.parent.updateMatrixWorld(true); b.parent.getWorldQuaternion(qPar); b.quaternion.copy(qPar.invert().multiply(alvo)); b.updateMatrixWorld(true); }
+}
+const B = {}; teo.traverse((o) => { if (o.isBone) B[o.name] = o; });
+// ---------- câmera e ação
+const lerp = (a, b, u) => a + (b - a) * u, cl = (x) => Math.min(1, Math.max(0, x)), ease = (u) => u * u * (3 - 2 * u), lin = (t, a, b) => cl((t - a) / (b - a));
+const v0 = new THREE.Vector3(), v1 = new THREE.Vector3(), qa = new THREE.Quaternion(), qw = new THREE.Quaternion(), qp = new THREE.Quaternion();
+function aim(n, filho, dir, k = 1) { const bo = B[n], fi = B[filho]; teo.updateMatrixWorld(true); bo.getWorldPosition(v0); fi.getWorldPosition(v1); v1.sub(v0).normalize();
+  qa.setFromUnitVectors(v1, dir.clone().normalize()); bo.getWorldQuaternion(qw); const alvo = qw.clone().premultiply(qa); bo.parent.getWorldQuaternion(qp); const loc = qp.invert().multiply(alvo); bo.quaternion.slerp(loc, k); }
+const D = (x, y, z) => new THREE.Vector3(x, y, z).applyAxisAngle(new THREE.Vector3(0, 1, 0), teo.rotation.y);
+const ATMF = -1.75 + 0.325, ALVO = new THREE.Vector3(-0.1, 1.15, ATMF + 0.27);
+window.frame = (t) => {
+  const tPara = 2.3, tLev = 3.1, tPuxa = 3.45, tBate = 3.64, tC2 = 3.95, tC3 = 4.5, tC4 = 5.3;
+  teo.rotation.y = Math.atan2(1.45, -1.05);
+  const ini = new THREE.Vector3(-1.9, 0, 0.2), fim = new THREE.Vector3(-0.5, 0, -0.82);
+  const anda = Math.min(1, t / tPara), recua = 0.07 * Math.sin(Math.PI * lin(t, tBate, tBate + 0.5));
+  teo.position.copy(ini).lerp(fim, anda).add(D(0, 0, 0.05 * lin(t, tPuxa, tBate) - recua));
+  const wW = 1 - ease(lin(t, tPara - 0.3, tPara + 0.2)); teo.updateMatrixWorld(true); aplicaAnim(t, wW);
+  // braços: seguram o ímã na cintura → levantam na direção do caixa → depois de grudar, descem devagar
+  const lev = ease(lin(t, tPara - 0.1, tLev)) + 0.15 * ease(lin(t, tPuxa, tBate)), desce = ease(lin(t, tBate + 0.25, tBate + 1.4)), solto = t > tBate;
+  for (const [l, s] of [["Left", 1], ["Right", -1]]) {
+    if (!solto) { aim(l + "Arm", l + "ForeArm", D(s * 0.12, lerp(-0.95, -0.3, lev), lerp(0.35, 1, lev)), 0.9); aim(l + "ForeArm", l + "Hand", D(-s * lerp(0.6, 0.2, lev), lerp(0.25, 0.08, lev), 0.85), 0.9); }
+    else { aim(l + "Arm", l + "ForeArm", D(s * 0.15, lerp(-0.3, -1, desce), lerp(1, 0.2, desce)), 0.9); aim(l + "ForeArm", l + "Hand", D(s * 0.05, lerp(0.05, -1, desce), lerp(1, 0.4, desce)), 0.9); }
+  }
+  aim("Head", "HeadTop_End", D(0, 1, lerp(0.05, 0.25, lev) - 0.2 * desce), 0.5);
+  teo.updateMatrixWorld(true); const hL = new THREE.Vector3(), hR = new THREE.Vector3(); B.LeftHand.getWorldPosition(hL); B.RightHand.getWorldPosition(hR);
+  const nas = hL.add(hR).multiplyScalar(0.5).add(D(0, 0.03, 0.2)), u3 = lin(t, tPuxa, tBate) ** 3;
+  const vib = t > tBate ? 0.008 * Math.exp(-(t - tBate) * 10) * Math.sin((t - tBate) * 90) : 0;
+  if (t < tPuxa) { ima.position.copy(nas); ima.rotation.set(0, teo.rotation.y + Math.PI, 0); }
+  else if (t < tBate) { ima.position.copy(nas).lerp(ALVO, u3); ima.rotation.set(0, lerp(teo.rotation.y - Math.PI, 0, u3), 0); }
+  else { ima.position.copy(ALVO).add(new THREE.Vector3(0, vib, 0)); ima.rotation.set(0, 0, 0); }
+  // câmera (estilo HOWCOME: altura dos olhos, quase parada, cortes secos)
+  const sh = t > tBate && t < tBate + 0.35 ? 0.012 * Math.sin((t - tBate) * 60) * Math.exp(-(t - tBate) * 8) : 0;
+  if (Q.get("cam")) { const C = Q.get("cam").split(",").map(Number); cam.position.set(C[0], C[1], C[2]); cam.lookAt(C[3], C[4], C[5]); }
+  else if (t < tC2) { const u = ease(lin(t, 0, tC2)); cam.fov = 42; cam.position.set(lerp(1.2, 1.25, u) + sh, 1.5 + sh, lerp(2.9, 2.3, u)); cam.lookAt(lerp(-1.3, -0.45, u), 1.05, lerp(-0.4, -0.85, u)); }
+  else if (t < tC3) { const u = ease(lin(t, tC2, tC3)); cam.fov = 35; cam.position.set(lerp(0.75, 0.68, u), 1.25, lerp(-0.25, -0.35, u)); cam.lookAt(ALVO.x - 0.05, ALVO.y - 0.03, ALVO.z - 0.1); }
+  else if (t < tC4) { const u = ease(lin(t, tC3, tC4)); cam.fov = 35; cam.position.set(0.3, lerp(0.92, 0.9, u), lerp(-0.6, -0.75, u)); cam.lookAt(0, 0.8, ATMF); }
+  else { const u = ease(lin(t, tC4, 6.4)); const hd = new THREE.Vector3(); B.Head.getWorldPosition(hd); cam.fov = 32; cam.position.copy(hd).add(D(lerp(-0.45, -0.38, u), 0.05, lerp(0.75, 0.62, u))); cam.lookAt(hd.x, hd.y + 0.04, hd.z); }
+  cam.updateProjectionMatrix();
+  r.render(scene, cam);
+};
+window.frame(+(Q.get("t") ?? 0)); window.PRONTO = true;
+</script></body></html>
