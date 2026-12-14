@@ -1,0 +1,15 @@
+N01 — NARRADOR (gancho, rápido, ênfase em SOZINHO): Se você quiser levantar um carro SOZINHO... pra trocar um pneu furado...
+N02 — NARRADOR (esforço, frustrado no final): Primeiro você tenta na força. Só que o carro pesa uma tonelada. Nem mexe.
+N03 — NARRADOR (esperto, explicando): Então você pega um cano comprido e apoia num tijolo. Uma alavanca. Quanto mais longe você empurra, menos força precisa.
+N04 — NARRADOR (virada cômica): Mas pra levantar uma tonelada, o cano teria que ter uns dez metros. E não cabe na rua.
+N05 — NARRADOR (curto, misterioso): Então você troca o cano... por óleo.
+N06 — NARRADOR (calmo, mostrando peça por peça): Dois cilindros cheios de óleo, ligados por baixo. Um fininho, e um largo, embaixo do carro.
+N07 — NARRADOR (didático, ênfase em IGUALZINHA): O óleo não se espreme. Quando você aperta o fininho, a pressão passa IGUALZINHA pro outro lado.
+N08 — NARRADOR (animado): Só que o pistão largo tem a área vinte vezes maior. Então ele empurra com vinte vezes mais força.
+N09 — NARRADOR (rápido, contando nos dedos): E o cabo da bomba é uma alavanca: multiplica mais dez. Vinte vezes dez... duzentas vezes.
+N10 — NARRADOR (impressionado): Você empurra com a força de um saco de arroz de cinco quilos... e do outro lado sai força de uma tonelada.
+N11 — NARRADOR (cúmplice, "tem um porém"): Mas tem uma pegadinha: o pistão fino desce vinte centímetros pro grande subir só um.
+N12 — NARRADOR (explicando o truque): Por isso você bombeia. Uma bolinha de metal deixa o óleo passar pra lá... mas não deixa voltar.
+N13 — NARRADOR (ritmado, satisfeito): Bombeia, bombeia... e o carro sobe um pouquinho de cada vez.
+N14 — NARRADOR (crescendo, ênfase no final): É assim que funciona o macaco hidráulico. E com a mesma ideia, só que maior, dá pra levantar um caminhão... um avião... e o elevador do lava-jato.
+N15 — NARRADOR (virada cômica, desanimado no fim): Aí você tira o pneu furado, pega o estepe... e o estepe também tá murcho.
