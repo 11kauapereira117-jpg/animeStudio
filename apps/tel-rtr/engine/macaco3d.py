@@ -16,7 +16,8 @@ OUT = args[0] if args and not args[0].startswith("--") else "out/macaco3d"
 FRAME = int(args[args.index("--frame") + 1]) if "--frame" in args else None
 RES = int(args[args.index("--res") + 1]) if "--res" in args else 720
 SAMPLES = int(args[args.index("--samples") + 1]) if "--samples" in args else 32
-FPS, DUR = 24, 5.0
+GANCHO = "--gancho" in args  # 3 s: você tenta levantar a traseira na mão
+FPS, DUR = 24, (3.0 if GANCHO else 5.0)
 
 bpy.ops.wm.read_factory_settings(use_empty=True)
 sc = bpy.context.scene
@@ -300,7 +301,10 @@ def camera():
     tr.target, tr.track_axis, tr.up_axis = alvo, "TRACK_NEGATIVE_Z", "UP_Y"
     n = int(FPS * DUR)
     # travelling lento: plano geral 3/4 traseiro -> aproxima do pneu murcho
-    for f, cp, ap in ((1, (4.6, -4.4, 1.05), (0.6, 0.6, 0.95)), (n, (2.0, -3.6, 0.8), (1.55, -0.9, 0.45))):
+    chaves = ((1, (4.6, -4.4, 1.05), (0.6, 0.6, 0.95)), (n, (2.0, -3.6, 0.8), (1.55, -0.9, 0.45)))
+    if GANCHO:  # 3/4 traseiro baixo, aproxima devagar do esforço
+        chaves = ((1, (3.4, -4.0, 1.0), (2.0, 0.0, 0.85)), (n, (3.0, -3.1, 0.95), (2.1, 0.0, 0.9)))
+    for f, cp, ap in chaves:
         cam.location, alvo.location = cp, ap
         cam.keyframe_insert("location", frame=f)
         alvo.keyframe_insert("location", frame=f)
@@ -320,7 +324,10 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "3d"
 import boneco3d  # noqa: E402
 
 # você: parado olhando o pneu, depois se ajoelha para consertar
-boneco3d.add_boneco([(1, "Idle_Loop", 0, 1), (34, "Fixing_Kneeling", 0, 1)], loc=(1.95, -1.3, 0), rot_z=math.radians(-120), camisa=(0.55, 0.36, 0.03), calca=(0.015, 0.025, 0.07))
+if GANCHO:  # segura o para-choque e puxa pra cima; o carro nem se mexe
+    boneco3d.add_boneco([(1, "Push_Loop", 0, 1)], loc=(2.45, 0.0, 0), rot_z=math.radians(-90), camisa=(0.75, 0.75, 0.72), calca=(0.05, 0.07, 0.12), tenis=(0.25, 0.12, 0.05), manequim=True)
+else:
+    boneco3d.add_boneco([(1, "Idle_Loop", 0, 1), (34, "Fixing_Kneeling", 0, 1)], loc=(1.95, -1.3, 0), rot_z=math.radians(-120), camisa=(0.55, 0.36, 0.03), calca=(0.015, 0.025, 0.07))
 
 r = sc.render
 r.engine = "CYCLES"

@@ -26,9 +26,13 @@ def _mat_corpo(camisa, calca, tenis, pele="T_Superhero_Male_Ligh.png"):
     N, L = nt.nodes, nt.links
     b = N["Principled BSDF"]
     tc = N.new("ShaderNodeTexCoord")
-    sk = N.new("ShaderNodeTexImage")
-    sk.image = _img(pele)
-    L.new(tc.outputs["UV"], sk.inputs["Vector"])
+    if pele:
+        sk = N.new("ShaderNodeTexImage")
+        sk.image = _img(pele)
+        L.new(tc.outputs["UV"], sk.inputs["Vector"])
+    else:  # manequim: bege fosco liso
+        sk = N.new("ShaderNodeRGB")
+        sk.outputs["Color"].default_value = (0.72, 0.52, 0.36, 1)
     sep = N.new("ShaderNodeSeparateXYZ")
     L.new(tc.outputs["Generated"], sep.inputs["Vector"])
 
@@ -67,7 +71,7 @@ def _mat_corpo(camisa, calca, tenis, pele="T_Superhero_Male_Ligh.png"):
     cm.operation = "MULTIPLY"
     L.new(tronco, cm.inputs[0])
     L.new(alt_camisa, cm.inputs[1])
-    cor = mix(sk.outputs["Color"], camisa, cm.outputs["Value"])
+    cor = mix(sk.outputs[0], camisa, cm.outputs["Value"])
     cor = mix(cor, calca, faixa(sep.outputs["Z"], 0.045, 0.505))
     cor = mix(cor, tenis, faixa(sep.outputs["Z"], -1, 0.05))
     L.new(cor, b.inputs["Base Color"])
@@ -111,14 +115,26 @@ def _acoes():
 
 
 def add_boneco(trilha, loc=(0, 0, 0), rot_z=0.0, camisa=(0.16, 0.3, 0.55), calca=(0.06, 0.09, 0.18),
-               tenis=(0.03, 0.03, 0.03), cabelo="Hair_SimpleParted", escala=1.0):
+               tenis=(0.03, 0.03, 0.03), cabelo="Hair_SimpleParted", escala=1.0, manequim=False):
     """trilha: lista de (frame_inicio, nome_acao, frame_dentro_da_acao_inicial, velocidade) em NLA, sem cortes secos."""
     acoes = _acoes()
     antes = set(bpy.data.objects)
-    bpy.ops.import_scene.fbx(filepath=os.path.join(UBC, "Unity", "Superhero_Male_FullBody.fbx"))
+    if manequim:  # boneco-manequim bege fosco (o mesmo rig das animações): o look do HOWCOME
+        ja = set(bpy.data.actions)
+        bpy.ops.import_scene.fbx(filepath=os.path.join(A, "ual", "Unreal Engine", "AL_Standard.fbx"))
+        # usa as ações que vieram ligadas a este manequim (mesmos nomes, sufixo .001)
+        acoes = {a.name.split("|")[-1].split(".")[0]: a for a in set(bpy.data.actions) - ja}
+    else:
+        bpy.ops.import_scene.fbx(filepath=os.path.join(UBC, "Unity", "Superhero_Male_FullBody.fbx"))
     novos = set(bpy.data.objects) - antes
     arm = [o for o in novos if o.type == "ARMATURE"][0]
     for o in novos:
+        if manequim and o.type == "MESH":
+            o.data.materials.clear()
+            o.data.materials.append(_mat_corpo(camisa, calca, tenis, pele=None))
+            for p in o.data.polygons:
+                p.use_smooth = True
+            continue
         if o.type != "MESH":
             continue
         o.data.materials.clear()
@@ -133,7 +149,8 @@ def add_boneco(trilha, loc=(0, 0, 0), rot_z=0.0, camisa=(0.16, 0.3, 0.55), calca
     # cabelo preso ao osso da cabeça (bone parent é relativo à PONTA do osso)
     hb = arm.data.bones["Head"]
     antes = set(bpy.data.objects)
-    bpy.ops.import_scene.fbx(filepath=os.path.join(A, "ubc", "Hairstyles", "Origin at 0", "FBX (Unity)", f"{cabelo}.fbx"))
+    if not manequim:
+        bpy.ops.import_scene.fbx(filepath=os.path.join(A, "ubc", "Hairstyles", "Origin at 0", "FBX (Unity)", f"{cabelo}.fbx"))
     for o in set(bpy.data.objects) - antes:
         if o.type != "MESH":
             bpy.data.objects.remove(o)
@@ -146,6 +163,7 @@ def add_boneco(trilha, loc=(0, 0, 0), rot_z=0.0, camisa=(0.16, 0.3, 0.55), calca
         o.data.materials.append(_mat_cor("cabelo", (0.03, 0.018, 0.01), 0.55))
     # animações: uma trilha NLA por ação, com transição suave (blend_in) entre elas
     arm.animation_data_create()
+    arm.animation_data.action = None  # o FBX vem com a pose T ativa por cima das trilhas
     for i, (f0, nome, a0, vel) in enumerate(trilha):
         act = acoes[nome]
         fim = trilha[i + 1][0] + 8 if i + 1 < len(trilha) else f0 + 600
