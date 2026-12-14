@@ -277,7 +277,7 @@ export function episode() {
     const v11 = voce(a, [{ at: 0, action: "grab", prop: "cartao", anchor: "hand" }, { at: 0, action: "play", clip: "telLookCard", duration: 30, layer: 1, fadeIn: 0.01 }, { at: 0, action: "pose", control: "emotion", value: "sad", duration: 0 }], { wx: -1000 });
     naSala(a, b, "você, cabisbaixo, olha o próprio cartão", [-1000, -1000, 1.0], [-1000, -1100, 1.25], () => ({}),
       (t) => v11(t));
-    music(a, b + 7, "final");
+    music(a, b + 12, "final");
   }
 
   // ================================================================ 12 · o cartão: a tarja apagou, o chip funciona
@@ -302,14 +302,18 @@ export function episode() {
   // ================================================================ 13 · pergunta final
   // ================================================================ 13 · descoberta final: o chip por dentro (sem chamada para comentar)
   {
-    const a = cur; cur = r3(cur + 2.4); const b = cur;
-    plano(a, b, "descoberta: o chip é um microcircuito — não guarda nada em ímã", (t) => {
-      const u = lin(t, a, b - 0.4), ab = ease(lin(t, a + 0.25, a + 1.0));
+    const a = cur; const m1 = r3(cur + 2.3); cur = r3(cur + 4.2); const b = cur;
+    plano(a, m1, "descoberta: o chip é um microcircuito — não guarda nada em ímã", (t) => {
+      const u = lin(t, a, m1), ab = ease(lin(t, a + 0.25, a + 1.0));
       return cam(chipMacro(t, ab) + rotulo(150, -150, 250, -620, "microcircuito", lin(t, a + 0.9, a + 1.25), 1.15, "#6ad8ff"), 0, -60, lerp(1.0, 1.15, ease(u))) +
-        textoGrande(["O CHIP NÃO USA ÍMÃ"], lin(t, a + 1.1, a + 1.4), 1450, 74) + preto(lin(t, b - 0.25, b));
+        textoGrande(["O CHIP NÃO USA ÍMÃ"], lin(t, a + 1.1, a + 1.4), 1450, 74);
     }, 1700);
+    // fecho: ele volta ao caixa, encosta o cartão pelo chip e a tela confirma
+    const vf = voce(m1, [{ at: 0, action: "grab", prop: "cartao", anchor: "hand" }, { at: 0, action: "play", clip: "telPress", duration: 2, layer: 1, fadeIn: 0.15 }, { at: 0, action: "pose", control: "emotion", value: "surprised", duration: 0 }, { at: 0.9, action: "pose", control: "emotion", value: "smug", duration: 0.3 }], { wx: -420 });
+    naSala(m1, b, "fecho: o cartão funciona pelo chip", [-250, -900, 1.05], [-200, -920, 1.15], (t) => (t > m1 + 0.7 ? { tela: "CHIP OK ✓", telaCor: "#5aff9a" } : { tela: "LENDO CHIP…", telaCor: "#ffd24a" }),
+      (t) => vf(t), (t) => textoGrande(["O CHIP NÃO USA ÍMÃ"], 1, 1450, 74) + preto(lin(t, b - 0.3, b)));
     ep.semLegenda.push([a, b]);
-    cue({ at: a, type: "whoosh", gain: 0.3 }, { at: a + 1.1, type: "bipBom", gain: 0.45 });
+    cue({ at: a, type: "whoosh", gain: 0.3 }, { at: a + 1.1, type: "bipBom", gain: 0.45 }, { at: m1 + 0.7, type: "bipBom", gain: 0.5 });
   }
 
   ep.duration = r3(cur);
