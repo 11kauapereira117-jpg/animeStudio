@@ -85,3 +85,13 @@ jeito ingênuo, não dá certo ou é lento demais, e aí a máquina real é "inv
 - Escalada por números (10× → 1000× → 11 bilhões de anos) ou por tamanho (1 tanque → vila inteira em vista aérea).
 - Final: virada de humor do dia a dia (grupo do zap "AMANHÃ MUTIRÃO 7H"), ou um número absurdo.
 - Marca HOWCOME nos objetos (café, garrafa de óleo, martelo, parede). Céu azul, de dia, sempre claro.
+
+## Estudo 3 — números reais (dono, dez/2026)
+- **Nota falsa no caixa (Face): ~4.000 views, retenção boa.** Ímã (Face 10h30 + TikTok): fraco — 309 views, só 40 passaram de 3 s (13%).
+- Por que a nota funcionou:
+  - Gancho com **um personagem tentando se dar bem** (golpe) e a pergunta "Mas como?" em 3 s.
+  - **Rounds tentativa → sensor por dentro → RECUSADA**, cada um mais esperto que o anterior: dá vontade de ver o próximo.
+  - Final com **virada de justiça** ("queria ganhar 100 e entregou o próprio nome").
+  - Tema do dia a dia que todo mundo já usou (caixa, nota de dinheiro).
+- Por que o ímã falhou: o gancho era hipotético ("se você colocar…") sem alguém com motivo; nada em jogo.
+- Regra daqui pra frente: **alguém com motivo + máquina do dia a dia que pega ele em rounds + virada no fim**.
