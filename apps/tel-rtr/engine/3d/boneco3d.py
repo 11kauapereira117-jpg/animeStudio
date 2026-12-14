@@ -164,7 +164,9 @@ def add_boneco(trilha, loc=(0, 0, 0), rot_z=0.0, camisa=(0.16, 0.3, 0.55), calca
     # animações: uma trilha NLA por ação, com transição suave (blend_in) entre elas
     arm.animation_data_create()
     arm.animation_data.action = None  # o FBX vem com a pose T ativa por cima das trilhas
-    for i, (f0, nome, a0, vel) in enumerate(trilha):
+    for i, item in enumerate(trilha):
+        f0, nome, a0, vel = item[:4]
+        blend = item[4] if len(item) > 4 else 8  # 0 = troca seca (use em corte de câmera)
         act = acoes[nome]
         fim = trilha[i + 1][0] + 8 if i + 1 < len(trilha) else f0 + 600
         tr = arm.animation_data.nla_tracks.new()
@@ -175,9 +177,10 @@ def add_boneco(trilha, loc=(0, 0, 0), rot_z=0.0, camisa=(0.16, 0.3, 0.55), calca
         dur = (act.frame_range[1] - a0) * st.scale
         if nome.endswith("Loop"):
             st.repeat = max(1.0, (fim - f0) / dur)
-        st.extrapolation = "HOLD_FORWARD" if i + 1 == len(trilha) else "NOTHING"
-        if i:
-            st.blend_in = 8
+        # segura a última pose (as trilhas de cima cobrem): nunca cai na pose T entre clipes
+        st.extrapolation = "HOLD" if i == 0 else "HOLD_FORWARD"
+        if i and blend:
+            st.blend_in = blend
         if act.slots:
             st.action_slot = act.slots[0]
     # a animação controla o próprio objeto; posiciona por uma âncora (Empty) acima dele
@@ -186,3 +189,28 @@ def add_boneco(trilha, loc=(0, 0, 0), rot_z=0.0, camisa=(0.16, 0.3, 0.55), calca
     ancora.location, ancora.rotation_euler.z, ancora.scale = loc, rot_z, (escala,) * 3
     arm.parent = ancora
     return arm
+
+
+def rosto(arm, olho=(0.02, 0.02, 0.025), sep=0.036, frente=-0.105, z=1.70):
+    """Rosto mínimo no manequim: dois olhos e sobrancelhas presos ao osso da cabeça (rig UE, frente em -Y)."""
+    hb = arm.data.bones["Head"]
+    m = _mat_cor("olhos", olho, 0.25)
+    objs = []
+    for s in (-1, 1):
+        bpy.ops.mesh.primitive_uv_sphere_add(radius=0.013, location=(s * sep, frente, z), segments=16, ring_count=8)
+        o = bpy.context.object
+        o.scale.y = 0.5
+        objs.append(o)
+        bpy.ops.mesh.primitive_cube_add(location=(s * sep, frente + 0.004, z + 0.03), rotation=(0, s * 0.12, 0))
+        b = bpy.context.object
+        b.scale = (0.017, 0.004, 0.0045)
+        objs.append(b)
+    bpy.context.view_layer.update()
+    A = arm.matrix_world.copy()  # posição de repouso -> mundo (o boneco já está na âncora)
+    for o in objs:
+        o.data.materials.append(m)
+        mw = A @ o.matrix_world
+        o.parent, o.parent_type, o.parent_bone = arm, "BONE", "Head"
+        o.matrix_parent_inverse = (arm.matrix_world @ hb.matrix_local @ Matrix.Translation((0, hb.length, 0))).inverted()
+        o.matrix_basis = mw
+    return objs
