@@ -228,3 +228,20 @@ export function tarjaReal(t: number, k: number, imaX: number): string {
   const leg = (txt: string, y: number, op: number) => `<text x="${f(lerp(-450, 450, k))}" y="${y}" font-family="Inter" font-weight="800" font-size="60" fill="#fff" text-anchor="middle" stroke="#000" stroke-width="10" paint-order="stroke" opacity="${f(op)}">${txt}</text>`;
   return faixa + barras + leg("dados = ordem dos mini-ímãs", -880, 1 - clamp(k * 3)) + leg("tudo virado igual = apagou", -880, clamp(k * 3 - 2));
 }
+
+// ------------------------------------------------------------------------------------------------ etiquetas com seta
+/**
+ * Etiqueta com seta (como no 1º vídeo): o texto em (lx, ly) e uma seta que se desenha até a peça em (px, py).
+ * Coordenadas do mundo; z = zoom da câmera do plano (o texto fica sempre do mesmo tamanho na tela). k 0…1 anima.
+ */
+export function rotulo(px: number, py: number, lx: number, ly: number, txt: string, k: number, z: number, cor = "#ffffff"): string {
+  if (k <= 0.001) return "";
+  const s = 1 / z, u = ease(clamp(k * 1.4)), fs = 50 * s;
+  const ax = lx, ay = ly + (py > ly ? 16 * s : -fs - 4 * s); // a seta sai da borda do texto do lado da peça
+  const dx = px - ax, dy = py - ay, L = Math.hypot(dx, dy) || 1, ex = ax + dx * u, ey = ay + dy * u;
+  const ux = dx / L, uy = dy / L, h = 22 * s;
+  const ponta = u > 0.95 ? `<path d="M${f(px)} ${f(py)} L${f(px - ux * h - uy * h * 0.6)} ${f(py - uy * h + ux * h * 0.6)} L${f(px - ux * h + uy * h * 0.6)} ${f(py - uy * h - ux * h * 0.6)} Z" fill="${cor}" stroke="#000" stroke-width="${f(3 * s)}"/>` : "";
+  const linha = `<path d="M${f(ax)} ${f(ay)} L${f(ex)} ${f(ey)}" stroke="#000" stroke-width="${f(11 * s)}" stroke-linecap="round" opacity="0.55"/><path d="M${f(ax)} ${f(ay)} L${f(ex)} ${f(ey)}" stroke="${cor}" stroke-width="${f(5.5 * s)}" stroke-linecap="round"/>`;
+  const texto = `<text x="${f(lx)}" y="${f(ly)}" font-family="Inter" font-weight="800" font-size="${f(fs)}" text-anchor="middle" fill="${cor}" stroke="#000" stroke-width="${f(11 * s)}" stroke-linejoin="round" paint-order="stroke" opacity="${f(clamp(k * 3))}">${txt}</text>`;
+  return `<g>${linha}${ponta}${texto}</g>`;
+}
