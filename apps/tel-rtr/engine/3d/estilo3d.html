@@ -1,0 +1,125 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head>
+<body><script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script><script type="module">
+// Teste de estilo "3D desenhado": cenário 3D com perspectiva e sombra, acabamento chapado (toon) — 1080×1920.
+import * as THREE from "three";
+import { GLTFLoader } from "./vendor/jsm/loaders/GLTFLoader.js";
+import { RGBELoader } from "./vendor/jsm/loaders/RGBELoader.js";
+const Q = new URLSearchParams(location.search);
+const r = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+r.setSize(1080, 1920); r.setPixelRatio(1); document.body.appendChild(r.domElement);
+r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFSoftShadowMap; r.outputColorSpace = THREE.SRGBColorSpace;
+const scene = new THREE.Scene(); scene.background = new THREE.Color("#e9e2d6");
+const cam = new THREE.PerspectiveCamera(32, 1080 / 1920, 0.1, 100);
+// luz: céu suave + "sol" da janela com sombra macia
+scene.add(new THREE.HemisphereLight("#fff6ea", "#b9a88f", 0.7));
+{ const pm = new THREE.PMREMGenerator(r); const hdr = await new RGBELoader().loadAsync("assets/venice_sunset_1k.hdr"); scene.environment = pm.fromEquirectangular(hdr).texture; scene.environmentIntensity = 0.55; }
+r.toneMapping = THREE.ACESFilmicToneMapping; r.toneMappingExposure = 1.1;
+const sol = new THREE.DirectionalLight("#fff1d8", 2.4); sol.position.set(-4, 7, 5); sol.castShadow = true;
+sol.shadow.mapSize.set(2048, 2048); Object.assign(sol.shadow.camera, { left: -6, right: 6, top: 6, bottom: -6 }); sol.shadow.radius = 6; sol.shadow.bias = -0.0004; scene.add(sol);
+// toon em 3 tons (acabamento desenhado)
+const grad = (() => { const d = new Uint8Array([90, 175, 255]); const t = new THREE.DataTexture(d, 3, 1, THREE.RedFormat); t.minFilter = t.magFilter = THREE.NearestFilter; t.needsUpdate = true; return t; })();
+const M = (c, o = {}) => new THREE.MeshStandardMaterial({ color: c, roughness: 0.55, metalness: 0, ...o });
+const box = (w, h, d, c, x, y, z, o = {}) => { const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), M(c, o)); m.position.set(x, y, z); m.castShadow = m.receiveShadow = true; scene.add(m); return m; };
+// ---------- saguão
+const piso = (() => { const cv = document.createElement("canvas"); cv.width = cv.height = 512; const g = cv.getContext("2d"); g.fillStyle = "#d9cdb9"; g.fillRect(0, 0, 512, 512); g.strokeStyle = "#c4b69e"; g.lineWidth = 6; for (let i = 0; i <= 4; i++) { g.beginPath(); g.moveTo(i * 128, 0); g.lineTo(i * 128, 512); g.moveTo(0, i * 128); g.lineTo(512, i * 128); g.stroke(); } const t = new THREE.CanvasTexture(cv); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(6, 6); t.colorSpace = THREE.SRGBColorSpace; return t; })();
+const chao = new THREE.Mesh(new THREE.PlaneGeometry(14, 14), M("#ffffff", { map: piso })); chao.rotation.x = -Math.PI / 2; chao.receiveShadow = true; scene.add(chao);
+box(14, 4, 0.2, "#efe6d6", 0, 2, -2.2); box(14, 0.5, 0.22, "#c9bca6", 0, 0.25, -2.1); // parede + rodapé
+box(0.2, 4, 10, "#e6dccb", -3.6, 2, 2.8); // parede lateral
+const janela = new THREE.Mesh(new THREE.PlaneGeometry(2.2, 2), new THREE.MeshBasicMaterial({ color: "#a8d4f0" })); janela.position.set(-3.48, 2.1, 1.2); janela.rotation.y = Math.PI / 2; scene.add(janela);
+box(0.08, 2.1, 0.08, "#f5f0e6", -3.46, 2.1, 1.2); box(0.08, 0.08, 2.3, "#f5f0e6", -3.46, 2.1, 1.2);
+// placa EXPLICA AÍ!
+const placa = (() => { const cv = document.createElement("canvas"); cv.width = 512; cv.height = 256; const g = cv.getContext("2d"); g.fillStyle = "#ff7a1a"; g.fillRect(0, 0, 512, 256); g.fillStyle = "#fff"; g.font = "900 110px Inter, sans-serif"; g.textAlign = "center"; g.fillText("EXPLICA", 256, 120); g.fillText("AÍ!", 256, 225); const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; return t; })();
+const pl = new THREE.Mesh(new THREE.PlaneGeometry(1.1, 0.55), new THREE.MeshBasicMaterial({ map: placa })); pl.position.set(1.9, 2.7, -2.08); scene.add(pl);
+// vaso com planta
+box(0.45, 0.6, 0.45, "#b5653f", -2.8, 0.3, -1.4); for (let i = 0; i < 7; i++) { const f = new THREE.Mesh(new THREE.ConeGeometry(0.09, 1.1, 6), M(i % 2 ? "#4f8a42" : "#3f7436")); f.position.set(-2.8 + Math.sin(i * 2.1) * 0.15, 1.1, -1.4 + Math.cos(i * 2.1) * 0.15); f.rotation.set(Math.cos(i * 2.1) * 0.35, 0, -Math.sin(i * 2.1) * 0.35); f.castShadow = true; scene.add(f); }
+// ---------- caixas eletrônicos (frente para +z)
+function caixa(x) {
+  const g = new THREE.Group(); g.position.x = x; scene.add(g);
+  const add = (w, h, d, c, px, py, pz, o) => { const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), M(c, o)); m.position.set(px, py, pz); m.castShadow = m.receiveShadow = true; g.add(m); return m; };
+  add(0.62, 1.62, 0.7, "#9aa3ab", 0, 0.81, -1.7, { metalness: 0.55, roughness: 0.35 }); add(0.66, 0.2, 0.74, "#23272b", 0, 1.72, -1.7); add(0.64, 0.025, 0.72, "#ff7a1a", 0, 1.61, -1.7);
+  const tela = new THREE.Mesh(new THREE.PlaneGeometry(0.42, 0.3), new THREE.MeshBasicMaterial({ color: "#2fb6c8" })); tela.position.set(0, 1.36, -1.335); g.add(tela);
+  add(0.5, 0.36, 0.06, "#3c444b", 0, 1.36, -1.37);
+  for (let i = 0; i < 4; i++) for (let j = 0; j < 3; j++) add(0.06, 0.04, 0.03, "#dfe4e8", -0.08 + j * 0.08, 1.05 - i * 0.055, -1.33);
+  add(0.36, 0.05, 0.05, "#1b1f22", 0, 0.86, -1.34); add(0.12, 0.02, 0.04, "#1b1f22", 0.18, 1.12, -1.34);
+  return g;
+}
+caixa(0); caixa(0.9); caixa(-0.9);
+// ---------- ímã de ferradura (vermelho, polos prateados), aberto para -z (aponta para o caixa)
+const ima = new THREE.Group(); scene.add(ima);
+{ const arco = new THREE.Mesh(new THREE.TorusGeometry(0.17, 0.065, 16, 32, Math.PI), M("#d8312a", { roughness: 0.3, metalness: 0.2 })); arco.rotation.set(Math.PI / 2, 0, 0); ima.add(arco);
+  for (const s of [-1, 1]) { const p = new THREE.Mesh(new THREE.BoxGeometry(0.13, 0.13, 0.22), M("#d8312a", { roughness: 0.3, metalness: 0.2 })); p.position.set(0.17 * s, 0, -0.11); ima.add(p);
+    const q = new THREE.Mesh(new THREE.BoxGeometry(0.132, 0.132, 0.08), M("#d3d9de", { metalness: 0.95, roughness: 0.18 })); q.position.set(0.17 * s, 0, -0.26); ima.add(q); }
+  ima.traverse((o) => { if (o.isMesh) o.castShadow = true; }); }
+// ---------- personagem
+const gl = await new GLTFLoader().loadAsync("assets/rpm.glb");
+const teo = gl.scene; scene.add(teo);
+teo.traverse((o) => { if (o.isMesh) { o.castShadow = true; o.frustumCulled = false; const old = o.material; o.material = new THREE.MeshToonMaterial({ map: old.map, color: old.color, gradientMap: grad, }); } });
+const B = {}; teo.traverse((o) => { if (o.isBone) B[o.name] = o; });
+const rest = {}; for (const k in B) rest[k] = B[k].quaternion.clone();
+const cabecaMesh = teo.getObjectByName("Wolf3D_Head");
+const e = new THREE.Euler(), q = new THREE.Quaternion();
+/** Rotação local em graus somada à pose de descanso. */
+const rot = (n, x = 0, y = 0, z = 0) => { e.set(x * Math.PI / 180, y * Math.PI / 180, z * Math.PI / 180); B[n].quaternion.copy(rest[n]).multiply(q.setFromEuler(e)); };
+window.POSE = (p) => { for (const k in B) B[k].quaternion.copy(rest[k]); for (const [n, v] of Object.entries(p)) rot(n, ...v); };
+// ---------- aponta um osso (bone→filho) para uma direção do mundo
+const v0 = new THREE.Vector3(), v1 = new THREE.Vector3(), qa = new THREE.Quaternion(), qw = new THREE.Quaternion(), qp = new THREE.Quaternion();
+function aim(n, filho, dir) {
+  const bo = B[n], fi = B[filho]; teo.updateMatrixWorld(true);
+  bo.getWorldPosition(v0); fi.getWorldPosition(v1); v1.sub(v0).normalize();
+  qa.setFromUnitVectors(v1, dir.clone().normalize()); bo.getWorldQuaternion(qw); qw.premultiply(qa);
+  bo.parent.getWorldQuaternion(qp); bo.quaternion.copy(qp.invert().multiply(qw));
+}
+const lerp = (a, b, u) => a + (b - a) * u, cl = (x) => Math.min(1, Math.max(0, x)), ease = (u) => u * u * (3 - 2 * u), lin = (t, a, b) => cl((t - a) / (b - a));
+// direção no espaço do personagem (x = esquerda dele, y = cima, z = frente) → mundo
+const D = (x, y, z) => new THREE.Vector3(x, y, z).applyAxisAngle(new THREE.Vector3(0, 1, 0), teo.rotation.y);
+const ALVO = new THREE.Vector3(-0.05, 1.08, -1.04); // onde o ímã gruda no painel
+const morph = (nome, v) => teo.traverse((o) => { if (o.morphTargetDictionary && nome in o.morphTargetDictionary) o.morphTargetInfluences[o.morphTargetDictionary[nome]] = v; });
+const hL = new THREE.Vector3(), hR = new THREE.Vector3();
+window.frame = (t) => {
+  for (const k in B) B[k].quaternion.copy(rest[k]);
+  const tLev = 1.35, tPuxa = 1.95, tBate = 2.12, tC2 = 2.2, tC3 = 3.35;
+  // trajeto: anda até perto do caixa, de frente para o painel
+  const yaw = 2.55; teo.rotation.y = yaw;
+  const fim = new THREE.Vector3(-0.5, 0, -0.55), ini = fim.clone().add(D(0, 0, -0.75));
+  const anda = ease(lin(t, 0, tLev)), tranco = lin(t, tPuxa, tBate), recua = ease(lin(t, tBate + 0.25, 3.2));
+  const passo = 0.22 * Math.sin(Math.PI * tranco) * 0 + 0.2 * ease(tranco) - 0.12 * recua; // puxado para frente, depois recua um pouco
+  teo.position.copy(ini.clone().lerp(fim, anda)).add(D(0, 0, passo));
+  // corpo: balanço do andar, inclinação ao ser puxado
+  const ciclo = t * 7.5 * (1 - lin(t, tLev - 0.3, tLev)), sw = Math.sin(ciclo) * (1 - lin(t, tLev - 0.3, tLev));
+  B.Hips.position.y = rest.hy ?? (rest.hy = B.Hips.position.y); B.Hips.position.y = rest.hy - 1.2 * Math.abs(sw) - 4 * ease(tranco) * (1 - recua);
+  rot("Spine", lerp(2, 14, ease(tranco)) * (1 - recua) + 3, 0, 0); rot("Spine1", 6 * ease(tranco) * (1 - recua), 0, 0);
+  // pernas: passada alternada, depois um passo de apoio quando é puxado
+  const pE = sw * 0.32 + 0.25 * Math.sin(Math.PI * tranco), pD = -sw * 0.32 - 0.1 * ease(tranco);
+  aim("LeftUpLeg", "LeftLeg", D(0.04, -1, pE)); aim("RightUpLeg", "RightLeg", D(-0.04, -1, pD));
+  aim("LeftLeg", "LeftFoot", D(0.02, -1, pE - 0.15 * Math.max(0, -sw) - 0.05)); aim("RightLeg", "RightFoot", D(-0.02, -1, pD - 0.15 * Math.max(0, sw) - 0.05));
+  // braços: segurando o ímã à frente (k 0 cintura → 1 estendido); após a batida, mãos espalmadas no caixa e depois recolhem
+  const k = ease(lin(t, tLev - 0.2, tPuxa)) + 0.25 * ease(tranco), solta = lin(t, tBate, tBate + 0.15), apoia = ease(lin(t, tBate + 0.05, tBate + 0.3)) * (1 - recua);
+  for (const [lado, s] of [["Left", 1], ["Right", -1]]) {
+    const up = D(s * lerp(0.08, 0.12, k), lerp(-0.9, -0.15, k), lerp(0.45, 1, k)), fo = D(-s * lerp(0.55, 0.25, k), lerp(0.15, 0.05, k), lerp(0.85, 1, k));
+    const upA = D(s * 0.25, -0.1, 1), foA = D(-s * 0.05, 0.1, 1), upR = D(s * 0.15, -1, 0.25), foR = D(s * 0.05, -0.6, 0.8);
+    const u1 = up.clone().lerp(upA, apoia).lerp(upR, recua), f1 = fo.clone().lerp(foA, apoia).lerp(foR, recua);
+    aim(lado + "Arm", lado + "ForeArm", u1); aim(lado + "ForeArm", lado + "Hand", f1);
+  }
+  // cabeça acompanha o ímã; boca abre no susto
+  rot("Head", lerp(4, -6, k) + 10 * recua, 0, 0);
+  morph("mouthOpen", 0.7 * ease(lin(t, tBate, tBate + 0.15)) * (1 - 0.6 * lin(t, 4.2, 4.8))); morph("mouthSmile", 0);
+  teo.updateMatrixWorld(true); B.LeftHand.getWorldPosition(hL); B.RightHand.getWorldPosition(hR);
+  // ímã: nas mãos até ser puxado; voa os últimos centímetros e gruda
+  const nas = hL.clone().add(hR).multiplyScalar(0.5).add(D(0, 0.02, 0.17));
+  const voa = lin(t, tPuxa, tBate), pos = nas.clone().lerp(ALVO, voa * voa * voa);
+  const vib = t > tBate ? 0.006 * Math.exp(-(t - tBate) * 9) * Math.sin((t - tBate) * 90) : 0;
+  ima.position.copy(t < tBate ? pos : ALVO).add(new THREE.Vector3(0, vib, 0));
+  ima.rotation.set(0, t < tPuxa ? yaw - Math.PI : lerp(yaw - Math.PI, -Math.PI * 0 + 0, voa) , 0);
+  if (t >= tBate) ima.rotation.set(0, 0, 0);
+  // câmera: 3 planos
+  const sh = t > tBate && t < tBate + 0.4 ? 0.02 * Math.exp(-(t - tBate) * 12) * Math.sin((t - tBate) * 70) : 0;
+  if (Q.get("cam")) { const C = Q.get("cam").split(",").map(Number); cam.position.set(C[0], C[1], C[2]); cam.lookAt(C[3], C[4], C[5]); cam.fov = 32; }
+  else if (t < tC2) { const u = ease(lin(t, 0, tC2)); cam.fov = 36; cam.position.set(lerp(2.0, 1.7, u), 1.5, lerp(1.5, 1.15, u)); cam.lookAt(lerp(-0.6, -0.35, u), lerp(0.95, 1.0, u), lerp(-0.5, -0.8, u)); }
+  else if (t < tC3) { const u = ease(lin(t, tC2, tC3)); cam.fov = 30; cam.position.set(lerp(1.0, 0.85, u) + sh, 1.3 + sh, lerp(0.25, 0.1, u)); cam.lookAt(ALVO.x - 0.05, ALVO.y - 0.02, ALVO.z); }
+  else { const u = ease(lin(t, tC3, 5)); const hd = new THREE.Vector3(); B.Head.getWorldPosition(hd); cam.fov = 30; cam.position.copy(hd).add(new THREE.Vector3(lerp(0.75, 0.62, u), 0.02, lerp(0.15, 0.05, u)).applyAxisAngle(new THREE.Vector3(0, 1, 0), 0)); cam.lookAt(hd.x - 0.1, hd.y + 0.02, hd.z - 0.1); }
+  cam.updateProjectionMatrix();
+  r.render(scene, cam);
+};
+if (Q.get("pose")) window.POSE(JSON.parse(Q.get("pose")));
+window.frame(+(Q.get("t") ?? 0)); window.PRONTO = true;
+</script></body></html>
