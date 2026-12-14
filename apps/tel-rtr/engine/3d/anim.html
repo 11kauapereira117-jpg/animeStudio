@@ -1,0 +1,125 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head>
+<body><script type="module">
+// Teste 3D (three.js, grátis): caixa eletrônico de dia numa calçada brasileira + boneco estilo manequim.
+import * as THREE from "./vendor/three.module.js";
+const W = 1080, H = 1920;
+const r = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+r.setSize(W, H); r.setPixelRatio(1);
+r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFSoftShadowMap;
+r.toneMapping = THREE.ACESFilmicToneMapping; r.toneMappingExposure = 1.05;
+r.outputColorSpace = THREE.SRGBColorSpace;
+document.body.appendChild(r.domElement);
+const scene = new THREE.Scene();
+scene.background = new THREE.Color("#bcd6ea");
+scene.fog = new THREE.Fog("#bcd6ea", 18, 45);
+const cam = new THREE.PerspectiveCamera(38, W / H, 0.1, 100);
+
+// ---- luz de dia
+scene.add(new THREE.HemisphereLight("#dbe9ff", "#8a7a66", 1.1));
+const sol = new THREE.DirectionalLight("#fff1dc", 2.6);
+sol.position.set(-6, 10, 7); sol.castShadow = true;
+sol.shadow.mapSize.set(2048, 2048); Object.assign(sol.shadow.camera, { left: -8, right: 8, top: 8, bottom: -8 });
+sol.shadow.bias = -0.0005; sol.shadow.radius = 4;
+scene.add(sol);
+
+const M = (c, o = {}) => new THREE.MeshStandardMaterial({ color: c, roughness: 0.7, metalness: 0, ...o });
+const add = (geo, mat, x, y, z, parent = scene) => { const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); m.castShadow = m.receiveShadow = true; parent.add(m); return m; };
+const tex = (w, h, draw) => { const c = document.createElement("canvas"); c.width = w; c.height = h; draw(c.getContext("2d"), w, h); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t; };
+
+// ---- calçada de pedra portuguesa (ondas preto e branco) e rua
+const calc = tex(1024, 1024, (g, w, h) => { g.fillStyle = "#e9e4da"; g.fillRect(0, 0, w, h); g.fillStyle = "#3a3a3a";
+  for (let y = -200; y < h + 200; y += 256) { g.beginPath(); for (let x = 0; x <= w; x += 8) g.lineTo(x, y + 60 * Math.sin(x / w * Math.PI * 2)); for (let x = w; x >= 0; x -= 8) g.lineTo(x, y + 90 + 60 * Math.sin(x / w * Math.PI * 2)); g.fill(); }
+  g.strokeStyle = "rgba(0,0,0,0.12)"; for (let i = 0; i < 2600; i++) { g.strokeRect(Math.random() * w, Math.random() * h, 14, 14); } });
+calc.wrapS = calc.wrapT = THREE.RepeatWrapping; calc.repeat.set(10, 3);
+add(new THREE.BoxGeometry(30, 0.2, 9), M("#fff", { map: calc, roughness: 0.9 }), 0, -0.1, 0.5);
+add(new THREE.BoxGeometry(30, 0.25, 0.4), M("#cfcac0"), 0, -0.05, 5.2);
+add(new THREE.BoxGeometry(30, 0.1, 12), M("#4a4c52", { roughness: 0.95 }), 0, -0.3, 11.4);
+
+// ---- fachada do banco
+add(new THREE.BoxGeometry(30, 8, 0.4), M("#e8dcc4"), 0, 4, -4);
+add(new THREE.BoxGeometry(9, 4.2, 0.1), M("#2b3a44", { roughness: 0.1, metalness: 0.3, transparent: true, opacity: 0.85 }), 0, 2.1, -3.75);
+const placa = tex(1600, 320, (g, w, h) => { g.fillStyle = "#1f3b57"; g.fillRect(0, 0, w, h); g.fillStyle = "#f6f1e6"; g.font = "900 190px Inter"; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText("EXPLICA AÍ!", w / 2, h / 2 + 10); g.fillStyle = "#e6773a"; g.fillRect(w * 0.2, h - 34, w * 0.6, 14); });
+add(new THREE.BoxGeometry(7, 1.4, 0.2), M("#fff", { map: placa }), 0, 5.2, -3.7);
+for (const x of [-6.5, 6.5]) add(new THREE.BoxGeometry(2.4, 3.6, 0.12), M("#2b3a44", { roughness: 0.1, metalness: 0.3 }), x, 2.2, -3.75);
+
+// ---- caixa eletrônico (quiosque)
+const atm = new THREE.Group(); scene.add(atm); atm.position.set(1.0, 0, -2.6);
+add(new THREE.BoxGeometry(1.3, 2.1, 0.9), M("#d9dde0", { roughness: 0.4, metalness: 0.2 }), 0, 1.05, 0, atm);
+add(new THREE.BoxGeometry(1.32, 0.35, 0.92), M("#e6773a", { roughness: 0.5 }), 0, 2.0, 0, atm);
+const tela = tex(512, 400, (g, w, h) => { g.fillStyle = "#0e3b52"; g.fillRect(0, 0, w, h); g.fillStyle = "#9fe3ff"; g.font = "700 46px Inter"; g.textAlign = "center"; g.fillText("BEM-VINDO", w / 2, 150); g.font = "500 30px Inter"; g.fillText("insira a nota", w / 2, 220); g.fillRect(120, 300, 272, 8); });
+add(new THREE.BoxGeometry(0.9, 0.7, 0.05), M("#000", { emissive: "#ffffff", emissiveMap: tela, emissiveIntensity: 1.2 }), 0, 1.5, 0.46, atm);
+add(new THREE.BoxGeometry(0.95, 0.06, 0.35), M("#33383c"), 0, 1.05, 0.55, atm);
+for (let i = 0; i < 12; i++) add(new THREE.BoxGeometry(0.11, 0.03, 0.08), M("#f2f2f2"), -0.15 + (i % 3) * 0.15, 1.1, 0.48 + Math.floor(i / 3) * 0.09, atm);
+add(new THREE.BoxGeometry(0.6, 0.06, 0.06), M("#111", { emissive: "#3cff9a", emissiveIntensity: 0.8 }), 0, 0.8, 0.46, atm);
+
+// ---- boneco estilo manequim (corpo de cápsulas, rosto simples)
+function boneco(cores) {
+  const b = new THREE.Group();
+  const pele = M(cores.pele, { roughness: 0.55 }), cam_ = M(cores.camisa), bermuda = M(cores.bermuda), preto = M("#1a1a1a", { roughness: 0.3 });
+  const cap = (r, l) => new THREE.CapsuleGeometry(r, l, 8, 16);
+  // pernas
+  for (const s of [-1, 1]) { add(cap(0.09, 0.5), pele, s * 0.13, 0.42, 0, b); add(cap(0.11, 0.28), bermuda, s * 0.13, 0.82, 0, b); add(new THREE.BoxGeometry(0.16, 0.05, 0.3), M("#2f6fd6"), s * 0.13, 0.03, 0.05, b); }
+  add(new THREE.BoxGeometry(0.46, 0.22, 0.28), bermuda, 0, 1.0, 0, b);
+  // tronco (camiseta) e braços
+  const tronco = add(cap(0.24, 0.42), cam_, 0, 1.38, 0, b); tronco.scale.set(1.05, 1, 0.68);
+  for (const s of [-1, 1]) { const ombro = new THREE.Group(); ombro.position.set(s * 0.3, 1.62, 0); b.add(ombro); ombro.rotation.z = s * 0.12;
+    add(cap(0.085, 0.18), cam_, 0, -0.12, 0, ombro); add(cap(0.07, 0.42), pele, 0, -0.42, 0, ombro); add(new THREE.SphereGeometry(0.085, 16, 12), pele, 0, -0.7, 0, ombro); b.userData["braco" + s] = ombro; }
+  // cabeça
+  add(cap(0.06, 0.08), pele, 0, 1.78, 0, b);
+  const cab = new THREE.Group(); cab.position.set(0, 2.0, 0); b.add(cab);
+  const k = add(new THREE.SphereGeometry(0.2, 32, 24), pele, 0, 0, 0, cab); k.scale.set(0.92, 1.08, 0.98);
+  for (const s of [-1, 1]) { add(new THREE.SphereGeometry(0.028, 16, 12), preto, s * 0.075, 0.03, 0.18, cab); add(new THREE.BoxGeometry(0.08, 0.018, 0.02), M("#2a1c14"), s * 0.075, 0.1, 0.185, cab).rotation.z = s * -0.15; }
+  add(new THREE.BoxGeometry(0.08, 0.015, 0.02), M("#6a2a24"), 0, -0.09, 0.19, cab);
+  add(new THREE.SphereGeometry(0.03, 12, 10), pele, 0, -0.02, 0.205, cab);
+  // boné
+  const bone = add(new THREE.SphereGeometry(0.21, 32, 16, 0, Math.PI * 2, 0, Math.PI / 2), M(cores.bone), 0, 0.06, 0, cab);
+  add(new THREE.BoxGeometry(0.3, 0.025, 0.2), M(cores.bone), 0, 0.07, 0.24, cab);
+  void bone;
+  b.userData.cab = cab;
+  return b;
+}
+const voce = boneco({ pele: "#c99a76", camisa: "#3f88c5", bermuda: "#c8b48a", bone: "#d24a40" });
+scene.add(voce); voce.position.set(-0.2, 0, -1.2); voce.rotation.y = 0.55;
+voce.userData["braco1"].rotation.x = -1.2; voce.userData["braco1"].rotation.z = 0.25;
+voce.userData.cab.rotation.y = 0.25;
+// nota na mão
+const notaT = tex(600, 260, (g, w, h) => { g.fillStyle = "#86a4ab"; g.fillRect(0, 0, w, h); g.strokeStyle = "#4d6b74"; g.lineWidth = 6; g.strokeRect(12, 12, w - 24, h - 24); g.fillStyle = "#4d6b74"; g.font = "800 120px Inter"; g.fillText("100", 330, 170); g.beginPath(); g.arc(150, 130, 60, 0, 7); g.stroke(); });
+const nota = add(new THREE.BoxGeometry(0.34, 0.15, 0.004), M("#fff", { map: notaT, roughness: 0.8 }), 0, -0.78, 0.08, voce.userData["braco1"]);
+nota.rotation.x = 1.2;
+
+// ---- extras: poste, árvore, vaso
+add(new THREE.CylinderGeometry(0.06, 0.08, 6, 12), M("#5a5f66"), -4.2, 3, 3.5);
+add(new THREE.CylinderGeometry(0.12, 0.16, 3, 10), M("#6a4a32"), 4.6, 1.5, 3.2);
+add(new THREE.SphereGeometry(1.3, 20, 16), M("#4f8a4a", { roughness: 0.9 }), 4.6, 3.6, 3.2);
+
+// ---- animação de 5 s: põe a nota, tela vermelha, a nota volta na cara
+const telaVerm = tex(512, 400, (g, w, h) => { g.fillStyle = "#5a0f0c"; g.fillRect(0, 0, w, h); g.fillStyle = "#ffd2c8"; g.font = "800 52px Inter"; g.textAlign = "center"; g.fillText("NOTA", w / 2, 170); g.fillText("RECUSADA", w / 2, 240); });
+const telaMesh = atm.children.find((m) => m.material.emissiveMap === tela);
+const ez = (u) => { u = Math.max(0, Math.min(1, u)); return u * u * (3 - 2 * u); };
+const L = (a, b, u) => a + (b - a) * u;
+const braco = voce.userData["braco1"], cab = voce.userData.cab;
+const notaSolta = nota.clone(); scene.add(notaSolta); notaSolta.visible = false;
+window.frame = (t) => {
+  // 0–1,2: estende o braço até a fenda; 1,2–1,6 nota entra; 1,9 tela vermelha; 2,1 nota voa na cara; 2,4 cabeça tranca
+  const u = ez(t / 1.2);
+  braco.rotation.x = L(-0.2, -1.35, u);
+  nota.visible = t < 1.6; nota.position.z = 0.08 + 0.25 * ez((t - 1.2) / 0.4);
+  const verm = t > 1.9;
+  telaMesh.material.emissiveMap = verm ? telaVerm : tela; telaMesh.material.needsUpdate = true;
+  telaMesh.material.emissiveIntensity = verm ? 1.2 + 0.6 * Math.abs(Math.sin(t * 14)) : 1.2;
+  const v = (t - 2.1) / 0.3;
+  notaSolta.visible = v > 0 && v < 1.2;
+  if (notaSolta.visible) { const p0 = new THREE.Vector3(1.0, 0.8, -1.7), p1 = new THREE.Vector3(-0.15, 2.0, -1.05); notaSolta.position.lerpVectors(p0, p1, Math.min(1, v)); notaSolta.rotation.set(v * 9, v * 6, 0); }
+  const k = t > 2.4 ? Math.exp(-(t - 2.4) * 4) : 0;
+  cab.rotation.set(-0.5 * k, 0.25 + 0.4 * k, 0.2 * k * Math.sin(t * 30));
+  if (t > 2.4) braco.rotation.x = L(-1.35, -0.3, ez((t - 2.4) / 0.5));
+  // câmera: aproxima devagar e dá um tranco na batida
+  const c = ez(t / 5), tr = t > 2.4 && t < 2.8 ? 0.04 * Math.sin(t * 80) * (1 - (t - 2.4) / 0.4) : 0;
+  cam.position.set(L(-1.4, -0.9, c) + tr, L(1.7, 1.75, c), L(8.2, 4.2, c));
+  cam.lookAt(L(0.2, 0.3, c), L(2.3, 1.6, c) + tr, -2.0);
+  r.render(scene, cam);
+};
+window.frame(0);
+window.PRONTO = true;
+</script></body></html>
