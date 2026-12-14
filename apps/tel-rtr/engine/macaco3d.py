@@ -16,6 +16,7 @@ OUT = args[0] if args and not args[0].startswith("--") else "out/macaco3d"
 FRAME = int(args[args.index("--frame") + 1]) if "--frame" in args else None
 RES = int(args[args.index("--res") + 1]) if "--res" in args else 720
 SAMPLES = int(args[args.index("--samples") + 1]) if "--samples" in args else 32
+LOOK = args[args.index("--look") + 1] if "--look" in args else "howcome"  # howcome|realista|noite|contorno|lowpoly
 GANCHO = "--gancho" in args  # 3 s: você tenta levantar a traseira na mão
 FPS, DUR = 24, (3.0 if GANCHO else 5.0)
 
@@ -325,10 +326,59 @@ import boneco3d  # noqa: E402
 
 # você: parado olhando o pneu, depois se ajoelha para consertar
 if GANCHO:  # segura o para-choque e puxa pra cima; o carro nem se mexe
-    boneco3d.add_boneco([(1, "Push_Loop", 0, 1)], loc=(2.45, 0.0, 0), rot_z=math.radians(-90), camisa=(0.75, 0.75, 0.72), calca=(0.05, 0.07, 0.12), tenis=(0.25, 0.12, 0.05), manequim=True)
+    if LOOK == "realista":
+        boneco3d.add_boneco([(1, "Push_Loop", 0, 1)], loc=(2.45, 0.0, 0), rot_z=math.radians(-90), camisa=(0.5, 0.05, 0.03), calca=(0.015, 0.025, 0.07), cabelo="Hair_Buzzed")
+    else:
+        cam = (0.08, 0.08, 0.09) if LOOK == "noite" else (0.75, 0.75, 0.72)
+        boneco3d.add_boneco([(1, "Push_Loop", 0, 1)], loc=(2.45, 0.0, 0), rot_z=math.radians(-90), camisa=cam, calca=(0.05, 0.07, 0.12), tenis=(0.25, 0.12, 0.05), manequim=True)
 else:
     boneco3d.add_boneco([(1, "Idle_Loop", 0, 1), (34, "Fixing_Kneeling", 0, 1)], loc=(1.95, -1.3, 0), rot_z=math.radians(-120), camisa=(0.55, 0.36, 0.03), calca=(0.015, 0.025, 0.07))
 
+
+
+def aplicar_look():
+    """Variações de visual sobre a mesma cena (para comparar ganchos)."""
+    malhas = [o for o in sc.objects if o.type == "MESH" and not o.hide_render]
+    if LOOK == "noite":  # clima sério da nota falsa: noite azulada, poste amarelo, carro iluminado de lado
+        bg = sc.world.node_tree.nodes["Background"]
+        for l in list(bg.inputs["Color"].links):
+            sc.world.node_tree.links.remove(l)
+        bg.inputs["Color"].default_value = (0.012, 0.02, 0.045, 1)
+        bg.inputs["Strength"].default_value = 1.0
+        for o in sc.objects:
+            if o.type == "LIGHT" and o.data.type == "SUN":
+                o.data.energy, o.data.color = 0.15, (0.5, 0.6, 1.0)
+        for loc, cor, e in (((3.6, 1.8, 4.2), (1.0, 0.62, 0.3), 900), ((0.5, -3.5, 2.0), (0.6, 0.75, 1.0), 250)):
+            bpy.ops.object.light_add(type="POINT", location=loc)
+            bpy.context.object.data.energy, bpy.context.object.data.color = e, cor
+            bpy.context.object.data.shadow_soft_size = 0.3
+    elif LOOK == "contorno":  # traço preto (casco invertido) + cores chapadas
+        sc.render.use_freestyle = True  # traço preto do próprio Blender
+        sc.render.line_thickness_mode = "RELATIVE"
+        ls = sc.view_layers[0].freestyle_settings.linesets[0] if sc.view_layers[0].freestyle_settings.linesets else sc.view_layers[0].freestyle_settings.linesets.new("tr")
+        ls.select_by_visibility = True
+        if ls.linestyle is None:
+            ls.linestyle = bpy.data.linestyles.new("traco")
+        ls.linestyle.color = (0.02, 0.02, 0.03)
+        ls.linestyle.thickness = 2.2
+        for m in bpy.data.materials:
+            if m.use_nodes and "Principled BSDF" in m.node_tree.nodes:
+                b = m.node_tree.nodes["Principled BSDF"]
+                b.inputs["Roughness"].default_value = 0.9
+                b.inputs["Coat Weight"].default_value = 0
+        for o in sc.objects:
+            if o.type == "LIGHT" and o.data.type == "SUN":
+                o.data.angle = 0.0
+    elif LOOK == "lowpoly":  # facetado
+        for o in malhas:
+            if len(o.data.polygons) > 30:
+                d = o.modifiers.new("lowpoly", "DECIMATE")
+                d.ratio = 0.03
+            for p in o.data.polygons:
+                p.use_smooth = False
+
+
+aplicar_look()
 r = sc.render
 r.engine = "CYCLES"
 sc.cycles.device = "CPU"
