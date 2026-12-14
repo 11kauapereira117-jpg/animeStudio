@@ -10,10 +10,10 @@ import { type CartoonLook, type CartoonStyle, cartoonCharacter, checkAnatomy } f
 import { TEL_STYLE, telAnatomy } from "./cast";
 import { addTelClips } from "./motion";
 
-export const ESTILO_SERIO: CartoonStyle = { ...TEL_STYLE, blush: false, line: 3.4, ink: "#1f1b22" };
+export const ESTILO_SERIO: CartoonStyle = { ...TEL_STYLE, blush: false, line: 3.4, ink: "#1f1b22", eyes: "oval", limbs: "tapered" };
 
 export function personagemSerio(look: CartoonLook): ToonDoc {
-  const a = telAnatomy(look, ESTILO_SERIO, { head: 0.84, eye: 0.78 });
+  const a = telAnatomy(look, ESTILO_SERIO, { head: 0.78, eye: 0.85, shoulders: 1.15 });
   const err = checkAnatomy(a).filter((i) => i.severity === "error");
   if (err.length) throw new Error(`${look.name}: ${err.map((i) => i.message).join("; ")}`);
   return addTelClips(cartoonCharacter(look, { style: ESTILO_SERIO, anatomy: a }) as ToonDoc);
