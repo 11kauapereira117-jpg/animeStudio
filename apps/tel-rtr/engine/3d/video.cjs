@@ -3,7 +3,7 @@ const http = require("http"), fs = require("fs"), path = require("path"), { exec
 const { chromium } = require("playwright");
 const [pagina, seg, saida] = process.argv.slice(2);
 const dir = __dirname, tmp = fs.mkdtempSync("/tmp/claude-0/s/169943119242/scratchpad/q3d-");
-const srv = http.createServer((q, s) => { const f = path.join(dir, decodeURIComponent(q.url.split("?")[0])); fs.readFile(f, (e, d) => { if (e) { s.writeHead(404); return s.end(); } s.writeHead(200, { "Content-Type": f.endsWith(".js") ? "text/javascript" : "text/html" }); s.end(d); }); }).listen(0, async () => {
+const srv = http.createServer((q, s) => { const f = path.join(dir, decodeURIComponent(q.url.split("?")[0])); fs.readFile(f, (e, d) => { if (e) { s.writeHead(404); return s.end(); } s.writeHead(200, { "Content-Type": f.endsWith(".js") ? "text/javascript" : f.endsWith(".html") ? "text/html" : "application/octet-stream" }); s.end(d); }); }).listen(0, async () => {
   const b = await chromium.launch({ args: ["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader"] });
   const p = await b.newPage({ viewport: { width: 1080, height: 1920 } });
   p.on("pageerror", (e) => console.log("erro:", e.message));
