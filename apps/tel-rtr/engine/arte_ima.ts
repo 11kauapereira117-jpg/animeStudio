@@ -178,21 +178,28 @@ export function salaDia(t: number, o: { tela?: string; tela2?: string; telaCor?:
 // ------------------------------------------------------------------------------------------------
 // Por dentro: corte do caixa (cofre de aço, gavetas com notas e molas) — claro, estilo ilustração técnica
 // ------------------------------------------------------------------------------------------------
-export function cofreCorte(t: number, o: { imaK?: number; manchado?: number; molaK?: number } = {}): string {
+export function cofreCorte(t: number, o: { imaK?: number; manchado?: number; molaK?: number; gav?: number; saque?: number; aco?: number; cartucho?: number } = {}): string {
   const fundo = `<rect x="-2000" y="-2000" width="4000" height="4000" fill="#e9eef1"/>${range(30).map((i) => `<path d="M${-2000 + i * 140} -2000 V2000" stroke="#d6dfe4" stroke-width="3"/><path d="M-2000 ${-2000 + i * 140} H2000" stroke="#d6dfe4" stroke-width="3"/>`).join("")}`;
+  const aco = o.aco ?? 0, brilhoAco = aco > 0 ? `<rect x="-700" y="-900" width="1400" height="1500" rx="30" fill="none" stroke="#ffb02e" stroke-width="${f(10 + 14 * aco)}" opacity="${f(aco * (0.6 + 0.4 * Math.sin(t * 8)))}"/>` : "";
   const parede = `<rect x="-700" y="-900" width="1400" height="1500" rx="30" fill="url(#gAco)"/><rect x="-580" y="-780" width="1160" height="1260" rx="16" fill="#3a4248"/>
-    <path d="M-700 -900 L-580 -780 M700 -900 L580 -780 M-700 600 L-580 480 M700 600 L580 480" stroke="#6c767c" stroke-width="6"/>`;
-  const man = o.manchado ?? 0, mola = o.molaK ?? 0;
+    <path d="M-700 -900 L-580 -780 M700 -900 L580 -780 M-700 600 L-580 480 M700 600 L580 480" stroke="#6c767c" stroke-width="6"/>${brilhoAco}`;
+  const man = o.manchado ?? 0, gav = o.gav ?? 1, saque = o.saque ?? 0, cart = o.cartucho ?? 0;
   const gaveta = (y: number, i: number) => {
-    const comp = 6 * Math.sin(t * 3 + i) * mola;
-    return `<g transform="translate(0 ${y})"><rect x="-520" y="-150" width="1040" height="300" rx="14" fill="#d8dde0"/><rect x="-500" y="-130" width="1000" height="260" rx="10" fill="#f6f7f7"/>
-      ${range(16).map((k) => `<rect x="${-300 + k * 16 + comp}" y="-110" width="12" height="220" fill="${mix2("#86a4ab", "#b0307a", man * (k % 3 === 0 ? 1 : 0.8))}" stroke="#5e7a82" stroke-width="1.5"/>`).join("")}
-      <path d="M-480 0 ${range(10).map((k) => `L${-470 + k * 16} ${k % 2 ? -60 : 60}`).join(" ")} L-310 0" stroke="#7d868c" stroke-width="8" fill="none"/>
-      <rect x="-330" y="-120" width="24" height="240" fill="#9aa4aa"/></g>`;
+    const entra = ease(clamp(gav * 3 - i)); if (entra <= 0) return "";
+    // saque: a mola empurra a pilha para a direita conforme notas saem (só a gaveta do meio)
+    const sai = i === 1 ? saque : 0, n = 16 - Math.floor(sai), px = -310 + Math.floor(sai) * 16 + 16 * ease(sai % 1);
+    const notas = range(n).map((k) => { const st = clamp(man * 2.2 - (n - 1 - k) / n * 1.6); return `<rect x="${f(px + 20 + k * 16)}" y="-110" width="12" height="220" fill="${mix2("#86a4ab", "#b0307a", st)}" stroke="#5e7a82" stroke-width="1.5"/>`; }).join("");
+    const voa = i === 1 && sai > 0 && sai < 6 ? `<rect x="${f(px + 20 + n * 16 + 200 * ease(sai % 1))}" y="-110" width="12" height="220" fill="#86a4ab" opacity="${f(1 - (sai % 1))}"/>` : "";
+    const L = px - (-480), zig = range(10).map((k) => `L${f(-480 + (k + 0.5) * L / 10)} ${k % 2 ? -60 : 60}`).join(" ");
+    const seta = i === 1 && sai > 0 ? `<path d="M${f(px - 120)} -200 h150 m-40 -30 l40 30 l-40 30" stroke="#ff8a1f" stroke-width="16" fill="none" stroke-linecap="round" stroke-linejoin="round"/>` : "";
+    const cx = 455, bolha = cart > 0 ? `<circle cx="${cx}" cy="0" r="${f(40 + 260 * ease(clamp(cart)))}" fill="#b0307a" opacity="${f(0.55 * (1 - clamp(cart - 0.6) * 1.5))}"/>` : "";
+    return `<g transform="translate(${f((1 - entra) * 1500)} ${y})"><rect x="-520" y="-150" width="1040" height="300" rx="14" fill="#d8dde0"/><rect x="-500" y="-130" width="1000" height="260" rx="10" fill="#f6f7f7"/>
+      ${notas}${voa}<path d="M-480 0 ${zig} L${f(px)} 0" stroke="#7d868c" stroke-width="8" fill="none"/>
+      <rect x="${f(px - 20)}" y="-120" width="24" height="240" fill="#9aa4aa"/>${seta}
+      <rect x="${cx - 30}" y="-70" width="60" height="140" rx="10" fill="#5a3a6a"/><rect x="${cx - 18}" y="-56" width="36" height="20" rx="4" fill="#c64aa0"/>${bolha}</g>`;
   };
   const imaFora = (o.imaK ?? 0) > 0 ? ima(-1080, -200, 0.9, 90) : "";
-  const tintas = man > 0 ? range(20).map((i) => `<circle cx="${f(-450 + rnd(i, 1) * 900)}" cy="${f(-700 + rnd(i, 2) * 1100)}" r="${f(20 + rnd(i, 3) * 60)}" fill="#b0307a" opacity="${f(0.5 * man)}"/>`).join("") : "";
-  return `${fundo}${parede}${gaveta(-520, 0)}${gaveta(-150, 1)}${gaveta(220, 2)}${tintas}${imaFora}`;
+  return `${fundo}${parede}${gaveta(-520, 0)}${gaveta(-150, 1)}${gaveta(220, 2)}${imaFora}`;
 }
 function mix2(a: string, b: string, u: number): string {
   const p = (c: string) => [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16));
