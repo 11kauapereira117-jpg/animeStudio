@@ -15,6 +15,8 @@ import carro_q as CQ  # noqa: E402
 import cena_rua as CR  # noqa: E402
 
 RX, RY = 540, 960
+ALT = float(sys.argv[sys.argv.index("--alt") + 1]) if "--alt" in sys.argv else 1.7  # altura da câmera = da foto 360° (senão o chão da foto não bate)
+SO_GRADE = "--grade" in sys.argv
 OUT = "out/rig2d"
 os.makedirs(OUT, exist_ok=True)
 bpy.ops.wm.read_factory_settings(use_empty=True)
@@ -36,7 +38,7 @@ bpy.context.object.is_shadow_catcher = True
 D = Vector((math.cos(math.radians(127)), math.sin(math.radians(127)), 0))  # direção da câmera (mesma do episódio)
 DIR = Vector((D.y, -D.x, 0))  # direita da tela, no chão
 car = CQ.carro("hatch", (0.34, 0.004, 0.003), rot_z=math.radians(37))  # traseira para a direita da tela
-bpy.ops.object.camera_add(location=tuple(-D * 8.5 + Vector((1.2 * DIR.x, 1.2 * DIR.y, 1.0))))
+bpy.ops.object.camera_add(location=tuple(-D * 8.5 + Vector((1.2 * DIR.x, 1.2 * DIR.y, ALT))))
 cam = bpy.context.object
 sc.camera = cam
 cam.data.sensor_fit, cam.data.sensor_height, cam.data.lens = "VERTICAL", 36, 32
@@ -60,7 +62,16 @@ info["parachoque_alto"] = px(M @ Vector((2.0, 0, 0.78)))  # tampa traseira (para
 info["roda_d_chao"] = px(M @ Vector((-1.23, 0, 0)))  # pivô quando a traseira balança
 info["chao"] = [[s, *px(DIR * s), round(px(DIR * s + Vector((0, 0, 1)))[1], 2)] for s in [x * 0.25 for x in range(4, 24)]]
 # chao: [s (m à direita do centro), x_px, y_chao_px, y_1m_px] -> escala = y_chao - y_1m (px por metro)
+# projeção completa (mundo -> px) para o 2D colocar o boneco no chão certo e na escala certa
+mi = cam.matrix_world.inverted()
+f = cam.data.lens / cam.data.sensor_height * RY
+info["cam"] = {"mi": [list(r) for r in mi], "f": f}
+info["base"] = {"DIR": list(DIR), "D": list(D)}
+info["parachoque_m"] = list(M @ Vector((2.12, 0, 0.47)))
+info["carro_caixa"] = [px(M @ Vector((x, y, z))) for x in (-2.15, 2.15) for y in (-0.9, 0.9) for z in (0, 1.45)]
 json.dump(info, open(f"{OUT}/fundo.json", "w"), indent=1)
+if SO_GRADE:
+    sc.cycles.samples = 4
 # 1) fundo sem carro
 for o in car["raiz"].children_recursive:
     o.hide_render = True
@@ -74,3 +85,11 @@ sc.render.film_transparent = True
 sc.render.filepath = os.path.abspath(f"{OUT}/carro.png")
 bpy.ops.render.render(write_still=True)
 print("ok", info["parachoque"])
+# sombra do carro mais suave (o sol do HDRI deixa ela quase preta)
+import numpy as np  # noqa: E402
+from PIL import Image  # noqa: E402
+
+im = np.array(Image.open(f"{OUT}/carro.png"))
+sombra = (im[..., :3].max(-1) < 8) & (im[..., 3] < 250)
+im[..., 3][sombra] = (im[..., 3][sombra] * 0.5).astype(np.uint8)
+Image.fromarray(im).save(f"{OUT}/carro.png")

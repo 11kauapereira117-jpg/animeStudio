@@ -13,12 +13,45 @@ import rig2d as R  # noqa: E402
 OUT = "out/rig2d"
 FPS, DUR = 30, 5.0
 INFO = json.load(open(f"{OUT}/fundo.json"))
-G = INFO["chao"][0][2]  # y do chão (px)
-PARA = INFO["parachoque"]
-PIVO = INFO["roda_d_chao"]
 FUNDO = os.path.abspath(f"{OUT}/fundo.png")
 CARRO = os.path.abspath(f"{OUT}/carro.png")
 RX, RY = INFO["res"]
+# --- espaço do rig ("tela plana" 1 m = PXM px, chão em G) -> plano no chão real da foto (grade de rig2d_grade.py) ---
+import rig2d_grade as GR  # noqa: E402
+
+PXM = 108.0  # boneco ~1,72 m de altura (o rig tem ~1,85 m em 100 px/m)
+G = 555.0
+PB = INFO["parachoque_m"]
+S_B = PB[0] * GR.DIR[0] + PB[1] * GR.DIR[1]  # para-choque: metros para a direita
+D_B = PB[0] * GR.D[0] + PB[1] * GR.D[1]  # e de profundidade
+X0 = 362.0 - PXM * S_B  # o para-choque fica em x=362 no rig (as coreografias são relativas a ele)
+
+
+def tela(x, y):
+    return GR.px(GR.chao((x - X0) / PXM, D_B, (G - y) / PXM))
+
+
+def _afim():
+    (ax, ay), (bx, by), (cx, cy) = tela(300, G), tela(400, G), tela(300, G - 100)
+    a, b = (bx - ax) / 100, (by - ay) / 100
+    c, d = (cx - ax) / -100, (cy - ay) / -100
+    return a, b, c, d, ax - a * 300 - c * G, ay - b * 300 - d * G
+
+
+AF = _afim()  # matriz SVG (a b c d e f): rig -> imagem
+_det = AF[0] * AF[3] - AF[1] * AF[2]
+
+
+def rig(px_, py_):
+    """imagem -> rig (inverso da afim)"""
+    a, b, c, d, e, f = AF
+    x, y = px_ - e, py_ - f
+    return ((d * x - c * y) / _det, (-b * x + a * y) / _det)
+
+
+PARA = (362.0, G - PXM * PB[2])
+PIVO_IMG = INFO["roda_d_chao"]
+PIVO = rig(*PIVO_IMG)
 
 
 def clamp(x, a=0.0, b=1.0):
@@ -72,8 +105,10 @@ def carro(t):
 def no_carro(pt, t):
     """Ponto preso à lataria (segue o carro quando ele mexe)."""
     dx, rot = carro(t)
-    p = R.add(R.rot((pt[0] - PIVO[0], pt[1] - PIVO[1]), -rot), PIVO)
-    return (p[0] + dx, p[1])
+    q = GR.px  # noqa
+    pi = tela(*pt)
+    p = R.add(R.rot((pi[0] - PIVO_IMG[0], pi[1] - PIVO_IMG[1]), -rot), PIVO_IMG)
+    return rig(p[0] + dx, p[1])
 
 
 # ---------- a coreografia ----------
@@ -115,7 +150,7 @@ def pose(t):
         p["mao_p"], p["mao_l"] = alvo_p, alvo_l
     elif agarra > 0:
         Jfk = R.esqueleto({**p, "mao_p": None, "mao_l": None})
-        p["mao_p"] = R.add(R.rot((0, 0), 0), (lerp(Jfk["pulso_p"][0], alvo_p[0], ease(agarra)), lerp(Jfk["pulso_p"][1], alvo_p[1], ease(agarra))))
+        p["mao_p"] = (lerp(Jfk["pulso_p"][0], alvo_p[0], ease(agarra)), lerp(Jfk["pulso_p"][1], alvo_p[1], ease(agarra)))
         p["mao_l"] = (lerp(Jfk["pulso_l"][0], alvo_l[0], ease(agarra)), lerp(Jfk["pulso_l"][1], alvo_l[1], ease(agarra)))
     p["rosto"] = ("neutro" if t < 2.2 else "forca" if t < 4.1 else "susto" if t < 4.6 else "sem_graca")
     return p, agarra >= 0.999, (alvo_p, alvo_l)
@@ -127,8 +162,8 @@ def quadro(t):
     dx, rot = carro(t)
     svg = (f'<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="{RX}" height="{RY}">{R.DEFS}'
            f'<image href="{FUNDO}" width="{RX}" height="{RY}"/>'
-           f'<g transform="translate({dx:.2f} 0) rotate({-rot:.3f} {PIVO[0]:.1f} {PIVO[1]:.1f})"><image href="{CARRO}" width="{RX}" height="{RY}"/></g>'
-           f'{R.sombra(p, J, G)}{corpo}</svg>')
+           f'<g transform="translate({dx:.2f} 0) rotate({-rot:.3f} {PIVO_IMG[0]:.1f} {PIVO_IMG[1]:.1f})"><image href="{CARRO}" width="{RX}" height="{RY}"/></g>'
+           f'<g transform="matrix({" ".join(f"{v:.5f}" for v in AF)})">{R.sombra(p, J, G)}{corpo}</g></svg>')
     return svg, p, J, segurando, alvos
 
 
@@ -155,8 +190,8 @@ def main():
     json.dump(poses, open(f"{OUT}/animacao_teste.json", "w"))
     print(f"CHECK pé deslizando (px): {desliz:.2f} | mão longe do para-choque (px): {pior_mao:.2f} | IK fora do alcance (px): {pior_ik:.2f}")
     # recorte vertical aproximado na ação (zoom 1,6×) e saída 1080×1920
-    cw, ch = 338, 600
-    x0, y0 = RX - cw, 210
+    cw, ch = 304, 540
+    x0, y0 = RX - cw, 190
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-framerate", str(FPS), "-i", f"{OUT}/png/f%04d.png",
                     "-vf", f"crop={cw}:{ch}:{x0}:{y0},scale=1080:1920:flags=lanczos", "-c:v", "libx264", "-crf", "20",
                     "-pix_fmt", "yuv420p", f"{OUT}/teste.mp4"], check=True)
