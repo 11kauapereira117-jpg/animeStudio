@@ -66,5 +66,8 @@ export function carroHD(o: CarroHD): string {
   </g>`;
   const grad = `<defs><linearGradient id="hdPintGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c0}" stop-opacity="0.9"/><stop offset="0.4" stop-color="${c1}" stop-opacity="0"/><stop offset="0.75" stop-color="${c2}" stop-opacity="0"/><stop offset="1" stop-color="${c2}" stop-opacity="0.85"/></linearGradient></defs>`;
   const sombra = `<ellipse cx="${n(x0 + 2.3 * M)}" cy="${n(y0 + 0.02 * M)}" rx="${n(2.7 * M)}" ry="${n(0.22 * M)}" fill="url(#hdSombra)"/>`;
-  return `<g>${grad}${sombra}${carroceria}${rodaHD(x0 + rT * M, y0 - R * M, R * M, giro, mu)}${rodaHD(x0 + rD * M, y0 - R * M, R * M, giro, 0)}</g>`;
+  // contato das rodas com o asfalto + céu refletido na lataria (casa a luz com a foto)
+  const contato = [rT, rD].map((x) => `<ellipse cx="${n(x0 + x * M)}" cy="${n(y0)}" rx="${n(R * M * 1.15)}" ry="${n(R * M * 0.16)}" fill="#000" opacity="0.6"/>`).join("");
+  const ceu = `<path d="${corpo}" fill="url(#hdCeuRef)" transform="translate(0 ${n(ag)})"/>`;
+  return `<g><defs><linearGradient id="hdCeuRef" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bcd3e6" stop-opacity="0.35"/><stop offset="0.3" stop-color="#bcd3e6" stop-opacity="0"/><stop offset="0.8" stop-color="#3a2a1e" stop-opacity="0"/><stop offset="1" stop-color="#3a2a1e" stop-opacity="0.35"/></linearGradient></defs>${grad}${sombra}${contato}${carroceria}${ceu}${rodaHD(x0 + rT * M, y0 - R * M, R * M, giro, mu)}${rodaHD(x0 + rD * M, y0 - R * M, R * M, giro, 0)}</g>`;
 }
