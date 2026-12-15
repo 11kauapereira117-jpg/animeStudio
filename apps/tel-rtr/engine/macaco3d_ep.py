@@ -1053,6 +1053,7 @@ if "--render" in args:
     i = args.index("--render")
     sc.frame_start, sc.frame_end = int(args[i + 1]), int(args[i + 2])
     sc.render.use_overwrite = False  # retoma de onde parou
+    sc.frame_step = int(args[args.index("--passo") + 1]) if "--passo" in args else 1  # 2 = animação "em dois"
     bpy.ops.render.render(animation=True)
 if "--debug" in args:
     for f in [int(x) for x in args[args.index("--debug") + 1].split(",")]:

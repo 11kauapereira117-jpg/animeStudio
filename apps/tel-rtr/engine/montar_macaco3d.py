@@ -108,8 +108,21 @@ def ass():
     return caminho
 
 
+def preenche(pasta, n):
+    """Render 'em dois': o quadro que faltou repete o anterior (estilo desenho animado)."""
+    ult = None
+    for f in range(1, n + 1):
+        c = f"{pasta}/f{f:04d}.png"
+        if os.path.exists(c):
+            ult = c
+        elif ult:
+            os.link(ult, c)
+
+
 def main():
     leg = ass()
+    if os.path.isdir("out/macaco3d_ep/png"):
+        preenche("out/macaco3d_ep/png", TL["video"]["frames"])
     if os.path.isdir("out/macaco3d_ep/png") and os.listdir("out/macaco3d_ep/png"):
         video = ["-framerate", "30", "-start_number", "1", "-i", "out/macaco3d_ep/png/f%04d.png"]
     else:
