@@ -25,6 +25,41 @@ TRONCO, PESCOCO, CABECA = 52.0, 7.0, 23.0
 COXA, CANELA, TORNOZELO = 45.0, 43.0, 6.0
 BRACO, ANTEBRACO = 30.0, 27.0
 OMBRO_DX = 2.0
+# estilo (muda com usar(nome)): borda externa, luz de volume, cabeça, manga, olhos, cabelo/boné
+EST = {"borda": None, "luz": False, "cab_k": 1.0, "manga": "curta", "olho": "ponto", "cabelo": "curto", "faixa": 0.36}
+ESTILOS = {
+    "contorno": {"traco": 3.0, "preto": "#121014", "borda": ("#121014", 1.4), "luz": True, "cab_k": 1.22, "manga": "longa",
+                 "olho": "grande", "cor": {"pele": ("#eab48a", "#c98f63"), "camiseta": ("#f6c531", "#d29a10"), "punho": ("#1f8a4c", "#166638"),
+                                           "calca": ("#20232b", "#14161b"), "cabelo": ("#2b1a10", "#1c110a")}},
+    "adesivo": {"traco": 2.4, "preto": "#1b1a1f", "borda": ("#ffffff", 3.2), "luz": True, "cab_k": 1.12, "manga": "longa",
+                "cor": {"pele": ("#d99a70", "#b97a52"), "camiseta": ("#d9473c", "#a8322a"), "punho": ("#a8322a", "#83251f"),
+                        "calca": ("#3f6394", "#2d4a72"), "tenis": ("#2a2a2e", "#1c1c1f"), "sola": ("#f2f2f0", "#cfcfcb"),
+                        "cabelo": ("#1e1410", "#120c09")}},
+    "realista": {"traco": 1.5, "preto": "#3a2a22", "luz": True, "faixa": 0.46, "cabelo": "bone",
+                 "cor": {"pele": ("#c98b62", "#9f6644"), "camiseta": ("#8d939b", "#646a72"), "calca": ("#34465f", "#222f40"),
+                         "cabelo": ("#b8322a", "#8a2219"), "tenis": ("#e9e6df", "#b7b3aa"), "sola": ("#7b6a58", "#5c4f41")}},
+    "cabecao": {"traco": 2.8, "preto": "#2e2240", "borda": ("#2e2240", 1.2), "luz": True, "cab_k": 1.6, "olho": "grande",
+                "cor": {"pele": ("#f0c09a", "#d39a72"), "camiseta": ("#ff8a2a", "#e0661a"), "calca": ("#5a6e33", "#435326"),
+                        "cabelo": ("#a4471c", "#7c3312"), "tenis": ("#f4f1ea", "#c9c5bb")}},
+}
+COR["punho"] = COR["camiseta"]
+
+
+def usar(nome):
+    global PRETO, TRACO
+    e = ESTILOS[nome]
+    PRETO, TRACO = e.get("preto", PRETO), e.get("traco", TRACO)
+    for k in ("borda", "luz", "cab_k", "manga", "olho", "cabelo", "faixa"):
+        if k in e:
+            EST[k] = e[k]
+    COR.update(e.get("cor", {}))
+    if "punho" not in e.get("cor", {}):
+        COR["punho"] = COR["camiseta"]
+
+
+def clareia(c, k=0.35):
+    r, g, b = int(c[1:3], 16), int(c[3:5], 16), int(c[5:7], 16)
+    return "#%02x%02x%02x" % tuple(int(v + (255 - v) * k) for v in (r, g, b))
 
 
 def escurece(c, k=0.82):
@@ -81,11 +116,14 @@ def capsula(p0, p1, l0, l1, c, c2=None, lado=1):
          f'<circle cx="{p1[0]:.1f}" cy="{p1[1]:.1f}" r="{l1 / 2:.1f}" fill="{c}" stroke="{PRETO}" stroke-width="{TRACO}"/>'
          f'<polygon points="{d}" fill="{c}" stroke="{PRETO}" stroke-width="{TRACO}" stroke-linejoin="round"/>')
     if c2:  # sombra: terço do lado escolhido, sem contorno
-        k = 0.36 * lado
+        k = EST["faixa"] * lado
         q = [pts[0] if lado > 0 else pts[3], pts[1] if lado > 0 else pts[2]]
         q += [(p1[0] + nx * l1 / 2 * (1 - 2 * abs(k)) * (1 if lado > 0 else -1), p1[1] + ny * l1 / 2 * (1 - 2 * abs(k)) * (1 if lado > 0 else -1)),
               (p0[0] + nx * l0 / 2 * (1 - 2 * abs(k)) * (1 if lado > 0 else -1), p0[1] + ny * l0 / 2 * (1 - 2 * abs(k)) * (1 if lado > 0 else -1))]
         s += f'<polygon points="{" ".join(f"{x:.1f},{y:.1f}" for x, y in q)}" fill="{c2}"/>'
+        if EST["luz"]:  # luz de volume do outro lado (dá corpo sem ficar "realista")
+            h = [pts[3], pts[2], (p1[0] - nx * l1 * 0.22, p1[1] - ny * l1 * 0.22), (p0[0] - nx * l0 * 0.22, p0[1] - ny * l0 * 0.22)]
+            s += f'<polygon points="{" ".join(f"{x:.1f},{y:.1f}" for x, y in h)}" fill="{clareia(c)}" opacity="0.55"/>'
         # junta "limpa" por cima da emenda (sem linha atravessando)
         s += f'<circle cx="{p0[0]:.1f}" cy="{p0[1]:.1f}" r="{l0 / 2 - TRACO / 2:.1f}" fill="{c}"/>'
     return s
@@ -107,12 +145,17 @@ def tenis(tornozelo, ang, longe):
 def cabeca(c, ang, rosto):
     """Cabeça pequena de perfil (olha para -x): oval, cabelo curto, orelha, nariz, olho e boca conforme o rosto."""
     x, y = c
-    g = f'<g transform="rotate({-ang:.1f} {x:.1f} {y:.1f})">'
+    k = EST["cab_k"]
+    g = f'<g transform="rotate({-ang:.1f} {x:.1f} {y:.1f}) translate({x:.1f} {y:.1f}) scale({k}) translate({-x:.1f} {-y:.1f})">'
     g += f'<ellipse cx="{x:.1f}" cy="{y:.1f}" rx="9.5" ry="12" fill="{cor("pele")}" stroke="{PRETO}" stroke-width="{TRACO}"/>'
     g += f'<path d="M{x - 10.5:.1f},{y + 1:.1f} l-3.2,1.2 l3,2.2 z" fill="{cor("pele")}" stroke="{PRETO}" stroke-width="{TRACO * 0.8:.1f}" stroke-linejoin="round"/>'  # nariz
     g += (f'<path d="M{x - 9.8:.1f},{y - 4:.1f} C{x - 9:.1f},{y - 14:.1f} {x + 8:.1f},{y - 16:.1f} {x + 10.2:.1f},{y - 3:.1f} '
           f'L{x + 9:.1f},{y + 4:.1f} C{x + 5:.1f},{y - 2:.1f} {x + 2:.1f},{y - 7:.1f} {x - 9.8:.1f},{y - 4:.1f} z" '
           f'fill="{cor("cabelo")}" stroke="{PRETO}" stroke-width="{TRACO}" stroke-linejoin="round"/>')
+    if EST["cabelo"] == "bone":  # boné: copa + aba para a frente
+        g += (f'<path d="M{x - 10:.1f},{y - 3:.1f} C{x - 9:.1f},{y - 15:.1f} {x + 8:.1f},{y - 17:.1f} {x + 10.4:.1f},{y - 3:.1f} z" '
+              f'fill="{cor("cabelo")}" stroke="{PRETO}" stroke-width="{TRACO}" stroke-linejoin="round"/>'
+              f'<path d="M{x - 9:.1f},{y - 4:.1f} l-9,1.6 l0.6,2.2 l9.6,-0.6 z" fill="{cor("cabelo", i=1)}" stroke="{PRETO}" stroke-width="{TRACO}" stroke-linejoin="round"/>')
     g += f'<ellipse cx="{x + 3.5:.1f}" cy="{y + 1:.1f}" rx="2.2" ry="3" fill="{cor("pele", i=1)}" stroke="{PRETO}" stroke-width="1.6"/>'  # orelha
     ex, ey = x - 5.5, y - 0.5
     if rosto == "forca":
@@ -129,6 +172,11 @@ def cabeca(c, ang, rosto):
         g += f'<path d="M{ex - 2.5:.1f},{ey:.1f} q2.5,-2.5 5,0" stroke="{PRETO}" stroke-width="1.8" fill="none"/>'
         g += f'<path d="M{x - 9:.1f},{y + 6:.1f} q3,2.6 6,0" stroke="{PRETO}" stroke-width="1.6" fill="none"/>'
         g += f'<ellipse cx="{x - 4:.1f}" cy="{y + 3.5:.1f}" rx="2.4" ry="1.3" fill="#e56b5b" opacity="0.55"/>'
+    elif EST["olho"] == "grande":
+        g += f'<ellipse cx="{ex:.1f}" cy="{ey:.1f}" rx="2.4" ry="3.1" fill="#fff" stroke="{PRETO}" stroke-width="1.2"/>'
+        g += f'<ellipse cx="{ex - 0.9:.1f}" cy="{ey + 0.3:.1f}" rx="1.3" ry="1.8" fill="{PRETO}"/><circle cx="{ex - 1.3:.1f}" cy="{ey - 0.4:.1f}" r="0.45" fill="#fff"/>'
+        g += f'<path d="M{ex - 2.5:.1f},{ey - 4.8:.1f} q2.5,-1.2 5,0" stroke="{PRETO}" stroke-width="1.6" fill="none"/>'
+        g += f'<path d="M{x - 9:.1f},{y + 6.5:.1f} q2.5,1.4 5,0" stroke="{PRETO}" stroke-width="1.5" fill="none"/>'
     else:
         g += f'<ellipse cx="{ex:.1f}" cy="{ey:.1f}" rx="1.3" ry="1.8" fill="{PRETO}"/>'
         g += f'<path d="M{ex - 2.5:.1f},{ey - 4:.1f} q2.5,-1.2 5,0" stroke="{PRETO}" stroke-width="1.6" fill="none"/>'
@@ -141,7 +189,7 @@ def esqueleto(p):
     q = p["quadril"]
     ombro = add(q, rot((OMBRO_DX, -TRONCO), -p["tronco"]))  # + inclina para a frente (-x)
     pesc = add(ombro, rot((0, -PESCOCO), -(p["tronco"] * 0.6 + p.get("cabeca", 0) * 0.4)))
-    cab = add(pesc, rot((1.5, -CABECA * 0.5), -(p["tronco"] * 0.5 + p.get("cabeca", 0))))
+    cab = add(pesc, rot((1.5, -CABECA * 0.5 * EST["cab_k"]), -(p["tronco"] * 0.5 + p.get("cabeca", 0))))
     J = {"quadril": q, "ombro": ombro, "pescoco": pesc, "cabeca": cab, "erro": 0.0}
     for lado in ("p", "l"):
         ox = {"p": (-1.5, 0), "l": (1.5, 0)}[lado]
@@ -177,10 +225,16 @@ def desenha(p):
     def braco(l):
         longe = l == "l"
         o, c, m = J["ombro_" + l], J["cotovelo_" + l], J["pulso_" + l]
-        s.append(capsula(c, m, 7.5, 6.5, cor("pele", longe), cor("pele", longe, 1), 1))
-        meio = ((o[0] + c[0] * 1.2) / 2.2, (o[1] + c[1] * 1.2) / 2.2)
-        s.append(capsula(o, c, 8.5, 7.5, cor("pele", longe), cor("pele", longe, 1), 1))
-        s.append(capsula(o, meio, 12, 11, cor("camiseta", longe), cor("camiseta", longe, 1), 1))  # manga curta
+        if EST["manga"] == "longa":
+            pu = (c[0] + (m[0] - c[0]) * 0.8, c[1] + (m[1] - c[1]) * 0.8)
+            s.append(capsula(c, pu, 9.5, 8.5, cor("camiseta", longe), cor("camiseta", longe, 1), 1))
+            s.append(capsula(pu, (c[0] + (m[0] - c[0]) * 0.9, c[1] + (m[1] - c[1]) * 0.9), 9, 8.5, cor("punho", longe), None))
+            s.append(capsula(o, c, 12, 10, cor("camiseta", longe), cor("camiseta", longe, 1), 1))
+        else:
+            s.append(capsula(c, m, 7.5, 6.5, cor("pele", longe), cor("pele", longe, 1), 1))
+            meio = ((o[0] + c[0] * 1.2) / 2.2, (o[1] + c[1] * 1.2) / 2.2)
+            s.append(capsula(o, c, 8.5, 7.5, cor("pele", longe), cor("pele", longe, 1), 1))
+            s.append(capsula(o, meio, 12, 11, cor("camiseta", longe), cor("camiseta", longe, 1), 1))  # manga curta
         s.append(f'<circle cx="{m[0]:.1f}" cy="{m[1]:.1f}" r="4.6" fill="{cor("pele", longe)}" stroke="{PRETO}" stroke-width="{TRACO}"/>')
 
     braco("l")
@@ -191,6 +245,8 @@ def desenha(p):
     s.append(capsula(add(q, rot((0, 3), -p["tronco"])), o, 20, 22, cor("camiseta"), cor("camiseta", i=1), 1))
     perna("p")
     s.append(capsula(o, J["pescoco"], 6.5, 6.5, cor("pele"), cor("pele", i=1), 1))
+    if COR["punho"] != COR["camiseta"]:  # gola da camisa de time
+        s.append(f'<circle cx="{o[0]:.1f}" cy="{o[1]:.1f}" r="5" fill="{cor("punho")}" stroke="{PRETO}" stroke-width="{TRACO * 0.8:.1f}"/>')
     s.append(cabeca(J["cabeca"], p["tronco"] * 0.5 + p.get("cabeca", 0), p.get("rosto", "neutro")))
     braco("p")
     return "".join(s), J
@@ -208,6 +264,15 @@ def sombra(p, J, chao_y, alpha=0.32, comp=0.38):
     s += (f'<g opacity="{alpha}" filter="url(#borrao2)"><g transform="translate(0 {chao_y:.1f}) matrix(1 0 -0.35 {-comp} 0 0) translate(0 {-chao_y:.1f})">'
           f'<g style="fill:#000;stroke:#000">{corpo.replace("fill=", "data-f=").replace("stroke=", "data-s=")}</g></g></g>')
     return s
+
+
+def defs():
+    b = EST["borda"]
+    f = ""
+    if b:  # borda externa em volta do boneco inteiro (destaca do fundo)
+        f = (f'<filter id="borda" x="-20%" y="-20%" width="140%" height="140%"><feMorphology in="SourceAlpha" operator="dilate" radius="{b[1]}" result="d"/>'
+             f'<feFlood flood-color="{b[0]}"/><feComposite in2="d" operator="in" result="c"/><feMerge><feMergeNode in="c"/><feMergeNode in="SourceGraphic"/></feMerge></filter>')
+    return DEFS.replace("</defs>", f + "</defs>")
 
 
 DEFS = ('<defs><filter id="borrao" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.2"/></filter>'

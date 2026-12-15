@@ -11,6 +11,18 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import rig2d as R  # noqa: E402
 
 OUT = "out/rig2d"
+ESTILO = sys.argv[sys.argv.index("--estilo") + 1] if "--estilo" in sys.argv else None
+if ESTILO:
+    R.usar(ESTILO)
+ARTE = sys.argv[sys.argv.index("--arte") + 1] if "--arte" in sys.argv else None
+DES = R
+if ARTE:  # arte v2 (rig2d_arte.py), personagem ARTE
+    import rig2d_arte as A  # noqa: E402
+    if ARTE in __import__("rig2d_teo").PERSONAGENS:  # estilo Universo do Téo (adulto)
+        import rig2d_teo as A  # noqa: E402,F811
+    A.usar(ARTE)
+    DES = A
+SUF = f"_{ESTILO}" if ESTILO else (f"_{ARTE}" if ARTE else "")
 FPS, DUR = 30, 5.0
 INFO = json.load(open(f"{OUT}/fundo.json"))
 FUNDO = os.path.abspath(f"{OUT}/fundo.png")
@@ -158,17 +170,18 @@ def pose(t):
 
 def quadro(t):
     p, segurando, alvos = pose(t)
-    corpo, J = R.desenha(p)
+    p["_agarra"] = segurando
+    corpo, J = DES.desenha(p)
     dx, rot = carro(t)
-    svg = (f'<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="{RX}" height="{RY}">{R.DEFS}'
+    svg = (f'<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="{RX}" height="{RY}">{R.defs()}'
            f'<image href="{FUNDO}" width="{RX}" height="{RY}"/>'
            f'<g transform="translate({dx:.2f} 0) rotate({-rot:.3f} {PIVO_IMG[0]:.1f} {PIVO_IMG[1]:.1f})"><image href="{CARRO}" width="{RX}" height="{RY}"/></g>'
-           f'<g transform="matrix({" ".join(f"{v:.5f}" for v in AF)})">{R.sombra(p, J, G)}{corpo}</g></svg>')
+           f'<g transform="matrix({" ".join(f"{v:.5f}" for v in AF)})">{DES.sombra(p, J, G)}<g{' filter="url(#borda)"' if R.EST["borda"] else ""}>{corpo}</g></g></svg>')
     return svg, p, J, segurando, alvos
 
 
 def main():
-    os.makedirs(f"{OUT}/png", exist_ok=True)
+    os.makedirs(f"{OUT}/png{SUF}", exist_ok=True)
     pior_mao, pior_ik, desliz = 0.0, 0.0, 0.0
     ult = {}
     poses = []
@@ -185,24 +198,24 @@ def main():
             if pp[1] == G and l in ult and ult[l][1] == G:
                 desliz = max(desliz, abs(pp[0] - ult[l][0]))
             ult[l] = pp
-        open(f"{OUT}/f.svg", "w").write(svg)
-        subprocess.run(["rsvg-convert", f"{OUT}/f.svg", "-o", f"{OUT}/png/f{f:04d}.png"], check=True)
+        open(f"{OUT}/f{SUF}.svg", "w").write(svg)
+        subprocess.run(["rsvg-convert", f"{OUT}/f{SUF}.svg", "-o", f"{OUT}/png{SUF}/f{f:04d}.png"], check=True)
     json.dump(poses, open(f"{OUT}/animacao_teste.json", "w"))
     print(f"CHECK pé deslizando (px): {desliz:.2f} | mão longe do para-choque (px): {pior_mao:.2f} | IK fora do alcance (px): {pior_ik:.2f}")
     # recorte vertical aproximado na ação (zoom 1,6×) e saída 1080×1920
     cw, ch = 304, 540
     x0, y0 = RX - cw, 190
-    subprocess.run(["ffmpeg", "-v", "error", "-y", "-framerate", str(FPS), "-i", f"{OUT}/png/f%04d.png",
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-framerate", str(FPS), "-i", f"{OUT}/png{SUF}/f%04d.png",
                     "-vf", f"crop={cw}:{ch}:{x0}:{y0},scale=1080:1920:flags=lanczos", "-c:v", "libx264", "-crf", "20",
-                    "-pix_fmt", "yuv420p", f"{OUT}/teste.mp4"], check=True)
-    shutil.rmtree(f"{OUT}/png")
-    print("ok", f"{OUT}/teste.mp4")
+                    "-pix_fmt", "yuv420p", f"{OUT}/teste{SUF}.mp4"], check=True)
+    shutil.rmtree(f"{OUT}/png{SUF}")
+    print("ok", f"{OUT}/teste{SUF}.mp4")
 
 
 if __name__ == "__main__":
     if "--quadro" in sys.argv:  # só um quadro para conferir
         t = float(sys.argv[sys.argv.index("--quadro") + 1])
-        open(f"{OUT}/f.svg", "w").write(quadro(t)[0])
-        subprocess.run(["rsvg-convert", f"{OUT}/f.svg", "-o", f"{OUT}/q.png"], check=True)
+        open(f"{OUT}/f{SUF}.svg", "w").write(quadro(t)[0])
+        subprocess.run(["rsvg-convert", f"{OUT}/f{SUF}.svg", "-o", f"{OUT}/q{SUF}.png"], check=True)
     else:
         main()
