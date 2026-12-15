@@ -20,14 +20,17 @@ class Carro:
     def __init__(self, nome="carro", cor="#c8472f"):
         L, W, r = self.L, self.W, self.RODA
         self.nome = nome
-        tinta = mat(f"tinta{cor}", cor, 0.28, 0.25)
-        preto, vidro = mat("borracha", "#1c1c1e", 0.85), mat("vidroCarro", "#1d2a36", 0.06, 0.3)
+        tinta = mat(f"tinta{cor}", cor, 0.32, 0.15, verniz=1.0)
+        preto, vidro = mat("borracha", "#202022", 0.9), mat("vidroCarro", "#16202a", 0.04, 0.4)
         cromo, plast = mat("cromo", "#cfd3d6", 0.18, 1.0), mat("plast", "#26272a", 0.6)
         self.raiz = pivo(f"{nome}_raiz")
         self.corpo = pivo(f"{nome}_corpo", self.raiz, (0, W / 2, 0))     # linha de apoio do lado +Y
         c = pivo(f"{nome}_casco", self.corpo, (0, -W / 2, 0))              # volta para o centro
-        caixa(f"{nome}_baixo", (L, W, 0.56), (0, 0, 0.5), tinta, c, bevel=0.12, seg=3)
-        cab = caixa(f"{nome}_cabine", (2.05, W - 0.14, 0.55), (-0.15, 0, 1.02), tinta, c, bevel=0.14, seg=3)
+        baixo = caixa(f"{nome}_baixo", (L, W, 0.56), (0, 0, 0.5), tinta, c, bevel=0.2, seg=6, liso=True)
+        for v in baixo.data.vertices:                                       # capô e porta-malas caem nas pontas
+            if v.co.z > 0 and abs(v.co.x) > 1.0: v.co.z -= 0.07
+            if v.co.z < 0 and abs(v.co.x) > 1.0: v.co.z += 0.05
+        cab = caixa(f"{nome}_cabine", (2.05, W - 0.14, 0.55), (-0.15, 0, 1.02), tinta, c, bevel=0.16, seg=6, liso=True)
         for v in cab.data.vertices:                                         # afunila o teto (para-brisa inclinado)
             if v.co.z > 0:
                 v.co.x = v.co.x * 0.72 - 0.08
@@ -46,7 +49,10 @@ class Carro:
         caixa(f"{nome}_traseiro", (0.03, W - 0.3, 0.42), (-1.13, 0, 1.03), vidro, c, rot=(0, R(48), 0))
         # frente e traseira
         for s in (-1, 1):
-            caixa(f"{nome}_farol{s}", (0.06, 0.34, 0.12), (L / 2 - 0.02, s * 0.6, 0.62), mat("farol", "#fff3d6", 0.2, emis=2.5), c, bevel=0.02)
+            caixa(f"{nome}_farolAro{s}", (0.07, 0.38, 0.16), (L / 2 - 0.05, s * 0.6, 0.6), cromo, c, bevel=0.05, seg=4, liso=True)
+            caixa(f"{nome}_farol{s}", (0.06, 0.33, 0.12), (L / 2 - 0.02, s * 0.6, 0.6), mat("farolVidro", "#dfe8ee", 0.03, 0.0, verniz=1.0), c, bevel=0.045, seg=4, liso=True)
+            esfera(f"{nome}_lampada{s}", 0.045, (L / 2 - 0.0, s * 0.66, 0.6), mat("farol", "#fff3d6", 0.2, emis=4.0), c)
+            caixa(f"{nome}_seta{s}", (0.05, 0.08, 0.06), (L / 2 - 0.03, s * 0.84, 0.6), mat("pisca", "#ff9a1f", 0.3, emis=0.8), c, bevel=0.02)
             caixa(f"{nome}_lanterna{s}", (0.06, 0.32, 0.12), (-L / 2 + 0.02, s * 0.6, 0.66), mat("lanterna", "#c4201b", 0.3, emis=1.2), c, bevel=0.02)
         caixa(f"{nome}_grade", (0.04, 0.7, 0.14), (L / 2 - 0.01, 0, 0.5), plast, c, bevel=0.02)
         caixa(f"{nome}_parachoqueF", (0.16, W + 0.02, 0.16), (L / 2 - 0.02, 0, 0.32), plast, c, bevel=0.05)
@@ -57,17 +63,21 @@ class Carro:
         # caixas de roda escuras
         for x in (-self.EIXO, self.EIXO):
             for s in (-1, 1):
-                cilindro(f"{nome}_arco{x}{s}", r + 0.07, 0.05, (x, s * (W / 2 - 0.005), r), plast, c, rot=(R(90), 0, 0))
+                cilindro(f"{nome}_arco{x}{s}", r + 0.07, 0.05, (x, s * (W / 2 - 0.3), r), plast, c, rot=(R(90), 0, 0))
         # rodas: pivô no centro, pneu + aro + cubo + raios
         self.rodas = {}
         for x in (-self.EIXO, self.EIXO):
             for s in (-1, 1):
                 pv = pivo(f"{nome}_roda{x}{s}", c, (x, s * (W / 2 - 0.12), r))
-                cilindro(f"{nome}_pneu{x}{s}", r, 0.22, (0, 0, 0), preto, pv, rot=(R(90), 0, 0), bevel=0.04)
-                cilindro(f"{nome}_aro{x}{s}", r * 0.62, 0.225, (0, 0, 0), mat("aro", "#9ea4a8", 0.25, 0.9), pv, rot=(R(90), 0, 0))
+                cilindro(f"{nome}_pneu{x}{s}", r, 0.22, (0, 0, 0), preto, pv, rot=(R(90), 0, 0), lados=48, bevel=0.07, seg=5)
+                cilindro(f"{nome}_aro{x}{s}", r * 0.64, 0.2, (0, s * 0.012, 0), mat("aro", "#a9afb3", 0.22, 0.95), pv, rot=(R(90), 0, 0), lados=48, bevel=0.02, seg=3)
+                cilindro(f"{nome}_fundoAro{x}{s}", r * 0.55, 0.2, (0, s * 0.02, 0), mat("aroFundo", "#2c2e31", 0.5, 0.6), pv, rot=(R(90), 0, 0), lados=40)
+                for k in range(5):
+                    a = k * 2 * math.pi / 5 + 0.6
+                    esfera(f"{nome}_porca{x}{s}{k}", 0.012, (math.cos(a) * 0.07, s * 0.122, math.sin(a) * 0.07), cromo, pv)
                 for k in range(5):
                     a = k * 2 * math.pi / 5
-                    caixa(f"{nome}_raio{x}{s}{k}", (0.05, 0.02, r * 0.55), (0, s * 0.115, 0), plast, pv, rot=(0, a, 0))
+                    caixa(f"{nome}_raio{x}{s}{k}", (0.055, 0.03, r * 0.56), (0, s * 0.108, 0), mat("aro", "#a9afb3", 0.22, 0.95), pv, rot=(0, a, 0), bevel=0.012, liso=True)
                 cilindro(f"{nome}_cubo{x}{s}", 0.06, 0.235, (0, 0, 0), cromo, pv, rot=(R(90), 0, 0))
                 self.rodas[(x, s)] = pv
 

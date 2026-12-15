@@ -15,10 +15,18 @@ def _piso_portugues(nome, tam, loc):
     """Calçada com padrão xadrez ondulado (textura procedural), sem imagem externa."""
     m = bpy.data.materials.new(nome); m.use_nodes = True
     nt = m.node_tree; b = nt.nodes.get("Principled BSDF")
-    ck = nt.nodes.new("ShaderNodeTexChecker"); ck.inputs["Scale"].default_value = 7
-    ck.inputs["Color1"].default_value = (*hex_lin("#d9ccb4"), 1); ck.inputs["Color2"].default_value = (*hex_lin("#4a4038"), 1)
-    tc = nt.nodes.new("ShaderNodeTexCoord"); nt.links.new(tc.outputs["Object"], ck.inputs["Vector"])
-    nt.links.new(ck.outputs["Color"], b.inputs["Base Color"])
+    tc = nt.nodes.new("ShaderNodeTexCoord")
+    br = nt.nodes.new("ShaderNodeTexBrick"); br.inputs["Scale"].default_value = 3.2; br.inputs["Mortar Size"].default_value = 0.025
+    br.inputs["Color1"].default_value = (*hex_lin("#d8c9ad"), 1); br.inputs["Color2"].default_value = (*hex_lin("#c3b293"), 1)
+    br.inputs["Mortar"].default_value = (*hex_lin("#6d6253"), 1)
+    ck = nt.nodes.new("ShaderNodeTexChecker"); ck.inputs["Scale"].default_value = 0.8
+    ck.inputs["Color1"].default_value = (1, 1, 1, 1); ck.inputs["Color2"].default_value = (0.28, 0.25, 0.22, 1)
+    mx = nt.nodes.new("ShaderNodeMix"); mx.data_type = "RGBA"; mx.blend_type = "MULTIPLY"; mx.inputs["Factor"].default_value = 0.85
+    for n in (br, ck): nt.links.new(tc.outputs["Object"], n.inputs["Vector"])
+    nt.links.new(br.outputs["Color"], mx.inputs[6]); nt.links.new(ck.outputs["Color"], mx.inputs[7])
+    nt.links.new(mx.outputs[2], b.inputs["Base Color"])
+    bm = nt.nodes.new("ShaderNodeBump"); bm.inputs["Strength"].default_value = 0.35
+    nt.links.new(br.outputs["Fac"], bm.inputs["Height"]); nt.links.new(bm.outputs["Normal"], b.inputs["Normal"])
     b.inputs["Roughness"].default_value = 0.8
     return caixa(nome, tam, loc, m)
 
@@ -28,20 +36,37 @@ def predio(x, y, larg, prof, alt, cor, seed=0, frente=-1):
     base = caixa(f"pred{seed}", (larg, prof, alt), (x, y, alt / 2), mat(f"fach{cor}", cor, 0.85), bevel=0.04)
     fy = y + frente * (prof / 2 + 0.03)
     # faixa térrea (loja) com toldo
-    caixa(f"loja{seed}", (larg - 0.4, 0.1, 2.6), (x, fy, 1.5), mat("vitrine", "#1b1d22", 0.15, emis=0.0))
-    caixa(f"lojaLuz{seed}", (larg - 0.8, 0.08, 2.0), (x, fy + frente * 0.02, 1.4), mat("lojaLuz", "#ffcf87", 0.5, emis=1.6))
+    # vitrine com interior: fundo iluminado, prateleiras com produtos, caixilho e porta
+    caixa(f"lojaFundo{seed}", (larg - 0.6, 0.1, 2.4), (x, fy - frente * 0.5, 1.4), mat("lojaLuz", "#ffd39a", 0.6, emis=1.0))
+    caixa(f"lojaCx{seed}", (larg - 0.4, 0.62, 0.1), (x, fy - frente * 0.25, 0.25), mat("lojaPiso", "#6b5442", 0.7))
+    for j in range(3):
+        caixa(f"prat{seed}_{j}", (larg - 1.4, 0.3, 0.04), (x, fy - frente * 0.35, 0.8 + 0.55 * j), mat("pratLoja", "#7a5a40", 0.6))
+        for q in range(int(larg - 1.6)):
+            caixa(f"prod{seed}_{j}_{q}", (0.25, 0.2, 0.3), (x - larg / 2 + 1.0 + q + rnd.uniform(-0.1, 0.1), fy - frente * 0.35, 0.97 + 0.55 * j),
+                  mat(f"prod{(seed + q + j) % 5}", ["#d0482f", "#3c7ea6", "#e7c14c", "#5a9a5e", "#efe7da"][(seed + q + j) % 5], 0.5))
+    caixa(f"vidroLoja{seed}", (larg - 0.4, 0.03, 2.5), (x, fy + frente * 0.01, 1.45), mat("vidroVitrine", "#9fb3c2", 0.02, 0.0, alfa=0.18))
+    for xx in (x - larg / 2 + 0.2, x, x + larg / 2 - 0.2):
+        caixa(f"caix{seed}{xx}", (0.08, 0.1, 2.6), (xx, fy + frente * 0.02, 1.4), mat("caixilho", "#2a2623", 0.4, 0.5))
+    caixa(f"letreiro{seed}", (larg * 0.6, 0.12, 0.45), (x, fy + frente * 0.08, 3.4), mat(f"letr{seed % 4}", ["#f2e3c2", "#283a4a", "#7c2f25", "#e7b43c"][seed % 4], 0.5), bevel=0.03)
     toldo = mat(f"toldo{seed % 3}", ["#b8432f", "#2f6f6a", "#c8902d"][seed % 3], 0.7)
     caixa(f"toldo{seed}", (larg - 0.2, 1.0, 0.12), (x, fy + frente * 0.5, 3.0), toldo, rot=(R(-12) * frente, 0, 0))
-    # janelas: uma caixa + Array em X e Z
+    # janelas: moldura clara + vidro recuado + peitoril, repetidos com Array em X e Z (barato e detalhado)
     nx = max(2, int((larg - 1.2) / 1.6)); nz = max(2, int((alt - 4.5) / 3.0))
     passo_x = (larg - 1.2) / nx
-    for k, (mt, desloc) in enumerate(((mat("vidro", "#2a3340", 0.12, 0.2), 0.0), (mat("janelaLuz", "#ffb764", 0.5, emis=2.2), 1))):
-        w = caixa(f"jan{seed}_{k}", (0.9, 0.12, 1.5), (x - larg / 2 + 0.6 + passo_x / 2 + desloc * passo_x * (rnd.randint(0, nx - 1)), fy, 4.6), mt)
-        if k == 0:
-            a1 = w.modifiers.new("ax", "ARRAY"); a1.count = nx; a1.relative_offset_displace = (passo_x / 0.9, 0, 0)
-            a2 = w.modifiers.new("az", "ARRAY"); a2.count = nz; a2.relative_offset_displace = (0, 0, 3.0 / 1.5)
-        else:
-            w.location.z += 3.0 * rnd.randint(0, nz - 1)
+    x0 = x - larg / 2 + 0.6 + passo_x / 2
+    def arr(o, dx, dz):
+        a1 = o.modifiers.new("ax", "ARRAY"); a1.use_relative_offset = False; a1.use_constant_offset = True
+        a1.constant_offset_displace = (passo_x, 0, 0); a1.count = nx
+        a2 = o.modifiers.new("az", "ARRAY"); a2.use_relative_offset = False; a2.use_constant_offset = True
+        a2.constant_offset_displace = (0, 0, 3.0); a2.count = nz
+    arr(caixa(f"mold{seed}", (1.1, 0.1, 1.7), (x0, fy, 4.6), mat("moldura", "#efe4d0", 0.7), bevel=0.03), passo_x, 3)
+    arr(caixa(f"jan{seed}", (0.86, 0.1, 1.46), (x0, fy + frente * 0.04, 4.6), mat("vidro", "#26303c", 0.08, 0.3)), passo_x, 3)
+    arr(caixa(f"div{seed}", (0.05, 0.1, 1.46), (x0, fy + frente * 0.06, 4.6), mat("moldura", "#efe4d0", 0.7)), passo_x, 3)
+    arr(caixa(f"peit{seed}", (1.25, 0.22, 0.09), (x0, fy + frente * 0.1, 3.72), mat("concreto", "#b9ab97", 0.9), bevel=0.02), passo_x, 3)
+    for j in range(max(1, nx * nz // 4)):   # algumas janelas acesas, com cortina
+        jx, jz = rnd.randint(0, nx - 1), rnd.randint(0, nz - 1)
+        caixa(f"luzJ{seed}_{j}", (0.8, 0.1, 1.4), (x0 + jx * passo_x, fy + frente * 0.05, 4.6 + 3.0 * jz), mat("janelaLuz", "#ffb764", 0.5, emis=1.8))
+        caixa(f"cort{seed}_{j}", (0.3, 0.1, 1.4), (x0 + jx * passo_x - 0.25, fy + frente * 0.06, 4.6 + 3.0 * jz), mat(f"cortina{j % 3}", ["#c9785a", "#e6d7b8", "#7d9a8c"][j % 3], 0.9))
     # parapeitos/varandas
     for j in range(nz):
         if rnd.random() < 0.5:
@@ -69,7 +94,13 @@ def arvore(x, y, s=1.0):
 def rua_urbana(seed=7, livre=(-7, 7)):
     """Rua com asfalto, faixas, meio-fio, calçada desenhada, prédios dos dois lados, postes, fios e árvores."""
     rnd = random.Random(seed)
-    caixa("asfalto", (160, 9, 0.1), (0, 0, -0.05), mat("asfalto", "#3b3a3c", 0.9))
+    ma = bpy.data.materials.new("asfaltoN"); ma.use_nodes = True; nt = ma.node_tree; b = nt.nodes.get("Principled BSDF")
+    nz = nt.nodes.new("ShaderNodeTexNoise"); nz.inputs["Scale"].default_value = 3.0; nz.inputs["Detail"].default_value = 8
+    cr = nt.nodes.new("ShaderNodeValToRGB"); cr.color_ramp.elements[0].color = (*hex_lin("#2e2d2f"), 1); cr.color_ramp.elements[1].color = (*hex_lin("#4a4744"), 1)
+    tc = nt.nodes.new("ShaderNodeTexCoord"); nt.links.new(tc.outputs["Object"], nz.inputs["Vector"])
+    nt.links.new(nz.outputs["Fac"], cr.inputs["Fac"]); nt.links.new(cr.outputs["Color"], b.inputs["Base Color"]); b.inputs["Roughness"].default_value = 0.85
+    caixa("asfalto", (160, 9, 0.1), (0, 0, -0.05), ma)
+    tampa = cilindro("bueiro", 0.35, 0.02, (-4.0, -3.2, 0.005), mat("ferroBueiro", "#3d3a36", 0.5, 0.7), lados=24)
     for i in range(-30, 31):
         caixa(f"faixa{i}", (2.2, 0.15, 0.01), (i * 4.5, 0.0, 0.005), mat("faixaM", "#e8d9a6", 0.6))
     for lado in (-1, 1):
@@ -88,6 +119,13 @@ def rua_urbana(seed=7, livre=(-7, 7)):
             if livre_ok(px + (0 if lado < 0 else 8)): poste(px + (0 if lado < 0 else 8), lado * 5.0)
         for ax in range(-42, 43, 21):
             if livre_ok(ax + (4 if lado < 0 else -6)): arvore(ax + (4 if lado < 0 else -6), lado * 5.6, rnd.uniform(0.8, 1.1))
+    mv, mm = mat("verdeRua", "#2f5a46", 0.5, 0.3), mat("madeira", "#8a5a36", 0.7)
+    cilindro("lixeira", 0.22, 0.75, (3.2, -5.1, 0.53), mv, lados=20, bevel=0.02)
+    cilindro("lixTampa", 0.24, 0.05, (3.2, -5.1, 0.92), mat("aco", "#b9bfc4", 0.2, 1.0), lados=20)
+    for i in range(4): caixa(f"bancoT{i}", (1.8, 0.1, 0.05), (-4.5, -5.2 - 0.12 * i, 0.55 + (0.12 * i if i > 1 else 0)), mm, bevel=0.01)
+    for dx in (-0.75, 0.75): caixa(f"bancoP{dx}", (0.06, 0.45, 0.55), (-4.5 + dx, -5.35, 0.43), mat("grade", "#3a3633", 0.5, 0.6))
+    cilindro("hidrante", 0.11, 0.55, (-2.6, -4.85, 0.43), mat("hidr", "#c0322a", 0.4, 0.2), lados=16, bevel=0.02)
+    esfera("hidranteTopo", 0.11, (-2.6, -4.85, 0.7), mat("hidr", "#c0322a", 0.4, 0.2))
     # fios entre os postes (catenária simples)
     fio = mat("fio", "#1d1d1f", 0.6)
     for lado in (-1, 1):
@@ -158,8 +196,11 @@ class Pessoa:
             caixa(f"{nome}_coxa{lado}", (0.16, 0.18, 0.46), (0, 0, -0.22), mk, pq, bevel=0.05)
             jo = pivo(f"{nome}_joelho{lado}", pq, (0, 0, -0.45))
             caixa(f"{nome}_canela{lado}", (0.145, 0.16, 0.44), (0, 0, -0.21), mk, jo, bevel=0.05)
-            caixa(f"{nome}_pe{lado}", (0.14, 0.27, 0.1), (0, -0.05, -0.44), ms, jo, bevel=0.04)
+            tz = pivo(f"{nome}_tornoz{lado}", jo, (0, 0, -0.42))
+            caixa(f"{nome}_pe{lado}", (0.14, 0.27, 0.1), (0, -0.05, -0.02), ms, tz, bevel=0.04)
+            caixa(f"{nome}_sola{lado}", (0.15, 0.28, 0.03), (0, -0.05, -0.07), mat("sola", "#e8e2d6", 0.6), tz, bevel=0.01)
             self.perna[lado], self.joelho[lado] = pq, jo
+            self.tornoz = getattr(self, "tornoz", {}); self.tornoz[lado] = tz
 
     def coloca(self, x, y, heading=0.0, z=0.0):
         self.raiz.location = (x, y, z); self.raiz.rotation_euler = (0, 0, math.radians(heading))
@@ -167,6 +208,7 @@ class Pessoa:
     def pose(self, p):
         g = lambda k, d=0.0: p.get(k, d)
         self.quadril.location.z = 0.98 - g("agacha")
+        self.quadril.location.y = -g("quadril_frente")
         self.tronco.rotation_euler = (R(g("tronco_frente")), R(g("tronco_lado")), R(g("tronco_gira")))
         self.cabeca.rotation_euler = (R(g("cabeca_baixa")), R(g("cabeca_inclina")), R(g("cabeca_gira")))
         for s, lado in ((1, "E"), (-1, "D")):
@@ -174,12 +216,43 @@ class Pessoa:
             self.cotovelo[lado].rotation_euler = (R(-g(f"cotovelo{lado}", 8)), 0, 0)
             self.perna[lado].rotation_euler = (R(-g(f"perna{lado}_frente")), R(-s * g(f"perna{lado}_abre", 2)), 0)
             self.joelho[lado].rotation_euler = (R(g(f"joelho{lado}")), 0, 0)
+            # tornozelo compensa coxa+canela: pé apoiado no chão (pe_ponta levanta o calcanhar)
+            self.tornoz[lado].rotation_euler = (R(g(f"perna{lado}_frente") - g(f"joelho{lado}") - g(f"pe{lado}_ponta")), 0, 0)
         sb = g("sobrancelha")
         for pv, s in self.sobr:
             pv.location.z = 0.245 + 0.018 * sb
             pv.rotation_euler = (0, R(-s * 18 * min(0.0, sb) * -1 if sb < 0 else 0), 0)
         self.boca.scale = (1 - 0.2 * g("boca"), 1, 1 + 3.5 * g("boca"))
         for o in self.olhos: o.scale = (1, 0.5, 1.25 * max(0.08, g("olhos", 1.0)))
+
+    @staticmethod
+    def ik_perna(p, lado, pe_frente, pe_z=0.08, quadril_frente=None, agacha=None):
+        """Coloca o tornozelo num ponto fixo (frente, altura) relativo à raiz: pés não deslizam.
+        Escreve perna{lado}_frente e joelho{lado} no dicionário de pose `p`."""
+        L1, L2 = 0.45, 0.42
+        qf = p.get("quadril_frente", 0.0) if quadril_frente is None else quadril_frente
+        hz = 0.98 - (p.get("agacha", 0.0) if agacha is None else agacha) - 0.06
+        dx, dz = pe_frente - qf, pe_z - hz
+        D = min(math.hypot(dx, dz), L1 + L2 - 1e-3)
+        a = math.atan2(dx, -dz) + math.acos(max(-1, min(1, (L1 * L1 + D * D - L2 * L2) / (2 * L1 * D))))
+        jo = math.pi - math.acos(max(-1, min(1, (L1 * L1 + L2 * L2 - D * D) / (2 * L1 * L2))))
+        p[f"perna{lado}_frente"], p[f"joelho{lado}"] = math.degrees(a), math.degrees(jo)
+        return p
+
+    @staticmethod
+    def ik_braco(p, lado, mao_frente, mao_z):
+        """Mão num ponto (frente, altura) relativo à raiz, levando em conta a inclinação do tronco: cotovelo dobra de verdade."""
+        L1, L2 = 0.3, 0.33
+        tf = math.radians(p.get("tronco_frente", 0.0))
+        qf, hz = p.get("quadril_frente", 0.0), 0.98 - p.get("agacha", 0.0) + 0.06
+        sf, sz = qf + 0.5 * math.sin(tf), hz + 0.5 * math.cos(tf)
+        vx, vz = mao_frente - sf, mao_z - sz
+        lf, lz = vx * math.cos(tf) - vz * math.sin(tf), vx * math.sin(tf) + vz * math.cos(tf)
+        D = min(math.hypot(lf, lz), L1 + L2 - 1e-3)
+        a = math.atan2(lf, -lz) - math.acos(max(-1, min(1, (L1 * L1 + D * D - L2 * L2) / (2 * L1 * D))))
+        co = math.pi - math.acos(max(-1, min(1, (L1 * L1 + L2 * L2 - D * D) / (2 * L1 * L2))))
+        p[f"braco{lado}_frente"], p[f"cotovelo{lado}"] = math.degrees(a), math.degrees(co)
+        return p
 
     @staticmethod
     def mistura(a, b, k):

@@ -55,7 +55,7 @@ def nova_cena(res=(576, 1024), fps=30, amostras=24):
 
 
 _MATS = {}
-def mat(nome, cor, rough=0.6, metal=0.0, emis=0.0, alfa=1.0):
+def mat(nome, cor, rough=0.6, metal=0.0, emis=0.0, alfa=1.0, verniz=0.0):
     """Material Principled com cache. cor em hex '#rrggbb' (sRGB)."""
     if nome in _MATS: return _MATS[nome]
     m = bpy.data.materials.new(nome)
@@ -68,6 +68,9 @@ def mat(nome, cor, rough=0.6, metal=0.0, emis=0.0, alfa=1.0):
     if emis > 0:
         b.inputs["Emission Color"].default_value = (*c, 1)
         b.inputs["Emission Strength"].default_value = emis
+    if verniz > 0:
+        b.inputs["Coat Weight"].default_value = verniz
+        b.inputs["Coat Roughness"].default_value = 0.06
     if alfa < 1:
         b.inputs["Alpha"].default_value = alfa
     _MATS[nome] = m
@@ -95,7 +98,7 @@ def _liga(o, pai, m):
     if m: o.data.materials.append(m)
     return o
 
-def caixa(nome, tam, loc=(0, 0, 0), m=None, pai=None, bevel=0.0, seg=2, rot=(0, 0, 0)):
+def caixa(nome, tam, loc=(0, 0, 0), m=None, pai=None, bevel=0.0, seg=2, rot=(0, 0, 0), liso=False):
     """Caixa de tamanho (x,y,z) com cantos chanfrados (aparência de animação 3D simples)."""
     bpy.ops.mesh.primitive_cube_add(size=1, location=loc, rotation=rot)
     o = bpy.context.active_object
@@ -104,13 +107,16 @@ def caixa(nome, tam, loc=(0, 0, 0), m=None, pai=None, bevel=0.0, seg=2, rot=(0, 
     bpy.ops.object.transform_apply(location=False, rotation=False, scale=True)
     if bevel > 0:
         md = o.modifiers.new("bv", "BEVEL"); md.width = bevel; md.segments = seg; md.limit_method = "ANGLE"
+        if liso:
+            md.harden_normals = True
+            bpy.ops.object.shade_smooth()
     return _liga(o, pai, m)
 
-def cilindro(nome, r, h, loc=(0, 0, 0), m=None, pai=None, rot=(0, 0, 0), lados=32, bevel=0.0):
+def cilindro(nome, r, h, loc=(0, 0, 0), m=None, pai=None, rot=(0, 0, 0), lados=32, bevel=0.0, seg=2):
     bpy.ops.mesh.primitive_cylinder_add(radius=r, depth=h, vertices=lados, location=loc, rotation=rot)
     o = bpy.context.active_object; o.name = nome
     if bevel > 0:
-        md = o.modifiers.new("bv", "BEVEL"); md.width = bevel; md.segments = 2; md.limit_method = "ANGLE"
+        md = o.modifiers.new("bv", "BEVEL"); md.width = bevel; md.segments = seg; md.limit_method = "ANGLE"; md.harden_normals = True
     bpy.ops.object.shade_smooth()
     return _liga(o, pai, m)
 
@@ -149,7 +155,7 @@ def luz_por_do_sol(forca=4.5, azimute=-35, altura=14):
     w = bpy.data.worlds.new("ceu"); bpy.context.scene.world = w; w.use_nodes = True
     nt = w.node_tree; nt.nodes.clear()
     out = nt.nodes.new("ShaderNodeOutputWorld")
-    bg = nt.nodes.new("ShaderNodeBackground"); bg.inputs["Strength"].default_value = 0.9
+    bg = nt.nodes.new("ShaderNodeBackground"); bg.inputs["Strength"].default_value = 1.25
     tc = nt.nodes.new("ShaderNodeTexCoord"); sep = nt.nodes.new("ShaderNodeSeparateXYZ")
     rp = nt.nodes.new("ShaderNodeValToRGB")
     rp.color_ramp.elements[0].position = 0.0; rp.color_ramp.elements[0].color = (*hex_lin("#f3a35c"), 1)
