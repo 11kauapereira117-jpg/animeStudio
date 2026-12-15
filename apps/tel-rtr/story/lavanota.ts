@@ -169,8 +169,9 @@ export function episode(): Episodio {
       const u = ease(lin(t, tTira, tTira + 0.45)), m = mao(t, 4), z = t > tComo ? 1.35 + 0.25 * ease(lin(t, tComo, tComo + 0.3)) : 1.05;
       const art = fundoLiso("#132630") + `<ellipse cx="0" cy="0" rx="900" ry="900" fill="url(#gLampada)"/>` + nota(0, lerp(500, 0, u), 900, -8, { sombra: false, onda: 0.45 }) + maoSegura(0, lerp(500, 0, u) + 230, 1, 0)
         + range(10).map((i) => `<ellipse cx="${f(-380 + rnd(i, 1) * 760)}" cy="${f(lerp(500, 0, u) + 200 + ((t * 700 + rnd(i, 2) * 600) % 600))}" rx="9" ry="16" fill="#9fd3ea" opacity="0.75"/>`).join("")
-        + (t > tComo ? `<text x="380" y="-260" font-family="Anton" font-size="260" fill="#ffd400" stroke="#000" stroke-width="18" paint-order="stroke" text-anchor="middle">?</text>` : "");
-      return cam(art, m.x, m.y, z, m.r) + flash(0.5 * (1 - lin(t, tTira, tTira + 0.15)));
+        ;
+      const q = t > tComo ? `<g transform="translate(830 560) scale(${f(0.6 + 0.4 * ease(lin(t, tComo, tComo + 0.2)))}) rotate(12)"><text font-family="Anton" font-size="320" fill="#ffd400" stroke="#000" stroke-width="20" paint-order="stroke" text-anchor="middle">?</text></g>` : "";
+      return cam(art, m.x, m.y, z, m.r) + q + flash(0.5 * (1 - lin(t, tTira, tTira + 0.15)));
     });
     cue({ at: 0, type: "motor", dur: tTira, gain: 0.7 }, { at: 0, type: "sub", gain: 0.6 }, { at: tTira - 0.05, type: "whoosh", gain: 0.6 }, { at: tTira, type: "pop", gain: 0.5 }, { at: tComo, type: "sub", gain: 0.6 });
     music(0, b, "tenso");

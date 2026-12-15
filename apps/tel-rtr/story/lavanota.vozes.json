@@ -1,5 +1,78 @@
 [
 {
+"code": "H01",
+"voz": "NARRADOR",
+"text": "Essa nota passou quarenta minutos dentro de uma máquina de lavar. E saiu quase inteira. Como?",
+"dur": 6.576,
+"real": true,
+"words": [
+[
+0.272,
+0.533
+],
+[
+0.533,
+0.794
+],
+[
+0.794,
+1.151
+],
+[
+1.151,
+1.602
+],
+[
+1.602,
+2.006
+],
+[
+2.006,
+2.363
+],
+[
+2.363,
+2.529
+],
+[
+2.529,
+2.743
+],
+[
+2.743,
+3.147
+],
+[
+3.147,
+3.313
+],
+[
+3.313,
+3.622
+],
+[
+4.092,
+4.211
+],
+[
+4.211,
+4.621
+],
+[
+4.621,
+4.93
+],
+[
+4.93,
+5.335
+],
+[
+5.925,
+6.264
+]
+]
+},
+{
 "code": "N01",
 "voz": "NARRADOR",
 "text": "E se você esquecesse uma nota de cem reais no bolso... e ela fosse parar na máquina de lavar?",
@@ -280,6 +353,59 @@
 ]
 },
 {
+"code": "N04B",
+"voz": "NARRADOR",
+"text": "Na prática, ela é quase um tecido. Igual à sua camiseta.",
+"dur": 3.528,
+"real": true,
+"words": [
+[
+0.233,
+0.39
+],
+[
+0.39,
+0.77
+],
+[
+0.77,
+1.141
+],
+[
+1.141,
+1.253
+],
+[
+1.253,
+1.544
+],
+[
+1.544,
+1.701
+],
+[
+1.701,
+2.037
+],
+[
+2.29,
+2.584
+],
+[
+2.584,
+2.697
+],
+[
+2.697,
+2.901
+],
+[
+2.901,
+3.331
+]
+]
+},
+{
 "code": "N05",
 "voz": "NARRADOR",
 "text": "Depois de seca, coloca contra a luz. O rosto escondido continua lá.",
@@ -398,6 +524,67 @@
 [
 4.495,
 4.752
+]
+]
+},
+{
+"code": "N06B",
+"voz": "NARRADOR",
+"text": "E o relevo, aquele que você sente com o dedo, também continua lá.",
+"dur": 4.608,
+"real": true,
+"words": [
+[
+0.249,
+0.372
+],
+[
+0.372,
+0.495
+],
+[
+0.495,
+0.864
+],
+[
+0.864,
+1.488
+],
+[
+1.488,
+1.71
+],
+[
+1.71,
+1.981
+],
+[
+1.981,
+2.301
+],
+[
+2.301,
+2.523
+],
+[
+2.523,
+2.646
+],
+[
+2.646,
+2.917
+],
+[
+2.917,
+3.592
+],
+[
+3.592,
+4.06
+],
+[
+4.06,
+4.232
 ]
 ]
 },
