@@ -1,0 +1,9 @@
+N01 | NARRADOR | gancho, intrigado | E se você esquecesse uma nota de cem reais no bolso... e ela fosse parar na máquina de lavar?
+N02 | NARRADOR | - | Água, sabão e quarenta minutos girando. Um papel comum viraria uma pasta.
+N03 | NARRADOR | - | Só que a nota não é feita de papel de árvore. Ela é feita de algodão.
+N04 | NARRADOR | - | As fibras são longas e trançadas. Por isso ela molha, amassa... e não desmancha.
+N05 | NARRADOR | - | Depois de seca, coloca contra a luz. O rosto escondido continua lá.
+N06 | NARRADOR | - | O fio de segurança também sobrevive. Ele fica dentro do papel, não por cima.
+N07 | NARRADOR | - | Mas se a água estiver quente demais, a tinta começa a desbotar.
+N08 | NARRADOR | - | E se ela rasgar? Ainda dá pra trocar no banco. Desde que você tenha mais da metade da nota.
+N09 | NARRADOR | final, irônico | Ou seja: a nota aguenta a máquina. O que ela não aguenta... é você esquecer de novo.
