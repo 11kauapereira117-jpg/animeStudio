@@ -1,0 +1,7 @@
+N01 | gancho | E se você estivesse cavando no quintal... e de repente saísse petróleo?
+N02 | virada | Primeira notícia: o petróleo não é seu. No Brasil, tudo que está embaixo do chão pertence à União.
+N03 | explicando | A casa é sua. O terreno é seu. Mas o subsolo... é do governo.
+N04 | explicando | Uma empresa compra o direito de explorar, e chega no seu quintal com uma torre gigante.
+N05 | virada boa | Mas calma: você não fica de mãos vazias. A lei manda pagar ao dono do terreno até um por cento de tudo que o poço produzir.
+N06 | animado | Parece pouco? Um poço bom produz milhões de reais por mês. Um por cento disso... é muito dinheiro.
+N07 | cômico | Só tem um detalhe: seu vizinho novo é uma bomba de petróleo. Barulhenta. E pra sempre.

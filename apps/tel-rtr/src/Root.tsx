@@ -16,6 +16,7 @@ import { GatoTempoVideo, gatotempo } from "./GatoTempoVideo";
 import { MaquinaVideo, maquina } from "./MaquinaVideo";
 import { DancaVideo, danca } from "./DancaVideo";
 import { EmpurraVideo } from "./empurra/EmpurraVideo";
+import { PetroleoVideo, PETROLEO_FRAMES } from "./petroleo/PetroleoVideo";
 
 const timings = timingsJson as unknown as Timings;
 const production = buildProduction(bilheteStory(timings), buildCast(), timings, { duration: DURATION });
@@ -25,7 +26,8 @@ const meta = { durationInFrames: Math.round(production.duration * production.fps
 export const RemotionRoot = () => (
   <>
     {/* Prévia de 5 s: personagem empurra o carro (kit + carro HD), câmera/legenda/áudio no Remotion. */}
-    <Composition id="EmpurraPrevia" component={EmpurraVideo} durationInFrames={150} fps={30} width={1080} height={1920} />
+    <Composition id="Petroleo" component={PetroleoVideo} durationInFrames={PETROLEO_FRAMES} fps={30} width={1080} height={1920} />
+      <Composition id="EmpurraPrevia" component={EmpurraVideo} durationInFrames={150} fps={30} width={1080} height={1920} />
     {/* Versão completa: animação + narração + legendas + cartelas. */}
     <Composition id="TelBilhete" component={TelVideo} {...meta} defaultProps={{ production, narration: "narration.wav" }} />
     {/* Versão limpa: só a animação (sem narração, sem música, sem legendas) para editar fora. */}
