@@ -6,6 +6,7 @@ import { DEFS, H, W, cam, clamp, ease, lerp, mao, preto } from "../engine/arte_c
 import { DEFS_IMA, textoGrande } from "../engine/arte_ima";
 import { DEFS_REAL, rotulo } from "../engine/real_ima";
 import { DEFS_MACACO, PISO_M, areas, aviao, caminhao, cano, carro, elevador, estepe, estudio, macacoCorte, ruaCorte, macacoGarrafa, placaNum, regua, rua, sacoArroz, setaForca, tijolos } from "../engine/arte_macaco";
+import { readFileSync } from "node:fs";
 import type { ActionDef, PropDef } from "@anime-studio/core";
 import { atorNoMundo, personagemSerio } from "../engine/ator_kit";
 import VOZES from "./macaco.vozes.json";
@@ -244,6 +245,12 @@ function leg(w: string, k: number, y: number): string {
   const a = `x="0" y="0" font-family="Inter" font-weight="800" font-size="66" text-anchor="middle"`;
   return `<g transform="translate(540 ${y}) scale(${pop.toFixed(3)})"><text ${a} fill="#000" stroke="#000" stroke-width="14" stroke-linejoin="round">${tx}</text><text ${a} fill="#fff">${tx}</text></g>`;
 }
+const VISTAS: Record<number, string> = {};
+const ORDEM = [0, 3, 1, 4, 2, 5, 6, 7];
+function fundoVista(i: number): string {
+  const k = ORDEM[i % ORDEM.length];
+  return (VISTAS[k] ??= "data:image/jpeg;base64," + readFileSync(`${process.env.FUNDO_DIR}/v${k}.jpg`).toString("base64"));
+}
 export function quadro(ep: ReturnType<typeof episode>, t: number): string {
   FR ??= frases(ep);
   const p = ep.planos.find((q) => t >= q.a && t < q.b) ?? ep.planos[ep.planos.length - 1];
@@ -255,7 +262,10 @@ export function quadro(ep: ReturnType<typeof episode>, t: number): string {
     const z = 1.035 + 0.075 * ease(clamp(st / dur)) + 0.07 * (1 - ease(clamp(st / 0.28)));
     const dx = 7 * Math.sin(t * 1.7) + 3 * Math.sin(t * 4.1), dy = 5 * Math.cos(t * 1.3) + 2.5 * Math.sin(t * 3.7);
     const cx = W / 2 + dx, cy = H * 0.5 + dy;
-    return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">${DEFS}${DEFS_IMA}${DEFS_REAL}${DEFS_MACACO}<rect width="${W}" height="${H}" fill="#e9e4da"/><g transform="translate(${cx.toFixed(1)} ${cy.toFixed(1)}) scale(${z.toFixed(4)}) translate(${-W / 2} ${-H / 2})">${p.draw(t)}</g></svg>`;
+    // rua de verdade atrás de tudo: cada plano um ângulo diferente, com panorâmica lenta
+    const ip = ep.planos.indexOf(p), fz = 1.18, px = lerp(-70, 70, ease(clamp(st / dur))) * (ip % 2 ? 1 : -1);
+    const bg = process.env.FUNDO_DIR ? `<image href="${fundoVista(ip)}" x="${(W - W * fz) / 2 + px - dx * 0.5}" y="${(H - H * fz) / 2 - dy * 0.5}" width="${W * fz}" height="${H * fz}" preserveAspectRatio="none"/>` : "";
+    return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">${DEFS}${DEFS_IMA}${DEFS_REAL}${DEFS_MACACO}<rect width="${W}" height="${H}" fill="#e9e4da"/>${bg}<g transform="translate(${cx.toFixed(1)} ${cy.toFixed(1)}) scale(${z.toFixed(4)}) translate(${-W / 2} ${-H / 2})">${p.draw(t)}</g></svg>`;
   }
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">${DEFS}${DEFS_IMA}${DEFS_REAL}${DEFS_MACACO}<rect width="${W}" height="${H}" fill="#e9e4da"/>${p.draw(t)}${fr ? leg(fr.w, (t - fr.start) / 0.12, p.capY ?? 1600) : ""}</svg>`;
 }

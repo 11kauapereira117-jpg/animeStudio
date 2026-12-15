@@ -37,6 +37,7 @@ function fundoReal(): string | null {
 }
 
 export function rua(t: number): string {
+  if (process.env.FUNDO_DIR) return ""; // a rua de verdade vem por trás (story/macaco.ts)
   const real = fundoReal();
   if (real) return real;
   const ceu = `<rect x="-12000" y="-16000" width="24000" height="16000" fill="url(#mCeu)"/>` +
