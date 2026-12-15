@@ -494,6 +494,25 @@ export function addTelClips(doc: ToonDoc): ToonDoc {
     antic: 0.04, attack: 0.25, over: 0.04, settle: 0.1, hold: 30,
     alive: { "bones.body.rotation": [4, 0.8], "bones.hips.y": [6, 0.8] },
   });
+  // ---------------------------------------------------------------- poses reutilizáveis (padrão 2D híbrido): mãos via "reach" (IK)
+  // empurrar com força: tronco inclinado, joelhos dobrados, perna de trás esticada, tremendo
+  clips.telPush = gesture({
+    pose: { "bones.body.rotation": 30, "bones.head.rotation": -14, "bones.hips.y": 46, "ik.footB.x": 95, "ik.footF.x": -18 },
+    antic: 0.08, attack: 0.35, over: 0.05, settle: 0.15, hold: 30,
+    alive: { "bones.body.rotation": [1.6, 7], "bones.head.rotation": [1.5, 7], "bones.hips.y": [2, 3.5] },
+  });
+  // cansado: mãos nos joelhos, ofegando
+  clips.telTired = gesture({
+    pose: { "bones.body.rotation": 34, "bones.head.rotation": -22, "bones.hips.y": 40, "ik.footB.x": 30, "ik.footF.x": -26 },
+    antic: 0.05, attack: 0.4, over: 0.04, settle: 0.2, hold: 30,
+    alive: { "bones.body.rotation": [2.2, 1.6], "bones.head.rotation": [1.5, 1.6] },
+  });
+  // agachar (ver roda, pegar algo no chão)
+  clips.telCrouch = gesture({
+    pose: { "bones.body.rotation": 18, "bones.head.rotation": -6, "bones.hips.y": 150, "ik.footB.x": 40, "ik.footF.x": -40 },
+    antic: 0.06, attack: 0.4, over: 0.03, settle: 0.2, hold: 30,
+    alive: { "bones.body.rotation": [0.8, 0.6] },
+  });
   // ---------------------------------------------------------------- "Nessa cidade, todo mundo dança"
   // as 4 danças da cidade e a 5ª (a da vó). Ciclos em laço de T s = 2 batidas (120 bpm → T = 1).
   const S = (ph: number, k = 1, d = 0) => Math.sin(TAU * (ph * k + d));

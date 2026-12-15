@@ -19,6 +19,16 @@ export function personagemSerio(look: CartoonLook): ToonDoc {
   return addTelClips(cartoonCharacter(look, { style: ESTILO_SERIO, anatomy: a }) as ToonDoc);
 }
 
+/** Padrão 2D híbrido: o mesmo adulto sério, com braços e pernas mais encorpados (nada de palito). */
+export function personagemPadrao(look0: CartoonLook): ToonDoc {
+  const look = { ...look0, limbs: "thick" } as CartoonLook;
+  const a = telAnatomy(look, ESTILO_SERIO, { head: 0.76, eye: 0.85, shoulders: 1.18 });
+  a.limbs.arm = [a.limbs.arm[0] * 1.15, a.limbs.arm[1] * 1.1];
+  const err = checkAnatomy(a).filter((i) => i.severity === "error");
+  if (err.length) throw new Error(`${look.name}: ${err.map((i) => i.message).join("; ")}`);
+  return addTelClips(cartoonCharacter(look, { style: ESTILO_SERIO, anatomy: a }) as ToonDoc);
+}
+
 export interface AtorOpts { x: number; y: number; scale?: number; face?: "left" | "right"; dur?: number; props?: PropDef[] }
 
 /** Um ator só numa cena transparente 1080×1920; svg(t) devolve o desenho dele (sem fundo). */
