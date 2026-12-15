@@ -1,0 +1,12 @@
+H01 | NARRADOR | gancho, sério | Esse homem descobriu um jeito de receber o pagamento das contas dos outros. E por três dias, deu certo.
+N01 | NARRADOR | - | Lembra dele? O cara da nota falsa. Agora o golpe é outro: o boleto.
+N02 | NARRADOR | - | Ele manda um e-mail igualzinho ao da loja. Mesmo logo, mesmo valor, mesma data.
+N03 | NARRADOR | - | Só muda uma coisa: o código de barras. Os números agora levam o dinheiro pra conta dele.
+N04 | NARRADOR | - | A vítima abre o aplicativo do banco, aponta a câmera para o código... e quase paga.
+N05 | NARRADOR | - | Parece perfeito. Mas hoje, todo boleto é registrado.
+N06 | NARRADOR | - | Antes de pagar, o banco consulta esse registro e mostra na tela quem vai receber.
+N07 | NARRADOR | - | E ali não estava o nome da loja. Estava o nome de uma pessoa que ninguém conhecia.
+N08 | NARRADOR | - | Muita gente nem olha. Mas uma vítima olhou. E cancelou.
+N09 | NARRADOR | - | E denunciou. O banco seguiu o dinheiro até a conta que recebeu.
+N10 | NARRADOR | - | Uma conta com nome, CPF e endereço. E o endereço... era o dele.
+N11 | NARRADOR | final | Ele achou que o golpe estava no código de barras. Mas a prova sempre esteve no nome. No próximo episódio... ele tenta pelo Pix.
