@@ -115,7 +115,8 @@ def tijolo_mat():
     br.inputs["Color1"].default_value = (0.42, 0.12, 0.06, 1)
     br.inputs["Color2"].default_value = (0.32, 0.09, 0.05, 1)
     br.inputs["Mortar"].default_value = (0.55, 0.52, 0.48, 1)
-    br.inputs["Scale"].default_value = 9
+    br.inputs["Scale"].default_value = 4
+    br.inputs["Mortar Size"].default_value = 0.012
     ln.new(br.outputs["Color"], b.inputs["Base Color"])
     b.inputs["Roughness"].default_value = 0.9
     bp = n.new("ShaderNodeBump")
@@ -302,6 +303,9 @@ D = Vector((math.cos(math.radians(127)), math.sin(math.radians(127)), 0))  # câ
 DIR = Vector((D.y, -D.x, 0))
 
 
+LONGO = 1.05
+
+
 def cena_alavanca():
     """Camada RGBA: carro + tijolo + cano (o boneco 2D empurra a ponta). Mesma câmera do fundo 2D."""
     sc.render.film_transparent = True
@@ -313,7 +317,7 @@ def cena_alavanca():
     M = car["raiz"].matrix_world.copy()
     tras = M @ Vector((1.95, 0.0, 0.0))  # embaixo da traseira
     fora = (M.to_3x3() @ Vector((1, 0, 0))).normalized()  # para trás do carro
-    piv = tras + fora * 0.55
+    piv = tras + fora * 0.25
     bpy.ops.mesh.primitive_cube_add(size=1, location=(piv.x, piv.y, 0.1))
     tj = novo(bpy.context.object, tijolo_mat(), smooth=False)
     tj.scale = (0.2, 0.1, 0.2)
@@ -325,16 +329,18 @@ def cena_alavanca():
     pv = Vector((piv.x, piv.y, 0.23))
 
     def f(t, st, fr):
+        if QUADRO is not None:
+            print("PONTA", px(pv + Vector((fora.x, fora.y, 0)) * LONGO), "PIV", px(pv))
         entra = ef(st, 0.0, 0.8)
         th = lerp(12, -9, ef(st, 2.0, 6.5))
         r = math.radians(th)
         d = Vector((fora.x * math.cos(r), fora.y * math.cos(r), math.sin(r)))
-        ini = pv - d * 0.6 - fora * (1 - entra) * 3.5
-        fim = pv + d * 2.4 - fora * (1 - entra) * 3.5
+        ini = pv - d * 0.45 - fora * (1 - entra) * 3.5
+        fim = pv + d * LONGO - fora * (1 - entra) * 3.5
         cano.location = (ini + fim) / 2
         cano.rotation_euler = (fim - ini).to_track_quat("Z", "Y").to_euler()
         cano.scale.z = (fim - ini).length / 3.0
-        sobe_tras = max(0.0, (pv - d * 0.6).z - (pv - Vector((fora.x * math.cos(math.radians(12)), fora.y * math.cos(math.radians(12)), math.sin(math.radians(12)))) * 0.6).z)
+        sobe_tras = max(0.0, (pv - d * 0.45).z - (pv - Vector((fora.x * math.cos(math.radians(12)), fora.y * math.cos(math.radians(12)), math.sin(math.radians(12)))) * 0.45).z)
         ergue(math.degrees(math.atan2(sobe_tras, 2.6)))
         salvar(fr, "alav", {"ponta": px(fim), "meio": px(pv + d * 1.6), "piv": px(pv)})
     rodar(9.804, 17.468, f)

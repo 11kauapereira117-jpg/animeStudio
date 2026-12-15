@@ -337,7 +337,7 @@ def c04(t, st):
     cena_ = f'<image href="{T.FUNDO}" width="{RX}" height="{RY}"/>{camada}{bon}'
     if st > 2.6:
         cena_ += seta(px_ + 4, py_ - 70, px_ + 4, py_ - 26, "#2db84c", 4)
-    return svg(camera(t, st, 330, 470, 1.5, 340, 480, 1.7, 7.5), cena_)
+    return svg(camera(t, st, 375, 470, 1.5, 385, 480, 1.6, 7.5), cena_)
 
 
 TRES_D = (17.418, 71.068)  # essas cenas vêm prontas do Blender (engine/hidro3d.py)
