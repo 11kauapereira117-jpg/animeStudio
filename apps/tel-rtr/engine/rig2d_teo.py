@@ -20,7 +20,7 @@ PERSONAGENS = {
            "tenis": ("#f6f4ef", "#d3d0c8"), "cabelo": "#6b3a1e", "pelo": "rabo"},
 }
 C = PERSONAGENS["caio"]
-R.EST["cab_k"] = 1.35  # cabeça maior que no rig v1 (o centro sobe junto)
+R.EST["cab_k"] = 1.45  # cabeça maior que no rig v1 (o centro sobe junto)
 
 
 def usar(nome):
@@ -38,9 +38,13 @@ def pts(ps):
 
 
 def tubo(ps, w, c):
-    """Membro em tubo: contorno + miolo, juntas redondas (não quebra em nenhum ângulo)."""
-    return (f'<polyline points="{pts(ps)}" fill="none" stroke="{INK}" stroke-width="{w + 2 * LW:.1f}" stroke-linecap="round" stroke-linejoin="round"/>'
-            f'<polyline points="{pts(ps)}" fill="none" stroke="{c}" stroke-width="{w:.1f}" stroke-linecap="round" stroke-linejoin="round"/>')
+    """Membro em tubo: contorno + miolo + sombra (direita) e brilho (esquerda) por dentro: volume sem quebrar junta."""
+    P = pts(ps)
+    q = lambda dx, dy: pts([(x + dx, y + dy) for x, y in ps])  # noqa: E731
+    return (f'<polyline points="{P}" fill="none" stroke="{INK}" stroke-width="{w + 2 * LW:.1f}" stroke-linecap="round" stroke-linejoin="round"/>'
+            f'<polyline points="{P}" fill="none" stroke="{c}" stroke-width="{w:.1f}" stroke-linecap="round" stroke-linejoin="round"/>'
+            f'<polyline points="{q(w * 0.22, w * 0.05)}" fill="none" stroke="{R.escurece(c, 0.78)}" stroke-width="{w * 0.5:.1f}" stroke-linecap="round" stroke-linejoin="round" opacity="0.8"/>'
+            f'<polyline points="{q(-w * 0.24, -w * 0.06)}" fill="none" stroke="{R.clareia(c, 0.28)}" stroke-width="{w * 0.22:.1f}" stroke-linecap="round" stroke-linejoin="round" opacity="0.55"/>')
 
 
 def meio(a, b, u):
@@ -63,7 +67,7 @@ def mao(m, longe):
 def tronco(J, p):
     q = J["quadril"]
     c, c2 = cor("camisa"), cor("camisa", i=1)
-    g = f'<g transform="translate({q[0]:.1f} {q[1]:.1f}) rotate({-p["tronco"]:.1f})">'
+    g = f'<g transform="translate({q[0]:.1f} {q[1]:.1f}) rotate({-p["tronco"]:.1f}) scale(1.28 1)">'
     g += f'<path d="M-8.5,-3 L8.5,-3 L9,6 L-9,6 Z" fill="{cor("calca")}" stroke="{INK}" stroke-width="{LW}" stroke-linejoin="round"/>'
     corpo = "M-9.5,4 C-10.5,-10 -11,-32 -9,-46 C-7,-53 7,-53 9,-46 C10.6,-32 10.4,-10 9.5,4 C3,5.6 -3,5.6 -9.5,4 Z"
     g += f'<path d="{corpo}" fill="{c}"/>'
@@ -76,7 +80,7 @@ def tronco(J, p):
 def cabeca(c, ang, rosto):
     pe, ps = cor("pele"), cor("pele", i=1)
     cb = C["cabelo"]
-    g = f'<g transform="translate({c[0]:.1f} {c[1]:.1f}) rotate({-ang:.1f})">'
+    g = f'<g transform="translate({c[0]:.1f} {c[1]:.1f}) rotate({-ang:.1f}) scale(1.08)">'
     pelo = C["pelo"]
     if pelo == "rabo":
         g += f'<path d="M9,-8 C18,-9 20,2 16,9 C14,12 11,12 11,9 C13,4 12,-2 8,-3 Z" fill="{cb}" stroke="{INK}" stroke-width="{LW}" stroke-linejoin="round"/>'
@@ -145,14 +149,14 @@ def desenha(p):
     def perna(l):
         longe = l == "l"
         s.append(tenis(J["tornozelo_" + l], J["pe_ang_" + l], longe))
-        s.append(tubo([J["quadril_" + l], J["joelho_" + l], J["tornozelo_" + l]], 8.6, cor("calca", longe)))
+        s.append(tubo([J["quadril_" + l], J["joelho_" + l], J["tornozelo_" + l]], 11.0, cor("calca", longe)))
 
     def braco(l):
         longe = l == "l"
         o, c, m = J["ombro_" + l], J["cotovelo_" + l], J["pulso_" + l]
-        s.append(tubo([o, c, m], 5.2, cor("pele", longe)))
+        s.append(tubo([o, c, m], 6.6, cor("pele", longe)))
         s.append(mao(m, longe))
-        s.append(tubo([meio(o, c, 0.08), meio(o, c, 0.5)], 9.6, cor("camisa", longe, 1 if longe else 0)))
+        s.append(tubo([meio(o, c, 0.08), meio(o, c, 0.55)], 12.0, cor("camisa", longe, 1 if longe else 0)))
 
     braco("l")
     perna("l")

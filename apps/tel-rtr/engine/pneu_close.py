@@ -80,7 +80,7 @@ def asfalto():
 
 chao.data.materials.append(asfalto())
 ARO = mat("aro", (0.75, 0.76, 0.78), 0.22, metal=1.0)
-ARO2 = mat("aro_escuro", (0.05, 0.05, 0.055), 0.5, metal=0.3)
+ARO2 = mat("aro_escuro", (0.02, 0.02, 0.022), 0.6, metal=0.0)
 FERRO = mat("prego", (0.45, 0.43, 0.4), 0.35, metal=1.0)
 
 car = CQ.carro("hatch", (0.34, 0.004, 0.003))
@@ -95,50 +95,50 @@ car["raiz"].location.z -= 0.035  # o canto baixa com o pneu vazio
 bpy.context.view_layer.update()
 c = car["rodas"]["TC"].matrix_world.translation.copy()
 
-R_EXT, LARG = 0.285, 0.2
-QUEDA = 0.075  # o aro desce: pneu vazio
+# pneu escaneado de verdade (Poly Haven "old_tyre", CC0): raio 0,30 m, largura 0,165, eixo em Y
+bpy.ops.import_scene.gltf(filepath=os.path.join(AQUI, "3d/assets/ph/old_tyre/old_tyre.gltf"))
+pn = bpy.context.selected_objects[0]
+bpy.context.view_layer.objects.active = pn
+R_EXT, LARG = 0.30, 0.165
+R_INT = min(math.hypot(v.co.x, v.co.z) for v in pn.data.vertices)
+QUEDA = R_EXT - (R_INT + 0.035)  # vazio: o aro fica a ~5 cm do chão
 cz = R_EXT - QUEDA
 centro = Vector((c.x, c.y, cz))
-
-# pneu: toro achatado (perfil de pneu) com o eixo em Y
-bpy.ops.mesh.primitive_torus_add(major_radius=R_EXT - 0.06, minor_radius=0.06, major_segments=160, minor_segments=40)
-pn = bpy.context.object
-pn.scale = (1, 1, LARG / 0.12)
-bpy.ops.object.transform_apply(scale=True)
-pn.rotation_euler.x = math.radians(90)
-bpy.ops.object.transform_apply(rotation=True)
+sub = pn.modifiers.new("s", "SUBSURF")
+sub.subdivision_type, sub.levels = "SIMPLE", 2
+bpy.ops.object.modifier_apply(modifier="s")
 pn.location = centro
 bpy.ops.object.transform_apply(location=True)
-CHAO = 0.004
-for v in pn.data.vertices:  # achata embaixo e estufa a lateral (pneu murcho de verdade)
+CHAO, FAIXA = 0.004, 0.11
+zmin = min(v.co.z for v in pn.data.vertices)
+for v in pn.data.vertices:  # banda de baixo achatada no chão + lateral estufada (borracha sem ar)
     p = v.co
-    if p.z < CHAO + 0.05:
-        dz = max(0.0, (CHAO + 0.05) - p.z)
-        if p.z < CHAO:
-            p.z = CHAO + (p.z - CHAO) * 0.04
-        f = min(1.0, dz / 0.11)
-        p.y = centro.y + (p.y - centro.y) * (1 + 0.32 * f)
-        p.x = centro.x + (p.x - centro.x) * (1 + 0.1 * f)
+    topo = CHAO + FAIXA
+    if p.z < topo:
+        u = (p.z - zmin) / (topo - zmin)  # 0 = fundo, 1 = começo da faixa
+        f = 1 - u
+        p.z = CHAO + FAIXA * (u ** 1.8)
+        p.y = centro.y + (p.y - centro.y) * (1 + 0.75 * f * f * (2 - f))
+        p.x = centro.x + (p.x - centro.x) * (1 + 0.14 * f)
 for pl in pn.data.polygons:
     pl.use_smooth = True
-pn.data.materials.append(BORRACHA)
-sub = pn.modifiers.new("s", "SUBSURF")
-sub.levels = sub.render_levels = 1
+LARG = 0.2
+R_ARO = R_INT + 0.004
 
 # aro: disco + 5 raios + cubo + porcas
-face_y = centro.y + lado * (LARG / 2 - 0.035)
-bpy.ops.mesh.primitive_cylinder_add(radius=0.2, depth=LARG - 0.05, vertices=96, location=centro, rotation=(math.radians(90), 0, 0))
+face_y = centro.y + lado * 0.055
+bpy.ops.mesh.primitive_cylinder_add(radius=R_ARO, depth=0.09, vertices=96, location=centro, rotation=(math.radians(90), 0, 0))
 aro = bpy.context.object
 aro.data.materials.append(ARO2)
-bpy.ops.mesh.primitive_torus_add(major_radius=0.205, minor_radius=0.013, major_segments=96, minor_segments=12,
+bpy.ops.mesh.primitive_torus_add(major_radius=R_ARO, minor_radius=0.012, major_segments=96, minor_segments=12,
                                  location=(centro.x, face_y, centro.z), rotation=(math.radians(90), 0, 0))
 bpy.context.object.data.materials.append(ARO)
 for i in range(5):
     a = math.radians(i * 72 + 18)
-    bpy.ops.mesh.primitive_cube_add(size=1, location=(centro.x + math.cos(a) * 0.105, face_y + lado * 0.006, centro.z + math.sin(a) * 0.105),
+    bpy.ops.mesh.primitive_cube_add(size=1, location=(centro.x + math.cos(a) * R_ARO * 0.52, face_y - lado * 0.004, centro.z + math.sin(a) * R_ARO * 0.52),
                                     rotation=(0, -a, 0))
     o = bpy.context.object
-    o.scale = (0.2, 0.02, 0.045)
+    o.scale = (R_ARO * 0.95, 0.03, 0.05)
     o.data.materials.append(ARO)
     bev = o.modifiers.new("b", "BEVEL")
     bev.width, bev.segments = 0.004, 3
@@ -151,20 +151,22 @@ for i in range(5):
                                         rotation=(math.radians(90), 0, 0))
     bpy.context.object.data.materials.append(FERRO)
 
-# prego enfiado na banda (um pouco à frente do chão, do lado da câmera)
-ang = math.radians(34)
-pt = Vector((centro.x - math.sin(ang) * (R_EXT - 0.005), centro.y + lado * 0.05, centro.z - math.cos(ang) * (R_EXT - 0.005)))
-rad = Vector((-math.sin(ang), 0, -math.cos(ang)))
-bpy.ops.mesh.primitive_cylinder_add(radius=0.016, depth=0.005, vertices=24, location=pt + rad * 0.006)
+# prego enfiado na banda, onde a câmera vê
+ang = math.radians(28)
+dirr = Vector((-math.sin(ang), 0, -math.cos(ang)))
+orig = centro + Vector((0, lado * 0.035, 0)) + dirr * 0.6
+dg = bpy.context.evaluated_depsgraph_get()
+ok, pt, nrm, *_ = sc.ray_cast(dg, orig, -dirr)
+bpy.ops.mesh.primitive_cylinder_add(radius=0.013, depth=0.004, vertices=24, location=pt + nrm * 0.002)
 cab = bpy.context.object
-cab.rotation_euler = rad.to_track_quat("Z", "Y").to_euler()
+cab.rotation_euler = nrm.to_track_quat("Z", "Y").to_euler()
 cab.data.materials.append(FERRO)
-bpy.ops.mesh.primitive_cylinder_add(radius=0.005, depth=0.03, vertices=12, location=pt + rad * 0.001)
+bpy.ops.mesh.primitive_cylinder_add(radius=0.0035, depth=0.01, vertices=12, location=pt + nrm * 0.004)
 bpy.context.object.rotation_euler = cab.rotation_euler
 bpy.context.object.data.materials.append(FERRO)
 
 # câmera baixa, de lado e um pouco de frente, fechada no pneu
-cam_pos = centro + Vector((-0.62, lado * 1.0, 0.02))
+cam_pos = Vector((centro.x - 0.62, centro.y + lado * 0.8, 0.2))
 bpy.ops.object.camera_add(location=cam_pos)
 cam = bpy.context.object
 sc.camera = cam
@@ -172,7 +174,7 @@ cam.data.sensor_fit, cam.data.sensor_height, cam.data.lens = "VERTICAL", 36, 40
 cam.data.dof.use_dof = True
 cam.data.dof.focus_distance = (cam_pos - centro).length
 cam.data.dof.aperture_fstop = 2.8
-alvo = CR.vazio("alvo", tuple(centro + Vector((0.02, 0, -0.02))))
+alvo = CR.vazio("alvo", tuple(Vector((centro.x - 0.03, centro.y, 0.14))))
 tr = cam.constraints.new("TRACK_TO")
 tr.target, tr.track_axis, tr.up_axis = alvo, "TRACK_NEGATIVE_Z", "UP_Y"
 CR.render_rapido(540, 960, SAMPLES)

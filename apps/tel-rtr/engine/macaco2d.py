@@ -3,6 +3,7 @@ câmera sempre mexendo (empurra, soco no corte, tremidinha), no ritmo HOWCOME. N
 Uso (em apps/tel-rtr): python3 engine/macaco2d.py [--quadro T] [--de A --ate B]
   -> out/macaco2d/png/f%04d.png ; depois: python3 engine/montar_macaco3d.py --png out/macaco2d/png --textos story/macaco2d.textos.json --saida out/macaco2d_final.mp4
 """
+import json
 import math
 import os
 import subprocess
@@ -317,190 +318,29 @@ def c03(t, st):
     return svg(cam, corpo)
 
 
-@cena(9.804, 17.468)
+@cena(9.804, 17.418)
 def c04(t, st):
-    piv = (230, 580)
-    th = lerp(7.7, -10, ef(st, 2.0, 6.5)) + 0.6 * math.sin(st * 22) * (lin(st, 2.0, 2.3) - lin(st, 6.3, 6.6))
-    r = math.radians(th)
-    fim = (piv[0] + 300 * math.cos(r), piv[1] - 300 * math.sin(r))
-    car_end = (piv[0] - 80 * math.cos(r), piv[1] + 80 * math.sin(r))
-    lift = max(0.0, 590.7 - car_end[1])
-    entra = ef(st, 0.0, 0.8)
-    corpo = fundo_plano() + chao_linha(640)
-    corpo += carro2d(180, 640, ang=lift * 0.11, cor="#d9443a")
-    corpo += tijolo(piv[0], 640) if entra > 0 else ""
-    a = (lerp(-400, car_end[0], entra), car_end[1])
-    b = (lerp(-100, fim[0], entra), fim[1])
-    corpo += cano(a, b, 12)
-    k = 0.95
-    ox = fim[0] + 58
-    mx, my = p_rig(fim[0] + 4, fim[1] - 2, ox, 640, k)
-    p = em_pe(T.G and 362, ((mx, my), (mx + 3, my - 2)), tronco=lerp(10, 30, ef(st, 2, 3)), cabeca=-10,
-              rosto="forca" if st > 2.2 else "neutro", abre=24, agacha=lerp(0, 18, ef(st, 2, 6.5)))
-    p["quadril"] = (362 + 25, p["quadril"][1])
-    p["pe_p"], p["pe_l"] = (375, T.G, 0), (402, T.G, 0)
-    corpo += boneco(p, ox - 362 * k, 640, k)
-    if st > 2.6:  # setas: longe = pouca força
-        corpo += seta(fim[0] + 2, fim[1] - 70, fim[0] + 2, fim[1] - 24, "#2db84c", 4)
-        corpo += f'<path d="M{piv[0]},{piv[1] + 24} H{fim[0]:.0f}" stroke="#2d7fd1" stroke-width="3" stroke-dasharray="8 6"/>'
-    return svg(camera(t, st, 350, 540, 1.0, 360, 540, 1.08, 7.5), corpo)
+    """Alavanca em 3D (camada RGBA do Blender, mesma câmera da rua) + o boneco 2D empurrando a ponta do cano."""
+    f = int(round(t * FPS)) + 1
+    while f > 1 and not os.path.exists(f"{OUT}/alav/f{f:04d}.png"):
+        f -= 1
+    info = json.load(open(f"{OUT}/alav/f{f:04d}.json"))
+    px_, py_ = info["ponta"]
+    camada = f'<image href="{os.path.abspath(f"{OUT}/alav/f{f:04d}.png")}" width="{RX}" height="{RY}"/>'
+    m = T.rig(px_, py_)
+    empurra = ef(st, 2.0, 6.5)
+    p = em_pe(m[0] + 48, maos=((m[0] + 1, m[1] + 1), (m[0] + 4, m[1] - 1)), tronco=lerp(18, 42, ef(st, 1.6, 2.4)), cabeca=-12,
+              rosto="forca" if st > 2.2 else "neutro", abre=26, agacha=lerp(4, 30, empurra))
+    p["tronco"] += 0.8 * math.sin(st * 40) * (lin(st, 2.2, 2.4) - lin(st, 6.3, 6.5))
+    corpo, J = A.desenha(p)
+    bon = f'<g transform="matrix({" ".join(f"{v:.5f}" for v in T.AF)})">{A.sombra(p, J, T.G)}{corpo}</g>'
+    cena_ = f'<image href="{T.FUNDO}" width="{RX}" height="{RY}"/>{camada}{bon}'
+    if st > 2.6:
+        cena_ += seta(px_ + 4, py_ - 70, px_ + 4, py_ - 26, "#2db84c", 4)
+    return svg(camera(t, st, 330, 470, 1.5, 340, 480, 1.7, 7.5), cena_)
 
 
-@cena(17.418, 23.236)
-def c05(t, st):
-    piv = (230, 580)
-    comp = lerp(300, 800, ef(st, 0.3, 2.6))
-    r = math.radians(-10)
-    fim = (piv[0] + comp * math.cos(r), piv[1] - comp * math.sin(r))
-    car_end = (piv[0] - 80 * math.cos(r), piv[1] + 80 * math.sin(r))
-    corpo = fundo_plano() + chao_linha(640)
-    corpo += carro2d(180, 640, ang=24.6 * 0.11)
-    corpo += tijolo(piv[0], 640) + cano(car_end, fim, 12)
-    # régua de 10 m
-    if st > 1.8:
-        u = ef(st, 1.8, 2.6)
-        corpo += (f'<path d="M{piv[0]},{700} H{piv[0] + (fim[0] - piv[0]) * u:.0f}" stroke="#2d7fd1" stroke-width="5"/>'
-                  f'<path d="M{piv[0]},{685} V715 M{piv[0] + (fim[0] - piv[0]) * u:.0f},685 V715" stroke="#2d7fd1" stroke-width="5"/>')
-    k = 0.95
-    ox = fim[0] + 58
-    mx, my = p_rig(fim[0] + 4, fim[1] - 2, ox, 640, k)
-    p = em_pe(387, ((mx, my), (mx + 3, my - 2)), tronco=30, cabeca=-10 + 30 * ef(st, 4.0, 4.4), rosto="susto" if st > 4.1 else "forca", abre=24, agacha=18)
-    p["pe_p"], p["pe_l"] = (375, T.G, 0), (402, T.G, 0)
-    corpo += boneco(p, ox - 362 * k, 640, k)
-    # carro que chega e buzina: a rua está travada
-    cx = lerp(2300, fim[0] + 400, ef(st, 3.2, 4.3))
-    corpo += carro2d(cx + 330, 640, cor="#3a74c9")
-    if st > 4.3:
-        corpo += puff(cx - 10, 560, st, 5, "#e5322d")
-    return svg(camera(t, st, 340, 560, 1.15, 700, 520, 0.42, 3.0), corpo)
-
-
-@cena(23.186, 26.7)
-def c06(t, st):
-    u = ef(st, 0.1, 1.2)
-    corpo = fundo_plano("#f6ead6")
-    if u < 1:
-        corpo += f'<g opacity="{1 - u:.2f}" transform="translate(270 470) scale({1 - 0.8 * u:.3f}) translate(-270 -470)">{cano((40, 470), (500, 470), 16)}</g>'
-    r = 90 * ef(st, 0.6, 1.6) * (1 + 0.04 * math.sin(st * 6))
-    if r > 0:
-        corpo += (f'<path d="M270,{470 - r * 1.7:.1f} C{270 + r * 0.4:.1f},{470 - r * 1.1:.1f} {270 + r:.1f},{470 - r * 0.4:.1f} {270 + r:.1f},{470 + r * 0.2:.1f} '
-                  f'A{r:.1f},{r:.1f} 0 0 1 {270 - r:.1f},{470 + r * 0.2:.1f} C{270 - r:.1f},{470 - r * 0.4:.1f} {270 - r * 0.4:.1f},{470 - r * 1.1:.1f} 270,{470 - r * 1.7:.1f} Z" '
-                  f'fill="url(#oleo)" stroke="{INK}" stroke-width="4"/>'
-                  f'<ellipse cx="{270 - r * 0.4:.1f}" cy="{470 - r * 0.1:.1f}" rx="{r * 0.16:.1f}" ry="{r * 0.32:.1f}" fill="#fff" opacity="0.75"/>')
-    return svg(camera(t, st, 270, 470, 1.0, 270, 460, 1.15, 3.4), corpo)
-
-
-@cena(26.65, 33.594)
-def c07(t, st):
-    aw, ac, at = ef(st, 0.3, 0.9), ef(st, 1.0, 1.6), ef(st, 2.2, 2.8)
-    corpo = fundo_plano() + hidro(330, 330, aparece=(aw, at, ac), cano_u=ac)
-    if st > 3.6:
-        corpo += seta(TX, 230, TX, 300, "#2db84c", 4) if st > 4.4 else ""
-    return svg(camera(t, st, 300, 470, 1.25, 300, 470, 1.05, 6.9), corpo)
-
-
-@cena(33.544, 39.12)
-def c08(t, st):
-    d = ef(st, 0.4, 2.4) * 120
-    corpo = fundo_plano() + hidro(330 - d * (TW / WW) ** 2, 330 + d, brilho=ef(st, 1.0, 1.6) * (0.6 + 0.4 * math.sin(st * 9)),
-                                  setas=ef(st, 2.6, 3.2))
-    corpo += mao_grande(TX, 330 + d - 160)
-    return svg(camera(t, st, 300, 470, 1.05, 330, 480, 1.18, 5.5), corpo)
-
-
-@cena(39.07, 44.718)
-def c09(t, st):
-    corpo = fundo_plano("#efe4ff")
-    cx, cy, Rr = 270, 470, 170
-    corpo += f'<circle cx="{cx}" cy="{cy}" r="{Rr}" fill="{OLEO}" stroke="{INK}" stroke-width="5"/>'
-    pos = [(cx + (x + (y % 2) * 0.5) * 58, cy + y * 50) for y in range(-4, 5) for x in range(-5, 6)]
-    pos = sorted([q for q in pos if (q[0] - cx) ** 2 + (q[1] - cy) ** 2 < (Rr - 26) ** 2], key=lambda q: (q[0] - cx) ** 2 + (q[1] - cy) ** 2)[:20]
-    pos.sort(key=lambda q: (q[1], q[0]))
-    n = int(ef(st, 0.5, 2.6) * 20 + 0.001)
-    for i, (x, y) in enumerate(pos[:n]):
-        corpo += f'<circle cx="{x}" cy="{y}" r="24" fill="#ffd77a" stroke="{INK}" stroke-width="2.4"/><text x="{x}" y="{y + 7}" font-family="Anton" font-size="20" text-anchor="middle" fill="{INK}">{i + 1}</text>'
-    if st > 3.0:
-        u = ef(st, 3.0, 3.6)
-        corpo += seta(cx, cy - Rr - 10, cx, cy - Rr - 10 - 120 * u, "#2db84c", 14)
-    return svg(camera(t, st, 270, 470, 1.0, 270, 440, 1.1, 5.6), corpo)
-
-
-def bomba(st, cabo, carga=None, carro_k=0.0, regua=False, d_fino=0.0):
-    """Macaco 'aberto': hidráulica + cabo-alavanca no fino; cabo 0..1 (desce)."""
-    piv = (TX - 34, 150)
-    ang = math.radians(lerp(-14, 10, cabo))
-    rod = (piv[0] + 34 * math.cos(ang), piv[1] + 34 * math.sin(ang))
-    fim = (piv[0] + 340 * math.cos(ang), piv[1] + 340 * math.sin(ang))
-    yt = rod[1] + 160
-    yw = 330 - d_fino
-    s = hidro(yw, yt, haste_t=True)
-    s += f'<rect x="{piv[0] - 6}" y="{piv[1]}" width="12" height="{TOPO - piv[1]}" fill="#59606a" stroke="{INK}" stroke-width="2.4"/>'
-    s += cano(piv, fim, 10, "#59606a") + f'<circle cx="{piv[0]}" cy="{piv[1]}" r="7" fill="#e5322d" stroke="{INK}" stroke-width="2.4"/>'
-    if carro_k:
-        s += f'<g transform="translate(0 {yw - 352:.1f})">{carro2d(WX + 92, 350, k=carro_k)}</g>'
-    if carga:
-        s += saco_arroz(fim[0] - 6, fim[1] - 4, 1.0)
-    return s, piv, fim, rod
-
-
-@cena(44.668, 51.372)
-def c10(t, st):
-    cabo = 0.5 + 0.5 * math.sin(st * 2.4) if st > 0.8 else 0.0
-    corpo = fundo_plano()
-    s, piv, fim, rod = bomba(st, cabo)
-    corpo += s
-    if st > 2.0:  # braços da alavanca: 1 e 10
-        corpo += f'<path d="M{piv[0]},{piv[1] - 26} H{rod[0]:.0f}" stroke="#2d7fd1" stroke-width="5"/>'
-        corpo += f'<path d="M{piv[0]},{piv[1] - 44} H{fim[0]:.0f}" stroke="#e5322d" stroke-width="5"/>'
-    return svg(camera(t, st, 400, 380, 0.82, 420, 380, 0.76, 6.6), corpo)
-
-
-@cena(51.322, 58.458)
-def c11(t, st):
-    desce = ef(st, 1.8, 4.6)
-    corpo = fundo_plano()
-    s, piv, fim, rod = bomba(st, desce, carga=st > 1.2, carro_k=0.62, d_fino=40 * desce)
-    corpo += s
-    return svg(camera(t, st, 420, 380, 0.76, 360, 380, 0.86, 7.0), corpo)
-
-
-@cena(58.408, 65.064)
-def c12(t, st):
-    d = ef(st, 0.6, 3.6)
-    corpo = fundo_plano() + hidro(330 - 6 * d, 330 + 200 * d)
-    # réguas
-    for x, y0, y1, cor in ((TX + 50, 330, 330 + 200 * d, "#e5322d"), (WX - WW / 2 - 40, 330, 330 - 6 * d, "#2db84c")):
-        corpo += f'<rect x="{x - 8}" y="{TOPO - 10}" width="16" height="{BASE - TOPO + 20}" fill="#fff6d8" stroke="{INK}" stroke-width="2"/>'
-        corpo += "".join(f'<path d="M{x - 8},{y} h{8 if (y - TOPO) % 50 else 14}" stroke="{INK}" stroke-width="1.4"/>' for y in range(TOPO, BASE + 1, 10))
-        corpo += f'<path d="M{x},{y0} V{y1:.1f}" stroke="{cor}" stroke-width="6"/>'
-    return svg(camera(t, st, 300, 470, 1.0, 300, 470, 1.12, 6.6), corpo)
-
-
-@cena(65.014, 71.118)
-def c13(t, st):
-    """Válvula: bolinha abre quando o óleo vai, fecha quando quer voltar."""
-    ciclo = (st % 1.5) / 1.5
-    indo = ciclo < 0.55
-    corpo = fundo_plano("#e8f3ff")
-    y = 470
-    corpo += f'<rect x="-40" y="{y - 46}" width="640" height="92" fill="{OLEO}" stroke="{INK}" stroke-width="5"/>'
-    corpo += f'<path d="M220,{y - 50} L262,{y - 20} L262,{y + 20} L220,{y + 50} Z" fill="#7d838c" stroke="{INK}" stroke-width="4"/>'  # sede
-    bx = 300 if indo else 276
-    corpo += f'<circle cx="{bx}" cy="{y}" r="28" fill="url(#metal)" stroke="{INK}" stroke-width="4"/><ellipse cx="{bx - 9}" cy="{y - 10}" rx="7" ry="5" fill="#fff" opacity="0.8"/>'
-    for i in range(4):
-        u = (st * 1.4 + i / 4) % 1
-        if indo:
-            x0 = 40 + u * 480
-            corpo += seta(x0, y + 30 * (i % 2 - 0.5), x0 + 40, y + 30 * (i % 2 - 0.5), "#ffffff", 4)
-        else:
-            x0 = 520 - u * 180
-            if x0 > 330:
-                corpo += seta(x0, y + 30 * (i % 2 - 0.5), x0 - 40, y + 30 * (i % 2 - 0.5), "#ffffff", 4)
-    if not indo:
-        corpo += (f'<path d="M360,{y - 110} l50,50 m0,-50 l-50,50" stroke="#e5322d" stroke-width="12" stroke-linecap="round"/>')
-    else:
-        corpo += f'<circle cx="385" cy="{y - 85}" r="22" fill="none" stroke="#2db84c" stroke-width="9"/>'
-    return svg(camera(t, st, 300, 470, 1.25, 290, 470, 1.4, 6.0), corpo)
+TRES_D = (17.418, 71.068)  # essas cenas vêm prontas do Blender (engine/hidro3d.py)
 
 
 def bombeando(t, st, subir_ate, levanta=True):
@@ -538,7 +378,9 @@ def c15(t, st):
 
 
 def plataforma(t, st, desenho, sobe):
-    corpo = fundo_plano("#e6f2e8") + chao_linha(650)
+    corpo = (f'<filter id="desf"><feGaussianBlur stdDeviation="7"/></filter><image href="{T.FUNDO}" x="-200" y="-150" width="{RX * 1.6}" height="{RY * 1.6}" filter="url(#desf)"/>'
+             f'<rect x="-600" y="-600" width="2000" height="2400" fill="#000" opacity="0.25"/>'
+             f'<ellipse cx="270" cy="652" rx="230" ry="14" fill="#000" opacity="0.35"/>')
     y = 650 - 220 * sobe
     corpo += f'<rect x="248" y="{y:.1f}" width="44" height="{650 - y:.1f}" fill="url(#metal)" stroke="{INK}" stroke-width="3"/>'
     corpo += f'<rect x="200" y="640" width="140" height="18" fill="{OLEO}" stroke="{INK}" stroke-width="3"/>'
@@ -641,5 +483,6 @@ if __name__ == "__main__":
     de = float(args[args.index("--de") + 1]) if "--de" in args else 0
     ate = float(args[args.index("--ate") + 1]) if "--ate" in args else N / FPS
     with Pool(4) as pool:
-        pool.map(faz, range(int(de * FPS), min(N, int(ate * FPS))), chunksize=8)
+        fs = [f for f in range(int(de * FPS), min(N, int(ate * FPS))) if not (TRES_D[0] <= f / FPS < TRES_D[1])]
+        pool.map(faz, fs, chunksize=8)
     print("ok", OUT)
