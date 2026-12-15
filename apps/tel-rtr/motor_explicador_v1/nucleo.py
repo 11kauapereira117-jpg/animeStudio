@@ -26,7 +26,7 @@ def tremor(t, amp, freq=11.0, seed=0.0):
 
 
 # ---------------------------------------------------------------- cena
-def nova_cena(res=(576, 1024), fps=30, amostras=24):
+def nova_cena(res=(int(os.environ.get("RESX", 576)), int(os.environ.get("RESY", 1024))), fps=30, amostras=24):
     sc = bpy.context.scene
     for o in list(bpy.data.objects): bpy.data.objects.remove(o, do_unlink=True)
     for coll in (bpy.data.meshes, bpy.data.materials, bpy.data.lights, bpy.data.cameras, bpy.data.curves):
