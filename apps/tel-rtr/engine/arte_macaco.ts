@@ -4,6 +4,7 @@
  * (óleo laranja brilhando dentro do vidro, pistões de aço, bolinha da válvula), escalada (caminhão, avião, lava-jato).
  * Mundo: chão da rua em y = PISO_M (pés e pneus), x cresce para a direita.
  */
+import { readFileSync } from "node:fs";
 import { clamp, ease, f, lerp } from "./arte_caixa";
 
 export const PISO_M = 250;
@@ -26,7 +27,18 @@ export const DEFS_MACACO = `<defs>
 </defs>`;
 
 /** Rua de bairro brasileiro, de dia, vista de lado. */
+let FUNDO_REAL: string | null = null;
+/** Fundo realista (foto da rua em 3D) no lugar do cenário desenhado: FUNDO_REAL=arquivo.jpg */
+function fundoReal(): string | null {
+  if (!process.env.FUNDO_REAL) return null;
+  if (FUNDO_REAL === null) FUNDO_REAL = "data:image/jpeg;base64," + readFileSync(process.env.FUNDO_REAL).toString("base64");
+  const L = +(process.env.FUNDO_L ?? 7000), A = L * 16 / 9, fy = +(process.env.FUNDO_Y ?? 0.72);
+  return `<image href="${FUNDO_REAL}" x="${-L / 2}" y="${f(PISO_M - fy * A)}" width="${L}" height="${f(A)}" preserveAspectRatio="none"/>`;
+}
+
 export function rua(t: number): string {
+  const real = fundoReal();
+  if (real) return real;
   const ceu = `<rect x="-12000" y="-16000" width="24000" height="16000" fill="url(#mCeu)"/>` +
     range(4).map((i) => `<g transform="translate(${f(-4000 + i * 2600 + ((t * 25) % 300))} ${-3300 + rnd(i, 1) * 500})" fill="#fff" opacity="0.9"><ellipse cx="0" cy="0" rx="380" ry="120"/><ellipse cx="200" cy="-70" rx="260" ry="130"/><ellipse cx="-220" cy="-40" rx="220" ry="100"/></g>`).join("");
   const cores = ["#f3c98b", "#9fd3c7", "#f2a6a0", "#c7d98f", "#f7e3a3", "#b8c9f0", "#f0b58a"];
