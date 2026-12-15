@@ -23,6 +23,8 @@ AQUI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(AQUI, "3d"))
 import boneco3d  # noqa: E402
 import cena_rua as CR  # noqa: E402
+import carro_q as CQ  # noqa: E402
+import toon  # noqa: E402
 
 args = sys.argv[1:]
 OUT = "out/macaco3d_ep"
@@ -30,7 +32,7 @@ RES = int(args[args.index("--res") + 1]) if "--res" in args else 720
 SAMPLES = int(args[args.index("--samples") + 1]) if "--samples" in args else 16
 FPS = 30
 
-TL = json.load(open("out/macaco/timeline.json"))
+TL = json.load(open("out/macaco/timeline.json" if os.path.exists("out/macaco/timeline.json") else "story/macaco.timeline.json"))
 VZ = {v["code"]: v for v in json.load(open("story/macaco.vozes.json"))}
 ST = {v["code"]: v["start"] for v in TL["voices"]}
 NF = TL["video"]["frames"]
@@ -143,11 +145,35 @@ FIM = DUR
 # ====================== cenário ======================
 CUT_Y = -0.60  # plano do corte didático (cilindros cortados ao meio)
 XB, XS = 0.45, 2.95  # cilindro largo (embaixo do carro) e fino
+GIRO_HDRI = float(args[args.index("--giro") + 1]) if "--giro" in args else -133.0
+_antes = set(bpy.data.objects)
 chao, tampa = CR.cenario(buraco=(-0.15, 3.25, -6.1, -0.3, -1.3))
-CR.luz()
-car = CR.carro("hatch", (0.30, 0.006, 0.004))
+# rua de verdade: foto 360° (Poly Haven, CC0) no fundo; do cenário procedural só fica o chão (que só recebe
+# sombra) e o buraco do corte com as paredes de terra
+for o in set(bpy.data.objects) - _antes:
+    nm = o.name.split(".")[0]
+    if nm in ("chao", "tampa"):
+        o.is_shadow_catcher = True
+    elif nm not in ("terraF", "terraE", "terraD", "terraC", "crosta"):
+        bpy.data.objects.remove(o)
+_w = bpy.data.worlds.new("rua")
+sc.world = _w
+_w.use_nodes = True
+_env = _w.node_tree.nodes.new("ShaderNodeTexEnvironment")
+_hdr = os.path.join(AQUI, "3d/assets/ph/pretville_street_8k.hdr")
+if not os.path.exists(_hdr):
+    _hdr = os.path.join(AQUI, "3d/assets/ph/pretville_street_4k.hdr")
+_env.image = bpy.data.images.load(_hdr)
+_w.node_tree.links.new(_env.outputs["Color"], _w.node_tree.nodes["Background"].inputs["Color"])
+_tc = _w.node_tree.nodes.new("ShaderNodeTexCoord")
+_mp = _w.node_tree.nodes.new("ShaderNodeMapping")
+_mp.inputs["Rotation"].default_value = (0, 0, math.radians(GIRO_HDRI))  # rua ensolarada atrás do carro
+_w.node_tree.links.new(_tc.outputs["Generated"], _mp.inputs["Vector"])
+_w.node_tree.links.new(_mp.outputs["Vector"], _env.inputs["Vector"])
+car = CQ.carro("hatch", (0.34, 0.004, 0.003))
+R_RODA = 0.263
 BETA_MAX = -math.asin(0.14 / 2.47)  # traseira erguida pelo macaco (cubo traseiro sobe 14 cm)
-SILL = 0.21  # fundo da soleira
+SILL = CQ.fundo(car, 0.45)  # fundo da lataria em cima do macaco
 
 
 def sill_z(beta, x=XB):
@@ -164,9 +190,9 @@ def murcho(t):
     return ease(lin(t, 0.0, 1.2))
 
 
-key(pn, "scale", lambda t: (1.0 + 0.1 * murcho(t), 1.0 - 0.21 * murcho(t), 1.45), 1, F(1.4))
+key(pn, "scale", lambda t: (1.0 + 0.1 * murcho(t), 1.0, 1.0 - 0.21 * murcho(t)), 1, F(1.4))
 pn_base = pn.location.copy()
-key(pn, "location", lambda t: (pn_base.x, pn_base.y, pn_base.z - 0.058 * murcho(t)), 1, F(1.4))
+key(pn, "location", lambda t: (pn_base.x, pn_base.y, pn_base.z - 0.05 * murcho(t)), 1, F(1.4))
 
 # ---------- props da alavanca ----------
 mt_tij = CR.mat("tijolo", (0.55, 0.22, 0.12), 0.9, noise=20, bump=0.4)
@@ -401,7 +427,7 @@ def jack_fim(theta):  # cabo sai para -Y (para você) e sobe theta
 
 
 # ---------- o outro carro (azul, N04) e os lugares da escalada (N14) ----------
-azul = CR.carro("azul", (0.03, 0.12, 0.38), loc=(30, -3.9, 0))
+azul = CQ.carro("azul", (0.03, 0.12, 0.38), loc=(30, -3.9, 0), modelo="NormalCar2")
 # pátio do caminhão
 X_CAM = 200.0
 mt_conc = CR.mat("concreto", (0.5, 0.49, 0.46), 0.85, noise=4, bump=0.2)
@@ -490,7 +516,7 @@ lugar_lj.append(mang)
 bpy.ops.object.light_add(type="AREA", location=(0, LY, 4.9))
 luz_lj = bpy.context.object
 luz_lj.data.energy, luz_lj.data.size = 900, 6
-prata = CR.carro("prata", (0.45, 0.46, 0.48), loc=(0, LY, 0))
+prata = CQ.carro("prata", (0.45, 0.46, 0.48), loc=(0, LY, 0))
 bracos = [CR.caixa("braco", (x, LY + y, 0.18), (0.9, 0.1, 0.06), mt_poste_el) for x in (-1.5, 1.5) for y in (-0.5, 0.5)]
 pai_elev = CR.vazio("elev", (0, LY, 0))
 for o in bracos:
@@ -557,8 +583,8 @@ clip(tMur + 1.5, "Death01", a0=4, vel=1.3, blend=6)
 arm = boneco3d.add_boneco(TRILHA, loc=ANCORAS[0][1], rot_z=math.radians(ANCORAS[0][2]), camisa=(0.17, 0.3, 0.5), calca=(0.025, 0.03, 0.05),
                           tenis=(0.75, 0.75, 0.75), manequim=True)
 anc = arm.parent
-anc.scale = (0.94, 0.94, 1.0)  # mais fino, braços e pernas compridos
-olhos = boneco3d.rosto(arm)
+toon.toon(arm)  # visual desenho 3D: contorno, cor chapada, cabeça quadrada, camisa de time
+olhos = []
 boneco = [o for o in descendentes(anc) if o.type == "MESH"]
 anc.rotation_mode = "XYZ"
 for t, loc, rot in ANCORAS:
@@ -735,7 +761,7 @@ def x_azul(t):
 
 key(azul["raiz"], "location", lambda t: (x_azul(t), -3.9, 0), F(A["N04"]), F(A["N05"]))
 for rd in azul["rodas"].values():
-    key(rd, "rotation_euler", lambda t: (0, (x_azul(t) - X_AZ0) / CR.R_PNEU, 0), F(A["N04"]), F(A["N05"]))
+    key(rd, "rotation_euler", lambda t: (0, (x_azul(t) - X_AZ0) / R_RODA, 0), F(A["N04"]), F(A["N05"]))
 
 # ---------- escalada (N14) ----------
 key(cam_raiz, "location", lambda t: (X_CAM, 0, 1.6 * ease(lin(t, tCam, tAv))), F(A["N14"]), NF)
@@ -891,7 +917,8 @@ def camera_em(t):
     for a, b, p0, a0, p1, a1, ln in PLANOS:
         if a <= t < b:
             u = ease(lin(t, a, b))
-            return lerpv(p0, p1, u), lerpv(a0, a1, u), ln
+            soco = 1 + 0.07 * (1 - ease(lin(t, a, a + 0.35)))  # "punch-in" curto em cada corte (ritmo HOWCOME)
+            return lerpv(p0, p1, u), lerpv(a0, a1, u), ln * soco
     a, b, p0, a0, p1, a1, ln = PLANOS[-1]
     return p1, a1, ln
 
@@ -1005,6 +1032,8 @@ for nt in [m.node_tree for m in bpy.data.materials if m.node_tree and m.node_tre
             kp.interpolation = "CONSTANT"
 
 CR.render_rapido(RES, int(RES * 16 / 9), SAMPLES)
+sc.view_settings.exposure = 0.0  # a foto 360° já vem na luz certa
+sc.render.use_persistent_data = True  # não recarrega a cena a cada quadro
 os.makedirs(f"{OUT}/png", exist_ok=True)
 sc.render.filepath = f"{OUT}/png/f"
 sc.frame_set(1)
@@ -1013,6 +1042,8 @@ if "--check" in args:
     checar()
 if "--save" in args:
     bpy.ops.wm.save_as_mainfile(filepath=os.path.abspath(f"{OUT}/macaco3d_ep.blend"))
+if "--exec" in args:  # depuração: roda um script com a cena montada
+    exec(open(args[args.index("--exec") + 1]).read())
 if "--stills" in args:
     for f in [int(x) for x in args[args.index("--stills") + 1].split(",")]:
         sc.frame_set(f)

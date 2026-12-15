@@ -4,6 +4,10 @@ name: Tel RTR — render do vídeo
 # (Actions → este workflow → a execução → "Artifacts" → tel-rtr-video). Funciona pelo celular.
 on:
   workflow_dispatch:
+    inputs:
+      alvo:
+        description: "bilhete (Remotion) ou macaco3d (episódio 3D no Blender, em paralelo)"
+        default: bilhete
   push:
     branches: [ccr-c349fed7-ra4o3l, feature/motor-tel-rtr]
     paths: ["apps/tel-rtr/**", ".github/workflows/tel-rtr-render.yml"]
@@ -12,11 +16,12 @@ permissions:
   contents: read
 
 concurrency:
-  group: tel-rtr-${{ github.ref }}
+  group: tel-rtr-${{ github.ref }}-${{ inputs.alvo == 'macaco3d' || contains(github.event.head_commit.message, '[macaco3d]') }}
   cancel-in-progress: true
 
 jobs:
   render:
+    if: ${{ inputs.alvo != 'macaco3d' && !contains(github.event.head_commit.message, '[macaco3d]') }}
     runs-on: ubuntu-latest
     timeout-minutes: 90
     steps:
@@ -76,3 +81,64 @@ jobs:
             apps/tel-rtr/out/sync/
             apps/tel-rtr/out/build/validation.json
             apps/tel-rtr/out/build/contact.png
+
+  # ---------- Episódio 3D do macaco (Blender/bpy, Cycles CPU): 20 máquinas renderizam pedaços ao mesmo tempo ----------
+  # Dispara com um push neste branch cuja mensagem de commit tenha [macaco3d] (ou workflow_dispatch alvo=macaco3d).
+  macaco3d:
+    if: ${{ inputs.alvo == 'macaco3d' || contains(github.event.head_commit.message, '[macaco3d]') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        parte: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+      - name: Blender (bpy) e bibliotecas
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq libxrender1 libxxf86vm1 libxfixes3 libxi6 libxkbcommon0 libsm6 libgl1 libegl1
+          pip install -q bpy==5.3.1
+      - name: Assets grátis (CC0)
+        run: bash apps/tel-rtr/engine/3d/baixar_assets_ci.sh
+      - name: Render da parte
+        working-directory: apps/tel-rtr
+        run: |
+          N=2755; P=${{ matrix.parte }}; T=$(( (N + 19) / 20 ))
+          A=$(( P * T + 1 )); B=$(( (P + 1) * T )); [ $B -gt $N ] && B=$N
+          python engine/macaco3d_ep.py --res 720 --samples 12 --render $A $B
+          ls out/macaco3d_ep/png | wc -l
+      - uses: actions/upload-artifact@v7
+        with:
+          name: macaco3d-png-${{ matrix.parte }}
+          path: apps/tel-rtr/out/macaco3d_ep/png/
+          retention-days: 3
+
+  macaco3d-junta:
+    if: ${{ inputs.alvo == 'macaco3d' || contains(github.event.head_commit.message, '[macaco3d]') }}
+    needs: macaco3d
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: macaco3d-png-*
+          merge-multiple: true
+          path: png
+      - name: Junta os quadros (vídeo limpo, sem som) e devolve no branch
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          ls png | wc -l
+          mkdir -p apps/tel-rtr/render
+          ffmpeg -v error -y -framerate 30 -i png/f%04d.png -c:v libx264 -preset slow -crf 17 -pix_fmt yuv420p apps/tel-rtr/render/macaco3d_limpo.mp4
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add apps/tel-rtr/render/macaco3d_limpo.mp4
+          git commit -m "tel-rtr: vídeo limpo do episódio 3D do macaco (render na nuvem)"
+          git pull --rebase origin ${{ github.ref_name }}
+          git push origin HEAD:${{ github.ref_name }}
