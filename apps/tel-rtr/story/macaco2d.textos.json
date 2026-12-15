@@ -1,0 +1,149 @@
+[
+ {
+  "t0": 7.0,
+  "t1": 7.542,
+  "texto": "1 TONELADA",
+  "estilo": "grande",
+  "pos": null
+ },
+ {
+  "t0": 12.574,
+  "t1": 15.698,
+  "texto": "ALAVANCA",
+  "estilo": "grande",
+  "pos": null
+ },
+ {
+  "t0": 19.869,
+  "t1": 23.186,
+  "texto": "10 METROS",
+  "estilo": "grande",
+  "pos": null
+ },
+ {
+  "t0": 21.696,
+  "t1": 22.896,
+  "texto": "BIIIII!",
+  "estilo": "buzina",
+  "pos": [
+   0.62,
+   0.45
+  ]
+ },
+ {
+  "t0": 25.44,
+  "t1": 26.65,
+  "texto": "ÓLEO",
+  "estilo": "laranja",
+  "pos": null
+ },
+ {
+  "t0": 30.472,
+  "t1": 33.544,
+  "texto": "fininho",
+  "estilo": "rotulo",
+  "pos": [
+   0.76,
+   0.27
+  ]
+ },
+ {
+  "t0": 31.457,
+  "t1": 33.544,
+  "texto": "largo",
+  "estilo": "rotulo",
+  "pos": [
+   0.24,
+   0.27
+  ]
+ },
+ {
+  "t0": 37.112,
+  "t1": 39.07,
+  "texto": "PRESSÃO IGUAL",
+  "estilo": "grande",
+  "pos": null
+ },
+ {
+  "t0": 40.163,
+  "t1": 44.668,
+  "texto": "ÁREA 20×",
+  "estilo": "grande",
+  "pos": null
+ },
+ {
+  "t0": 42.142,
+  "t1": 44.668,
+  "texto": "FORÇA 20×",
+  "estilo": "verde",
+  "pos": [
+   0.5,
+   0.22
+  ]
+ },
+ {
+  "t0": 46.721,
+  "t1": 48.531,
+  "texto": "×10",
+  "estilo": "grande",
+  "pos": null
+ },
+ {
+  "t0": 48.531,
+  "t1": 51.322,
+  "texto": "20 × 10 = 200×",
+  "estilo": "grande",
+  "pos": null
+ },
+ {
+  "t0": 53.189,
+  "t1": 58.408,
+  "texto": "5 kg",
+  "estilo": "rotulo",
+  "pos": [
+   0.8,
+   0.3
+  ]
+ },
+ {
+  "t0": 55.934,
+  "t1": 58.408,
+  "texto": "1 TONELADA",
+  "estilo": "grande",
+  "pos": null
+ },
+ {
+  "t0": 61.02,
+  "t1": 65.014,
+  "texto": "20 cm",
+  "estilo": "rotulo",
+  "pos": [
+   0.84,
+   0.55
+  ]
+ },
+ {
+  "t0": 63.331,
+  "t1": 65.014,
+  "texto": "1 cm",
+  "estilo": "rotulo",
+  "pos": [
+   0.16,
+   0.3
+  ]
+ },
+ {
+  "t0": 76.294,
+  "t1": 81.219,
+  "texto": "MACACO\nHIDRÁULICO",
+  "estilo": "grande",
+  "pos": null
+ },
+ {
+  "t0": 89.333,
+  "t1": 91.836,
+  "texto": "MURCHO.",
+  "estilo": "grande",
+  "pos": null
+ }
+]

@@ -17,7 +17,8 @@ AQUI = os.path.dirname(os.path.abspath(__file__))
 FONTES = os.path.join(AQUI, "fonts")
 TL = json.load(open("out/macaco/timeline.json" if os.path.exists("out/macaco/timeline.json") else "story/macaco.timeline.json"))
 VZ = {v["code"]: v for v in json.load(open("story/macaco.vozes.json"))}
-TXT = json.load(open("out/macaco3d_ep/textos.json"))
+TXT = json.load(open(args[args.index("--textos") + 1] if "--textos" in args else "out/macaco3d_ep/textos.json"))
+PNG = args[args.index("--png") + 1] if "--png" in args else "out/macaco3d_ep/png"
 ATE = float(args[args.index("--ate") + 1]) if "--ate" in args else None
 SAIDA = args[args.index("--saida") + 1] if "--saida" in args else "out/macaco3d_final.mp4"
 TITULO = "COMO LEVANTAR\\N1 TONELADA SOZINHO?"
@@ -123,10 +124,10 @@ def preenche(pasta, n):
 
 def main():
     leg = ass()
-    if os.path.isdir("out/macaco3d_ep/png"):
-        preenche("out/macaco3d_ep/png", TL["video"]["frames"])
-    if os.path.isdir("out/macaco3d_ep/png") and os.listdir("out/macaco3d_ep/png"):
-        video = ["-framerate", "30", "-start_number", "1", "-i", "out/macaco3d_ep/png/f%04d.png"]
+    if os.path.isdir(PNG):
+        preenche(PNG, TL["video"]["frames"])
+    if os.path.isdir(PNG) and os.listdir(PNG):
+        video = ["-framerate", "30", "-start_number", "1", "-i", f"{PNG}/f%04d.png"]
     else:
         video = ["-i", "render/macaco3d_limpo.mp4"]
     audio = ["-i", "out/macaco/final_pt.mp4"]
