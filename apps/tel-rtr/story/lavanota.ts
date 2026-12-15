@@ -116,6 +116,20 @@ function rasgada(sep: number, ok: number): string {
     <g transform="translate(${f(d)} 30) rotate(${f(7 * sep)})"><g clip-path="url(#rgB)">${nota(0, 0, 1100, 0, { sombra: false, onda: 0.3 })}</g></g>`;
 }
 
+/** Camiseta de algodão com a mesma trama. */
+function camiseta(x: number, y: number, s: number): string {
+  return `<g transform="translate(${f(x)} ${f(y)}) scale(${s})"><path d="M-260 -300 L-120 -340 Q0 -280 120 -340 L260 -300 L380 -120 L250 -60 L230 340 H-230 L-250 -60 L-380 -120 Z" fill="#c74b3e" stroke="#7a2a22" stroke-width="10"/>
+    ${range(14).map((i) => `<path d="M-230 ${-260 + i * 42} q60 10 120 0 t120 0 t120 0 t120 0" stroke="#e98a7a" stroke-width="5" fill="none" opacity="0.5"/>`).join("")}
+    <path d="M-120 -340 Q0 -260 120 -340" stroke="#7a2a22" stroke-width="14" fill="none"/></g>`;
+}
+/** Relevo da nota sendo sentido pelo dedo: u = posição do dedo 0..1. */
+function relevo(u: number, t: number): string {
+  const xs = range(7).map((i) => -380 + i * 60);
+  return `${nota(0, 0, 1100, 0, { sombra: false })}
+    ${xs.map((x, i) => { const perto = Math.max(0, 1 - Math.abs((-420 + 520 * u) - x) / 90); return `<rect x="${x}" y="-200" width="26" height="140" rx="10" fill="#cfe0e3" opacity="${f(0.35 + 0.6 * perto)}" transform="translate(0 ${f(-6 * perto)})"/><rect x="${x}" y="-56" width="26" height="10" fill="#000" opacity="0.35"/>`; }).join("")}
+    <g transform="translate(${f(-420 + 520 * u)} ${f(-60 + 6 * Math.sin(t * 30))}) rotate(-160)">${`<path d="M-45 0 Q-50 -260 0 -290 Q50 -260 45 0 L60 500 H-60 Z" fill="url(#gPele)"/><ellipse cx="0" cy="-250" rx="30" ry="40" fill="#d8b39a"/>`}</g>`;
+}
+
 const fundoLiso = (cor = "#121518") => `<rect x="-3000" y="-3000" width="6000" height="6000" fill="${cor}"/>`;
 
 // ------------------------------------------------------------------ episódio
@@ -143,10 +157,28 @@ export function episode(): Episodio {
   const maq = (a: number, b: number, nome: string, c0: [number, number, number], c1: [number, number, number], o: (t: number) => Parameters<typeof lavanderia>[1], extra = (_t: number) => "") =>
     plano(a, b, nome, (t) => { const u = ease(lin(t, a, b)), m = mao(t, 5); return cam(lavanderia(t, o(t)) + extra(t), lerp(c0[0], c1[0], u) + m.x, lerp(c0[1], c1[1], u) + m.y, lerp(c0[2], c1[2], u), m.r); });
 
-  // 1 · gancho: a nota no bolso → a calça cai na máquina → a nota girando
-  seq(0.1, "N01", 0.25);
+  // 0 · GANCHO: a nota sai da máquina, pingando, quase inteira — "Como?"
+  seq(0.05, "H01", 0.2);
   {
-    const a = 0, tCai = w("N01", 9) - 0.1, b = cur;
+    const a = 0, tTira = w("H01", 10) - 0.1, tComo = w("H01", 14) - 0.08, b = cur;
+    maq(a, tTira, "close — a nota girando, o tempo voando", [0, -320, 1.5], [0, -320, 1.75], (t) => {
+      const min = Math.max(0, 40 - Math.floor(t * 40 / Math.max(0.5, tTira - 0.3)));
+      return { gira: t * 420, nota: t * 380, espuma: 1, tempo: `${String(min).padStart(2, "0")}:00` };
+    });
+    plano(tTira, b, "a mão tira a nota pingando — quase inteira", (t) => {
+      const u = ease(lin(t, tTira, tTira + 0.45)), m = mao(t, 4), z = t > tComo ? 1.35 + 0.25 * ease(lin(t, tComo, tComo + 0.3)) : 1.05;
+      const art = fundoLiso("#132630") + `<ellipse cx="0" cy="0" rx="900" ry="900" fill="url(#gLampada)"/>` + nota(0, lerp(500, 0, u), 900, -8, { sombra: false, onda: 0.45 }) + maoSegura(0, lerp(500, 0, u) + 230, 1, 0)
+        + range(10).map((i) => `<ellipse cx="${f(-380 + rnd(i, 1) * 760)}" cy="${f(lerp(500, 0, u) + 200 + ((t * 700 + rnd(i, 2) * 600) % 600))}" rx="9" ry="16" fill="#9fd3ea" opacity="0.75"/>`).join("")
+        + (t > tComo ? `<text x="380" y="-260" font-family="Anton" font-size="260" fill="#ffd400" stroke="#000" stroke-width="18" paint-order="stroke" text-anchor="middle">?</text>` : "");
+      return cam(art, m.x, m.y, z, m.r) + flash(0.5 * (1 - lin(t, tTira, tTira + 0.15)));
+    });
+    cue({ at: 0, type: "motor", dur: tTira, gain: 0.7 }, { at: 0, type: "sub", gain: 0.6 }, { at: tTira - 0.05, type: "whoosh", gain: 0.6 }, { at: tTira, type: "pop", gain: 0.5 }, { at: tComo, type: "sub", gain: 0.6 });
+    music(0, b, "tenso");
+  }
+  // 1 · gancho: a nota no bolso → a calça cai na máquina → a nota girando
+  seq("N01", 0.25);
+  {
+    const a = s("N01"), tCai = w("N01", 9) - 0.1, b = cur;
     plano(a, tCai, "close — a nota saindo do bolso do jeans", (t) => {
       const m = mao(t, 4);
       return cam(bolso(0.25 + 0.15 * Math.sin(t * 2)), 60 + m.x, -260 + m.y, lerp(1.0, 1.15, lin(t, a, tCai)), m.r);
@@ -199,6 +231,19 @@ export function episode(): Episodio {
     cue({ at: a, type: "brilho", gain: 0.3 }, { at: tMolha, type: "fita", gain: 0.5 }, { at: b - 0.9, type: "bip", gain: 0.5 });
     music(a, b, "curioso");
   }
+  // 4b · quase um tecido: igual à camiseta
+  seq("N04B", 0.25);
+  {
+    const a = s("N04B"), tCam = w("N04B", 6), b = cur;
+    plano(a, b, "a nota = a camiseta (algodão)", (t) => {
+      const m = mao(t, 3), k = ramp(t, tCam - 0.2, tCam + 0.3);
+      const art = fundoLiso("#14201a") + nota(-60 - 220 * k, -40, 620, -6, { sombra: false, onda: 0.25 }) + `<g opacity="${f(k)}">${camiseta(330, 0, 0.75)}</g>`
+        + `<text x="${f(-30 * k + 30)}" y="40" font-family="Anton" font-size="150" fill="#ffd400" stroke="#000" stroke-width="12" paint-order="stroke" text-anchor="middle" opacity="${f(k)}">=</text>` + rot(30, 380, "100% algodão", k, "#f4e7b0", 64);
+      return cam(art, m.x, m.y, lerp(0.95, 1.05, lin(t, a, b)), m.r);
+    });
+    cue({ at: tCam, type: "pop", gain: 0.5 });
+    music(a, b, "curioso");
+  }
   // 5 · contra a luz: o rosto escondido
   seq("N05", 0.25);
   {
@@ -219,6 +264,17 @@ export function episode(): Episodio {
       return cam(fundoLiso("#0e1418") + cortePapel(k, t) + etiqueta(200, 10, 120, -420, "fio de segurança", ramp(t, a + 0.4, a + 0.9), "#9fe3ff", 64) + rot(-200, -300, "por cima? não", ramp(t, tDentro + 0.6, tDentro + 1), "#e6ecee", 50) + rot(-200, 380, "dentro ✓", ramp(t, tDentro + 0.9, tDentro + 1.3), C.verde, 64), m.x, m.y, lerp(0.7, 0.78, ease(lin(t, a, b))), m.r);
     });
     cue({ at: a, type: "whoosh", gain: 0.4 }, { at: tDentro, type: "tique", gain: 0.5 }, { at: tDentro + 0.9, type: "bip", gain: 0.5 });
+    music(a, b, "curioso");
+  }
+  // 6b · o relevo continua
+  seq("N06B", 0.25);
+  {
+    const a = s("N06B"), b = cur;
+    plano(a, b, "o dedo passa no relevo da nota", (t) => {
+      const m = mao(t, 3), u = lin(t, a + 0.4, b - 0.3);
+      return cam(fundoLiso("#10161a") + relevo(u, t) + rot(-200, -340, "relevo", ramp(t, a + 0.3, a + 0.7), "#f4e7b0", 70), -160 + 120 * u + m.x, -60 + m.y, lerp(1.25, 1.4, u), m.r);
+    });
+    cue({ at: a + 0.4, type: "fita", gain: 0.3 }, { at: a + 1.2, type: "tique", gain: 0.4 }, { at: a + 1.8, type: "tique", gain: 0.4 });
     music(a, b, "curioso");
   }
   // 7 · água quente: a tinta desbota
