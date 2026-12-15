@@ -124,9 +124,13 @@ def preenche(pasta, n):
 
 def main():
     leg = ass()
-    if os.path.isdir(PNG):
+    if "--pad5" in args:  # quadros do build_caixa: f00000.png, começa no 0
+        video = ["-framerate", "30", "-start_number", "0", "-i", f"{PNG}/f%05d.png"]
+    elif os.path.isdir(PNG):
         preenche(PNG, TL["video"]["frames"])
-    if os.path.isdir(PNG) and os.listdir(PNG):
+    if "--pad5" in args:
+        pass
+    elif os.path.isdir(PNG) and os.listdir(PNG):
         video = ["-framerate", "30", "-start_number", "1", "-i", f"{PNG}/f%04d.png"]
     else:
         video = ["-i", "render/macaco3d_limpo.mp4"]

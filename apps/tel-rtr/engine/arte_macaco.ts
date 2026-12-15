@@ -12,6 +12,8 @@ const range = (n: number) => Array.from({ length: n }, (_, i) => i);
 const INK = "#1f1b22";
 
 export const DEFS_MACACO = `<defs>
+  <linearGradient id="mVolume" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.38"/><stop offset="0.3" stop-color="#fff" stop-opacity="0.05"/><stop offset="0.62" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity="0.32"/></linearGradient>
+  <linearGradient id="mVidro" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d9eef8"/><stop offset="0.55" stop-color="#8fb9d2"/><stop offset="1" stop-color="#5f8fae"/></linearGradient>
   <linearGradient id="mCeu" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5fa8e8"/><stop offset="1" stop-color="#bfe0f6"/></linearGradient>
   <linearGradient id="mAsfalto" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5d6066"/><stop offset="1" stop-color="#3f4247"/></linearGradient>
   <linearGradient id="mOleo" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#e07000"/><stop offset="0.45" stop-color="#ffb02e"/><stop offset="1" stop-color="#d86400"/></linearGradient>
@@ -62,10 +64,15 @@ export interface CarroOpt { ergue?: number; murcho?: number; semRodaTras?: boole
 export function carro(cx: number, o: CarroOpt = {}): string {
   const r = 230, yR = PISO_M - r, xF = cx - 1080, xT = cx + 1020, L = xT - xF;
   const ang = -Math.atan2(o.ergue ?? 0, L) * 180 / Math.PI, tr = o.tremor ?? 0;
+  const casca = `M${cx - 1650} ${yR + 40} V${yR - 280} Q${cx - 1640} ${yR - 420} ${cx - 1380} ${yR - 450} L${cx - 700} ${yR - 500} L${cx - 380} ${yR - 860} Q${cx - 320} ${yR - 920} ${cx - 200} ${yR - 920} L${cx + 1180} ${yR - 920} Q${cx + 1300} ${yR - 920} ${cx + 1360} ${yR - 820} L${cx + 1620} ${yR - 380} Q${cx + 1660} ${yR - 300} ${cx + 1650} ${yR - 200} V${yR + 40} Z`;
   const body = `<g stroke="${INK}" stroke-width="9" stroke-linejoin="round">
-    <path d="M${cx - 1650} ${yR + 40} V${yR - 280} Q${cx - 1640} ${yR - 420} ${cx - 1380} ${yR - 450} L${cx - 700} ${yR - 500} L${cx - 380} ${yR - 860} Q${cx - 320} ${yR - 920} ${cx - 200} ${yR - 920} L${cx + 1180} ${yR - 920} Q${cx + 1300} ${yR - 920} ${cx + 1360} ${yR - 820} L${cx + 1620} ${yR - 380} Q${cx + 1660} ${yR - 300} ${cx + 1650} ${yR - 200} V${yR + 40} Z" fill="${o.cor ?? "url(#mCarro)"}"/>
-    <path d="M${cx - 620} ${yR - 520} L${cx - 330} ${yR - 840} H${cx + 380} V${yR - 520} Z" fill="#9fc6dc"/>
-    <path d="M${cx + 440} ${yR - 520} V${yR - 840} H${cx + 1150} L${cx + 1360} ${yR - 540} Z" fill="#9fc6dc"/>
+    <path d="${casca}" fill="${o.cor ?? "url(#mCarro)"}"/>
+    <path d="${casca}" fill="url(#mVolume)" stroke="none"/>
+    <path d="M${cx - 1600} ${yR - 300} L${cx + 1630} ${yR - 300}" stroke="#fff" stroke-width="10" opacity="0.28"/>
+    <path d="M${cx - 1600} ${yR - 120} L${cx + 1640} ${yR - 120}" stroke="#000" stroke-width="7" opacity="0.18"/>
+    <path d="M${cx - 620} ${yR - 520} L${cx - 330} ${yR - 840} H${cx + 380} V${yR - 520} Z" fill="url(#mVidro)"/>
+    <path d="M${cx + 440} ${yR - 520} V${yR - 840} H${cx + 1150} L${cx + 1360} ${yR - 540} Z" fill="url(#mVidro)"/>
+    <path d="M${cx + 600} ${yR - 830} L${cx + 470} ${yR - 530} M${cx + 760} ${yR - 830} L${cx + 650} ${yR - 530} M${cx + 80} ${yR - 830} L${cx - 60} ${yR - 530}" stroke="#fff" stroke-width="26" opacity="0.35"/>
     <path d="M${cx - 300} ${yR - 820} L${cx - 120} ${yR - 820} L${cx - 420} ${yR - 560}" fill="none" stroke="#fff" stroke-width="10" opacity="0.6"/>
     <path d="M${cx - 640} ${yR - 500} V${yR + 20} M${cx + 410} ${yR - 500} V${yR + 20}" fill="none" stroke-width="6"/>
     <rect x="${cx - 1680}" y="${yR - 40}" width="260" height="110" rx="20" fill="#3a3d42"/><rect x="${cx + 1460}" y="${yR - 40}" width="230" height="110" rx="20" fill="#3a3d42"/>
