@@ -21,8 +21,9 @@ export const EmpurraVideo: React.FC = () => {
   // soco de câmera em cada tranco (mola), e corte para o plano fechado quando ele solta
   const soco = TRANCOS.reduce((a, t0) => a + (t >= t0 ? 0.035 * (1 - spring({ frame: frame - Math.round(t0 * fps), fps, config: { damping: 9, stiffness: 180 } })) : 0), 0);
   const fechado = t >= T_SOLTA;
-  const z = (fechado ? c.z * 1.45 : c.z * 0.86) * (1 + soco);
-  const cx = fechado ? X0 - 0.35 * M + corpoX(T_SOLTA) + 0.15 * M * interpolate(t, [T_SOLTA, 5], [0, 1], { extrapolateRight: "clamp" }) : c.cx;
+  const entrada = interpolate(t, [0, 0.6], [0.52, 0.58], { extrapolateRight: "clamp", easing: (x) => 1 - Math.pow(1 - x, 3) });
+  const z = (fechado ? c.z * 1.45 : c.z * entrada) * (1 + soco);
+  const cx = fechado ? X0 - 0.35 * M + corpoX(T_SOLTA) + 0.15 * M * interpolate(t, [T_SOLTA, 5], [0, 1], { extrapolateRight: "clamp" }) : c.cx + 1.5 * M;
   const cy = fechado ? Y0 - 1.25 * M : c.cy;
   const tremor = t < T_SOLTA ? 4 * Math.sin(t * 37) * Math.max(0, ...TRANCOS.map((t0) => Math.sin(Math.PI * Math.min(1, Math.max(0, (t - t0) / 0.5))))) : 0;
   // fundo: mesma câmera com paralaxe menor, tom quente e desfoque (o desenho fica nítido na frente)
@@ -41,9 +42,10 @@ export const EmpurraVideo: React.FC = () => {
       <AbsoluteFill style={{ background: "radial-gradient(ellipse at 15% 20%, rgba(255,190,110,0.22), rgba(0,0,0,0) 55%), radial-gradient(ellipse at 50% 55%, rgba(0,0,0,0) 55%, rgba(0,0,0,0.42) 100%)", mixBlendMode: "normal" }} />
       <Audio src={staticFile("macaco/N02.mp3")} trimAfter={Math.round(2.1 * fps)} />
       {g && (
-        <div style={{ position: "absolute", bottom: 250, width: "100%", textAlign: "center", fontFamily: "Anton, Impact, sans-serif", fontSize: 96, letterSpacing: 2,
-          color: "white", WebkitTextStroke: "14px black", paintOrder: "stroke fill", transform: `scale(${interpolate(t - PALAVRAS[g[0]].a, [0, 0.1], [1.15, 1], { extrapolateRight: "clamp" })})` }}>
-          {g.map((i) => <span key={i} style={{ color: PALAVRAS[i].chave ? "#ffd21f" : "white", marginRight: 22 }}>{PALAVRAS[i].w}</span>)}
+        <div style={{ position: "absolute", top: 520, width: "100%", textAlign: "center", fontFamily: "Anton, Impact, sans-serif", fontSize: 84, letterSpacing: 2,
+          color: "white", WebkitTextStroke: "12px black", paintOrder: "stroke fill", transform: `scale(${interpolate(t - PALAVRAS[g[0]].a, [0, 0.12], [1.12, 1], { extrapolateRight: "clamp" })})` }}>
+          {g.map((i) => { const falando = t >= PALAVRAS[i].a; const ativa = falando && (PALAVRAS[i + 1] === undefined || t < PALAVRAS[i + 1].a);
+            return <span key={i} style={{ display: "inline-block", marginRight: 20, opacity: falando ? 1 : 0.45, color: PALAVRAS[i].chave || ativa ? "#ffd21f" : "white", transform: `scale(${ativa ? 1.08 : 1})` }}>{PALAVRAS[i].w}</span>; })}
         </div>
       )}
     </AbsoluteFill>
