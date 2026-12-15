@@ -63,10 +63,10 @@ WrapStyle: 2
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: Titulo,Anton,74,&H00000000,&H00000000,&H0000E5FF,&H0000E5FF,0,0,0,0,100,100,1,0,3,14,0,8,40,40,120,1
-Style: Legenda,Poppins Black,86,&H0000F2FF,&H0000F2FF,&H00000000,&H64000000,0,0,0,0,100,100,0,0,1,9,4,5,60,60,0,1
-Style: Grande,Anton,150,&H00FFFFFF,&H00FFFFFF,&H00000000,&H80000000,0,0,0,0,100,100,2,0,1,12,6,5,40,40,0,1
-Style: Rotulo,Poppins ExtraBold,62,&H00FFFFFF,&H00FFFFFF,&H00000000,&H80000000,0,0,0,0,100,100,0,0,1,7,3,5,20,20,0,1
+Style: Titulo,Anton,112,&H00000000,&H00000000,&H0000E5FF,&H0000E5FF,0,0,0,0,100,100,1,0,3,18,0,8,40,40,110,1
+Style: Legenda,Poppins Black,130,&H0000F2FF,&H0000F2FF,&H00000000,&H64000000,0,0,0,0,100,100,0,0,1,9,4,5,60,60,0,1
+Style: Grande,Anton,210,&H00FFFFFF,&H00FFFFFF,&H00000000,&H80000000,0,0,0,0,100,100,2,0,1,12,6,5,40,40,0,1
+Style: Rotulo,Poppins ExtraBold,92,&H00FFFFFF,&H00FFFFFF,&H00000000,&H80000000,0,0,0,0,100,100,0,0,1,7,3,5,20,20,0,1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
@@ -111,6 +111,8 @@ def ass():
 def preenche(pasta, n):
     """Render 'em dois': o quadro que faltou repete o anterior (estilo desenho animado)."""
     ult = None
+    feitos = [int(x[1:5]) for x in os.listdir(pasta) if x.startswith("f") and x.endswith(".png")]
+    n = min(n, max(feitos) if feitos else 0)  # nunca cria quadros além do último renderizado
     for f in range(1, n + 1):
         c = f"{pasta}/f{f:04d}.png"
         if os.path.exists(c):
