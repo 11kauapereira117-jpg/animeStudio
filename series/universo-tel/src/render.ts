@@ -22,7 +22,7 @@ export const BEAT_LABEL: Record<Beat, string> = { natural: "natural", surprise: 
  * Script actions putting one actor in a beat, sampled at scene time `T`.
  * `propId` is the prop to grab for the "object" beat.
  */
-export function beatScript(actor: string, beat: Beat, T: number, natural: string, propId?: string, prop?: { clip: string; grab: Record<string, unknown> }): Record<string, unknown>[] {
+export function beatScript(actor: string, beat: Beat, T: number, natural: string, propId?: string, prop?: { clip: string; grab: Record<string, unknown> }, walkAt = 0.62, walkView = "profile"): Record<string, unknown>[] {
   const a = (o: Record<string, unknown>) => ({ actor, ...o });
   const out = [a({ at: 0, action: "play", clip: "idle", loop: true, layer: -1 })];
   if (beat === "natural") {
@@ -35,9 +35,9 @@ export function beatScript(actor: string, beat: Beat, T: number, natural: string
     );
   } else if (beat === "move") {
     out.push(
-      a({ at: 0, action: "pose", control: "view", value: "profile", duration: 0 }),
+      a({ at: 0, action: "pose", control: "view", value: walkView, duration: 0 }),
       a({ at: 0, action: "pose", control: "emotion", value: "happy", duration: 0 }),
-      a({ at: T - 0.62, action: "play", clip: "walk", loop: true, layer: 0, fadeIn: 0 }),
+      a({ at: T - walkAt, action: "play", clip: "walk", loop: true, layer: 0, fadeIn: 0 }),
     );
   } else if (prop && propId) {
     out.push(

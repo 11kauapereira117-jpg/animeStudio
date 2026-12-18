@@ -109,6 +109,8 @@ export function compileFall(ctx: CompileContext, a: Extract<ActionDef, { action:
     if (walkClips.has(inst) && inst.start <= a.at && inst.end > a.at + 0.12) {
       inst.end = a.at + 0.12;
       inst.fadeOut = Math.min(inst.fadeOut, 0.12);
+      // (cut short: no slowing down at the new end)
+      if (inst.ramp) inst.ramp = [inst.ramp[0], 0];
     }
   }
   // The limbs: the flight clip, timed to end as the hips touch down (its last pose held until

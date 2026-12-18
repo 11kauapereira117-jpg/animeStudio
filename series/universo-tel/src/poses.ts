@@ -31,7 +31,8 @@ export async function poseSheet(pid: ProposalId, file: string, width = 1400) {
         hp = heldProp(CAST[cid].prop, p.ink, p.line, scale);
         props.push({ id: `${id}-prop`, art: hp.art, ...(hp.back ? { back: hp.back } : {}), x, y: y - 200, z: 2, scale: hp.scale });
       }
-      script.push(...beatScript(id, beat, T, NATURAL[cid], `${id}-prop`, hp));
+      // (D: the walk at its contact seen from the side, the stride open, instead of mid-pass in depth with the feet crossing)
+      script.push(...beatScript(id, beat, T, NATURAL[cid], `${id}-prop`, hp, pid === "D" ? 0.03 : 0.62, pid === "D" ? "side" : "profile"));
       if (r === 0) labels += `<text x="${x}" y="34" font-family="DejaVu Sans, sans-serif" font-size="24" font-weight="bold" text-anchor="middle" fill="#5a4a3a">${BEAT_LABEL[beat]}</text>`;
     });
     labels += `<text x="14" y="${RH * r + 70}" font-family="DejaVu Sans, sans-serif" font-size="26" font-weight="bold" fill="${p.ink}">${CAST[cid].look.name}</text>`;

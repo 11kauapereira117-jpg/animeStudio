@@ -39,7 +39,7 @@ export interface CartoonAnatomy {
    * the shoulder to the wrist (default `armLength`: 0.9 × torso + 0.34 × hip — the hands at
    * mid-thigh; the modern style's short arms bring them to the hips).
    */
-  body: { hip: number; torso: number; neck: number; head: number; shoulders: number; waist: number; hips: number; depth: number; arm?: number };
+  body: { hip: number; torso: number; neck: number; head: number; shoulders: number; waist: number; hips: number; depth: number; arm?: number; /** Feet apart at rest: × the hips' leg spacing at the ankles (default 1: straight legs). */ stance?: number };
   /**
    * Arm diameters at the shoulder and the wrist; leg thickness at the knee and the ankle (the shin's
    * diameters there; the thigh is drawn `THIGH_R` × the knee value in radius at the hip, 1.6 ×

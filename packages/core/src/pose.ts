@@ -208,6 +208,14 @@ export interface ClipInstance {
    * angle sets it so a planted foot keeps its place in the picture without the legs whirling.
    */
   stride?: number;
+  /**
+   * Seconds of constant acceleration at the start and deceleration at the end (a `walkTo`'s
+   * trapezoidal speed): over them the clip's time follows the distance travelled instead of the
+   * clock, so a planted foot stays planted while the body speeds up and slows down.
+   */
+  ramp?: [number, number];
+  /** Clip time (seconds) the instance starts at (a walk starts at its passing pose: one foot under the body). */
+  phase?: number;
 }
 
 /** The middle of a track's values (where a stride scale is taken about), cached per track. */
@@ -232,7 +240,19 @@ export function clipInstanceWeight(inst: ClipInstance, t: number): number {
 }
 
 export function clipLocalTime(inst: ClipInstance, duration: number, t: number): number {
-  const local = Math.max(0, (t - inst.start) * inst.speed);
+  const tau = Math.max(0, t - inst.start);
+  let local = tau;
+  if (inst.ramp) {
+    // Time that follows a trapezoidal speed: τ²/2r while accelerating, less the same at the end.
+    const [ri, ro] = inst.ramp, D = inst.end - inst.start;
+    const a = Math.min(tau, ri);
+    local = (ri > 0 ? (a * a) / (2 * ri) : 0) + Math.max(0, tau - ri);
+    if (ro > 0 && Number.isFinite(D) && tau > D - ro) {
+      const b = Math.min(tau, D) - (D - ro);
+      local -= (b * b) / (2 * ro);
+    }
+  }
+  local = local * inst.speed + (inst.phase ?? 0);
   if (inst.loop) return local % duration;
   return Math.min(local, duration);
 }

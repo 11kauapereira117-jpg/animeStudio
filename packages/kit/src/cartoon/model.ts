@@ -268,10 +268,14 @@ export function model(look: CartoonLook, mirror = false, a: CartoonAnatomy = car
     }
     case "ponytail": {
       const fringe = above(intersect(ellipsoid([u * 0.1, hy - u * 0.62, u * 0.5], [u * 0.88, u * 0.4, u * 0.56]), shell(u * 0.14)), () => y.brow + u * 0.04);
-      const fall = blend(u * 0.2, capsule([0, hy - u * 0.62, -u * 1.02], [0, hy + u * 0.2, -u * 1.5], u * 0.3, u * 0.24), capsule([0, hy + u * 0.2, -u * 1.5], [0, hy + u * 1.35, -u * 1.38], u * 0.24, u * 0.08));
-      const tie = ellipsoid([0, hy - u * 0.62, -u * 1.0], [u * 0.3, u * 0.18, u * 0.3]);
+      // (`look.ponytail`: tied higher and/or swung to a side; absent, the classic low centred tail.)
+      const pt = look.ponytail, hi = pt?.high ? 1 : 0, sd = M * (pt?.side ?? 0);
+      const tY = hy - u * (0.62 + 0.38 * hi), tZ = -u * (1.0 - 0.18 * hi);
+      const mid: V3 = [sd * u * 0.45, hy + u * (0.2 - 0.25 * hi), -u * (1.5 - 0.1 * hi)], end: V3 = [sd * u * 1.05, hy + u * (1.35 - 0.2 * hi), -u * (1.38 - 0.25 * Math.abs(sd))];
+      const fall = blend(u * 0.2, capsule([0, tY, tZ - u * 0.02], mid, u * 0.3, u * 0.24), capsule(mid, end, u * 0.24, u * 0.08));
+      const tie = ellipsoid([0, tY, tZ], [u * 0.3, u * 0.18, u * 0.3]);
       hair = union(above(shell(u * 0.08), line(hy - u * 0.56, u * 0.42, hy + u * 0.45)), fringe);
-      tail = { sdf: union(fall, tie), color: accent(tie), pivot: [0, hy - u * 0.62, -u * 1.0], end: [0, hy + u * 1.35, -u * 1.38] };
+      tail = { sdf: union(fall, tie), color: accent(tie), pivot: [0, tY, tZ], end };
       break;
     }
     case "long": {

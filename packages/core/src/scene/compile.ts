@@ -333,6 +333,20 @@ export function compileScene(doc: SceneDoc, assets: SceneAssets): CompiledScene 
     walk.speed = rate;
     if (need / rate > 1.001) walk.stride = Math.min(WALK_STRIDE_MAX, need / rate);
   }
+  // A walk that starts on its passing pose ends on one too: its cycle count is rounded to whole
+  // steps (the rate nudged, the step lengths scaled back so the ground speed is unchanged), so the
+  // last step lands with one foot under the body as it stops, the other coming down beside it.
+  for (const walk of walkClips) {
+    if (walk.phase === undefined || !walk.ramp || !Number.isFinite(walk.end)) continue;
+    const owner = [...actorBuffers.entries()].find(([, b]) => b.clips.includes(walk))?.[0];
+    const clip = owner ? rigCache.get(owner)?.clips[walk.clip] : undefined;
+    if (!clip) continue;
+    const advance = walk.speed * (walk.end - walk.start - (walk.ramp[0] + walk.ramp[1]) / 2), half = clip.duration / 2;
+    const steps = Math.max(1, Math.round(advance / half)), k = (steps * half) / advance;
+    if (!Number.isFinite(k) || Math.abs(k - 1) > 0.35) continue;
+    walk.speed *= k;
+    walk.stride = (walk.stride ?? 1) / k;
+  }
   // Cartoon timing changed by `timing` actions: each actor's frames per drawing over time, from its
   // own changes, else its own `twos`, else the scene's (both at whole frames).
   if (timings.length) {

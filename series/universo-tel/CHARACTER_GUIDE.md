@@ -51,6 +51,18 @@ anatomy rules + IK chains), pose interpolation (clip blending, `fadeIn`), expres
 + `faceFx`), clothes/hair swap (look fields, rebuild), object interaction (`grab`/`release` with
 `fit`), independent eyes (`look` control/`lookAt`).
 
+## Proposal D (Stage 2)
+
+- Measured: Tel 518 px tall at rig scale; arm reach ≈ 158; teens ≈ 3.7 heads.
+- Hands: 12 reusable poses in `src/acting/hands.ts` — relaxed, open, closed, point, wave, phone,
+  paper, cup, head (hand on head), chest, mouth, hem (straightening the jacket). Each is written from
+  the body's own measures (`bodyMeasures`), so it fits any character; props attach to the hand anchor
+  with `grab` (no floating objects, they follow the hand).
+- Reactions: 10 emotions in `src/acting/emotions.ts` (susto, alegria, tristeza, desconfiança,
+  vergonha, paixão, raiva, confusão, desespero, alívio), each acted with eyes, brows, head,
+  shoulders, arms, torso and posture: anticipation → accent → settle.
+- Nina's ponytail: `look.ponytail = { high: true, side: 0.85 }`.
+
 ## Do / don't
 
 - Tune proportions with `anatomy` in `proposals.ts`, never by editing kit drawing code.

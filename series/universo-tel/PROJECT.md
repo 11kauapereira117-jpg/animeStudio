@@ -17,9 +17,13 @@ this workspace owns the engine, characters, animation, sets, camera, editing, VF
 | `series/universo-tel/src/props.ts` | Hand props (phone, book, mug) with `grab` fits |
 | `series/universo-tel/src/poses.ts` / `scene.ts` / `turnaround.ts` | Pose sheet, 9:16 test frame, turnaround |
 | `series/universo-tel/src/boards.ts` | Renders every Stage 1 deliverable into `deliverables/` |
+| `series/universo-tel/src/boardD.ts` | Proposal D board (`deliverables/proposta-D.png`) |
+| `series/universo-tel/src/acting/` | Stage 2 acting kit: `author.ts` (frame-keyed clips solved with `reach3d`), `hands.ts` (12 hand poses), `emotions.ts` (10 reactions), `clips.ts` (directed clips), `stumble.ts` (world-space trip choreography), `walk.ts` (`plantSteps`: no skid at heel strike), `sheets.ts` (hand/emotion sheets) |
+| `series/universo-tel/src/setD.ts` | `panoramaD` — the square in style D with a raised kerb, parallax layers |
+| `series/universo-tel/src/test8s.ts` / `video.ts` / `qa8s.ts` | The 8 s test: scene build (3 passes), parallel render + ffmpeg, automatic QA |
 | `series/universo-tel/deliverables/` | PNGs delivered to the director |
 | `series/universo-tel/research/` | Reference study (frames/contact sheets are NOT committed; see REFERENCES.md) |
-| `packages/*` | The engine (core, rigid, kit, director, lipsync, remotion, cli…) — preserved, unchanged in Stage 1 |
+| `packages/*` | The engine (core, rigid, kit, director, lipsync, remotion, cli…) — unchanged in Stage 1; Stage 2 added opt-in, backward-compatible options with tests (see CHANGELOG) |
 
 ## Commands (run from `series/universo-tel/`)
 
@@ -29,6 +33,15 @@ npx tsx src/boards.ts              # all deliverables (≈6–8 min, resvg raste
 npx tsx src/poses.ts B             # one pose sheet       -> out/poses-B.png
 npx tsx src/scene.ts C             # one 9:16 test frame  -> out/scene-C.png
 npx tsx src/turnaround.ts tel A 2.2  # head close-up turnaround (zoom 2.2)
+npx tsx src/poses.ts D             # proposal D pose sheet
+npx tsx src/acting/sheets.ts hands tel     # hand poses   -> out/hands-tel-D.png
+npx tsx src/acting/sheets.ts emotions tel  # 10 reactions -> out/emotions-tel-D.png
+npx tsx src/test8s.ts              # builds out/test8s/{scene,characters,plan}.json
+npx tsx src/test8s.ts 60,150       # + check stills of those frames
+npx tsx src/qa8s.ts                # automatic QA of the 240 frames -> out/test8s/qa.txt
+npx tsx src/video.ts               # 240 frames 720x1280 + ffmpeg -> deliverables/teste-8s-D.mp4 (~15 min, 4 CPUs)
+npx tsx src/video.ts sheet 0 236 8 6  # contact sheet of the render
+npx tsx src/boardD.ts              # deliverables/proposta-D.png
 ```
 
 Needs ImageMagick `convert` for the boards (present in the cloud container). Raster is
@@ -36,9 +49,10 @@ Needs ImageMagick `convert` for the boards (present in the cloud container). Ras
 
 ## Status
 
-- Stage 1 (audit, references, visual identity proposals): **delivered, awaiting the director's choice**.
-- No style is approved. Do not mark any as approved until the director picks one.
-- Next: Stage 2 — body movement and acting, only after the choice.
+- Stage 1 (audit, references, proposals A/B/C): delivered. The director asked for a hybrid of B and C.
+- Stage 2 (proposal D + motion/acting + 8 s test): **delivered, awaiting the director's review**.
+  D is the direction the director asked for, still under review — not marked final-approved.
+- Next: Stage 3 only after the director approves Stage 2.
 
 ## Engine audit (Stage 1)
 

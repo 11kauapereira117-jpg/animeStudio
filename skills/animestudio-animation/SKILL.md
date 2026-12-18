@@ -68,6 +68,9 @@ angles). Every clip, emotion and view name used here exists on them; check other
 
 - Stride-matched: the clip plays at `stride × scale` per cycle, so **feet do not slide**; it eases
   in and out and faces the direction of travel.
+- `plant: true` (recommended for close or medium shots): the clip's time follows the distance over
+  the speed-up and slow-down ramps too (the default trapezoid, no `ease`), starts and ends on the
+  passing pose and plays whole steps — no foot drift while starting or stopping. Off by default.
 - Gaits: `walk`, `run`, `sneak`, `strut`, `tired`, `march`, `scaredRun`. Pick by mood (sneaking up →
   `sneak`, showing off → `strut`, exhausted/sad → `tired`, determined → `march`, fleeing → `scaredRun`).
 - **Runs need their own speed.** The scene default is 220 px/s (a walk); a run at that speed plays in

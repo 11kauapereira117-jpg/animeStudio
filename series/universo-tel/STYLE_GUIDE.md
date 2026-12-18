@@ -1,7 +1,7 @@
 # Universo TEL — STYLE GUIDE
 
-> **Status: NO STYLE APPROVED.** Three proposals (A, B, C) were delivered in Stage 1 and await the
-> director's choice. Until then, nothing here is the series' style; it documents what each proposal is.
+> **Status: direction D (hybrid of B and C) chosen by the director for development in Stage 2; under
+> review, not final-approved.** A, B and C are kept unchanged as backup (`deliverables/proposta-A/B/C.png`).
 
 ## Constant across proposals (the universe)
 
@@ -52,6 +52,21 @@
 | Eyes | big outlined eyes with pupils and glints |
 | Set | one-point perspective square (vanishing point at y 930), converging paving, receding façades, haze on far planes, foreground lamp/bush over the actors, actors scaled by depth |
 | Reads as | narrative game / sticker cartoon; strongest silhouettes at thumbnail size |
+
+## Proposal D — hybrid (C's construction + B's finish) — in development
+
+| Item | Value |
+|---|---|
+| Kit style | `{ ink:"#262234", line:2.9, shade:true, limbs:"tapered", hands:"open", eyes:"big", proportions:"tv", blush:true }` |
+| Proportion (from C) | head × 1.32 for teens (× 1.2 adult), shorter legs (hip × 0.8), broader shoulders/waist/hips |
+| Limbs | tapered (not tubes), thickness × 1.42; hands × 1.56 of kit (≈ 25 % over C) |
+| Stance | feet apart at rest (`anatomy.body.stance` 1.9): shoes never overlap |
+| Line | between B and C: one plum-black ink, 2.9 |
+| Colour / finish (from B) | cel shadow, blush, clothing detail (stripes, chain, tie), lit set |
+| Eyes (from C) | big outlined eyes with pupils and glints |
+| Hair | Nina's ponytail tied high and swung to a side: its end reads from the front |
+| Set | `panoramaD`: B's façades and light on C's depth (perspective paving, raised kerb, parallax 0.2–1.25, haze, foreground bushes, vignette) |
+| Props | × 1.25 to match the bigger hands |
 
 ## Rules learnt from the references (apply to whichever is chosen)
 

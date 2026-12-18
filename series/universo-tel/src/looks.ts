@@ -40,7 +40,7 @@ export const CAST: Record<CastId, CastMember> = {
     id: "nina",
     look: {
       name: "Nina", build: "teen", female: true, skin: "#c98a62",
-      hair: "ponytail", hairColor: "#6e3f24", accent: "#e8665a",
+      hair: "ponytail", hairColor: "#6e3f24", accent: "#e8665a", ponytail: { high: true, side: 0.85 },
       top: "tee", topColor: "#3fa89b",
       bottom: "pants", bottomColor: "#3c5a86",
       shoes: "canvas", shoeColor: "#f1e7d4",

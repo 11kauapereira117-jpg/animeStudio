@@ -1963,6 +1963,10 @@
                   }
                 ],
                 "description": "Easing name or cubic-bezier [x1, y1, x2, y2]. Shapes the segment arriving at this key; \"hold\" instead holds this key's value until the next key (which snaps in), the key itself reached by the default spline"
+              },
+              "plant": {
+                "description": "Planted steps (default false): the clip's time follows the distance over the speed-up and slow-down ramps (no foot slides), starting and ending on the cycle's passing pose with whole steps; ignored with `ease`",
+                "type": "boolean"
               }
             },
             "required": [

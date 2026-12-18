@@ -1,7 +1,7 @@
 # Universo TEL — ANIMATION GUIDE
 
 What the reference videos teach about motion, acting and editing, translated into engine terms.
-Stage 1 only records these principles; body movement and acting are implemented in Stage 2.
+Stage 1 recorded these principles; Stage 2 implemented them (see "Stage 2 toolkit" at the end).
 Full reference notes: `research/REFERENCES.md`.
 
 ## Motion (observed at 0.1–0.25 s per frame)
@@ -49,3 +49,21 @@ Full reference notes: `research/REFERENCES.md`.
 | Object interaction | `grab`/`release`/`put` with `holdFit`, `boxFit`, `holdBoth` |
 | Camera | scene `camera` tracks (x, y, zoom, rotation), `shake`, transitions in sequences |
 | Render | `toon video` (resvg + ffmpeg) or `@anime-studio/remotion` + `apps/video` |
+
+## Stage 2 toolkit (how acting is authored now)
+
+- **Frame-keyed acting clips** (`src/acting/author.ts`): keys on frame numbers at 30 fps, each hand
+  key a *place* in body space (or a named hand pose) solved to arm angles with `reach3d` in the
+  body/head pose of that frame — so arms arc, lead and trail instead of interpolating angles blindly.
+  Holds of 4–8 frames, 2–3 frame snaps, `backOut` overshoots, delays between body parts.
+- **Walks without sliding**: `walkTo` with `plant: true` (engine) — the clip's time follows the
+  distance over the speed-up/slow-down ramps and starts/ends on the passing pose with whole steps;
+  `plantSteps` (series) makes the landing foot still in the world before it touches down.
+- **Stumble** (`src/acting/stumble.ts`): choreographed in world space — the toe caught at the kerb,
+  the back foot swung over it, arms windmilling, the root moved frame by frame from the feet.
+  Hands never cross the face (flails go ahead of it in 3/4 view).
+- **Props** follow the hand by `grab`; a thrown prop is released into a keyed flight
+  (parabola + spin) and caught by `grab` at the planned frame.
+- **Automatic QA** (`src/qa8s.ts`): foot contact (≤ 1 px/frame while planted over 3-frame
+  windows), sinking, stumble foot error vs plan, prop-to-hand distance, joint screen speed (pops),
+  knee extension, placement continuity.

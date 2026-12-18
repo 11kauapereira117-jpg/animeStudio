@@ -72,6 +72,12 @@ export interface CartoonLook {
   lipstick?: string;
   /** A shaved line on the side of a buzz cut. */
   hairLine?: boolean;
+  /**
+   * `ponytail` hair only: where it is tied and how it falls. `high` ties it up at the crown (the tie
+   * shows over the head from the front), `side` (−1..1) swings the fall to the character's left (−) or
+   * right (+) so its end peeks out beside the neck from the front. Absent: the low, centred tail.
+   */
+  ponytail?: { high?: boolean; side?: number };
   /** Print on the top (colour `stripe`, default `top2`). */
   pattern?: CartoonPattern;
   stripe?: string;

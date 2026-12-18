@@ -770,6 +770,10 @@ export const ActionSchema = z.discriminatedUnion("action", [
     speed: z.number().positive().optional(),
     clip: z.string().optional(),
     ease: EaseSchema.optional(),
+    plant: z
+      .boolean()
+      .optional()
+      .describe("Planted steps (default false): the clip's time follows the distance over the speed-up and slow-down ramps (no foot slides), starting and ending on the cycle's passing pose with whole steps; ignored with `ease`"),
   }),
   z.strictObject({ ...At, ...ActorRef, action: z.literal("face"), direction: z.enum(["left", "right"]) }),
   z.strictObject({

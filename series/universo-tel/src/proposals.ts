@@ -7,7 +7,7 @@
  */
 import type { CartoonAnatomy, CartoonLook, CartoonStyle } from "@anime-studio/kit";
 
-export type ProposalId = "A" | "B" | "C";
+export type ProposalId = "A" | "B" | "C" | "D";
 
 export interface Proposal {
   id: ProposalId;
@@ -84,6 +84,29 @@ export const PROPOSALS: Record<ProposalId, Proposal> = {
     ink: "#1d2233",
     line: 3.6,
   },
+  D: {
+    id: "D",
+    title: "Proposta D — Híbrida (C + B)",
+    subtitle: "Proporções, olhos e silhueta de C; luz, sombra e acabamento de B; mãos maiores; membros afunilados",
+    // C's construction on the kit's natural ("tv") figure — its shoulders join the torso and its
+    // hands are welded into the forearm — with B's cel shading and a line between B's and C's.
+    style: { ink: "#262234", line: 2.9, shade: true, limbs: "tapered", hands: "open", eyes: "big", proportions: "tv", blush: true },
+    detail: true,
+    anatomy: (a, look) => {
+      const grown = look.build === "man" || look.build === "woman";
+      a.body.head *= grown ? 1.2 : 1.32;
+      a.body.hip *= grown ? 0.86 : 0.8;
+      a.body.torso *= 0.97;
+      a.body.shoulders *= 1.16;
+      a.body.waist *= 1.12;
+      a.body.hips *= 1.14;
+      limbs(a, 1.42, 1.25 * 1.25);
+      a.body.stance = 1.9; // feet apart: no overlapping shoes at rest
+    },
+    ink: "#262234",
+    line: 2.9,
+  },
 };
 
+/** The Stage 1 proposals (kept as a backup; their pictures are in deliverables/). */
 export const PROPOSAL_IDS: ProposalId[] = ["A", "B", "C"];

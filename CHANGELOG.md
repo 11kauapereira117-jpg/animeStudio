@@ -6,6 +6,19 @@ change defaults and drawings; documents written for an earlier version keep vali
 
 ## [Unreleased]
 
+### Added
+
+- `walkTo` `plant: true`: planted steps over the speed ramps. The walk clip's time follows the
+  distance travelled (a trapezoid integral) instead of the clock, so the planted foot does not drift
+  while the character speeds up or slows down; the cycle starts on its passing pose (one foot
+  planted under the body, the other lifting) and the step count is rounded to whole steps so it
+  stops on one too. `ClipInstance` has two new optional fields, `ramp` and `phase`; scenes without
+  `plant` compile exactly as before.
+- Kit: `CartoonLook.ponytail` `{ high?, side? }` — a ponytail tied at the crown and/or swung to a
+  side (its end reads beside the neck from the front). Absent: the same drawing as before.
+- Kit: `CartoonAnatomy.body.stance` — feet apart at rest (× the hips' leg spacing at the ankles,
+  the knees half way). Absent or 1: the same rig as before.
+
 ### Changed
 
 - Human characters, anime style (all three registers): the face is flat skin. The cel shadow that

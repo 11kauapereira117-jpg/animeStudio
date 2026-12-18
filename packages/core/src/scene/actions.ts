@@ -4,14 +4,36 @@ import type { Ease } from "../easing";
 import type { ActionDef, MouthCue } from "../format/schema";
 import { cuesFromText } from "../lipsync";
 import type { Vec2 } from "../math";
+import { sampleTrack, type Track } from "../keyframes";
 import type { ClipInstance } from "../pose";
-import { resolveChannel } from "../rig";
+import { resolveChannel, type RigClip } from "../rig";
 import { type CompileContext, firstControl, requireActor, setPose } from "./context";
 import { SceneError } from "./errors";
 import { notDown } from "./fallActions";
 import { compileStageAction } from "./stageActions";
 import { ACCEL, checkPoseValue, cuesToVisemeKeys, DECEL, easeOf, hangLength, KeyBuffer, toCues, TURN_ROUND } from "./tracks";
 import { type Grab, type GrabHang, PLACEMENT, type PlacementProp, type ReachKey } from "./types";
+
+/**
+ * The clip time of a walk cycle's passing pose — one foot planted right under the body (its step
+ * target at the middle of its travel) while the other is in the air — at a quarter or three quarters
+ * of the cycle (a cycle starting on a contact), or undefined when the clip has no such pose.
+ */
+export function passingPhase(clip: RigClip): number | undefined {
+  const track = (ch: string) => clip.tracks.find((k) => k.channel === ch)?.track;
+  const feet = clip.tracks.filter((k) => /^ik\.[^.]+\.x$/.test(k.channel)).map((k) => ({ x: k.track, y: track(k.channel.replace(/\.x$/, ".y")) }));
+  if (feet.length < 2) return undefined;
+  const at = (tr: Track | undefined, t: number) => {
+    const v = tr ? sampleTrack(tr, t) : 0;
+    return typeof v === "number" ? v : 0;
+  };
+  for (const t of [clip.duration / 4, (clip.duration * 3) / 4]) {
+    const span = (f: (typeof feet)[number]) => Math.max(...[0, 0.25, 0.5, 0.75].map((k) => Math.abs(at(f.x, k * clip.duration))));
+    const planted = feet.findIndex((f) => Math.abs(at(f.x, t)) <= 0.05 * span(f) && Math.abs(at(f.y, t)) <= 0.5);
+    if (planted >= 0 && feet.some((f, i) => i !== planted && at(f.y, t) < -1)) return t;
+  }
+  return undefined;
+}
 
 /** Compiles one script action into the context's key buffers and lists (actions compile in time order). */
 export function compileAction(ctx: CompileContext, a: ActionDef, path: string): void {
@@ -138,6 +160,14 @@ export function compileAction(ctx: CompileContext, a: ActionDef, path: string): 
         blend: "override",
         weight: 1,
       };
+      // Planted steps on the default trapezoid: the clip's time follows the distance over the ramps (no foot slides
+      // while speeding up or slowing down), starting from the passing pose (one foot planted under
+      // the body, the other lifting: a first step, not feet gliding apart).
+      if (a.plant && !a.ease) {
+        walk.ramp = [ramp, ramp];
+        const ph = passingPhase(clip);
+        if (ph !== undefined) walk.phase = ph;
+      }
       buffers.clips.push(walk);
       walkClips.add(walk);
       // (A 2.5D rig's steps are matched to its view once the whole script is in: see `drawnStride`.)

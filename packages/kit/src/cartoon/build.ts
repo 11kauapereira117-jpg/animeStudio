@@ -64,6 +64,7 @@ function buildCartoon(look: CartoonLook, opts: CartoonOptions, style: Required<C
   // (TV proportions: the hip joints half way out the hips as drawn, the thighs touching under the
   // seat — one pair of trousers, parting below the crotch.)
   // (Heavy: the shoulders a little wider and a fuller upper arm set out by most of what it gains.)
+  const st = anatomy.body.stance ?? 1; // feet apart at rest (anatomy `stance`)
   const sx = b.S - b.arm[0] * 0.35 + m.girth.shoulder + b.arm[0] * 0.5 * (m.girth.arm[0] - 1) * 0.8, hx = tv ? m.hipHalf * 0.5 - 1.5 : b.H * 0.5;
   const armLen = armLength(anatomy.body);
   // A slouch: the shoulders a little lower, the elbows bent back, the hands forward.
@@ -108,8 +109,8 @@ function buildCartoon(look: CartoonLook, opts: CartoonOptions, style: Required<C
     // (Outside the torso's sides — waist and hips — so a hanging arm is beside the body from any angle.)
     shoulderF: joint("shoulderF", -sx, shY), elbowF: joint("elbowF", -Math.max(sx + 3, waistX + b.arm[0] * 0.55) - belly * 0.5 - eOut, shY + armLen * 0.5, slouch ? -9 : -2), handF: joint("handF", -Math.max(sx + 4, hipX + b.arm[1] * 0.6) - belly - hOut, shY + armLen * hDrop, hFwd),
     shoulderB: joint("shoulderB", sx, shY), elbowB: joint("elbowB", Math.max(sx + 3, waistX + b.arm[0] * 0.55) + belly * 0.5 + eOut, shY + armLen * 0.5, slouch ? -9 : -2), handB: joint("handB", Math.max(sx + 4, hipX + b.arm[1] * 0.6) + belly + hOut, shY + armLen * hDrop, hFwd),
-    hipF: joint("hipF", -hx, m.y.hip), kneeF: joint("kneeF", -hx, m.y.hip / 2, 6), footF: joint("footF", -hx, -ankle),
-    hipB: joint("hipB", hx, m.y.hip), kneeB: joint("kneeB", hx, m.y.hip / 2, 6), footB: joint("footB", hx, -ankle),
+    hipF: joint("hipF", -hx, m.y.hip), kneeF: joint("kneeF", -hx * (1 + st) / 2, m.y.hip / 2, 6), footF: joint("footF", -hx * st, -ankle),
+    hipB: joint("hipB", hx, m.y.hip), kneeB: joint("kneeB", hx * (1 + st) / 2, m.y.hip / 2, 6), footB: joint("footB", hx * st, -ankle),
   };
   const eyeMid = project([0, m.y.eye, u * 0.9], vh("profile"));
   // Hip to ankle (the gaits' crouch, knee lift and heel kick are fractions of it).
@@ -161,7 +162,7 @@ function buildCartoon(look: CartoonLook, opts: CartoonOptions, style: Required<C
 
   // Asymmetric details: a second drawing of the hair and the torso, mirrored on the body, shown when
   // the character faces left (`side` control).
-  const asym = look.top === "shirt" || !!look.pocketItem || !!look.earItem || look.hair === "sidePart" || !!look.hairLine || !!look.boutonniere;
+  const asym = look.top === "shirt" || !!look.pocketItem || !!look.earItem || look.hair === "sidePart" || !!look.hairLine || !!look.boutonniere || (look.hair === "ponytail" && !!look.ponytail?.side);
   if (asym) {
     const mm = model(look, true, anatomy, style);
     for (const v of Object.keys(VIEWS) as ViewKey[]) {
