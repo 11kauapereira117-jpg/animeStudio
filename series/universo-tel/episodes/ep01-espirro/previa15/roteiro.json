@@ -1,0 +1,536 @@
+{
+  "episode": "ep01-previa15",
+  "title": "Nessa cidade, cada espirro te faz voltar pro ex",
+  "fps": 30,
+  "narration": "narracao.mp3",
+  "subtitles": "narracao.srt",
+  "captions": {
+    "enabled": true,
+    "prefer": "low"
+  },
+  "scenes": [
+    {
+      "id": "s01",
+      "start": "start",
+      "end": "c1.end",
+      "set": "igreja",
+      "note": "BLOCO 1 — ação no 1º quadro: close no nariz da noiva tremendo; espirra no 'espirrava' e some num puf.",
+      "actors": {
+        "noiva": {
+          "x": 420,
+          "facing": "right",
+          "view": "q24",
+          "emotion": {
+            "happy": 0.6,
+            "nervous": 0.4
+          }
+        },
+        "noivo": {
+          "x": 690,
+          "facing": "left",
+          "view": "q24",
+          "emotion": "joy"
+        },
+        "extra1": {
+          "x": -40,
+          "y": 1760,
+          "scale": 1.12,
+          "facing": "right",
+          "view": "q50",
+          "emotion": "happy",
+          "z": 5
+        },
+        "extra2": {
+          "x": 1120,
+          "y": 1780,
+          "scale": 1.12,
+          "facing": "left",
+          "view": "q50",
+          "emotion": "excited",
+          "z": 5
+        },
+        "extra3": {
+          "x": 170,
+          "y": 1480,
+          "scale": 0.82,
+          "facing": "right",
+          "view": "q24",
+          "emotion": "happy",
+          "z": -1
+        },
+        "extra4": {
+          "x": 930,
+          "y": 1480,
+          "scale": 0.82,
+          "facing": "left",
+          "view": "q24",
+          "emotion": "teary",
+          "z": -1
+        }
+      },
+      "beats": [
+        {
+          "at": "+0",
+          "actor": "noiva",
+          "do": "emotion",
+          "value": "wince",
+          "dur": 0.2
+        },
+        {
+          "at": "c1:7",
+          "actor": "noiva",
+          "do": "sneeze",
+          "vanish": true
+        },
+        {
+          "at": "c1:7+0.3",
+          "actor": "noivo",
+          "do": "react",
+          "name": "susto"
+        },
+        {
+          "at": "c1:7+0.3",
+          "actor": "extra1",
+          "do": "react",
+          "name": "susto"
+        },
+        {
+          "at": "c1:7+0.4",
+          "actor": "extra2",
+          "do": "react",
+          "name": "confusao"
+        },
+        {
+          "at": "c1:7+0.35",
+          "actor": "extra3",
+          "do": "emotion",
+          "value": "gape"
+        },
+        {
+          "at": "c1:7+0.45",
+          "actor": "extra4",
+          "do": "emotion",
+          "value": "surprised"
+        },
+        {
+          "at": "c1:7+0.5",
+          "actor": "noivo",
+          "do": "fx",
+          "fx": "question",
+          "frames": 30
+        }
+      ],
+      "camera": [
+        {
+          "at": "+0",
+          "move": "cut",
+          "target": "noiva.head",
+          "offset": [
+            10,
+            40
+          ],
+          "zoom": 3.4,
+          "lag": 2
+        },
+        {
+          "at": "c1:7-0.6",
+          "move": "scare",
+          "target": "noiva.head",
+          "offset": [
+            10,
+            30
+          ],
+          "zoom": 4.0
+        },
+        {
+          "at": "c1:7+0.25",
+          "move": "snap",
+          "target": {
+            "mix": [
+              "noiva.head",
+              "noivo.head"
+            ]
+          },
+          "offset": [
+            0,
+            330
+          ],
+          "zoom": 1.55,
+          "lag": 4
+        },
+        {
+          "at": "c1:7",
+          "shake": 10,
+          "frames": 8
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "start": "s01.end",
+      "end": "c2.end",
+      "set": "igreja",
+      "note": "O noivo de boca pronta pro beijo, sozinho no altar; 'no próprio casamento' revela a igreja inteira em choque.",
+      "actors": {
+        "noivo": {
+          "x": 690,
+          "facing": "left",
+          "view": "q24",
+          "emotion": "surprised"
+        },
+        "extra1": {
+          "x": -40,
+          "y": 1760,
+          "scale": 1.12,
+          "facing": "right",
+          "view": "q50",
+          "emotion": "gape",
+          "z": 5
+        },
+        "extra2": {
+          "x": 1120,
+          "y": 1780,
+          "scale": 1.12,
+          "facing": "left",
+          "view": "q50",
+          "emotion": "surprised",
+          "z": 5
+        },
+        "extra3": {
+          "x": 170,
+          "y": 1480,
+          "scale": 0.82,
+          "facing": "right",
+          "view": "q24",
+          "emotion": "gape",
+          "z": -1
+        },
+        "extra4": {
+          "x": 930,
+          "y": 1480,
+          "scale": 0.82,
+          "facing": "left",
+          "view": "q24",
+          "emotion": "crying",
+          "z": -1
+        }
+      },
+      "beats": [
+        {
+          "at": "c2:6",
+          "actor": "noivo",
+          "do": "react",
+          "name": "desespero"
+        },
+        {
+          "at": "c2:6",
+          "do": "sfx",
+          "sound": "wahwah",
+          "volume": 0.6
+        },
+        {
+          "at": "c2:8",
+          "actor": "extra3",
+          "do": "react",
+          "name": "susto"
+        },
+        {
+          "at": "c2:9",
+          "actor": "extra1",
+          "do": "clip",
+          "clip": "facepalm"
+        },
+        {
+          "at": "c2:9",
+          "actor": "extra2",
+          "do": "clip",
+          "clip": "laugh"
+        }
+      ],
+      "camera": [
+        {
+          "at": "+0",
+          "move": "cut",
+          "target": "noivo.head",
+          "offset": [
+            0,
+            60
+          ],
+          "zoom": 3.0,
+          "lag": 2
+        },
+        {
+          "at": "c2:6",
+          "move": "comic",
+          "target": "noivo.head",
+          "offset": [
+            0,
+            50
+          ],
+          "zoom": 3.6
+        },
+        {
+          "at": "c2:9",
+          "move": "reveal",
+          "target": [
+            540,
+            1150
+          ],
+          "zoom": 1.15,
+          "lag": 4
+        }
+      ]
+    },
+    {
+      "id": "s03",
+      "start": "s02.end",
+      "end": "c3.end+0.2",
+      "set": "cozinha",
+      "setOptions": {
+        "table": {
+          "x": 560,
+          "w": 560,
+          "plates": [
+            420,
+            720
+          ]
+        },
+        "tile": "#e8d8b0",
+        "accent": "#3d8fe0"
+      },
+      "note": "Corte seco: o ex da noiva almoçando; PUF, a noiva aparece do lado de vestido e véu. Ele, garfo no ar: 'Ué… mas eu tava almoçando!'",
+      "actors": {
+        "exNoiva": {
+          "x": 420,
+          "y": 1600,
+          "facing": "right",
+          "view": "q24",
+          "emotion": "calm"
+        },
+        "noiva": {
+          "x": 720,
+          "y": 1600,
+          "facing": "left",
+          "view": "q24",
+          "emotion": "surprised",
+          "hidden": true
+        }
+      },
+      "beats": [
+        {
+          "at": "+0.1",
+          "actor": "noiva",
+          "do": "appear"
+        },
+        {
+          "at": "+0.25",
+          "actor": "exNoiva",
+          "do": "look",
+          "target": "noiva"
+        },
+        {
+          "at": "+0.25",
+          "actor": "exNoiva",
+          "do": "emotion",
+          "value": "gape"
+        },
+        {
+          "at": "c3",
+          "actor": "exNoiva",
+          "do": "talk"
+        },
+        {
+          "at": "c3",
+          "actor": "exNoiva",
+          "do": "clip",
+          "clip": "shrug"
+        },
+        {
+          "at": "c3:3",
+          "actor": "noiva",
+          "do": "emotion",
+          "value": "embarrassed"
+        },
+        {
+          "at": "c3:3",
+          "actor": "noiva",
+          "do": "fx",
+          "fx": "sweat"
+        }
+      ],
+      "camera": [
+        {
+          "at": "+0",
+          "move": "cut",
+          "target": {
+            "mix": [
+              "exNoiva.head",
+              "noiva.head"
+            ]
+          },
+          "offset": [
+            0,
+            260
+          ],
+          "zoom": 1.6,
+          "lag": 4
+        },
+        {
+          "at": "c3:2",
+          "move": "comic",
+          "target": {
+            "mix": [
+              "exNoiva.head",
+              "noiva.head"
+            ],
+            "weights": [
+              0.6,
+              0.4
+            ]
+          },
+          "offset": [
+            0,
+            120
+          ],
+          "zoom": 2.1
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "start": "s03.end",
+      "end": "c4.end",
+      "set": "praca",
+      "note": "BLOCO 2 — lembrança (tom sépia): a Júlia vai embora jogando o cabelo; o Tel acena triste.",
+      "actors": {
+        "tel": {
+          "x": 260,
+          "facing": "right",
+          "view": "q64",
+          "emotion": "sad"
+        },
+        "julia": {
+          "x": 560,
+          "facing": "right",
+          "view": "q77",
+          "emotion": "smug"
+        }
+      },
+      "beats": [
+        {
+          "at": "+0",
+          "do": "grade",
+          "grade": "memory",
+          "until": "s04.end",
+          "opacity": 0.65
+        },
+        {
+          "at": "+0.3",
+          "actor": "julia",
+          "do": "walk",
+          "to": 1000,
+          "until": "s04.end"
+        },
+        {
+          "at": "+0.2",
+          "actor": "tel",
+          "do": "clip",
+          "clip": "wave",
+          "dur": 1.2
+        },
+        {
+          "at": "+0.4",
+          "actor": "tel",
+          "do": "fx",
+          "fx": "gloom",
+          "frames": 40
+        }
+      ],
+      "camera": [
+        {
+          "at": "+0",
+          "move": "cut",
+          "target": "tel.head",
+          "offset": [
+            160,
+            180
+          ],
+          "zoom": 2.1,
+          "lag": 8
+        }
+      ]
+    },
+    {
+      "id": "s05",
+      "start": "s04.end",
+      "end": "c5.end+0.5",
+      "set": "cozinha",
+      "setOptions": {
+        "tile": "#cde0f0",
+        "accent": "#3d8fe0",
+        "sign": {
+          "big": "8",
+          "text": "MESES SEM ESPIRRAR",
+          "x": 640,
+          "y": 620
+        }
+      },
+      "note": "Preview cut: ends on c5 (the board) with Tel's proud smirk.",
+      "actors": {
+        "tel": {
+          "x": 420,
+          "facing": "right",
+          "view": "q24",
+          "emotion": "smug"
+        }
+      },
+      "beats": [
+        {
+          "at": "c5:5",
+          "actor": "tel",
+          "do": "clip",
+          "clip": "point",
+          "dur": 1.0
+        },
+        {
+          "at": "c5:5",
+          "do": "sfx",
+          "sound": "ding"
+        }
+      ],
+      "camera": [
+        {
+          "at": "+0",
+          "move": "cut",
+          "target": "tel.head",
+          "offset": [
+            80,
+            160
+          ],
+          "zoom": 2.0,
+          "lag": 4
+        },
+        {
+          "at": "c5:4",
+          "move": "object",
+          "target": [
+            640,
+            640
+          ],
+          "zoom": 2.6
+        },
+        {
+          "at": "c5.end",
+          "move": "return",
+          "target": "tel.head",
+          "offset": [
+            0,
+            50
+          ],
+          "zoom": 2.9,
+          "lag": 2
+        }
+      ]
+    }
+  ]
+}
