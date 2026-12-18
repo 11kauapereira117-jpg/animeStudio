@@ -22,7 +22,9 @@ Rules:
   the Stage 3 animation direction (backup tag `universo-tel-etapa3`). Preserve them; improve on
   top. Do not mark anything else approved until the director says so.
 - Episodes come from the director's `episodes/<id>/` folder (script + external narration + SRT):
-  the narration is the clock; never generate narration, never use paid services.
+  the narration is the clock. Narration is requested from the director's Lovable project
+  "Narrações de Animação" (free credits only, never buy or top up; director's decision, EP01); never use
+  any other voice service, never pay.
 - Preserve the engine: series code lives in `series/universo-tel/`; change `packages/*` only for a
   real engine improvement, with tests, never for series content.
 - Original characters only — study the references' principles (proportion, timing, editing), never
