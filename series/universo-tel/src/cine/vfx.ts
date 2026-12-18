@@ -109,3 +109,32 @@ export const GRADES = {
 export function gradeKeys(on: number, off: number, opacity = 0.35, frames = 6): Record<string, [number, number, string?][]> {
   return { "lighting.grade.opacity": [[0, 0], [s(on), 0], [s(on + frames), opacity, "sineOut"], [s(off), opacity], [s(off + frames), 0, "sineIn"]] };
 }
+
+// ---------------------------------------------------------------- THE SNEEZE (episode 1)
+/**
+ * A sneeze burst at the face: an impact star in front of the mouth, scare lines, a small shockwave.
+ * `at` is the snap frame.
+ */
+export const sneezeBurst = (at: number, actor: string): Action[] => [
+  fx("impact", at, actor, { anchor: "mouth", offset: [70, 10], scale: 1.4, duration: 8, color: INK, fill: "#ffffff" }),
+  fx("surprise", at, actor, { anchor: "head", offset: [0, -10], scale: 1.5, duration: 10, color: INK }),
+];
+
+/**
+ * POOF — a person vanishes (or appears) in a puff: a cloud of dust round the body, sparkles and a
+ * flash ring, and the actor's opacity cut in 2 frames with a squash/stretch pop. `appear` reverses
+ * it (the cloud clears off the new place). `at` is the frame of the cut.
+ */
+export function poof(at: number, actor: string, appear = false): Action[] {
+  const op = appear
+    ? [{ at: s(at - 1), actor, action: "set", channel: "opacity", value: 0, duration: 0 }, { at: s(at), actor, action: "set", channel: "opacity", value: 1, duration: s(2), ease: "easeOut" }]
+    : [{ at: s(at), actor, action: "set", channel: "opacity", value: 0, duration: s(2), ease: "easeIn" }];
+  return [
+    ...op,
+    fx("dust", at, actor, { anchor: "origin", offset: [0, -40], scale: 2.6, duration: 18 }),
+    fx("dust", at + 1, actor, { anchor: "head", offset: [0, 40], scale: 2.2, duration: 16 }),
+    fx("sparkle", at, actor, { anchor: "head", offset: [0, 120], scale: 2.2, duration: 14, fill: "#fff6b0" }),
+    fx("impact", at, actor, { anchor: "head", offset: [0, 160], scale: 2.6, duration: 6, color: INK, fill: "#ffffff" }),
+    ...(appear ? [{ at: s(at), actor, action: "stretch", amount: 0.14, angle: 90, duration: s(8), anchor: "origin" }] : []),
+  ];
+}

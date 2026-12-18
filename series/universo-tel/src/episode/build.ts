@@ -12,16 +12,18 @@ import { type CompiledScene, cuesFromText, type SceneDoc, screenPoint, type Toon
 import { decodeAudio } from "@anime-studio/cli";
 import { voicedSegments } from "@anime-studio/lipsync";
 import { prepareScene } from "@anime-studio/rigid";
-import { buildCharacter } from "../build";
-import { CAST_IDS, type CastId } from "../looks";
+import { buildAnimal, buildCharacter, buildFromLook } from "../build";
+import { ALL_CAST_IDS, ANIMALS, type CastId, extraLook } from "../looks";
 import { PROPOSALS } from "../proposals";
 import { heldProp, type HeldProp } from "../props";
 import { panoramaD } from "../setD";
 import { panoramaD2 } from "../setD2";
+import { kitchen, wedding } from "../interiors";
 import { plantSteps } from "../acting/walk";
 import { authorClip, type ActSpec } from "../acting/author";
 import { ninaGasp, ninaLaugh, ninaWave, telLookUp, telNotice, telPhone, telWave } from "../acting/clips";
 import { telShame, telWaveHigh } from "../acting/clips3";
+import { SNEEZE_HIT, sneeze } from "../acting/sneeze";
 import { EMOTIONS, type EmotionName } from "../acting/emotions";
 import { PROP_SCALE } from "../acting/sheets";
 import { CameraDirector, type CameraOut, cameraTracks, type FocusTarget, type PostOp, PROFILES, resolver, type ZoomKind } from "../cine/camera";
@@ -45,11 +47,14 @@ export const CLIPS: Record<string, (d: Doc) => ActSpec> = {
   telPhone: () => telPhone(), telNotice: () => telNotice(), telLookUp: () => telLookUp(),
   telWave: (d) => telWaveHigh(d), telWaveLow: (d) => telWave(d), telShame: (d) => telShame(d),
   ninaWave: (d) => ninaWave(d), ninaGasp: (d) => ninaGasp(d), ninaLaugh: () => ninaLaugh(),
+  sneeze: (d) => sneeze(d),
 };
 
 /** Sets by name. Options override the defaults (curbX, horizon, frontBushes…). */
 export const SETS: Record<string, { floor: number; build: (o: Record<string, any>) => { background: string; layers: unknown[] } }> = {
   praca: { floor: FLOOR, build: (o) => panoramaD2({ curbX: 1100, floor: FLOOR, curbH: 40, horizon: 1010, vx: 540, x0: -700, x1: 2400, frontBushes: [140, 1790], ...o }) },
+  igreja: { floor: FLOOR, build: (o) => wedding(o) },
+  cozinha: { floor: FLOOR, build: (o) => kitchen(o) },
   praca_d: { floor: FLOOR, build: (o) => panoramaD({ curbX: 1100, floor: FLOOR, curbH: 40, horizon: 1010, vx: 540, x0: -700, x1: 2400, frontBushes: [140, 1790], ...o }) },
 };
 
@@ -113,22 +118,31 @@ export async function loadEpisode(dir: string): Promise<Episode> {
 
 // ---------------------------------------------------------------- characters
 let castCache: { characters: Record<string, ToonDoc>; height: number } | null = null;
-/** The approved D cast, built once, with the planted walk (and Nina's looser ponytail of Stage 3). */
+/** Is this character an animal (no kit emotions, views or human clips)? */
+export const isAnimal = (c: string) => c in ANIMALS;
+/** Builds one character of the series on demand: the cast (looks.ts), "extraN" background people, animals. */
+function buildOne(id: string): ToonDoc {
+  if (isAnimal(id)) return buildAnimal(id).doc;
+  const m = id.match(/^extra(\d+)$/);
+  const b = m ? buildFromLook(extraLook(+m[1]!), "D") : buildCharacter(id as CastId, "D");
+  const d = b.doc as Doc;
+  d.clips.walk = plantSteps(b.doc).clips!.walk;
+  // Stage 3: looser ponytail springs (secondary motion)
+  if (id === "nina") for (const ph of (d.physics ?? []) as Doc[]) if (ph.type === "spring" && ph.bones?.includes("tail")) Object.assign(ph, { stiffness: 0.2, damping: 0.14, inertia: 1.0 });
+  return b.doc;
+}
+/**
+ * The approved D cast (and every guest, extra and animal), built lazily the first time a scene
+ * names it, with the planted walk. `characters` only lists what was built (for characters.json).
+ */
 export function cast(): { characters: Record<string, ToonDoc>; height: number } {
   if (castCache) return castCache;
-  const characters: Record<string, ToonDoc> = {};
-  let height = 0;
-  for (const id of CAST_IDS) {
-    const b = buildCharacter(id, "D");
-    if (id === "tel") height = b.height;
-    const d = b.doc as Doc;
-    d.clips.walk = plantSteps(b.doc).clips!.walk;
-    if (id === "nina") for (const ph of (d.physics ?? []) as Doc[]) if (ph.type === "spring" && ph.bones?.includes("tail")) Object.assign(ph, { stiffness: 0.2, damping: 0.14, inertia: 1.0 });
-    characters[id] = b.doc;
-  }
-  castCache = { characters, height };
+  const built: Record<string, ToonDoc> = {};
+  const characters = new Proxy(built, { get: (t, id: string) => (typeof id === "string" && !(id in t) && isCharacterId(id) ? (t[id] = buildOne(id)) : t[id]) });
+  castCache = { characters, height: buildCharacter("tel", "D").height };
   return castCache;
 }
+const isCharacterId = (id: string) => (ALL_CAST_IDS as string[]).includes(id) || isAnimal(id) || /^extra\d+$/.test(id);
 
 /** Makes sure a named clip exists on a character (authoring directed clips and reactions on demand). */
 function ensureClip(doc: Doc, name: string): boolean {
@@ -139,7 +153,7 @@ function ensureClip(doc: Doc, name: string): boolean {
   return false;
 }
 
-const characterOf = (id: string, s: SceneScript): CastId | undefined => s.actors[id]?.character ?? ((CAST_IDS as string[]).includes(id) ? (id as CastId) : undefined);
+const characterOf = (id: string, s: SceneScript): CastId | undefined => (s.actors[id]?.character ?? (isCharacterId(id) ? id : undefined)) as CastId | undefined;
 
 // ---------------------------------------------------------------- validation
 export function validate(ep: Episode): Issue[] {
@@ -159,7 +173,7 @@ export function validate(ep: Episode): Issue[] {
     if (!SETS[s.set]) err(W, `unknown set "${s.set}" (known: ${Object.keys(SETS).join(", ")})`);
     for (const [id, a] of Object.entries(s.actors)) {
       const c = characterOf(id, s);
-      if (!c) err(`${W} actor ${id}`, `no character: set "character" to one of ${CAST_IDS.join(", ")}`);
+      if (!c) err(`${W} actor ${id}`, `no character: set "character" to one of ${ALL_CAST_IDS.join(", ")}, ${Object.keys(ANIMALS).join(", ")} or extraN`);
       if (typeof a.x !== "number") err(`${W} actor ${id}`, "needs x");
       if (c && a.idle && !ensureClip(characters[c] as Doc, a.idle)) err(`${W} actor ${id}`, `unknown idle clip "${a.idle}"`);
       if (c) checkPose(characters[c] as Doc, a.emotion, a.view, `${W} actor ${id}`);
@@ -291,9 +305,14 @@ export async function buildScene(ep: Episode, index: number): Promise<BuiltScene
   for (const [id, a] of Object.entries(s.actors)) {
     const c = characterOf(id, s)!;
     usedChars.add(c);
-    const scale = S * (a.scale ?? 1);
+    const scale = S * (a.scale ?? 1) * (isAnimal(c) ? 1.3 : 1);
     xNow[id] = a.x;
     actors.push({ id, character: c, x: a.x, y: a.y ?? set.floor, z: a.z ?? actors.length, scale, ...(a.facing === "left" ? { flip: true } : {}) });
+    if (a.hidden) sc.push({ actor: id, at: 0, action: "set", channel: "opacity", value: 0, duration: 0 });
+    if (isAnimal(c)) {
+      if ((characters[c] as Doc).clips.idle) sc.push({ actor: id, at: 0, action: "play", clip: "idle", loop: true, layer: -1 });
+      continue;
+    }
     sc.push({ actor: id, at: 0, action: "pose", control: "view", value: a.view ?? "q64", duration: 0 });
     sc.push({ actor: id, at: 0, action: "pose", control: "emotion", value: a.emotion ?? "neutral", duration: 0 });
     sc.push({ actor: id, at: 0, action: "play", clip: "idle", loop: true, layer: -1 });
@@ -363,7 +382,7 @@ export async function buildScene(ep: Episode, index: number): Promise<BuiltScene
         for (const x of Array.isArray(r) ? r : [r]) sc.push(x as Record<string, unknown>);
         break;
       }
-      case "sfx": sounds.push({ bus: b.bus ?? "sfx", src: b.sound, start: start + t, volume: b.volume ?? 1 }); break;
+      case "sfx": break; // (sounds: beatSounds)
       case "talk": {
         // mouth on the real words of the narration in [t, until) (default: to the end of the cue)
         const g0 = start + t;
@@ -378,14 +397,37 @@ export async function buildScene(ep: Episode, index: number): Promise<BuiltScene
       }
       case "grade": {
         const t1 = lt(b.until), op = b.opacity ?? 0.35;
-        grade = { name: b.grade, keys: [[0, 0], [R(t), 0], [R(t + 0.2), op, "sineOut"], [R(t1), op], [R(t1 + 0.2), 0, "sineIn"]] };
+        // one key per time: a grade from the first frame starts on, one held to the scene end never fades out
+        const keys: unknown[] = t > 0 ? [[0, 0], [R(t), 0], [R(t + 0.2), op, "sineOut"]] : [[0, op]];
+        if (t1 < dur - 0.25) keys.push([R(t1), op], [R(t1 + 0.2), 0, "sineIn"]);
+        grade = { name: b.grade, keys };
         tracks["lighting.grade.opacity"] = grade.keys;
         break;
       }
       case "freeze": freezes.push([fr(t), b.frames]); break;
+      case "sneeze": {
+        const f0 = fr(t) - SNEEZE_HIT;
+        ensureClip(characters[c!] as Doc, "sneeze");
+        sc.push({ actor: A, at: R(Math.max(0, f0) / fps), action: "play", clip: "sneeze", layer: layer++, fadeIn: 0.08, fadeOut: 0.15 });
+        sc.push({ actor: A, at: R(Math.max(0, f0 + 8) / fps), action: "pose", control: "emotion", value: "wince", duration: 0.15 });
+        sc.push({ actor: A, at: R(t), action: "pose", control: "emotion", value: "gape", duration: 0.04 });
+        sc.push({ actor: A, at: R(t + 0.5), action: "pose", control: "emotion", value: "dizzy", duration: 0.2 });
+        for (const x of V.sneezeBurst(fr(t), A!)) sc.push(x as Record<string, unknown>);
+        if (b.vanish) {
+          for (const x of V.poof(fr(t) + 3, A!)) sc.push(x as Record<string, unknown>);
+        }
+        break;
+      }
+      case "vanish":
+        for (const x of V.poof(fr(t), A!)) sc.push(x as Record<string, unknown>);
+        break;
+      case "appear":
+        if (b.x !== undefined) { act({ action: "set", channel: "x", value: b.x, duration: 0 }); xNow[A!] = b.x; }
+        for (const x of V.poof(fr(t), A!, true)) sc.push(x as Record<string, unknown>);
+        break;
     }
   }
-  tracks["layers.clouds.x"] = [[0, 0], [R(dur), 46 * (dur / 10), "linear"]];
+  if ((setArt.layers as { id: string }[]).some((l) => l.id === "clouds")) tracks["layers.clouds.x"] = [[0, 0], [R(dur), 46 * (dur / 10), "linear"]];
   const doc = (cam?: CameraOut): SceneDoc => ({
     format: "toon-scene", version: 1, width: 1080, height: 1920, fps, duration: dur, background: setArt.background,
     characters: Object.fromEntries([...usedChars].map((c) => [c, `${c}.toon.json`])),
@@ -423,6 +465,7 @@ export async function buildScene(ep: Episode, index: number): Promise<BuiltScene
     times.push(R((fz ? fz[0] : f) / fps));
     post.push(fz && f > fz[0] ? null : cam.post[f] ?? null);
   }
+  sounds.push(...beatSounds(ep, index));
   return { id: s.id, doc: finalDoc, times, post, f0, f1, cam, sounds, captions: s.captions, compiled };
 }
 
@@ -465,4 +508,19 @@ export function audioPlan(ep: Episode, sceneSounds: BusClip[]): AudioPlan {
     narration: ep.narration, speech: speechStretches(ep.cues, ep.mono), clips: [...clips, ...sceneSounds],
     gains: { ...BUS_GAIN_DEFAULT, ...(sc.mix ?? {}) }, duck: { music: 0.3, ambience: 0.7 }, duration: d,
   };
+}
+
+/** Every sound the beats of scene `index` make, on the episode's clock (sfx beats, sneezes, poofs). */
+export function beatSounds(ep: Episode, index: number): BusClip[] {
+  const { s, start, end } = ep.scenes[index]!;
+  const out: BusClip[] = [];
+  for (const b of s.beats ?? []) {
+    const t = start + Math.max(0, Math.min(end - start, localTime(b.at, ep, start)));
+    if (b.do === "sfx") out.push({ bus: b.bus ?? "sfx", src: b.sound, start: t, volume: b.volume ?? 1 });
+    else if (b.do === "sneeze" && b.sound !== false) {
+      out.push({ bus: "sfx", src: "whoosh_short", start: t, volume: 0.7 });
+      if (b.vanish) out.push({ bus: "sfx", src: "pop", start: t + 0.1, volume: 0.9 });
+    } else if ((b.do === "vanish" || b.do === "appear") && b.sound !== false) out.push({ bus: "sfx", src: "pop", start: t, volume: 0.9 });
+  }
+  return out;
 }

@@ -78,6 +78,10 @@ Output: `out/episodes/<id>/<id>.mp4` (segments in `seg-<scene>/`, cache kept bet
 Needs ImageMagick `convert` for the boards (present in the cloud container). Raster is
 `@resvg/resvg-js` through `Rasterizer` from `@anime-studio/cli` (no `rsvg-convert` needed).
 
+## EP01 in progress — `episodes/ep01-espirro/` (PLANO.md, texto.txt, roteiro.json c1–c6)
+- Waiting for the director's narration (MP3/WAV). Then: `npx tsx src/episode/align.ts episodes/ep01-espirro`
+  (if no matching SRT), `check`, `stills`, and a 15 s preview at 720×1280 for approval.
+
 ## Status
 
 - Stage 1 (audit, references, proposals A/B/C): delivered. The director asked for a hybrid of B and C.

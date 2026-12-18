@@ -4,8 +4,8 @@
  * this module only sets the proposal's style/anatomy and adds series details (Tel's blue lock).
  */
 import type { ToonDoc } from "@anime-studio/core";
-import { type CartoonLook, cartoonCharacter, cartoonAnatomy, cartoonInfo, checkAnatomy, styledAnatomy } from "@anime-studio/kit";
-import { CAST, type CastId } from "./looks";
+import { animalCharacter, animalInfo, type CartoonLook, cartoonCharacter, cartoonAnatomy, cartoonInfo, checkAnatomy, styledAnatomy } from "@anime-studio/kit";
+import { ANIMALS, CAST, type CastId } from "./looks";
 import { PROPOSALS, type ProposalId } from "./proposals";
 
 /** Head angle (degrees) of each drawn view, as the kit turns them. */
@@ -74,8 +74,15 @@ export interface BuiltCharacter {
 /** The character `id` drawn in proposal `pid`. Throws if the tuned anatomy breaks a kit rule. */
 export function buildCharacter(id: CastId, pid: ProposalId): BuiltCharacter {
   const m = CAST[id];
+  if (!m) throw new Error(`no cast member "${id}"`);
   const p = PROPOSALS[pid];
-  const look: CartoonLook = p.detail ? { ...m.look, ...m.detail } : { ...m.look };
+  return buildFromLook(p.detail ? { ...m.look, ...m.detail } : { ...m.look }, pid, m.streak, id);
+}
+
+/** Any look (a guest, a background extra) drawn in a proposal's construction. */
+export function buildFromLook(look: CartoonLook, pid: ProposalId, streak?: { color: string; dark: string }, id = look.name): BuiltCharacter {
+  const p = PROPOSALS[pid];
+  const m = { streak };
   const anatomy = structuredClone(styledAnatomy(cartoonAnatomy(look), p.style, look));
   p.anatomy(anatomy, look);
   const errors = checkAnatomy(anatomy).filter((i) => i.severity === "error");
@@ -84,4 +91,13 @@ export function buildCharacter(id: CastId, pid: ProposalId): BuiltCharacter {
   if (m.streak) addHairStreak(doc, m.streak.color, m.streak.dark, p.line);
   const height = cartoonInfo(doc, look, { style: p.style }).height;
   return { doc, look, height };
+}
+
+/** An animal of the series (kit `animalCharacter`), and its height in rig px. */
+export function buildAnimal(id: string): BuiltCharacter & { animal: true } {
+  const look = ANIMALS[id];
+  if (!look) throw new Error(`no animal "${id}"`);
+  const doc = animalCharacter(look);
+  const h = animalInfo(doc) as unknown as { height?: number };
+  return { doc, look: look as unknown as CartoonLook, height: h.height ?? 150, animal: true };
 }

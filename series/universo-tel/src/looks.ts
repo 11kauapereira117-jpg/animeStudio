@@ -3,9 +3,12 @@
  * changes construction (anatomy, line, shading, eyes, limbs) and may add clothing detail through
  * `detail`, but the identity below never changes between proposals.
  */
-import type { CartoonLook } from "@anime-studio/kit";
+import type { AnimalLook, CartoonLook } from "@anime-studio/kit";
 
-export type CastId = "tel" | "nina" | "otavio";
+export type MainCastId = "tel" | "nina" | "otavio";
+/** Episode 1 cast ("Cada espirro te faz voltar pro ex"): original characters in style D. */
+export type GuestCastId = "julia" | "bia" | "mae" | "pai" | "sogra" | "garcom" | "noiva" | "noivo" | "exNoiva" | "senhora" | "senhor" | "carente";
+export type CastId = MainCastId | GuestCastId;
 
 export interface CastMember {
   id: CastId;
@@ -17,9 +20,11 @@ export interface CastMember {
   streak?: { color: string; dark: string };
   /** What the character holds in the "interaction" pose. */
   prop: "phone" | "book" | "mug";
+  /** One line for the docs: who they are and what makes them read at a glance. */
+  role?: string;
 }
 
-export const CAST: Record<CastId, CastMember> = {
+export const CAST = {
   // TEL — curious, funny teenager. Signature: dark tufted hair with ONE blue lock, mustard jacket.
   tel: {
     id: "tel",
@@ -64,6 +69,176 @@ export const CAST: Record<CastId, CastMember> = {
     detail: { tie: "#2f4c6e", wrinkles: true },
     prop: "mug",
   },
+} as Record<CastId, CastMember>;
+
+export const CAST_IDS: MainCastId[] = ["tel", "nina", "otavio"];
+
+// ---------------------------------------------------------------- episode 1 cast
+// Júlia and Bia must read apart at thumbnail size: Júlia is long straight near-black hair, red and
+// black, a pencil skirt and heels (a tall, sharp vertical silhouette); Bia is a round afro puff,
+// a sunny yellow dress with white dots and white sneakers (a round, soft silhouette).
+const GUESTS: Record<GuestCastId, CastMember> = {
+  julia: {
+    id: "julia", role: "Tel's ex: expressive, dramatic, determined — red and black, long straight hair",
+    look: {
+      name: "Júlia", build: "teen", female: true, tall: 1.03, skin: "#f0c3a0",
+      hair: "long", hairColor: "#24161c", accent: "#c8324a",
+      top: "blazer", topColor: "#1f1b26", top2: "#c8324a",
+      bottom: "skirt", bottomColor: "#1f1b26",
+      shoes: "heels", shoeColor: "#c8324a",
+      earrings: true, lipstick: "#b8243c", jaw: "pointy", limbs: "normal",
+    },
+    detail: { necklace: { kind: "chain", color: "#e8c25a" } },
+    prop: "phone",
+  },
+  bia: {
+    id: "bia", role: "Tel's new crush: sweet, funny, charismatic — round afro puff, yellow dotted dress",
+    look: {
+      name: "Bia", build: "teen", female: true, skin: "#8d5a3b",
+      hair: "afro", hairColor: "#2e1c14", accent: "#f08fb0",
+      top: "dress", topColor: "#f6c94c", top2: "#f6c94c",
+      bottom: "skirt", bottomColor: "#f6c94c",
+      shoes: "canvas", shoeColor: "#ffffff", socks: "#ffffff",
+      freckles: true, earrings: true, jaw: "round", nose: "button", limbs: "normal",
+    },
+    detail: { pattern: "polka", stripe: "#fff6dc" },
+    prop: "mug",
+  },
+  mae: {
+    id: "mae", role: "Tel's mother — bun, lilac blouse, apron (she sweeps the house)",
+    look: {
+      name: "Mãe", build: "woman", female: true, heavy: 0.25, skin: "#e8b28a",
+      hair: "bun", hairColor: "#3a2a24", top: "blouse", topColor: "#b9a2d6",
+      bottom: "longSkirt", bottomColor: "#5d6f8f", shoes: "sandals", shoeColor: "#8a5a3c",
+      apron: "#f4f1ea", earrings: true, limbs: "normal",
+    },
+    detail: {},
+    prop: "mug",
+  },
+  pai: {
+    id: "pai", role: "Tel's father — bald, moustache, green polo, big grin",
+    look: {
+      name: "Pai", build: "man", heavy: 0.45, skin: "#e2a982",
+      hair: "receding", hairColor: "#4a3a30", moustache: true, nose: "round", jaw: "chubby",
+      top: "polo", topColor: "#4f9a6a", bottom: "bermuda", bottomColor: "#c9b48a",
+      shoes: "flipflops", shoeColor: "#2e3a56", limbs: "normal",
+    },
+    detail: { watch: "#c9a24a" },
+    prop: "mug",
+  },
+  sogra: {
+    id: "sogra", role: "Júlia's mother (the ex-mother-in-law) — rollers, red hair, polka blouse, apron, over-joyed",
+    look: {
+      name: "Sogra", build: "woman", female: true, heavy: 0.6, skin: "#f0c3a0",
+      hair: "rollers", hairColor: "#b0442e", accent: "#f08fb0",
+      top: "blouse", topColor: "#e8665a", top2: "#f4f1ea", bottom: "longSkirt", bottomColor: "#6b3a52",
+      shoes: "sandals", shoeColor: "#c8324a", apron: "#f6e7b0", lipstick: "#c8324a", earrings: true,
+      glasses: true, limbs: "normal",
+    },
+    detail: { pattern: "polka", stripe: "#f4f1ea", necklace: { kind: "pearls" } },
+    prop: "mug",
+  },
+  garcom: {
+    id: "garcom", role: "The waiter — slick hair, thin moustache, white shirt, bow-tie red, long black apron",
+    look: {
+      name: "Garçom", build: "man", tall: 1.06, skin: "#c98a62",
+      hair: "slick", hairColor: "#1d1a22", moustache: true, nose: "long", jaw: "square",
+      top: "shirt", topColor: "#f7f5ef", bottom: "pants", bottomColor: "#1f1b26",
+      shoes: "dress", shoeColor: "#1f1b26", apron: "#1f1b26", tie: "#c8324a", limbs: "normal",
+    },
+    detail: {},
+    prop: "mug",
+  },
+  noiva: {
+    id: "noiva", role: "The bride — white dress and veil, bun",
+    look: {
+      name: "Noiva", build: "woman", female: true, skin: "#d9a27c",
+      hair: "bun", hairColor: "#5a3420", top: "dress", topColor: "#fbfaf6", top2: "#fbfaf6",
+      bottom: "longSkirt", bottomColor: "#fbfaf6", shoes: "heels", shoeColor: "#fbfaf6",
+      veil: "#ffffff", earrings: true, lipstick: "#c8546a", limbs: "normal",
+    },
+    detail: { necklace: { kind: "pearls" } },
+    prop: "book",
+  },
+  noivo: {
+    id: "noivo", role: "The groom — black suit, tie, boutonniere, side parting",
+    look: {
+      name: "Noivo", build: "man", skin: "#e2a982",
+      hair: "sidePart", hairColor: "#3b2a22", top: "blazer", topColor: "#f7f5ef", top2: "#23202c",
+      bottom: "pants", bottomColor: "#23202c", shoes: "dress", shoeColor: "#141218",
+      tie: "#2f4c6e", boutonniere: "#e8665a", limbs: "normal",
+    },
+    detail: {},
+    prop: "book",
+  },
+  exNoiva: {
+    id: "exNoiva", role: "The bride's ex — mullet, stubble, tank top, bermuda, flip-flops (caught mid-lunch)",
+    look: {
+      name: "ExNoiva", build: "man", heavy: 0.2, skin: "#d6a07a",
+      hair: "mullet", hairColor: "#6e4a2a", stubble: true, nose: "wide",
+      top: "tank", topColor: "#f4f1ea", bottom: "bermuda", bottomColor: "#3d8fe0",
+      shoes: "flipflops", shoeColor: "#e7a83a", limbs: "normal",
+    },
+    detail: {},
+    prop: "mug",
+  },
+  senhora: {
+    id: "senhora", role: "Old lady (the 1970 girlfriend) — white bun, glasses, lilac cardigan",
+    look: {
+      name: "Senhora", build: "elder", female: true, skin: "#e8b8a0",
+      hair: "bun", hairColor: "#e6e2dc", glasses: true, wrinkles: true,
+      top: "cardigan", topColor: "#f4f1ea", top2: "#a888c8", bottom: "longSkirt", bottomColor: "#6b5a7a",
+      shoes: "dress", shoeColor: "#3b2a22", limbs: "normal",
+    },
+    detail: { necklace: { kind: "pearls" } },
+    prop: "mug",
+  },
+  senhor: {
+    id: "senhor", role: "Old man, 80 — flat cap, braces, tie",
+    look: {
+      name: "Senhor", build: "elder", skin: "#d6a07a",
+      hair: "bald", hairColor: "#e6e2dc", moustache: true, wrinkles: true, hat: "flatCap", hatColor: "#6b5a4a",
+      top: "shirt", topColor: "#dfe7ee", bottom: "pants", bottomColor: "#5a4a3c",
+      shoes: "dress", shoeColor: "#3b2a22", suspenders: "#7b3b4c", limbs: "normal",
+    },
+    detail: {},
+    prop: "mug",
+  },
+  carente: {
+    id: "carente", role: "A needy ex on the phone at night — pyjama-pink tee, messy bob",
+    look: {
+      name: "Carente", build: "teen", female: true, skin: "#c98a62",
+      hair: "bob", hairColor: "#7a3a5a", top: "tee", topColor: "#f2a6c0", bottom: "shorts", bottomColor: "#b9a2d6",
+      shoes: "flipflops", shoeColor: "#f08fb0", limbs: "normal",
+    },
+    detail: {},
+    prop: "phone",
+  },
+};
+Object.assign(CAST, GUESTS);
+export const GUEST_IDS = Object.keys(GUESTS) as GuestCastId[];
+export const ALL_CAST_IDS: CastId[] = [...CAST_IDS, ...GUEST_IDS];
+
+/** Animals of the series (kit `animalCharacter`), in style D's ink. */
+export const ANIMALS: Record<string, AnimalLook> = {
+  // Júlia's cat — the allergy weapon: a smug ginger tabby with a red collar (her colour).
+  gato: { name: "Gato", species: "cat", color: "#e09a4a", color2: "#fbeedd", markings: ["muzzle", "chest", "stripes", "socks"], collar: "#c8324a", build: "chunky", eyes: 1.15 },
 };
 
-export const CAST_IDS: CastId[] = ["tel", "nina", "otavio"];
+/**
+ * Background people (figurantes), built from a seed: muted, varied, never competing with the cast.
+ */
+export function extraLook(seed: number): CartoonLook {
+  const pick = <T,>(a: readonly T[], k: number) => a[Math.abs(Math.floor(seed * 7919 + k * 104729)) % a.length]!;
+  const female = seed % 2 === 0;
+  return {
+    name: `Extra${seed}`, build: pick(["teen", female ? "woman" : "man", female ? "woman" : "man", "elder"] as const, 1), female,
+    heavy: pick([0, 0.2, 0.4, 0.6], 2), skin: pick(["#f0c3a0", "#e8b28a", "#d6a07a", "#c98a62", "#8d5a3b", "#6b4430"], 3),
+    hair: pick(female ? ["bob", "long", "bun", "ponytail", "perm", "braids"] as const : ["buzz", "sidePart", "spiky", "curtains", "bald", "afro"] as const, 4),
+    hairColor: pick(["#23212f", "#5a3420", "#8b5a2b", "#c9a26a", "#8b8780"], 5),
+    top: pick(["tee", "polo", "shirt", "blouse", "cardigan", "jersey"] as const, 6), topColor: pick(["#9aa8c8", "#c8a89a", "#a8c0a0", "#d8c49a", "#b8a8c8", "#a0b8c0"], 7),
+    bottom: pick(female ? ["skirt", "pants", "longSkirt"] as const : ["pants", "bermuda"] as const, 8), bottomColor: pick(["#5a6478", "#6b5a4a", "#4a5a6a", "#7a6a5a"], 9),
+    shoes: pick(["sneakers", "dress", "sandals"] as const, 10), shoeColor: "#4a4250", limbs: "normal",
+    glasses: seed % 5 === 0,
+  };
+}

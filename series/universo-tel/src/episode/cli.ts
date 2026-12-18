@@ -22,7 +22,7 @@ import { Rasterizer } from "@anime-studio/cli";
 import { evaluateScene, frameToSVG } from "@anime-studio/core";
 import { applyPost } from "../cine/render";
 import { renderAudio, rmsDb, type BusClip } from "./audio";
-import { audioPlan, avoidBoxes, type BuiltScene, buildScene, cast, type Episode, loadEpisode, localTime, validate } from "./build";
+import { audioPlan, avoidBoxes, beatSounds, type BuiltScene, buildScene, cast, type Episode, loadEpisode, localTime, validate } from "./build";
 import { captionSvg, FONT_FILE, type PlacedCaption, planCaptions, type Zone } from "./captions";
 import { drawFrames, encodeSegment, joinSegments, prepareSegment, sha, type SegmentPlan } from "./render";
 import { resolveTime } from "./timing";
@@ -35,10 +35,7 @@ const opt = (name: string, def: string) => { const i = args.indexOf(`--${name}`)
 const fmt = (t: number) => `${Math.floor(t / 60)}:${(t % 60).toFixed(2).padStart(5, "0")}`;
 
 function sceneSounds(ep: Episode): BusClip[] {
-  const out: BusClip[] = [];
-  for (const { s, start } of ep.scenes)
-    for (const b of s.beats ?? []) if (b.do === "sfx") out.push({ bus: b.bus ?? "sfx", src: b.sound, start: start + localTime(b.at, ep, start), volume: b.volume ?? 1 });
-  return out;
+  return ep.scenes.flatMap((_, i) => beatSounds(ep, i));
 }
 
 function captionsFor(ep: Episode, built: BuiltScene[]): PlacedCaption[] {

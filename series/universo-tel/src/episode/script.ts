@@ -44,6 +44,8 @@ export interface ActorSetup {
   idle?: string;
   /** Size relative to the series scale (1 = Tel's standard height of 560 scene px). */
   scale?: number;
+  /** Starts invisible (comes in with an "appear" beat). */
+  hidden?: boolean;
 }
 
 /** One beat: something that happens at a time. `actor` is required for actor beats. */
@@ -63,6 +65,11 @@ export type Beat = { at: TimeRef; actor?: string } & (
   | { do: "talk"; until?: TimeRef; text?: string }
   | { do: "grade"; grade: string; until: TimeRef; opacity?: number }
   | { do: "freeze"; frames: number }
+  /** The sneeze: `at` is the SNAP ("-TCHIM"); the wind-up starts 0.6 s before. `vanish`: poof away. */
+  | { do: "sneeze"; vanish?: boolean; sound?: boolean }
+  /** Poof away / poof in (the sneeze teleport); `appear` at a new place: give `x`. */
+  | { do: "vanish"; sound?: boolean }
+  | { do: "appear"; x?: number; sound?: boolean }
 );
 
 /** Camera beats. A target is "tel" / "tel.head" / "tel.hand" (an anchor), "tel@footF" (a bone),
@@ -110,7 +117,7 @@ export interface EpisodeScript {
   scenes: SceneScript[];
 }
 
-export const BEAT_KINDS = ["walk", "place", "face", "view", "emotion", "look", "clip", "react", "grab", "release", "fx", "sfx", "talk", "grade", "freeze"] as const;
+export const BEAT_KINDS = ["walk", "place", "face", "view", "emotion", "look", "clip", "react", "grab", "release", "fx", "sfx", "talk", "grade", "freeze", "sneeze", "vanish", "appear"] as const;
 
 /** Problems found in a script, with where. Errors stop the build; warnings do not. */
 export interface Issue { level: "error" | "warning"; where: string; msg: string }

@@ -118,3 +118,61 @@ export function resolveTime(ref: TimeRef, k: Clock): number {
   } else throw new Error(`time "${ref}": not understood (use seconds, c12, c12:3, w40, a scene id, 1:02.5, ±s)`);
   return t + off;
 }
+
+/**
+ * Subtitles from known lines and the narration itself (no external tool): each line is a cue, and
+ * the boundaries between lines are put in the pauses of the voice. A dynamic programme picks, for
+ * the n − 1 boundaries, the pauses that best match each line's expected share of speech (by its
+ * letters) while preferring long pauses — narrators breathe between sentences.
+ *
+ * `voiced`: voiced segments [start, end] of the narration (lipsync `voicedSegments`).
+ */
+export function alignLines(lines: string[], voiced: [number, number][]): Cue[] {
+  const n = lines.length;
+  if (!n || !voiced.length) return [];
+  const segs = voiced;
+  const G = segs.length; // a boundary may sit after segment g (0..G-2)
+  const speech: number[] = [0];
+  for (const [a, b] of segs) speech.push(speech[speech.length - 1]! + (b - a));
+  const total = speech[G]!;
+  const weight = lines.map((l) => l.replace(/[^\p{L}\p{N}]/gu, "").length + 2);
+  const W = weight.reduce((a, b) => a + b, 0);
+  const expect = weight.map((w) => (w / W) * total);
+  const gap = (g: number) => segs[g + 1]![0] - segs[g]![1];
+  // dp[i][g]: best cost with line i ending after segment g
+  const INF = 1e18;
+  const dp = Array.from({ length: n }, () => new Float64Array(G).fill(INF));
+  const from = Array.from({ length: n }, () => new Int32Array(G).fill(-1));
+  const cost = (i: number, s0: number, g: number) => {
+    const d = speech[g + 1]! - speech[s0]!, e = expect[i]!;
+    const r = Math.log((d + 0.05) / (e + 0.05));
+    const pause = g < G - 1 ? Math.min(gap(g), 1.2) : 1.2;
+    return r * r * 4 - Math.log(pause + 0.02);
+  };
+  for (let g = 0; g < G; g++) dp[0]![g] = cost(0, 0, g);
+  for (let i = 1; i < n; i++)
+    for (let g = i; g < G; g++) {
+      let best = INF, arg = -1;
+      for (let p = i - 1; p < g; p++) {
+        const v = dp[i - 1]![p]! + cost(i, p + 1, g);
+        if (v < best) { best = v; arg = p; }
+      }
+      dp[i]![g] = best; from[i]![g] = arg;
+    }
+  // the last line ends at the last segment
+  const ends: number[] = new Array(n);
+  ends[n - 1] = G - 1;
+  for (let i = n - 1; i > 0; i--) ends[i - 1] = from[i]![ends[i]!]!;
+  if (ends.some((e) => e === undefined || e < 0)) throw new Error(`cannot align ${n} lines on ${G} voiced segments: the audio has fewer pauses than lines`);
+  const cues: Cue[] = [];
+  let s0 = 0;
+  for (let i = 0; i < n; i++) {
+    const e = ends[i]!;
+    cues.push({ index: i + 1, start: Math.max(0, segs[s0]![0] - 0.04), end: segs[e]![1] + 0.06, text: lines[i]! });
+    s0 = e + 1;
+  }
+  return cues;
+}
+
+/** The lines of a text file: one cue per non-empty line ("#" lines are comments). */
+export const readLines = (file: string) => readFileSync(file, "utf8").split(/\r?\n/).map((l) => l.trim()).filter((l) => l && !l.startsWith("#"));

@@ -17,6 +17,16 @@ Characters are built by `buildCharacter(id, proposal)` (`src/build.ts`) on top o
 
 Silhouettes differ: Tel's spiky crown vs Nina's ponytail vs Otávio's wider, taller, rounder trunk.
 
+## Guest cast (EP01, same kit and proposal D rules) — `src/looks.ts`, lineup: `npx tsx src/lineup.ts`
+- **Júlia** (the ex): tall, long straight black hair, black top + red blazer, black skirt, red heels,
+  lipstick, pointy jaw. Silhouette: vertical, dark, sharp; colours black/red.
+- **Bia** (the new love): afro, yellow polka-dot dress, white canvas shoes, freckles, round jaw.
+  Silhouette: round, warm, light; colours yellow/cream. Never put Bia in red/black or Júlia in yellow.
+- Mãe (bun, lilac, apron), Pai (heavy, moustache, green polo, flip-flops), Sogra (rollers, red hair,
+  coral polka, glasses), Garçom (tall, slick, white shirt + red tie), Noiva (white dress + veil),
+  Noivo (black suit), Ex da noiva (mullet, tank, stubble), Senhora, Senhor (flat cap), Ex carente (pink).
+- Gato: ginger tabby, red collar (`ANIMALS.gato`). Extras: `extra1…N`, seeded muted looks.
+
 ## Measured proportions (`npx tsx src/measure.ts`, units = rig px, height includes hair)
 
 | Proposal | Tel h / heads | Nina h / heads | Otávio h / heads | arm (upper/fore) | leg (thigh/calf) |

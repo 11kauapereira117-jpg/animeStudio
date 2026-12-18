@@ -1,5 +1,23 @@
 # Universo TEL — CHANGELOG
 
+## EP01 preparation ("cada espirro te faz voltar pro ex") — 2026-12-18
+
+### Added (permanent components)
+- Guest cast in `src/looks.ts` (`GUEST_IDS`, `ALL_CAST_IDS`, `extraLook(seed)`, `ANIMALS.gato`):
+  Júlia, Bia, mãe, pai, sogra, garçom, noiva, noivo, ex da noiva, senhora, senhor, ex carente.
+  `src/build.ts` gains `buildFromLook` and `buildAnimal`; `src/lineup.ts` renders a side-by-side lineup.
+- `src/interiors.ts`: `wedding` (church) and `kitchen` (table that seats people, couple photo, sign).
+- `src/acting/sneeze.ts` (34-frame sneeze, hit at frame 18); `V.sneezeBurst`, `V.poof` in `src/cine/vfx.ts`.
+- Beats `sneeze` (optional vanish), `vanish`, `appear`; actor `hidden`; beat sounds shared by build and
+  audio (`beatSounds`). The cast proxy builds guests, extras (`extraN`) and animals on demand.
+- `src/episode/align.ts` + `alignLines`: writes `narracao.srt` from `texto.txt` and the voice's pauses
+  (synthetic test: 68/69 line starts exact, mean error 0.04 s).
+- `episodes/ep01-espirro/`: `texto.txt` (69 cues), `PLANO.md` (8 blocks), `roteiro.json` (c1–c6).
+
+### Fixed
+- The clouds drift track was added to every scene; now only to sets that have a clouds layer.
+- A `grade` from the first frame or to the scene end produced duplicate keys; now one key per time.
+
 ## Consolidation after Stage 3 — 2026-12-18
 
 ### Decided
