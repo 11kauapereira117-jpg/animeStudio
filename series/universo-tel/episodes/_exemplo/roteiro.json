@@ -1,0 +1,73 @@
+{
+  "episode": "exemplo",
+  "title": "Exemplo técnico do formato (não é um episódio)",
+  "fps": 30,
+  "narration": "narracao.wav",
+  "subtitles": "narracao.srt",
+  "music": [{ "file": "musica.wav", "from": "start", "to": "end", "volume": 1, "duck": 0.3, "fadeIn": 0.5, "fadeOut": 1.5 }],
+  "ambience": [{ "file": "amb_praca", "volume": 1 }],
+  "captions": { "enabled": true, "prefer": "low" },
+  "scenes": [
+    {
+      "id": "s01", "start": "start", "end": "c2.end", "set": "praca",
+      "note": "Tel anda olhando o celular; Nina entra pela direita.",
+      "actors": {
+        "tel": { "x": 150, "facing": "right", "view": "q64", "holding": "phone", "idle": "telPhone" },
+        "nina": { "x": 1500, "facing": "left", "view": "profile", "emotion": "happy" }
+      },
+      "beats": [
+        { "at": "+0.1", "actor": "tel", "do": "walk", "to": 700, "until": "c2.end" },
+        { "at": "c1:5", "actor": "tel", "do": "emotion", "value": { "happy": 0.45 } },
+        { "at": "c1:5", "do": "sfx", "sound": "buzz" },
+        { "at": "c2", "actor": "nina", "do": "walk", "to": 1150, "dur": 1.6 },
+        { "at": "c2:5", "actor": "tel", "do": "look", "target": "nina" },
+        { "at": "c2:5", "actor": "tel", "do": "fx", "fx": "exclaim", "frames": 20 }
+      ],
+      "camera": [
+        { "at": "+0", "move": "cut", "target": "prop:phone", "offset": [70, -70], "zoom": 3.4, "lag": 2 },
+        { "at": "c1.end", "move": "reveal", "target": "tel.head", "offset": [140, 260], "zoom": 1.45, "lag": 6 },
+        { "at": "c2:5", "move": "whip", "target": "nina.head", "offset": [-30, 150], "zoom": 2.4 },
+        { "at": "c2:5", "pulse": 0.04 }
+      ]
+    },
+    {
+      "id": "s02", "start": "s01.end", "end": "c4.end+0.2", "set": "praca",
+      "actors": {
+        "tel": { "x": 700, "facing": "right", "view": "q64", "holding": "phone", "emotion": { "nervous": 0.6 } },
+        "nina": { "x": 1150, "facing": "left", "view": "profile", "emotion": "happy" }
+      },
+      "beats": [
+        { "at": "c3", "actor": "tel", "do": "clip", "clip": "telWave", "dur": 1.5 },
+        { "at": "c3", "actor": "tel", "do": "emotion", "value": { "happy": 0.75, "nervous": 0.25 } },
+        { "at": "c3", "do": "sfx", "sound": "swish" },
+        { "at": "c4", "actor": "tel", "do": "react", "name": "susto" },
+        { "at": "c4", "do": "sfx", "sound": "scuff" },
+        { "at": "c4", "do": "freeze", "frames": 3 },
+        { "at": "c4:3", "actor": "nina", "do": "clip", "clip": "ninaGasp" }
+      ],
+      "camera": [
+        { "at": "+0", "move": "cut", "target": "tel.head", "offset": [120, 170], "zoom": 2.0, "lag": 5 },
+        { "at": "c4", "move": "scare", "target": "tel.head", "offset": [0, 60], "zoom": 2.8 }
+      ]
+    },
+    {
+      "id": "s03", "start": "s02.end", "end": "end", "set": "praca",
+      "captions": "high",
+      "actors": {
+        "tel": { "x": 700, "facing": "right", "view": "q64", "holding": "phone", "emotion": "embarrassed" },
+        "nina": { "x": 1150, "facing": "left", "view": "profile", "emotion": "joy" }
+      },
+      "beats": [
+        { "at": "c5", "actor": "nina", "do": "talk", "note": "boca sincronizada às palavras reais da narração (use só em falas de personagem)" },
+        { "at": "c5", "actor": "tel", "do": "clip", "clip": "telShame" },
+        { "at": "c5", "actor": "tel", "do": "fx", "fx": "blush" },
+        { "at": "c5", "do": "sfx", "sound": "wahwah", "volume": 0.8 },
+        { "at": "c5", "do": "grade", "grade": "embarrassed", "until": "end" }
+      ],
+      "camera": [
+        { "at": "+0", "move": "cut", "target": { "mix": ["tel.head", "nina.head"], "weights": [0.6, 0.4] }, "offset": [0, 250], "zoom": 1.5, "lag": 10 },
+        { "at": "c5", "move": "comic", "target": "tel.head", "offset": [0, 55], "zoom": 3.0 }
+      ]
+    }
+  ]
+}

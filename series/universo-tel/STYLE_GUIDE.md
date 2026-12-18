@@ -3,6 +3,15 @@
 > **Status: PROPOSAL D IS APPROVED as the main visual identity of Universo TEL** (the director, at the
 > start of Stage 3). Keep its characters, proportions, clothes, hair, expressions and functional
 > features. A, B and C are kept unchanged as backup (`deliverables/proposta-A/B/C.png`).
+>
+> **Stage 3 APPROVED** (the director, after the 10 s preview): D in motion, the camera language
+> (CameraDirector + measured zoom profiles), the VFX library and the Stage 3 animation direction
+> are the official base. The approved reference look is `deliverables/teste-10s-D.mp4` and
+> `deliverables/efeitos-D.png` (backup: commit d5b3d3c, local tag `universo-tel-etapa3`).
+>
+> **Captions** (episode pipeline): Inter Black (OFL), upper case, white with a dark plum outline
+> `#15121f`, the spoken word in yellow `#ffd84d` with a small pop, 2–4 words on one line, inside the
+> safe area (never in the top 12 % / bottom 18 %), placed off faces and the held prop.
 
 ## Constant across proposals (the universe)
 
@@ -54,7 +63,7 @@
 | Set | one-point perspective square (vanishing point at y 930), converging paving, receding façades, haze on far planes, foreground lamp/bush over the actors, actors scaled by depth |
 | Reads as | narrative game / sticker cartoon; strongest silhouettes at thumbnail size |
 
-## Proposal D — hybrid (C's construction + B's finish) — in development
+## Proposal D — hybrid (C's construction + B's finish) — APPROVED
 
 | Item | Value |
 |---|---|

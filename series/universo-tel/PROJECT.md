@@ -26,6 +26,12 @@ this workspace owns the engine, characters, animation, sets, camera, editing, VF
 | `series/universo-tel/src/setD2.ts` | The square with more life and depth (people, flowers, drifting clouds, sky blur) |
 | `series/universo-tel/src/test10s.ts` / `qa10s.ts` | The 10 s preview (4 build passes + camera) and its QA over every frame (+ sound events) |
 | `series/universo-tel/research/sfx10s.py` / `EDITING.md` | Locally synthesised SFX mix (numpy); the measured editing grammar |
+| `series/universo-tel/src/acting/clips3.ts` | Stage 3 directed clips moved out of the preview (`telWaveHigh`, `telShame`) so episodes reuse them |
+| `series/universo-tel/src/episode/` | **Episode intake pipeline** (consolidation after Stage 3): `script.ts` (roteiro.json format), `timing.ts` (SRT import, word times, TimeRef: `c12`, `c12:3`, `w40`, scene ids), `build.ts` (script → one engine scene per script scene, registries of sets/clips/reactions/FX, validator), `captions.ts` (2–4-word dynamic captions, Inter Black, outline, yellow word, face-aware placement), `audio.ts` (buses narration/music/ambience/sfx/edit, narration-driven ducking), `render.ts` (segmented render, frame cache, checkpoints, resume), `cli.ts`, `selftest.ts`, `fontmetrics.ts` |
+| `series/universo-tel/src/lib/` | One-import kit for episodes: `Cast`, `Sets`, `Acting`, `Cine`, `Episode` |
+| `series/universo-tel/episodes/` | One folder per episode delivered by the director (`roteiro.json`, `narracao.mp3/wav`, `narracao.srt`, optional `palavras.json`, music); `_exemplo/` is the format template |
+| `series/universo-tel/assets/` | `fonts/Inter-Black.otf` (OFL-1.1, licence alongside) for captions; `sfx/*.wav` the synthesised SFX library (`tools/sfxlib.py`) |
+| `series/universo-tel/tools/sfxlib.py` | Writes the SFX library from the Stage 3 synth (numpy only) |
 | `series/universo-tel/deliverables/` | PNGs and MP4s delivered to the director |
 | `series/universo-tel/research/` | Reference study (frames/contact sheets are NOT committed; see REFERENCES.md) |
 | `packages/*` | The engine (core, rigid, kit, director, lipsync, remotion, cli…) — unchanged in Stage 1; Stage 2 added opt-in, backward-compatible options with tests (see CHANGELOG) |
@@ -56,6 +62,19 @@ npx tsx src/cine/render.ts test10s 720 4   # 300 frames + post blur + audio -> d
 npx tsx src/cine/render.ts test10s sheet 0 299 6 10   # contact sheet
 ```
 
+### Episodes (from the consolidation after Stage 3)
+
+```bash
+python3 tools/sfxlib.py                                   # (re)write assets/sfx/*.wav
+npx tsx src/episode/selftest.ts                           # timing + captions self-test
+npx tsx src/episode/cli.ts episodes/<id> check            # validate the script against the narration
+npx tsx src/episode/cli.ts episodes/<id> audio            # mix -> out/episodes/<id>/mix.wav + stems per bus
+npx tsx src/episode/cli.ts episodes/<id> stills 2.5,7.1   # check frames with captions at those seconds
+npx tsx src/episode/cli.ts episodes/<id> render --width 1080 --workers 4   # resumable; --only s01,s03
+```
+
+Output: `out/episodes/<id>/<id>.mp4` (segments in `seg-<scene>/`, cache kept between runs).
+
 Needs ImageMagick `convert` for the boards (present in the cloud container). Raster is
 `@resvg/resvg-js` through `Rasterizer` from `@anime-studio/cli` (no `rsvg-convert` needed).
 
@@ -64,8 +83,28 @@ Needs ImageMagick `convert` for the boards (present in the cloud container). Ras
 - Stage 1 (audit, references, proposals A/B/C): delivered. The director asked for a hybrid of B and C.
 - Stage 2 (proposal D + motion/acting + 8 s test): delivered (commit e59be80).
 - **Proposal D is APPROVED** as the visual identity of the series (director, start of Stage 3).
-- Stage 3 (cinematic direction, dynamic editing, VFX, 10 s preview with SFX): **delivered, awaiting
-  the director's review**. Next: no full episode until the director approves Stage 3.
+- Stage 3 (cinematic direction, dynamic editing, VFX, 10 s preview with SFX): delivered (commit
+  d5b3d3c, local backup tag `universo-tel-etapa3`) and **APPROVED by the director**: proposal D, the
+  camera system (CameraDirector), the VFX library and the Stage 3 animation direction are the
+  official base of the series. Preserve them; improve on top, never replace.
+- Engine consolidation (after Stage 3): the episode intake pipeline (`src/episode/`) — external
+  script, external narration (MP3/WAV) as the master clock, SRT import, dynamic captions, audio
+  buses with ducking, segmented resumable render. **Waiting for the first script and its narration.**
+
+## Episode input — what the director delivers
+
+One folder `episodes/<id>/`:
+
+| File | Required | What |
+|---|---|---|
+| `roteiro.json` | yes | The script in the `src/episode/script.ts` format (template: `episodes/_exemplo/roteiro.json`) |
+| `narracao.mp3` or `.wav` | yes | The external narration. It is the clock: the picture is timed to it, never stretched |
+| `narracao.srt` | yes | Subtitles with the narration's real times (they drive the captions and the script's `c12` times) |
+| `palavras.json` | no | Word times `[{"word","start","end"}]` (e.g. Whisper); without it words are spread over the voiced parts of each subtitle |
+| `musica.mp3` … | no | Music / ambience named in the script; music ducks under the narration automatically |
+
+Script times are references to the narration: `"c4"` (subtitle 4 starts), `"c4.end"`, `"c4:3"`
+(3rd word of subtitle 4), `"w37"`, `"s02.end"`, `"+1.2"` (inside a scene), `"0:12.5"`, any ± seconds.
 
 ## Engine audit (Stage 1)
 

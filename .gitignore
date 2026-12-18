@@ -18,3 +18,4 @@ packages/cli/skills/
 # Rendered skill example output
 skills/*/examples/out/
 site/
+__pycache__/

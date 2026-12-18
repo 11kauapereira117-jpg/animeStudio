@@ -1,0 +1,145 @@
+/**
+ * Episode pipeline, from the folder the director delivers:
+ *
+ *   episodes/<id>/roteiro.json      the script (script.ts; template in episodes/_exemplo/)
+ *   episodes/<id>/narracao.mp3|wav  the external narration — the master clock
+ *   episodes/<id>/narracao.srt      its subtitles (times from the narration)
+ *   episodes/<id>/palavras.json     optional word timings ([{word, start, end}], e.g. Whisper)
+ *   episodes/<id>/musica.mp3 …      optional music / ambience files named in the script
+ *
+ *   npx tsx src/episode/cli.ts <folder> check                 validate, print the timeline
+ *   npx tsx src/episode/cli.ts <folder> audio                 mix → out/episodes/<id>/mix.wav (+ stems)
+ *   npx tsx src/episode/cli.ts <folder> stills 1.5,7,12.2     frames with captions at those times
+ *   npx tsx src/episode/cli.ts <folder> render [--width 1080] [--workers 4] [--only s01,s03] [--crf 17]
+ *
+ * `render` is resumable: run it again after a stop, a crash or a script change and only the frames
+ * and segments that changed are redone (render.ts).
+ */
+import { existsSync, mkdirSync, writeFileSync } from "node:fs";
+import { basename, resolve } from "node:path";
+import { execFileSync } from "node:child_process";
+import { Rasterizer } from "@anime-studio/cli";
+import { evaluateScene, frameToSVG } from "@anime-studio/core";
+import { applyPost } from "../cine/render";
+import { renderAudio, rmsDb, type BusClip } from "./audio";
+import { audioPlan, avoidBoxes, type BuiltScene, buildScene, cast, type Episode, loadEpisode, localTime, validate } from "./build";
+import { captionSvg, FONT_FILE, type PlacedCaption, planCaptions, type Zone } from "./captions";
+import { drawFrames, encodeSegment, joinSegments, prepareSegment, sha, type SegmentPlan } from "./render";
+import { resolveTime } from "./timing";
+
+const ROOT = resolve(import.meta.dirname, "../..");
+const args = process.argv.slice(2);
+const folder = resolve(args[0] ?? "");
+const cmd = args[1] ?? "check";
+const opt = (name: string, def: string) => { const i = args.indexOf(`--${name}`); return i >= 0 ? args[i + 1]! : def; };
+const fmt = (t: number) => `${Math.floor(t / 60)}:${(t % 60).toFixed(2).padStart(5, "0")}`;
+
+function sceneSounds(ep: Episode): BusClip[] {
+  const out: BusClip[] = [];
+  for (const { s, start } of ep.scenes)
+    for (const b of s.beats ?? []) if (b.do === "sfx") out.push({ bus: b.bus ?? "sfx", src: b.sound, start: start + localTime(b.at, ep, start), volume: b.volume ?? 1 });
+  return out;
+}
+
+function captionsFor(ep: Episode, built: BuiltScene[]): PlacedCaption[] {
+  const cfg = ep.script.captions ?? {};
+  if (cfg.enabled === false) return [];
+  const sceneAt = (t: number) => built.find((b) => t >= b.f0 / ep.fps && t < b.f1 / ep.fps) ?? built[built.length - 1]!;
+  const overrides = [
+    ...(cfg.zones ?? []).map((z) => ({ from: resolveTime(z.from, ep.clock), to: resolveTime(z.to, ep.clock), zone: z.zone })),
+    ...built.filter((b) => typeof b.captions === "string").map((b) => ({ from: b.f0 / ep.fps, to: b.f1 / ep.fps, zone: b.captions as Zone })),
+  ];
+  const placed = planCaptions(ep.words, (t) => { const b = sceneAt(t); return avoidBoxes(b, Math.max(0, t - b.f0 / ep.fps)); }, { prefer: cfg.prefer, overrides });
+  return placed.filter((p) => sceneAt(p.group.start).captions !== false);
+}
+
+const capAt = (caps: PlacedCaption[], t: number, fps: number) => {
+  const c = caps.find((p) => t >= p.group.start && t < p.group.end);
+  return c ? captionSvg(c.group, c.layout, c.zone, t, undefined, fps) : "";
+};
+
+async function main() {
+  if (!existsSync(`${folder}/roteiro.json`)) throw new Error(`no roteiro.json in ${folder}`);
+  const ep = await loadEpisode(folder);
+  const id = ep.script.episode ?? basename(folder);
+  const OUT = `${ROOT}/out/episodes/${id}`;
+  mkdirSync(OUT, { recursive: true });
+  const issues = validate(ep);
+  console.log(`${id} — ${ep.script.title ?? ""}\nnarration ${fmt(ep.duration)} (${ep.frames} frames @ ${ep.fps}) · ${ep.cues.length} subtitles · ${ep.words.length} words${ep.script.words ? " (word file)" : " (estimated from the voice)"}`);
+  for (const { s, start, end, f0, f1 } of ep.scenes) console.log(`  ${s.id.padEnd(6)} ${fmt(start)} → ${fmt(end)}  ${String(f1 - f0).padStart(4)} f  ${s.set}  [${Object.keys(s.actors).join(", ")}]  ${(s.beats ?? []).length} beats, ${(s.camera ?? []).length} camera`);
+  for (const i of issues) console.log(`${i.level === "error" ? "ERROR" : "warn "} ${i.where}: ${i.msg}`);
+  const errors = issues.filter((i) => i.level === "error").length;
+  if (errors) { console.log(`${errors} error(s): fix the script first.`); process.exit(1); }
+  if (cmd === "check") return;
+
+  if (cmd === "audio" || cmd === "render") {
+    const plan = audioPlan(ep, sceneSounds(ep));
+    const mix = await renderAudio(plan, `${OUT}/mix.wav`, cmd === "audio" ? `${OUT}/stem` : undefined);
+    if (plan.speech.length) {
+      // the ducking at work: level in the first spoken stretch vs the first real pause
+      const [a, b] = plan.speech[0]!;
+      const gi = plan.speech.findIndex((s, i) => i > 0 && s[0] - plan.speech[i - 1]![1] > 0.9);
+      const pause = gi > 0 ? ` · pause ${rmsDb(mix, plan.speech[gi - 1]![1] + 0.45, plan.speech[gi]![0] - 0.15).toFixed(1)} dBFS` : "";
+      console.log(`mix → ${OUT}/mix.wav · ${plan.speech.length} spoken stretches · speech ${rmsDb(mix, a, b).toFixed(1)} dBFS${pause}`);
+    }
+    if (cmd === "audio") return;
+  }
+
+  // ---- build the scenes (all: the captions need every scene's faces)
+  const { characters } = cast();
+  const built: BuiltScene[] = [];
+  for (let i = 0; i < ep.scenes.length; i++) built.push(await buildScene(ep, i));
+  writeFileSync(`${OUT}/characters.json`, JSON.stringify(characters));
+  const charsKey = sha(JSON.stringify(characters));
+  const caps = captionsFor(ep, built);
+  writeFileSync(`${OUT}/captions.json`, JSON.stringify(caps.map((c) => ({ start: c.group.start, end: c.group.end, text: c.group.words.map((w) => w.text).join(" "), zone: c.zone, size: c.layout.size, lines: c.layout.lines.length }))));
+  const width = +opt("width", cmd === "stills" ? "540" : "1080");
+
+  if (cmd === "stills") {
+    const ras = new Rasterizer({ width, height: Math.round((1920 * width) / 1080), fonts: [FONT_FILE] });
+    const dir = `${OUT}/stills`;
+    mkdirSync(dir, { recursive: true });
+    for (const t of (args[2] ?? "0").split(",").map(Number)) {
+      const b = built.find((x) => t * ep.fps >= x.f0 && t * ep.fps < x.f1) ?? built[built.length - 1]!;
+      const f = Math.min(b.times.length - 1, Math.round(t * ep.fps) - b.f0);
+      const file = `${dir}/t${t.toFixed(2)}.png`;
+      writeFileSync(file, ras.png(frameToSVG(evaluateScene(b.compiled, b.times[f]!))));
+      const op = b.post[f];
+      if (op) applyPost(file, op, width);
+      const cap = capAt(caps, (b.f0 + f) / ep.fps, ep.fps);
+      if (cap) { writeFileSync(`${file}.cap.png`, ras.png(cap)); execFileSync("convert", [file, `${file}.cap.png`, "-composite", file]); execFileSync("rm", [`${file}.cap.png`]); }
+      console.log(file);
+    }
+    return;
+  }
+
+  if (cmd === "render") {
+    const only = opt("only", "").split(",").filter(Boolean);
+    const workers = +opt("workers", "4"), crf = +opt("crf", "17");
+    const dirs: string[] = [];
+    for (const b of built) {
+      const dir = `${OUT}/seg-${b.id}`;
+      dirs.push(dir);
+      if (only.length && !only.includes(b.id)) continue;
+      const plan: SegmentPlan = {
+        id: b.id, fps: ep.fps, width, f0: b.f0, frames: b.times.length, times: b.times, post: b.post,
+        captions: b.times.map((_, f) => capAt(caps, (b.f0 + f) / ep.fps, ep.fps)),
+        sceneKey: sha(JSON.stringify(b.doc)), charsKey,
+      };
+      const todo = prepareSegment(dir, b.doc, plan);
+      console.log(`${b.id}: ${plan.frames - todo.length}/${plan.frames} frames cached, drawing ${todo.length}`);
+      await drawFrames(dir, `${OUT}/characters.json`, todo, workers);
+      if (encodeSegment(dir, plan, crf)) console.log(`${b.id}: encoded`);
+      else console.log(`${b.id}: unchanged`);
+    }
+    if (dirs.every((d) => existsSync(`${d}/seg.mp4`))) {
+      const out = `${OUT}/${id}.mp4`;
+      joinSegments(dirs, `${OUT}/mix.wav`, out);
+      console.log(out);
+    } else console.log("some segments are not rendered yet (--only): not joined");
+    return;
+  }
+  throw new Error(`unknown command "${cmd}" (check, audio, stills, render)`);
+}
+
+main().catch((e) => { console.error(String(e?.stack ?? e)); process.exit(1); });

@@ -1,0 +1,468 @@
+/**
+ * Episode builder: roteiro.json + the narration + its SRT → one engine scene per script scene (a
+ * render segment), timed on the narration's clock, plus the audio plan and the captions plan.
+ *
+ * Everything is the approved Stage 3 material, reused as it is: the D characters (build.ts), the
+ * walk with planted feet, the directed clips (acting/clips, clips3), the full-body reactions
+ * (acting/emotions), the held props, the D2 square, the CameraDirector and the VFX library. The
+ * builder only translates the script's beats into engine actions at the right times.
+ */
+import { existsSync, readFileSync } from "node:fs";
+import { type CompiledScene, cuesFromText, type SceneDoc, screenPoint, type ToonDoc } from "@anime-studio/core";
+import { decodeAudio } from "@anime-studio/cli";
+import { voicedSegments } from "@anime-studio/lipsync";
+import { prepareScene } from "@anime-studio/rigid";
+import { buildCharacter } from "../build";
+import { CAST_IDS, type CastId } from "../looks";
+import { PROPOSALS } from "../proposals";
+import { heldProp, type HeldProp } from "../props";
+import { panoramaD } from "../setD";
+import { panoramaD2 } from "../setD2";
+import { plantSteps } from "../acting/walk";
+import { authorClip, type ActSpec } from "../acting/author";
+import { ninaGasp, ninaLaugh, ninaWave, telLookUp, telNotice, telPhone, telWave } from "../acting/clips";
+import { telShame, telWaveHigh } from "../acting/clips3";
+import { EMOTIONS, type EmotionName } from "../acting/emotions";
+import { PROP_SCALE } from "../acting/sheets";
+import { CameraDirector, type CameraOut, cameraTracks, type FocusTarget, type PostOp, PROFILES, resolver, type ZoomKind } from "../cine/camera";
+import * as V from "../cine/vfx";
+import { type AudioPlan, BUS_GAIN_DEFAULT, type BusClip, monoOf, speechStretches } from "./audio";
+import type { Box } from "./captions";
+import type { Beat, CamTarget, EpisodeScript, Issue, SceneScript } from "./script";
+import { BEAT_KINDS } from "./script";
+import { type Clock, type Cue, readSrt, readWords, resolveTime, type Word, wordTimes } from "./timing";
+import { SAMPLE_RATE } from "@anime-studio/cli";
+
+const p = PROPOSALS.D;
+/** The series scale: Tel stands 560 scene px tall (as in the Stage 3 preview). */
+export const STAND = 560;
+const FLOOR = 1600;
+
+// ---------------------------------------------------------------- registries
+type Doc = Record<string, any>;
+/** Directed clips by name (authored on whichever cast member uses them). */
+export const CLIPS: Record<string, (d: Doc) => ActSpec> = {
+  telPhone: () => telPhone(), telNotice: () => telNotice(), telLookUp: () => telLookUp(),
+  telWave: (d) => telWaveHigh(d), telWaveLow: (d) => telWave(d), telShame: (d) => telShame(d),
+  ninaWave: (d) => ninaWave(d), ninaGasp: (d) => ninaGasp(d), ninaLaugh: () => ninaLaugh(),
+};
+
+/** Sets by name. Options override the defaults (curbX, horizon, frontBushes…). */
+export const SETS: Record<string, { floor: number; build: (o: Record<string, any>) => { background: string; layers: unknown[] } }> = {
+  praca: { floor: FLOOR, build: (o) => panoramaD2({ curbX: 1100, floor: FLOOR, curbH: 40, horizon: 1010, vx: 540, x0: -700, x1: 2400, frontBushes: [140, 1790], ...o }) },
+  praca_d: { floor: FLOOR, build: (o) => panoramaD({ curbX: 1100, floor: FLOOR, curbH: 40, horizon: 1010, vx: 540, x0: -700, x1: 2400, frontBushes: [140, 1790], ...o }) },
+};
+
+type FxFn = (f: number, actor: string, b: { frames?: number; offset?: [number, number]; scale?: number }) => unknown;
+/** Effects by name (frame = scene-local frame). */
+export const FX: Record<string, FxFn> = {
+  sweat: (f, a, b) => V.sweat(f, a, b.frames), question: (f, a, b) => V.question(f, a, b.frames), exclaim: (f, a, b) => V.exclaim(f, a, b.frames),
+  scare: (f, a, b) => V.scareLines(f, a, b.frames), shine: (f, a, b) => V.eyeShine(f, a, b.frames), hearts: (f, a, b) => V.hearts(f, a, b.frames),
+  confusion: (f, a, b) => V.confusion(f, a, b.frames), gloom: (f, a, b) => V.shameShade(f, a, b.frames), blush: (f, a, b) => V.blush(f, a, b.frames),
+  tears: (f, a) => V.tears(f, a), wideEyes: (f, a, b) => V.wideEyes(f, a, b.frames), impact: (f, a, b) => V.impactStar(f, a, "hand", b.scale),
+  squash: (f, a, b) => V.squash(f, a, -0.1, b.frames ?? 10), dust: (f, a, b) => V.dust(f, a, b.offset, b.scale), speedLines: (f, _a, b) => V.speedLines(f, b.frames ?? 9, 0),
+  focusLines: (f, _a, b) => V.radialLines(f, b.frames ?? 12), smear: (f, a, b) => V.smear(f, a, b.frames ?? 6), trail: (f, a, b) => V.trail(f, a, b.frames ?? 8),
+};
+/** Effects that need no actor. */
+const SCENE_FX = new Set(["speedLines", "focusLines"]);
+
+// ---------------------------------------------------------------- loading
+export interface Episode {
+  dir: string;
+  script: EpisodeScript;
+  fps: number;
+  cues: Cue[];
+  words: Word[];
+  clock: Clock;
+  duration: number;
+  frames: number;
+  narration: string;
+  /** Narration samples (mono, 48 kHz) for voice detection. */
+  mono: Float32Array;
+  scenes: { s: SceneScript; start: number; end: number; f0: number; f1: number }[];
+  issues: Issue[];
+}
+
+export async function loadEpisode(dir: string): Promise<Episode> {
+  const script = JSON.parse(readFileSync(`${dir}/roteiro.json`, "utf8")) as EpisodeScript;
+  const fps = script.fps ?? 30;
+  const issues: Issue[] = [];
+  const narration = `${dir}/${script.narration}`;
+  if (!existsSync(narration)) throw new Error(`narration not found: ${narration}`);
+  const cues = readSrt(`${dir}/${script.subtitles}`);
+  const st = await decodeAudio(narration);
+  const mono = monoOf(st);
+  const duration = mono.length / SAMPLE_RATE;
+  const voiced = voicedSegments(mono, SAMPLE_RATE, { minGap: 0.12 });
+  const words = script.words && existsSync(`${dir}/${script.words}`) ? readWords(`${dir}/${script.words}`, cues) : wordTimes(cues, voiced);
+  if (cues.length && cues[cues.length - 1]!.end > duration + 0.05) issues.push({ level: "warning", where: "subtitles", msg: `last subtitle ends at ${cues[cues.length - 1]!.end.toFixed(2)} s, after the narration (${duration.toFixed(2)} s)` });
+  const frames = Math.round(duration * fps);
+  const clock: Clock = { cues, words, scenes: {}, duration };
+  const scenes: Episode["scenes"] = [];
+  for (const s of script.scenes) {
+    try {
+      const start = resolveTime(s.start, clock), end = resolveTime(s.end, clock);
+      clock.scenes![s.id] = { start, end };
+      scenes.push({ s, start, end, f0: Math.round(start * fps), f1: Math.round(end * fps) });
+    } catch (e) {
+      issues.push({ level: "error", where: `scene ${s.id}`, msg: (e as Error).message });
+    }
+  }
+  return { dir, script, fps, cues, words, clock, duration, frames, narration, mono, scenes, issues };
+}
+
+// ---------------------------------------------------------------- characters
+let castCache: { characters: Record<string, ToonDoc>; height: number } | null = null;
+/** The approved D cast, built once, with the planted walk (and Nina's looser ponytail of Stage 3). */
+export function cast(): { characters: Record<string, ToonDoc>; height: number } {
+  if (castCache) return castCache;
+  const characters: Record<string, ToonDoc> = {};
+  let height = 0;
+  for (const id of CAST_IDS) {
+    const b = buildCharacter(id, "D");
+    if (id === "tel") height = b.height;
+    const d = b.doc as Doc;
+    d.clips.walk = plantSteps(b.doc).clips!.walk;
+    if (id === "nina") for (const ph of (d.physics ?? []) as Doc[]) if (ph.type === "spring" && ph.bones?.includes("tail")) Object.assign(ph, { stiffness: 0.2, damping: 0.14, inertia: 1.0 });
+    characters[id] = b.doc;
+  }
+  castCache = { characters, height };
+  return castCache;
+}
+
+/** Makes sure a named clip exists on a character (authoring directed clips and reactions on demand). */
+function ensureClip(doc: Doc, name: string): boolean {
+  if (doc.clips[name]) return true;
+  if (CLIPS[name]) { doc.clips[name] = authorClip(doc, CLIPS[name]!(doc)); return true; }
+  const m = name.match(/^react_(.+)$/);
+  if (m && EMOTIONS[m[1] as EmotionName]) { doc.clips[name] = authorClip(doc, EMOTIONS[m[1] as EmotionName].act(doc)); return true; }
+  return false;
+}
+
+const characterOf = (id: string, s: SceneScript): CastId | undefined => s.actors[id]?.character ?? ((CAST_IDS as string[]).includes(id) ? (id as CastId) : undefined);
+
+// ---------------------------------------------------------------- validation
+export function validate(ep: Episode): Issue[] {
+  const out = [...ep.issues];
+  const { characters } = cast();
+  const err = (where: string, msg: string) => out.push({ level: "error", where, msg });
+  const warn = (where: string, msg: string) => out.push({ level: "warning", where, msg });
+  const sc = ep.scenes;
+  if (!sc.length) err("scenes", "no scenes");
+  for (let i = 0; i < sc.length; i++) {
+    const { s, start, end } = sc[i]!;
+    const W = `scene ${s.id}`;
+    if (end <= start) err(W, `ends (${end.toFixed(2)}) before it starts (${start.toFixed(2)})`);
+    if (i === 0 && start > 0.02) err(W, `the first scene must start at 0 (starts at ${start.toFixed(2)})`);
+    if (i > 0 && Math.abs(start - sc[i - 1]!.end) > 0.02) err(W, `does not start where ${sc[i - 1]!.s.id} ends (${sc[i - 1]!.end.toFixed(2)} → ${start.toFixed(2)}): scenes must tile the narration`);
+    if (i === sc.length - 1 && Math.abs(end - ep.duration) > 0.05) warn(W, `the last scene ends at ${end.toFixed(2)} s, the narration at ${ep.duration.toFixed(2)} s (use "end")`);
+    if (!SETS[s.set]) err(W, `unknown set "${s.set}" (known: ${Object.keys(SETS).join(", ")})`);
+    for (const [id, a] of Object.entries(s.actors)) {
+      const c = characterOf(id, s);
+      if (!c) err(`${W} actor ${id}`, `no character: set "character" to one of ${CAST_IDS.join(", ")}`);
+      if (typeof a.x !== "number") err(`${W} actor ${id}`, "needs x");
+      if (c && a.idle && !ensureClip(characters[c] as Doc, a.idle)) err(`${W} actor ${id}`, `unknown idle clip "${a.idle}"`);
+      if (c) checkPose(characters[c] as Doc, a.emotion, a.view, `${W} actor ${id}`);
+    }
+    const loc = (ref: unknown, where: string): number | undefined => {
+      try {
+        const t = localTime(ref as string | number, ep, start);
+        if (t < -0.001 || t > end - start + 0.001) warn(where, `time ${String(ref)} (${(start + t).toFixed(2)} s) is outside the scene (${start.toFixed(2)}–${end.toFixed(2)})`);
+        return t;
+      } catch (e) { err(where, (e as Error).message); return undefined; }
+    };
+    for (const [k, b] of (s.beats ?? []).entries()) {
+      const where = `${W} beat ${k + 1} (${b.do})`;
+      loc(b.at, where);
+      if (!(BEAT_KINDS as readonly string[]).includes(b.do)) { err(where, `unknown beat "${b.do}" (known: ${BEAT_KINDS.join(", ")})`); continue; }
+      const needsActor = !["sfx", "grade", "freeze"].includes(b.do) && !(b.do === "fx" && SCENE_FX.has(b.fx));
+      if (needsActor && (!b.actor || !s.actors[b.actor])) err(where, `needs an actor of this scene (${Object.keys(s.actors).join(", ")})`);
+      const c = b.actor ? characterOf(b.actor, s) : undefined;
+      if (b.do === "clip" && c && !ensureClip(characters[c] as Doc, b.clip)) err(where, `unknown clip "${b.clip}" (directed: ${Object.keys(CLIPS).join(", ")}; kit: ${Object.keys((characters[c] as Doc).clips).slice(0, 12).join(", ")}…)`);
+      if (c && b.do === "emotion") checkPose(characters[c] as Doc, b.value, undefined, where);
+      if (c && b.do === "view") checkPose(characters[c] as Doc, undefined, b.view, where);
+      if (b.do === "react" && !EMOTIONS[b.name as EmotionName]) err(where, `unknown reaction "${b.name}" (known: ${Object.keys(EMOTIONS).join(", ")})`);
+      if (b.do === "fx" && !FX[b.fx]) err(where, `unknown effect "${b.fx}" (known: ${Object.keys(FX).join(", ")})`);
+      if (b.do === "sfx" && !b.sound.includes(".") && !existsSync(`${import.meta.dirname}/../../assets/sfx/${b.sound}.wav`)) err(where, `unknown sound "${b.sound}"`);
+      if (b.do === "grade" && !(b.grade in V.GRADES)) err(where, `unknown grade "${b.grade}" (known: ${Object.keys(V.GRADES).join(", ")})`);
+      if ((b.do === "walk" || b.do === "clip" || b.do === "talk") && "until" in b && b.until !== undefined) loc(b.until, where);
+      if (b.do === "look" && typeof b.target === "string" && !s.actors[b.target] && !propIds(s).includes(b.target)) err(where, `look target "${b.target}" is not an actor or prop of this scene`);
+    }
+    for (const [k, cb] of (s.camera ?? []).entries()) {
+      const where = `${W} camera ${k + 1}`;
+      loc(cb.at, where);
+      if ("move" in cb) {
+        if (!(cb.move in PROFILES)) err(where, `unknown move "${cb.move}" (known: ${Object.keys(PROFILES).join(", ")})`);
+        try {
+          const ft = focus(cb.target, s);
+          // anchors and bones named in the target exist on the character
+          const check = (t: FocusTarget) => {
+            if ("mix" in t) return t.mix.forEach(check);
+            if (!("actor" in t)) return;
+            const d = characters[characterOf(t.actor, s)!] as Doc;
+            if ("bone" in t) { if (!((d.skeleton ?? []) as Doc[]).some((b) => b.id === t.bone)) err(where, `"${t.actor}" has no bone "${t.bone}"`); }
+            else if (t.anchor && !(t.anchor in (d.anchors ?? {}))) err(where, `"${t.actor}" has no anchor "${t.anchor}" (anchors: ${Object.keys(d.anchors ?? {}).join(", ")})`);
+          };
+          check(ft);
+        } catch (e) { err(where, (e as Error).message); }
+        if (!(cb.zoom > 0)) err(where, "needs zoom > 0");
+      }
+    }
+    if (!(s.camera ?? []).some((cb) => "move" in cb && Math.abs(localTimeSafe(cb.at, ep, start)) < 0.02)) warn(W, "no camera at the scene's start: an automatic two-shot is used");
+  }
+  function checkPose(d: Doc, emotion: unknown, view: string | undefined, where: string) {
+    const names = (ctl: string) => Object.keys(d.controls?.[ctl]?.poses ?? {});
+    const emo = names("emotion"), views = names("view");
+    const em = typeof emotion === "string" ? [emotion] : emotion && typeof emotion === "object" ? Object.keys(emotion) : [];
+    for (const e of em) if (emo.length && !emo.includes(e)) err(where, `unknown emotion "${e}" (known: ${emo.join(", ")})`);
+    if (view && views.length && !views.includes(view)) err(where, `unknown view "${view}" (known: ${views.join(", ")})`);
+  }
+  for (const m of [...(ep.script.music ?? []), ...(ep.script.ambience ?? [])]) {
+    const f = m.file.includes("/") || m.file.includes(".") ? `${ep.dir}/${m.file}` : `${import.meta.dirname}/../../assets/sfx/${m.file}.wav`;
+    if (!existsSync(f)) err("audio", `file not found: ${m.file}`);
+  }
+  return out;
+}
+
+// ---------------------------------------------------------------- times
+/** A TimeRef as seconds from the scene's start ("+1.2" counts from the scene's start). */
+export function localTime(ref: string | number, ep: Episode, sceneStart: number): number {
+  if (typeof ref === "string" && /^\s*\+/.test(ref)) return +ref.replace("+", "");
+  return resolveTime(ref, ep.clock) - sceneStart;
+}
+const localTimeSafe = (ref: string | number, ep: Episode, s0: number) => { try { return localTime(ref, ep, s0); } catch { return NaN; } };
+
+// ---------------------------------------------------------------- camera targets
+const propIds = (s: SceneScript) => Object.entries(s.actors).filter(([, a]) => a.holding).map(([id, a], i, all) => propId(a.holding!, id, all.findIndex(([, b]) => b.holding === a.holding) === i));
+const propId = (kind: string, actor: string, first: boolean) => (first ? kind : `${kind}_${actor}`);
+
+export function focus(t: CamTarget, s: SceneScript, offset?: [number, number]): FocusTarget {
+  const off = offset ? { offset } : {};
+  if (Array.isArray(t)) return { point: t as [number, number] };
+  if (typeof t === "object") return { mix: t.mix.map((m) => focus(m, s)), ...(t.weights ? { weights: t.weights } : {}), ...off };
+  if (t.startsWith("prop:")) {
+    const id = t.slice(5);
+    if (!propIds(s).includes(id)) throw new Error(`camera target "${t}": no such prop (props: ${propIds(s).join(", ") || "none"})`);
+    return { prop: id, ...off };
+  }
+  const [actor, rest] = t.includes("@") ? t.split("@") : t.split(".");
+  if (!s.actors[actor!]) throw new Error(`camera target "${t}": no actor "${actor}" in this scene`);
+  if (t.includes("@")) return { actor: actor!, bone: rest!, ...off };
+  return { actor: actor!, anchor: rest ?? "head", ...off };
+}
+
+// ---------------------------------------------------------------- one scene
+export interface BuiltScene {
+  id: string;
+  doc: SceneDoc;
+  /** Output frames of this segment → scene-local time (freezes repeat a time). */
+  times: number[];
+  post: (PostOp | null)[];
+  f0: number;
+  f1: number;
+  cam: CameraOut;
+  /** Sounds of this scene on the episode's clock. */
+  sounds: BusClip[];
+  captions?: SceneScript["captions"];
+  compiled: CompiledScene;
+}
+
+const R = (n: number) => Math.round(n * 10000) / 10000;
+
+export async function buildScene(ep: Episode, index: number): Promise<BuiltScene> {
+  const { s, start, f0, f1 } = ep.scenes[index]!;
+  const fps = ep.fps, n = f1 - f0, dur = n / fps;
+  const { characters, height } = cast();
+  const S = STAND / height;
+  const set = SETS[s.set]!;
+  const setArt = set.build(s.setOptions ?? {});
+  const lt = (ref: string | number) => Math.max(0, Math.min(dur, localTime(ref, ep, start)));
+  const fr = (t: number) => Math.round(t * fps);
+  const sc: Record<string, unknown>[] = [];
+  const tracks: Record<string, unknown> = {};
+  const sounds: BusClip[] = [];
+  const props: Record<string, unknown>[] = [];
+  const held: Record<string, HeldProp & { id: string }> = {};
+  const actors: Record<string, unknown>[] = [];
+  const usedChars = new Set<string>();
+  const ids = propIds(s);
+  let k = 0;
+  const xNow: Record<string, number> = {};
+  for (const [id, a] of Object.entries(s.actors)) {
+    const c = characterOf(id, s)!;
+    usedChars.add(c);
+    const scale = S * (a.scale ?? 1);
+    xNow[id] = a.x;
+    actors.push({ id, character: c, x: a.x, y: a.y ?? set.floor, z: a.z ?? actors.length, scale, ...(a.facing === "left" ? { flip: true } : {}) });
+    sc.push({ actor: id, at: 0, action: "pose", control: "view", value: a.view ?? "q64", duration: 0 });
+    sc.push({ actor: id, at: 0, action: "pose", control: "emotion", value: a.emotion ?? "neutral", duration: 0 });
+    sc.push({ actor: id, at: 0, action: "play", clip: "idle", loop: true, layer: -1 });
+    if (a.holding) {
+      const h = heldProp(a.holding, p.ink, p.line, scale * PROP_SCALE);
+      const pid = ids[k++]!;
+      held[id] = { ...h, id: pid };
+      props.push({ id: pid, art: h.art, ...(h.back ? { back: h.back } : {}), x: a.x, y: (a.y ?? set.floor) - 250, z: 2, scale: h.scale });
+      sc.push({ actor: id, at: 0, action: "grab", prop: pid, ...h.grab });
+      const base = a.idle && a.idle !== "idle" ? a.idle : h.clip;
+      ensureClip(characters[c] as Doc, base);
+      sc.push({ actor: id, at: 0, action: "play", clip: base, loop: true, layer: 1, fadeIn: 0 });
+    } else if (a.idle && a.idle !== "idle") {
+      ensureClip(characters[c] as Doc, a.idle);
+      sc.push({ actor: id, at: 0, action: "play", clip: a.idle, loop: true, layer: 1, fadeIn: 0 });
+    }
+  }
+  // ---- beats, in time order
+  const beats = [...(s.beats ?? [])].map((b) => ({ b, t: lt(b.at) })).sort((x, y) => x.t - y.t);
+  let layer = 2;
+  let grade: { name: string; keys: unknown[] } | undefined;
+  const freezes: [number, number][] = [];
+  for (const { b, t } of beats) {
+    const A = b.actor, c = A ? characterOf(A, s) : undefined;
+    const act = (o: Record<string, unknown>) => sc.push({ actor: A, at: R(t), ...o });
+    const untilOr = (u: string | number | undefined, d: number | undefined, def: number) => (u !== undefined ? Math.max(0.05, lt(u) - t) : d ?? def);
+    switch (b.do) {
+      case "walk": {
+        const d = untilOr(b.until, b.dur, Math.abs(b.to - xNow[A!]!) / 205);
+        const dir = b.to < xNow[A!]! ? "left" : "right";
+        act({ action: "face", direction: dir });
+        act({ action: "walkTo", x: b.to, duration: R(d), plant: true, ...(b.clip ? { clip: b.clip } : {}) });
+        xNow[A!] = b.to;
+        break;
+      }
+      case "place":
+        act({ action: "set", channel: "x", value: b.x, duration: 1 / fps, ease: "linear" });
+        if (b.y !== undefined) act({ action: "set", channel: "y", value: b.y, duration: 1 / fps, ease: "linear" });
+        xNow[A!] = b.x;
+        break;
+      case "face": act({ action: "face", direction: b.dir }); break;
+      case "view": act({ action: "pose", control: "view", value: b.view, duration: 0.1 }); break;
+      case "emotion": act({ action: "pose", control: "emotion", value: b.value, duration: b.dur ?? 0.12 }); break;
+      case "look": act({ action: "lookAt", target: b.target }); break;
+      case "clip": {
+        ensureClip(characters[c!] as Doc, b.clip);
+        const d = b.until !== undefined || b.dur !== undefined ? R(untilOr(b.until, b.dur, 1)) : undefined;
+        act({ action: "play", clip: b.clip, layer: b.layer ?? layer++, fadeIn: 0.1, fadeOut: 0.12, ...(b.loop ? { loop: true } : {}), ...(d ? { duration: d } : {}) });
+        break;
+      }
+      case "react": {
+        const r = EMOTIONS[b.name as EmotionName];
+        ensureClip(characters[c!] as Doc, `react_${b.name}`);
+        act({ action: "pose", control: "emotion", value: r.emotion, duration: 0.08 });
+        act({ action: "play", clip: `react_${b.name}`, layer: layer++, fadeIn: 0.05, fadeOut: 0.2 });
+        if (r.fx) sc.push(V.faceFx(fr(t) + 2, A!, r.fx, 4) as unknown as Record<string, unknown>);
+        break;
+      }
+      case "grab": {
+        const h = Object.values(held).find((x) => x.id === b.prop);
+        act({ action: "grab", prop: b.prop, ...(h?.grab ?? { anchor: "hand" }) });
+        break;
+      }
+      case "release": act({ action: "release", prop: b.prop ?? held[A!]?.id }); break;
+      case "fx": {
+        const r = FX[b.fx]!(fr(t), A ?? "", { frames: b.frames, offset: b.offset, scale: b.scale });
+        for (const x of Array.isArray(r) ? r : [r]) sc.push(x as Record<string, unknown>);
+        break;
+      }
+      case "sfx": sounds.push({ bus: b.bus ?? "sfx", src: b.sound, start: start + t, volume: b.volume ?? 1 }); break;
+      case "talk": {
+        // mouth on the real words of the narration in [t, until) (default: to the end of the cue)
+        const g0 = start + t;
+        const cue = ep.cues.find((q) => g0 >= q.start - 0.05 && g0 < q.end);
+        const g1 = b.until !== undefined ? start + lt(b.until) : cue?.end ?? g0 + 1.5;
+        const ws = ep.words.filter((w) => w.start >= g0 - 0.05 && w.start < g1);
+        const cues = b.text || !ws.length
+          ? cuesFromText(b.text ?? cue?.text ?? "…", { start: 0, duration: g1 - g0 })
+          : ws.flatMap((w) => cuesFromText(w.text, { start: Math.max(0, w.start - g0), duration: Math.max(0.08, w.end - w.start) }));
+        act({ action: "say", cues });
+        break;
+      }
+      case "grade": {
+        const t1 = lt(b.until), op = b.opacity ?? 0.35;
+        grade = { name: b.grade, keys: [[0, 0], [R(t), 0], [R(t + 0.2), op, "sineOut"], [R(t1), op], [R(t1 + 0.2), 0, "sineIn"]] };
+        tracks["lighting.grade.opacity"] = grade.keys;
+        break;
+      }
+      case "freeze": freezes.push([fr(t), b.frames]); break;
+    }
+  }
+  tracks["layers.clouds.x"] = [[0, 0], [R(dur), 46 * (dur / 10), "linear"]];
+  const doc = (cam?: CameraOut): SceneDoc => ({
+    format: "toon-scene", version: 1, width: 1080, height: 1920, fps, duration: dur, background: setArt.background,
+    characters: Object.fromEntries([...usedChars].map((c) => [c, `${c}.toon.json`])),
+    camera: { x: 540, y: 960, zoom: 1 },
+    style: { smear: 0.5 },
+    ...(grade ? { lighting: { grade: { ...V.GRADES[grade.name as keyof typeof V.GRADES], opacity: 0 } } } : {}),
+    layers: setArt.layers,
+    props,
+    actors,
+    script: sc,
+    tracks: { ...tracks, ...(cam ? cameraTracks(cam, fps) : {}) },
+  }) as unknown as SceneDoc;
+  // ---- camera, resolved on the compiled scene
+  const chars = Object.fromEntries([...usedChars].map((c) => [c, characters[c]!]));
+  let compiled = await prepareScene(doc(), { characters: chars });
+  const cd = new CameraDirector();
+  const cams = [...(s.camera ?? [])].map((cb) => ({ cb, f: fr(lt(cb.at)) })).sort((x, y) => x.f - y.f);
+  if (!cams.some((x) => "move" in x.cb && x.f === 0)) {
+    const heads = Object.keys(s.actors).map((id) => ({ actor: id, anchor: "head" }) as FocusTarget);
+    cd.cut(0, { target: heads.length > 1 ? { mix: heads, offset: [0, 260] } : { ...heads[0]!, offset: [0, 220] } as FocusTarget, zoom: heads.length > 1 ? 1.35 : 1.8, lag: 6 });
+  }
+  for (const { cb, f } of cams) {
+    if ("move" in cb) cd.move(f, cb.move as ZoomKind, { target: focus(cb.target, s, cb.offset), zoom: cb.zoom, ...(cb.screen ? { screen: cb.screen } : {}), lag: cb.lag ?? 3, ...(cb.level !== undefined ? { levelY: cb.level } : {}) }, cb.frames ? { frames: cb.frames } : undefined);
+    else if ("pulse" in cb) cd.pulse(f, cb.pulse, cb.frames ?? 6);
+    else if ("shake" in cb) cd.shake(f, cb.shake, cb.frames ?? 8);
+    else if ("tilt" in cb) cd.tilt(f, cb.tilt, cb.frames ?? 6);
+  }
+  const cam = cd.evaluate(n, resolver(compiled, fps));
+  const finalDoc = doc(cam);
+  compiled = await prepareScene(finalDoc, { characters: chars });
+  // ---- time map: a freeze holds the picture, the clock goes on (sync with the narration is kept)
+  const times: number[] = [], post: (PostOp | null)[] = [];
+  for (let f = 0; f < n; f++) {
+    const fz = freezes.find(([a, m]) => f >= a && f < a + m);
+    times.push(R((fz ? fz[0] : f) / fps));
+    post.push(fz && f > fz[0] ? null : cam.post[f] ?? null);
+  }
+  return { id: s.id, doc: finalDoc, times, post, f0, f1, cam, sounds, captions: s.captions, compiled };
+}
+
+/**
+ * Boxes the captions must keep clear at scene-local time t (output frame px, 1080×1920): every
+ * actor's head (size from its scale and the camera zoom) and every held prop.
+ */
+export function avoidBoxes(b: BuiltScene, t: number): Box[] {
+  const f = Math.min(b.cam.zoom.length - 1, Math.max(0, Math.round(t * (b.doc.fps ?? 30))));
+  const z = b.cam.zoom[f] ?? 1;
+  const out: Box[] = [];
+  const doc = b.doc as unknown as { actors: { id: string; scale: number }[]; props: { id: string }[] };
+  const { height } = cast();
+  for (const a of doc.actors) {
+    const [x, y] = screenPoint(b.compiled, a.id, t);
+    const r = 0.13 * a.scale * height * z;
+    out.push({ x0: x - r, x1: x + r, y0: y - r * 1.3, y1: y + r * 1.2 });
+  }
+  for (const pr of doc.props) {
+    const [x, y] = screenPoint(b.compiled, pr.id, t);
+    const r = 70 * z;
+    // the prop and the hand holding it
+    out.push({ x0: x - r, x1: x + r, y0: y - r * 1.6, y1: y + r * 1.2 });
+  }
+  return out;
+}
+
+/** The episode's audio plan: narration + music + ambience on their buses, plus every scene's sounds. */
+export function audioPlan(ep: Episode, sceneSounds: BusClip[]): AudioPlan {
+  const sc = ep.script, d = ep.frames / ep.fps;
+  const file = (f: string) => (f.includes("/") || f.includes(".") ? `${ep.dir}/${f}` : f);
+  const clips: BusClip[] = [];
+  for (const [bus, list] of [["music", sc.music ?? []], ["ambience", sc.ambience ?? []]] as const) {
+    for (const m of list) {
+      const a = m.from !== undefined ? resolveTime(m.from, ep.clock) : 0, b = m.to !== undefined ? resolveTime(m.to, ep.clock) : d;
+      clips.push({ bus, src: file(m.file), start: a, maxDuration: b - a, volume: m.volume ?? 1, loop: m.loop ?? bus === "ambience", fadeIn: m.fadeIn ?? (bus === "music" ? 0.5 : 1), fadeOut: m.fadeOut ?? 1, trimStart: m.trimStart, ...(m.duck !== undefined ? { duck: m.duck } : {}) });
+    }
+  }
+  return {
+    narration: ep.narration, speech: speechStretches(ep.cues, ep.mono), clips: [...clips, ...sceneSounds],
+    gains: { ...BUS_GAIN_DEFAULT, ...(sc.mix ?? {}) }, duck: { music: 0.3, ambience: 0.7 }, duration: d,
+  };
+}

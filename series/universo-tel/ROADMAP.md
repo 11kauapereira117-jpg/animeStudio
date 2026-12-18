@@ -6,11 +6,28 @@ One stage at a time; each stage ends with the director's review.
 |---|---|---|
 | 1 | Engine audit, reference study, tool research, three visual proposals (A/B/C), modular cast, memory files | Delivered; director chose a B + C hybrid |
 | 2 | Proposal D (hybrid), motion and acting: hand poses, 10 emotions, directed clips, walks without sliding, stumble, 8 s test MP4 + automatic QA | Delivered; **D approved** as the identity |
-| 3 | Cinematic direction, dynamic editing and VFX: CameraDirector + measured zoom profiles, VFX library, hit stop, post blur, richer set, SFX, 10 s preview + QA | **Delivered — awaiting the director's review** |
-| 4 | Lip sync + dialogue staging (TTS/recorded cues, visemes in style D); caption system (word-by-word highlight) | — |
+| 3 | Cinematic direction, dynamic editing and VFX: CameraDirector + measured zoom profiles, VFX library, hit stop, post blur, richer set, SFX, 10 s preview + QA | Delivered; **APPROVED** as the official base (backup tag `universo-tel-etapa3`) |
+| 3.5 | Engine consolidation: external script format, external narration (MP3/WAV) as the clock, SRT import, word timing, dynamic captions, audio buses + ducking, segmented render with cache and checkpoints, reusable library | **Done — waiting for the first script and narration** |
+| 4 | First episode from the director's script and narration | Next |
 | 5 | Sets system: modular streets, school, home, shop; lighting moods | — |
-| 6 | Pipeline: script (from the narrative assistant) → director DSL → render 1080×1920, audio mix, export presets for TikTok/Shorts/Reels | — |
-| 7 | Pilot episode | — |
+| 6 | Export presets for TikTok/Shorts/Reels (loudness, covers), batch production | — |
+
+## Pending improvements (recorded at the Stage 3 approval)
+
+Requested by the director; to be done on top of the approved base, as episodes need them:
+
+1. **Secondary characters' movement** — background people are static; give them looping walks,
+   idle shifts and reactions (cheap, low-contrast, never competing with the cast).
+2. **More SFX variety** — the library has 16 sounds + one ambience (`assets/sfx`); add variations
+   per sound (random pick, pitch), cloth, footsteps per surface, phone UI, crowd, birds, cars.
+3. **Hand contact with objects** — fingers closing on the prop at the catch / grab frame, contact
+   points that stay put while the hand turns (today the grip is read from the hand drawing).
+4. **The phone must not overlap the hair and head** — e.g. `telShame` scratches the back of the head
+   with the phone in hand: keep the held prop on the far side of the head or release/pocket it
+   first; add a QA check (prop box vs head box).
+5. **More set variety** — street, school, home, shop interiors (Stage 5), lighting moods.
+6. **Better body acting** — more weight shifts, overlapping action on the torso and head,
+   anticipation on every big gesture, fewer held poses during narration.
 
 ## Open items after Stage 3
 

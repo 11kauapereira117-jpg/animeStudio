@@ -1,5 +1,41 @@
 # Universo TEL — CHANGELOG
 
+## Consolidation after Stage 3 — 2026-12-18
+
+### Decided
+- **Stage 3 approved** by the director: proposal D, the camera system, the VFX library and the
+  Stage 3 animation direction are the official base. Backup: commit d5b3d3c, local tag
+  `universo-tel-etapa3`. Recorded in CLAUDE.md, PROJECT, STYLE_GUIDE, ANIMATION_GUIDE, ROADMAP.
+- Pending improvements recorded in ROADMAP: secondary characters' movement, more SFX variety, hand
+  contact with objects, the phone not overlapping the hair/head, more sets, better body acting.
+
+### Added — episode intake pipeline (`src/episode/`), reusing the engine
+- Reused as they are: core `audioGain` ducking + cli `mixAudio`/`writeWav`/`decodeAudio`, lipsync
+  `voicedSegments`, core `cuesFromText`/`say`, `screenPoint`, the Stage 3 camera, VFX, clips, sets.
+- `script.ts`: the `roteiro.json` format (scenes, actors, beats: walk, place, face, view, emotion,
+  look, clip, react, grab, release, fx, sfx, talk, grade, freeze; camera beats with targets).
+- `timing.ts`: SRT import (BOM, CRLF, tags), word times over the voiced parts of each subtitle or
+  from an external word file, `TimeRef` (`c12`, `c12.end`, `c12:3`, `w40`, scene ids, `+s`, `m:ss`).
+- `build.ts`: registries (sets, directed clips, 10 reactions, effects), validator with clear
+  messages, one engine scene per script scene, the camera resolved on the compiled scene, freeze
+  that keeps the narration's sync, `talk` on the narration's real words, face/prop boxes.
+- `captions.ts` + `fontmetrics.ts`: 2–4-word captions measured from the font, one line first,
+  never ending on a lead word, active word yellow with a pop, zone chosen off faces and props.
+- `audio.ts`: buses narration / music / ambience / sfx / edit with gains, ducking driven by the
+  narration's spoken stretches, stems per bus for checking.
+- `render.ts`: segmented render, per-frame keys, checkpoint logs (a stop loses only the frames in
+  progress), resume, captions composited after the post blur, segment re-encode only on change,
+  concat + audio mux. `cli.ts` (check / audio / stills / render), `selftest.ts`.
+- `acting/clips3.ts` (Stage 3 clips moved out of the preview), `src/lib/` (one-import kit),
+  `assets/fonts/Inter-Black.otf` (OFL-1.1), `assets/sfx/` + `tools/sfxlib.py`, `episodes/_exemplo/`.
+
+### Validated (stand-in tones, not a narration; nothing delivered)
+- `check` reports unknown clips/effects/moves/anchors/sets, bad times and gaps between scenes.
+- Ducking: music −10 dB under the voice, back up in pauses ≥ 0.45 s.
+- Captions on stills: readable at 540 px, off the face and the phone.
+- Render resume: stopped at 63/81 frames → the rerun drew 18; a caption-only change re-encoded
+  without redrawing; an unchanged rerun did nothing; segment concat + audio mux OK.
+
 ## Stage 3 — 2026-12-18
 
 ### Decided

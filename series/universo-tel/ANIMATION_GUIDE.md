@@ -68,7 +68,10 @@ Full reference notes: `research/REFERENCES.md`.
   windows), sinking, stumble foot error vs plan, prop-to-hand distance, joint screen speed (pops),
   knee extension, placement continuity.
 
-## Stage 3 — camera, editing and VFX library (`src/cine/`)
+## Stage 3 — camera, editing and VFX library (`src/cine/`) — APPROVED
+
+The director approved this direction as the official base (consolidation after Stage 3): new
+episodes use these profiles, effects and acting rules; improvements are added on top of them.
 
 Measured grammar in `research/EDITING.md`. Use it like this:
 
@@ -100,3 +103,20 @@ Measured grammar in `research/EDITING.md`. Use it like this:
   not by scaling; keep the arc above and ahead of the face (QA: distance to the head in head radii).
 - **Arms**: when a hand rises at face height it stays ≥ 0.7 reach in front of the face, or goes
   behind the head; avoid `backOut` on big arm raises (elbow pops) — `sineOut` over 6–7 frames.
+
+## Episodes — timing to an external narration (`src/episode/`)
+
+- **The narration is the clock.** Never stretch or cut it to fit the picture; scenes are cut on the
+  narration's own subtitle and word times (`"c4"`, `"c4:3"`, `"w37"`) and tile it end to end.
+- **One script scene = one render segment = one shot sequence**: every scene starts on a camera cut
+  (an automatic two-shot when the script gives none). Inside a scene use moves (punch, reaction,
+  whip…) as in Stage 3.
+- **Hit stop with narration**: a `freeze` beat holds the picture for N frames while the clock goes
+  on (the action skips those frames), so sync is never lost. Keep it to 2–4 frames on impacts.
+- **Talk** beats move a character's mouth on the narration's real words (dialogue lines only; the
+  narrator is off screen). Without `palavras.json`, words are spread over the voiced parts of each
+  subtitle (energy detection), which is good to within a syllable.
+- **Captions** never cover a face or the held prop: the zone (low / bottom / high / mid) is chosen per
+  caption from the faces on screen, and kept between captions when possible so the eye stays still.
+- **Sound**: music ducks to 30 % under the voice (attack 0.15 s, release 0.4 s; breaths shorter than
+  0.45 s do not lift it); ambience to 70 %. SFX on beats (`sfx`), transition sounds on the `edit` bus.
