@@ -67,3 +67,36 @@ Full reference notes: `research/REFERENCES.md`.
 - **Automatic QA** (`src/qa8s.ts`): foot contact (≤ 1 px/frame while planted over 3-frame
   windows), sinking, stumble foot error vs plan, prop-to-hand distance, joint screen speed (pops),
   knee extension, placement continuity.
+
+## Stage 3 — camera, editing and VFX library (`src/cine/`)
+
+Measured grammar in `research/EDITING.md`. Use it like this:
+
+- **Write shots as moves on frame numbers** with `CameraDirector` (`camera.ts`). Each move frames a
+  `FocusTarget` resolved on the compiled scene (an actor anchor: head / hand / mouth…, a bone: footF,
+  a prop, a point, or a weighted `mix`), at a zoom and a screen position, with a lag when tracking.
+  Build the scene without camera, `resolver(c)` → `director.evaluate(n)` → `cameraTracks()` +
+  `post` ops. Deterministic, no fixed coordinates for anything that moves.
+- **Profiles** (30 fps): `snap` 4 f / 3 %, `object` 6 f / 3 %, `discovery` 7 f / 2 %, `reaction`
+  4 f / 5 %, `scare` 3 f / 7 % + shake, `comic` 5 f / 10 % + bounce, `emotional` 20 f sine,
+  `reveal` 9 f out, `return` 7 f, `whip` 6 f in-out + blur, `track`, `cut`, `punch`. Override any
+  value per move (`{ frames, shape, … }`). Do not repeat the same move twice in a row.
+- **Hit stop**: repeat a scene time in `plan.times` (2–4 frames on an impact); SFX and later
+  beats are placed in output frames (`beatsOut`).
+- **Blur** comes only from the camera's own motion (radial on fast zooms, directional on pans and
+  whips), applied after raster by `cine/render.ts`; holds stay sharp. Do not use the engine's
+  `camera.motionBlur` or layer `filter.blur` on large set planes: resvg aborts on CSS/SVG blur over
+  big groups (sky and clouds are fine).
+- **Effects** (`vfx.ts`) are attached to what causes them (anchors) and timed in frames:
+  movement (speedLines, dust, smear, trail), reaction (sweat, question, exclaim, scareLines, blush,
+  wideEyes, tears, shameShade, eyeShine, hearts, confusion), impact (impactStar, squash,
+  radialLines, pulse, freeze, shake), narrative (notification card, thought bubble, tumble views
+  for a flying flat prop, spotlight, darkened set, grades for memory / flashback / fantasy /
+  embarrassment). One effect per beat, for meaning — never to cover a pose or a contact.
+- **Comic timing** in the preview: anticipation (the foot shot) → event (trip) → consequence (the
+  phone flies) → the save (catch + hit stop) → pretending (tugs, chin up, hold) → the reaction that
+  pays it off (Nina's stifled laugh, then Tel realising) → cut out on the shame.
+- **Flying props**: keep the held size; turn them with tumble views (front/back × foreshortening),
+  not by scaling; keep the arc above and ahead of the face (QA: distance to the head in head radii).
+- **Arms**: when a hand rises at face height it stays ≥ 0.7 reach in front of the face, or goes
+  behind the head; avoid `backOut` on big arm raises (elbow pops) — `sineOut` over 6–7 frames.

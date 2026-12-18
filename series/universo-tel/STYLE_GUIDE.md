@@ -1,7 +1,8 @@
 # Universo TEL — STYLE GUIDE
 
-> **Status: direction D (hybrid of B and C) chosen by the director for development in Stage 2; under
-> review, not final-approved.** A, B and C are kept unchanged as backup (`deliverables/proposta-A/B/C.png`).
+> **Status: PROPOSAL D IS APPROVED as the main visual identity of Universo TEL** (the director, at the
+> start of Stage 3). Keep its characters, proportions, clothes, hair, expressions and functional
+> features. A, B and C are kept unchanged as backup (`deliverables/proposta-A/B/C.png`).
 
 ## Constant across proposals (the universe)
 

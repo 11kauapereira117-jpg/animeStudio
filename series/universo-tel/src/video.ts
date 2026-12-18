@@ -5,7 +5,7 @@
  *   npx tsx src/video.ts [width=720] [step=1] [workers=4]   → out/test8s/frames/, deliverables/teste-8s-D.mp4
  *   npx tsx src/video.ts sheet <first> <last> <step>         → a contact sheet of those frames
  */
-import { existsSync, execFileSync, spawn } from "node:child_process";
+import { execFileSync, spawn } from "node:child_process";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { evaluateScene, frameToSVG, type SceneDoc } from "@anime-studio/core";
 import { Rasterizer } from "@anime-studio/cli";

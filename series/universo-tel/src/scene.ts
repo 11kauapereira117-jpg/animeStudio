@@ -15,6 +15,7 @@ const DEPTH: Record<ProposalId, { y: number; k: number; x: number }> = {
   A: { y: 0, k: 1, x: 905 },
   B: { y: -170, k: 0.84, x: 930 },
   C: { y: -360, k: 0.66, x: 690 },
+  D: { y: -360, k: 0.66, x: 690 },
 };
 
 export async function testFrame(pid: ProposalId, file: string, width = W) {

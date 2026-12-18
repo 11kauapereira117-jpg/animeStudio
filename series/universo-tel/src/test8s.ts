@@ -172,23 +172,24 @@ export function bonePoint(c: CompiledScene, id: string, bone: string, time: numb
 }
 
 /** How the rig's view projects the feet's forward channel (measured, not assumed). */
-async function footMap(): Promise<FootMap> {
-  const d = JSON.parse(JSON.stringify(tel.doc));
+export async function footMapFor(doc: ToonDoc, scale: number, view: string): Promise<FootMap> {
+  const d = JSON.parse(JSON.stringify(doc));
   d.clips.m0 = { duration: 1, tracks: { "ik.footF.x": [[0, 0]], "ik.footF.y": [[0, 0]], "ik.footB.x": [[0, 0]], "ik.footB.y": [[0, 0]] } };
   d.clips.m1 = { duration: 1, tracks: { "ik.footF.x": [[0, 40]], "ik.footF.y": [[0, 0]], "ik.footB.x": [[0, 40]], "ik.footB.y": [[0, 0]] } };
   const sc = {
     format: "toon-scene", version: 1, width: 1080, height: 1920, fps: FPS, duration: 1, characters: { tel: "tel.toon.json" },
-    actors: [{ id: "a", character: "tel", x: 0, y: 1000, scale: S }, { id: "b", character: "tel", x: 0, y: 1000, scale: S }],
-    script: ["a", "b"].flatMap((id, i) => [{ at: 0, actor: id, action: "pose", control: "view", value: TEL_VIEW, duration: 0 }, { at: 0, actor: id, action: "play", clip: `m${i}`, loop: true, layer: 2, fadeIn: 0 }]),
+    actors: [{ id: "a", character: "tel", x: 0, y: 1000, scale }, { id: "b", character: "tel", x: 0, y: 1000, scale }],
+    script: ["a", "b"].flatMap((id, i) => [{ at: 0, actor: id, action: "pose", control: "view", value: view, duration: 0 }, { at: 0, actor: id, action: "play", clip: `m${i}`, loop: true, layer: 2, fadeIn: 0 }]),
   } as unknown as SceneDoc;
   const c = await prepareScene(sc, { characters: { tel: d } });
   const out = {} as FootMap;
   for (const f of ["F", "B"] as const) {
     const x0 = bonePoint(c, "a", `foot${f}`, 0.5)[0], x1 = bonePoint(c, "b", `foot${f}`, 0.5)[0];
-    out[f] = { a: (x1 - x0) / S / 40, b: x0 / S };
+    out[f] = { a: (x1 - x0) / scale / 40, b: x0 / scale };
   }
   return out;
 }
+const footMap = () => footMapFor(tel.doc, S, TEL_VIEW);
 
 /** Camera per frame: the shots of the plan (cuts are a change between two frames). */
 function camera(c: CompiledScene, curbX: number, nx: number) {

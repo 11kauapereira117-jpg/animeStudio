@@ -21,7 +21,12 @@ this workspace owns the engine, characters, animation, sets, camera, editing, VF
 | `series/universo-tel/src/acting/` | Stage 2 acting kit: `author.ts` (frame-keyed clips solved with `reach3d`), `hands.ts` (12 hand poses), `emotions.ts` (10 reactions), `clips.ts` (directed clips), `stumble.ts` (world-space trip choreography), `walk.ts` (`plantSteps`: no skid at heel strike), `sheets.ts` (hand/emotion sheets) |
 | `series/universo-tel/src/setD.ts` | `panoramaD` — the square in style D with a raised kerb, parallax layers |
 | `series/universo-tel/src/test8s.ts` / `video.ts` / `qa8s.ts` | The 8 s test: scene build (3 passes), parallel render + ffmpeg, automatic QA |
-| `series/universo-tel/deliverables/` | PNGs delivered to the director |
+| `series/universo-tel/src/cine/` | Stage 3 camera and VFX library: `camera.ts` (CameraDirector: FocusTarget, cut/punch/snap/reaction/object/scare/comic/emotional/reveal/return/whip/track, shake, pulse, tilt, post blur), `vfx.ts` (movement / reaction / impact / narrative effects), `render.ts` (time map for freezes, post blur, audio mux), `sheet.ts` (VFX sheet) |
+| `series/universo-tel/src/acting/stumble2.ts` | The Stage 3 trip (phone path ahead of the face, catch with weight, shame beat) |
+| `series/universo-tel/src/setD2.ts` | The square with more life and depth (people, flowers, drifting clouds, sky blur) |
+| `series/universo-tel/src/test10s.ts` / `qa10s.ts` | The 10 s preview (4 build passes + camera) and its QA over every frame (+ sound events) |
+| `series/universo-tel/research/sfx10s.py` / `EDITING.md` | Locally synthesised SFX mix (numpy); the measured editing grammar |
+| `series/universo-tel/deliverables/` | PNGs and MP4s delivered to the director |
 | `series/universo-tel/research/` | Reference study (frames/contact sheets are NOT committed; see REFERENCES.md) |
 | `packages/*` | The engine (core, rigid, kit, director, lipsync, remotion, cli…) — unchanged in Stage 1; Stage 2 added opt-in, backward-compatible options with tests (see CHANGELOG) |
 
@@ -42,6 +47,13 @@ npx tsx src/qa8s.ts                # automatic QA of the 240 frames -> out/test8
 npx tsx src/video.ts               # 240 frames 720x1280 + ffmpeg -> deliverables/teste-8s-D.mp4 (~15 min, 4 CPUs)
 npx tsx src/video.ts sheet 0 236 8 6  # contact sheet of the render
 npx tsx src/boardD.ts              # deliverables/proposta-D.png
+# Stage 3
+npx tsx src/cine/sheet.ts          # VFX sheet -> out/vfx-D.png
+npx tsx src/test10s.ts             # builds out/test10s/{scene,characters,plan}.json + check stills
+npx tsx src/qa10s.ts               # QA of every frame -> out/test10s/qa.txt, events.json (sound sync)
+python3 research/sfx10s.py         # SFX mix -> out/test10s/mix.wav (numpy only)
+npx tsx src/cine/render.ts test10s 720 4   # 300 frames + post blur + audio -> deliverables/teste-10s-D.mp4
+npx tsx src/cine/render.ts test10s sheet 0 299 6 10   # contact sheet
 ```
 
 Needs ImageMagick `convert` for the boards (present in the cloud container). Raster is
@@ -50,9 +62,10 @@ Needs ImageMagick `convert` for the boards (present in the cloud container). Ras
 ## Status
 
 - Stage 1 (audit, references, proposals A/B/C): delivered. The director asked for a hybrid of B and C.
-- Stage 2 (proposal D + motion/acting + 8 s test): **delivered, awaiting the director's review**.
-  D is the direction the director asked for, still under review — not marked final-approved.
-- Next: Stage 3 only after the director approves Stage 2.
+- Stage 2 (proposal D + motion/acting + 8 s test): delivered (commit e59be80).
+- **Proposal D is APPROVED** as the visual identity of the series (director, start of Stage 3).
+- Stage 3 (cinematic direction, dynamic editing, VFX, 10 s preview with SFX): **delivered, awaiting
+  the director's review**. Next: no full episode until the director approves Stage 3.
 
 ## Engine audit (Stage 1)
 

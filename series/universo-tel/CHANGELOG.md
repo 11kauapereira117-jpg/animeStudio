@@ -1,5 +1,34 @@
 # Universo TEL — CHANGELOG
 
+## Stage 3 — 2026-12-18
+
+### Decided
+- **Proposal D approved** by the director as the main visual identity (recorded in STYLE_GUIDE,
+  PROJECT, ROADMAP and CLAUDE.md). Stage 2 backup: commit e59be80 (local tag `universo-tel-etapa2`).
+
+### Added
+- `research/edit_study.py` + `research/EDITING.md`: the references' editing measured (shot lengths,
+  zoom frames/factor/overshoot/hold, whips, shakes) and mapped to camera profiles.
+- `src/cine/camera.ts` — CameraDirector: FocusTarget (anchor / bone / prop / point / mix), 13 move
+  profiles, tracking with lag, shake, pulse, tilt, post blur from the camera's own motion.
+- `src/cine/vfx.ts` — the effects library (movement, reaction, impact, narrative), attached to anchors.
+- `src/cine/render.ts` — renderer with an output→scene time map (hit stop), ImageMagick radial and
+  directional blur, audio mux; `src/cine/sheet.ts` — VFX sheet.
+- `src/acting/stumble2.ts`, `src/setD2.ts`, `src/test10s.ts`, `src/qa10s.ts`, `research/sfx10s.py`;
+  deliverable `teste-10s-D.mp4` (720×1280, 30 fps, 300 frames, synthesised SFX).
+
+### Fixed (Stage 2 notes and Stage 3 QA)
+- The phone no longer crosses the face: the throw comes forward under the chin and lets go ahead
+  of the face; the far arm flails behind the head. The phone keeps its held size in flight and
+  turns over with tumble views (front/back, foreshortened) instead of jumping to a big front view.
+- Elbow pop on the wave (127 px in one frame from a `backOut` raise) → `sineOut`, ≤ 13 px/frame.
+- Knee snap at the step onto the kerb (foot dropping 29 px in a frame) → eased lift.
+- Wave hand across the nose in the medium shot → raised above the head and forward.
+- Shame: head drops and turns away, torso hunches, the near hand scratches the back of the head,
+  blush + shame lines + a comic push.
+- Nina's ponytail spring loosened (more secondary motion); eye saccades phone → Nina → phone in flight → Nina.
+- Notification card covering the face; a drain grate reading as a skateboard under Tel's foot.
+
 ## Stage 2 — 2026-12-18
 
 ### Added
