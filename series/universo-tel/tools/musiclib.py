@@ -1,0 +1,212 @@
+"""
+The series' music beds, synthesised (numpy only, seeded, nothing to license — commercial use is
+fine). One bed per mood; the episode script places them with `music: [{file, from, to}]` and the
+audio bus ducks them under the voice.
+
+    python3 tools/musiclib.py        → assets/music/<name>.wav (44.1 kHz mono)
+
+Beds: casamento (organ, romantic), desafina (the same organ losing pitch: the comic break),
+drama (low brass stab + timpani roll), almoco (light plucked everyday groove),
+comica (pizzicato + bassoon + woodblock: the comic montage), festa (bright celebration sting).
+"""
+import os
+import wave
+
+import numpy as np
+
+SR = 44100
+OUT = os.path.join(os.path.dirname(__file__), "..", "assets", "music")
+rng = np.random.default_rng(7)
+
+
+def hz(n):
+    return 440.0 * 2 ** ((n - 69) / 12)
+
+
+def t_(d):
+    return np.arange(int(d * SR)) / SR
+
+
+def adsr(n, a=0.01, d=0.1, s=0.7, r=0.1):
+    e = np.full(n, float(s))
+    A, D, R = int(a * SR), int(d * SR), int(r * SR)
+    e[:A] = np.linspace(0, 1, max(A, 1))[:len(e[:A])]
+    e[A:A + D] = np.linspace(1, s, max(D, 1))[:len(e[A:A + D])]
+    if R and n > R:
+        e[-R:] *= np.linspace(1, 0, R)
+    return e
+
+
+def lp(x, fc):
+    a = np.exp(-2 * np.pi * fc / SR)
+    y = np.empty_like(x)
+    p = 0.0
+    for i, v in enumerate(x):
+        p = (1 - a) * v + a * p
+        y[i] = p
+    return y
+
+
+def organ(n, d, bend=0.0):
+    t = t_(d)
+    f = hz(n) * (1 + 0.004 * np.sin(2 * np.pi * 5.5 * t)) * 2 ** (bend * t / d / 12)
+    ph = 2 * np.pi * np.cumsum(f) / SR
+    x = sum(a * np.sin(k * ph) for k, a in [(1, 1), (2, 0.5), (3, 0.25), (4, 0.18), (6, 0.08)])
+    return x * adsr(len(t), 0.06, 0.1, 0.85, 0.15)
+
+
+def pluck(n, d, bright=0.5):
+    # Karplus–Strong string
+    f = hz(n)
+    N = int(SR / f)
+    buf = rng.uniform(-1, 1, N)
+    out = np.empty(int(d * SR))
+    for i in range(len(out)):
+        out[i] = buf[i % N]
+        buf[i % N] = 0.5 * (buf[i % N] + buf[(i + 1) % N]) * (0.994 + 0.005 * bright)
+    return out * adsr(len(out), 0.002, 0.05, 1, 0.05)
+
+
+def reed(n, d):
+    # a bassoon-like staccato: square through a low-pass
+    t = t_(d)
+    x = np.sign(np.sin(2 * np.pi * hz(n) * t))
+    return lp(x, 900) * adsr(len(t), 0.01, 0.05, 0.6, 0.04)
+
+
+def brass(n, d):
+    t = t_(d)
+    f = hz(n)
+    saw = 2 * ((f * t) % 1) - 1
+    cut = 400 + 2500 * np.exp(-t / 0.15)
+    y = np.empty_like(saw)
+    p = 0.0
+    for i, v in enumerate(saw):
+        a = np.exp(-2 * np.pi * cut[i] / SR)
+        p = (1 - a) * v + a * p
+        y[i] = p
+    return y * adsr(len(t), 0.02, 0.2, 0.5, 0.3)
+
+
+def block(d=0.08):
+    t = t_(d)
+    return np.sin(2 * np.pi * 1700 * t) * np.exp(-t / 0.015) + 0.4 * np.sin(2 * np.pi * 2600 * t) * np.exp(-t / 0.01)
+
+
+def timp(d, roll=False):
+    t = t_(d)
+    hit = lambda: np.sin(2 * np.pi * (95 + 30 * np.exp(-t / 0.05)) * t) * np.exp(-t / 0.5)
+    if not roll:
+        return hit()
+    out = np.zeros(len(t))
+    for k in range(0, len(t), int(0.045 * SR)):
+        h = hit()[: len(t) - k] * (0.3 + 0.7 * k / len(t))
+        out[k:] += h * 0.4
+    return out
+
+
+def place(buf, x, at):
+    i = int(at * SR)
+    m = min(len(x), len(buf) - i)
+    if m > 0:
+        buf[i:i + m] += x[:m]
+
+
+def casamento(d=8.0, bend=0.0):
+    out = np.zeros(int(d * SR))
+    beat = 60 / 76
+    prog = [[60, 64, 67], [65, 69, 72], [67, 71, 74], [60, 64, 67]]  # I IV V I
+    mel = [76, 77, 79, 79, 77, 76, 74, 72]
+    for i, ch in enumerate(prog * 2):
+        at = i * beat * 2
+        if at >= d:
+            break
+        for n in ch:
+            place(out, organ(n - 12, beat * 2, bend) * 0.22, at)
+    for i, n in enumerate(mel * 2):
+        at = i * beat
+        if at >= d:
+            break
+        place(out, organ(n, beat * 0.95, bend) * 0.18, at)
+    return out
+
+
+def desafina(d=3.0):
+    # the wedding organ sagging out of tune and slowing: a pitch dive on a held chord
+    out = np.zeros(int(d * SR))
+    for n in [60, 64, 67, 72]:
+        place(out, organ(n, d, bend=-7) * 0.25, 0)
+    return out * np.linspace(1, 0.3, len(out))
+
+
+def drama(d=2.4):
+    out = np.zeros(int(d * SR))
+    for n in [36, 43, 48]:
+        place(out, brass(n, 1.6) * 0.35, 0)
+    place(out, timp(1.4, roll=True) * 0.6, 0.6)
+    place(out, timp(1.0) * 0.8, 0.0)
+    return out
+
+
+def almoco(d=8.0):
+    out = np.zeros(int(d * SR))
+    beat = 60 / 104
+    chords = [[57, 60, 64], [53, 57, 60], [55, 59, 62], [52, 55, 59]]
+    k = 0
+    at = 0.0
+    while at < d:
+        ch = chords[(k // 8) % 4]
+        n = ch[k % 3] + (12 if k % 4 == 3 else 0)
+        place(out, pluck(n, 0.6) * 0.3, at)
+        if k % 2 == 0:
+            place(out, pluck(ch[0] - 12, 0.9, 0.2) * 0.35, at)
+        k += 1
+        at += beat / 2
+    return out
+
+
+def comica(d=8.0):
+    out = np.zeros(int(d * SR))
+    beat = 60 / 128
+    bass = [43, 50, 43, 50, 45, 52, 47, 50]
+    mel = [67, None, 69, 71, None, 67, 74, None, 72, 71, 69, None, 67, 66, 67, None]
+    for i in range(int(d / beat)):
+        place(out, pluck(bass[i % len(bass)], 0.25, 0.1) * 0.45, i * beat)
+        if i % 2 == 1:
+            place(out, block() * 0.25, i * beat)
+    for i in range(int(d / (beat / 2))):
+        n = mel[i % len(mel)]
+        if n:
+            place(out, reed(n - 12, beat * 0.4) * 0.22, i * beat / 2)
+    return out
+
+
+def festa(d=2.5):
+    out = np.zeros(int(d * SR))
+    for i, n in enumerate([72, 76, 79, 84]):
+        place(out, brass(n, 0.5) * 0.3, i * 0.11)
+    for n in [72, 76, 79, 84]:
+        place(out, brass(n, 1.6) * 0.25, 0.5)
+    place(out, timp(1.0) * 0.6, 0.5)
+    return out
+
+
+def write(name, x):
+    x = np.asarray(x, float)
+    x = x * (0.6 / max(1e-6, np.abs(x).max()))
+    n = int(0.02 * SR)
+    x[-n:] *= np.linspace(1, 0, n)
+    with wave.open(os.path.join(OUT, name + ".wav"), "wb") as w:
+        w.setnchannels(1)
+        w.setsampwidth(2)
+        w.setframerate(SR)
+        w.writeframes((x * 32767).astype("<i2").tobytes())
+
+
+BEDS = {"casamento": casamento, "desafina": desafina, "drama": drama, "almoco": almoco, "comica": comica, "festa": festa}
+
+if __name__ == "__main__":
+    os.makedirs(OUT, exist_ok=True)
+    for k, fn in BEDS.items():
+        write(k, fn())
+        print(k)

@@ -7,7 +7,7 @@ import type { AnimalLook, CartoonLook } from "@anime-studio/kit";
 
 export type MainCastId = "tel" | "nina" | "otavio";
 /** Episode 1 cast ("Cada espirro te faz voltar pro ex"): original characters in style D. */
-export type GuestCastId = "julia" | "bia" | "mae" | "pai" | "sogra" | "garcom" | "noiva" | "noivo" | "exNoiva" | "senhora" | "senhor" | "carente";
+export type GuestCastId = "julia" | "bia" | "mae" | "pai" | "sogra" | "garcom" | "noiva" | "noivo" | "exNoiva" | "senhora" | "senhor" | "carente" | "padre" | "fotografo" | "maeNoiva";
 export type CastId = MainCastId | GuestCastId;
 
 export interface CastMember {
@@ -189,6 +189,37 @@ const GUESTS: Record<GuestCastId, CastMember> = {
       hair: "bun", hairColor: "#e6e2dc", glasses: true, wrinkles: true,
       top: "cardigan", topColor: "#f4f1ea", top2: "#a888c8", bottom: "longSkirt", bottomColor: "#6b5a7a",
       shoes: "dress", shoeColor: "#3b2a22", limbs: "normal",
+    },
+    detail: { necklace: { kind: "pearls" } },
+    prop: "mug",
+  },
+  padre: {
+    id: "padre", role: "The priest at the wedding — bald with a grey fringe, round glasses, black cassock and white collar",
+    look: {
+      name: "Padre", build: "man", skin: "#f0c3a0", hair: "receding", hairColor: "#9aa3b5", glasses: true, heavy: 0.35,
+      top: "dress", topColor: "#23202c", bottom: "longSkirt", bottomColor: "#23202c",
+      shoes: "dress", shoeColor: "#1a1820", limbs: "normal",
+    },
+    detail: {},
+    prop: "book",
+  },
+  fotografo: {
+    id: "fotografo", role: "The wedding photographer — cap backwards, vest with pockets, keeps shooting whatever happens",
+    look: {
+      name: "Fotógrafo", build: "man", skin: "#c68a5e", hair: "buzz", hairColor: "#2a1c14", hat: "capBack", hatColor: "#3d8fe0",
+      top: "tee", topColor: "#86b6a1", bottom: "pants", bottomColor: "#4a5568", stubble: true,
+      shoes: "sneakers", shoeColor: "#f4f1ea", limbs: "normal",
+    },
+    detail: {},
+    prop: "phone",
+  },
+  maeNoiva: {
+    id: "maeNoiva", role: "The bride's mother — big lilac hat, pearls, a hanky ready to cry (she faints)",
+    look: {
+      name: "Mãe da noiva", build: "woman", female: true, skin: "#e8b8a0", heavy: 0.35,
+      hair: "perm", hairColor: "#8a5a3c", hat: "bowler", hatColor: "#c9a8e0", lipstick: "#b8243c", earrings: true,
+      top: "dress", topColor: "#b48ad0", bottom: "longSkirt", bottomColor: "#9a74b8",
+      shoes: "heels", shoeColor: "#6b4a8a", limbs: "normal",
     },
     detail: { necklace: { kind: "pearls" } },
     prop: "mug",

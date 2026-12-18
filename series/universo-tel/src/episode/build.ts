@@ -24,7 +24,9 @@ import { authorClip, type ActSpec } from "../acting/author";
 import { ninaGasp, ninaLaugh, ninaWave, telLookUp, telNotice, telPhone, telWave } from "../acting/clips";
 import { telShame, telWaveHigh } from "../acting/clips3";
 import { SNEEZE_HIT, sneeze } from "../acting/sneeze";
-import { EMOTIONS, type EmotionName } from "../acting/emotions";
+import { EMOTIONS, type Reaction } from "../acting/emotions";
+import { COMIC, type ComicReaction, lifeClip } from "../acting/comic";
+import { objectDef, OBJECT_KINDS, type ObjectKind } from "../objects";
 import { PROP_SCALE } from "../acting/sheets";
 import { CameraDirector, type CameraOut, cameraTracks, type FocusTarget, type PostOp, PROFILES, resolver, type ZoomKind } from "../cine/camera";
 import * as V from "../cine/vfx";
@@ -41,6 +43,8 @@ export const STAND = 560;
 const FLOOR = 1600;
 
 // ---------------------------------------------------------------- registries
+/** Every reaction by name: the ten emotions (acting/emotions) + the comic library (acting/comic). */
+export const REACTIONS: Record<string, ComicReaction> = { ...(EMOTIONS as Record<string, Reaction>), ...COMIC };
 type Doc = Record<string, any>;
 /** Directed clips by name (authored on whichever cast member uses them). */
 export const CLIPS: Record<string, (d: Doc) => ActSpec> = {
@@ -149,7 +153,9 @@ function ensureClip(doc: Doc, name: string): boolean {
   if (doc.clips[name]) return true;
   if (CLIPS[name]) { doc.clips[name] = authorClip(doc, CLIPS[name]!(doc)); return true; }
   const m = name.match(/^react_(.+)$/);
-  if (m && EMOTIONS[m[1] as EmotionName]) { doc.clips[name] = authorClip(doc, EMOTIONS[m[1] as EmotionName].act(doc)); return true; }
+  if (m && REACTIONS[m[1]!]) { doc.clips[name] = authorClip(doc, REACTIONS[m[1]!]!.act(doc)); return true; }
+  const l = name.match(/^life_(\d)$/);
+  if (l) { doc.clips[name] = authorClip(doc, lifeClip(+l[1]!)); return true; }
   return false;
 }
 
@@ -185,17 +191,24 @@ export function validate(ep: Episode): Issue[] {
         return t;
       } catch (e) { err(where, (e as Error).message); return undefined; }
     };
+    for (const [id, o] of Object.entries(s.objects ?? {})) {
+      if (!OBJECT_KINDS.includes(o.kind)) err(`${W} object ${id}`, `unknown kind "${o.kind}" (known: ${OBJECT_KINDS.join(", ")})`);
+      if (o.heldBy && !s.actors[o.heldBy]) err(`${W} object ${id}`, `heldBy "${o.heldBy}" is not an actor of this scene`);
+      if (!o.heldBy && (o.x === undefined || o.y === undefined)) err(`${W} object ${id}`, "needs x and y (or heldBy)");
+    }
+    const vt = chainTimes(s.beats ?? [], (r) => loc(r, W) ?? 0);
     for (const [k, b] of (s.beats ?? []).entries()) {
       const where = `${W} beat ${k + 1} (${b.do})`;
-      loc(b.at, where);
+      if (vt[k]! < -0.001 || vt[k]! > end - start + 0.001) warn(where, `chained time ${vt[k]!.toFixed(2)} s is outside the scene`);
       if (!(BEAT_KINDS as readonly string[]).includes(b.do)) { err(where, `unknown beat "${b.do}" (known: ${BEAT_KINDS.join(", ")})`); continue; }
-      const needsActor = !["sfx", "grade", "freeze"].includes(b.do) && !(b.do === "fx" && SCENE_FX.has(b.fx));
+      const needsActor = !["sfx", "grade", "freeze", "obj", "drop"].includes(b.do) && !(b.do === "fx" && SCENE_FX.has(b.fx));
       if (needsActor && (!b.actor || !s.actors[b.actor])) err(where, `needs an actor of this scene (${Object.keys(s.actors).join(", ")})`);
       const c = b.actor ? characterOf(b.actor, s) : undefined;
       if (b.do === "clip" && c && !ensureClip(characters[c] as Doc, b.clip)) err(where, `unknown clip "${b.clip}" (directed: ${Object.keys(CLIPS).join(", ")}; kit: ${Object.keys((characters[c] as Doc).clips).slice(0, 12).join(", ")}…)`);
       if (c && b.do === "emotion") checkPose(characters[c] as Doc, b.value, undefined, where);
       if (c && b.do === "view") checkPose(characters[c] as Doc, undefined, b.view, where);
-      if (b.do === "react" && !EMOTIONS[b.name as EmotionName]) err(where, `unknown reaction "${b.name}" (known: ${Object.keys(EMOTIONS).join(", ")})`);
+      if (b.do === "react" && !REACTIONS[b.name]) err(where, `unknown reaction "${b.name}" (known: ${Object.keys(REACTIONS).join(", ")})`);
+      if ((b.do === "obj" || b.do === "drop") && !s.objects?.[b.object]) err(where, `no object "${b.object}" in this scene (${Object.keys(s.objects ?? {}).join(", ") || "none"})`);
       if (b.do === "fx" && !FX[b.fx]) err(where, `unknown effect "${b.fx}" (known: ${Object.keys(FX).join(", ")})`);
       if (b.do === "sfx" && !b.sound.includes(".") && !existsSync(`${import.meta.dirname}/../../assets/sfx/${b.sound}.wav`)) err(where, `unknown sound "${b.sound}"`);
       if (b.do === "grade" && !(b.grade in V.GRADES)) err(where, `unknown grade "${b.grade}" (known: ${Object.keys(V.GRADES).join(", ")})`);
@@ -244,10 +257,22 @@ export function localTime(ref: string | number, ep: Episode, sceneStart: number)
   if (typeof ref === "string" && /^\s*\+/.test(ref)) return +ref.replace("+", "");
   return resolveTime(ref, ep.clock) - sceneStart;
 }
+/** Beat times in script order: "^" = the previous beat's time, "^+0.3" / "^-0.1" = offset from it. */
+export function chainTimes(beats: { at: string | number }[], lt: (r: string | number) => number): number[] {
+  const out: number[] = [];
+  let prev = 0;
+  for (const b of beats) {
+    const m = typeof b.at === "string" ? b.at.match(/^\s*\^\s*([+-]\s*[\d.]+)?\s*$/) : null;
+    prev = m ? prev + (m[1] ? +m[1].replace(/\s/g, "") : 0) : lt(b.at);
+    out.push(prev);
+  }
+  return out;
+}
 const localTimeSafe = (ref: string | number, ep: Episode, s0: number) => { try { return localTime(ref, ep, s0); } catch { return NaN; } };
 
 // ---------------------------------------------------------------- camera targets
-const propIds = (s: SceneScript) => Object.entries(s.actors).filter(([, a]) => a.holding).map(([id, a], i, all) => propId(a.holding!, id, all.findIndex(([, b]) => b.holding === a.holding) === i));
+const propIds = (s: SceneScript) => [...Object.keys(s.objects ?? {}), ...heldIds(s)];
+const heldIds = (s: SceneScript) => Object.entries(s.actors).filter(([, a]) => a.holding).map(([id, a], i, all) => propId(a.holding!, id, all.findIndex(([, b]) => b.holding === a.holding) === i));
 const propId = (kind: string, actor: string, first: boolean) => (first ? kind : `${kind}_${actor}`);
 
 export function focus(t: CamTarget, s: SceneScript, offset?: [number, number]): FocusTarget {
@@ -299,7 +324,7 @@ export async function buildScene(ep: Episode, index: number): Promise<BuiltScene
   const held: Record<string, HeldProp & { id: string }> = {};
   const actors: Record<string, unknown>[] = [];
   const usedChars = new Set<string>();
-  const ids = propIds(s);
+  const ids = heldIds(s);
   let k = 0;
   const xNow: Record<string, number> = {};
   for (const [id, a] of Object.entries(s.actors)) {
@@ -316,6 +341,11 @@ export async function buildScene(ep: Episode, index: number): Promise<BuiltScene
     sc.push({ actor: id, at: 0, action: "pose", control: "view", value: a.view ?? "q64", duration: 0 });
     sc.push({ actor: id, at: 0, action: "pose", control: "emotion", value: a.emotion ?? "neutral", duration: 0 });
     sc.push({ actor: id, at: 0, action: "play", clip: "idle", loop: true, layer: -1 });
+    if (a.life !== false) {
+      const v = [...id].reduce((h, ch) => h + ch.charCodeAt(0), 0) % 4;
+      ensureClip(characters[c] as Doc, `life_${v}`);
+      sc.push({ actor: id, at: 0, action: "play", clip: `life_${v}`, loop: true, layer: 0 });
+    }
     if (a.holding) {
       const h = heldProp(a.holding, p.ink, p.line, scale * PROP_SCALE);
       const pid = ids[k++]!;
@@ -330,8 +360,26 @@ export async function buildScene(ep: Episode, index: number): Promise<BuiltScene
       sc.push({ actor: id, at: 0, action: "play", clip: a.idle, loop: true, layer: 1, fadeIn: 0 });
     }
   }
-  // ---- beats, in time order
-  const beats = [...(s.beats ?? [])].map((b) => ({ b, t: lt(b.at) })).sort((x, y) => x.t - y.t);
+  // ---- scene objects (objects.ts): engine props, physics when they have a body
+  const objKeys: Record<string, Record<string, [number, number, string?][]>> = {};
+  const objNow: Record<string, { x: number; y: number; rotation: number; scale: number; opacity: number }> = {};
+  let physics = false;
+  for (const [oid, o] of Object.entries(s.objects ?? {})) {
+    const def = objectDef(o.kind as ObjectKind, p.ink, p.line, o.label);
+    const holder = o.heldBy ? s.actors[o.heldBy] : undefined;
+    const x = o.x ?? holder?.x ?? 540, y = o.y ?? (holder ? (holder.y ?? set.floor) - 250 : set.floor);
+    const sc0 = (o.scale ?? 1) * S;
+    if (def.body) physics = true;
+    props.push({ id: oid, art: def.art, x, y, z: o.z ?? 3, scale: sc0, ...(o.rotation ? { rotation: o.rotation } : {}), ...(def.body ? { body: def.body } : {}) });
+    objNow[oid] = { x, y, rotation: o.rotation ?? 0, scale: sc0, opacity: o.hidden ? 0 : 1 };
+    objKeys[oid] = {};
+    if (o.hidden) objKeys[oid]!.opacity = [[0, 0]];
+    if (o.heldBy) sc.push({ actor: o.heldBy, at: 0, action: "grab", prop: oid, ...(def.grab ?? {}), anchor: o.anchor ?? (def.grab?.anchor as string) ?? "hand" });
+  }
+  const holderOf: Record<string, string | undefined> = Object.fromEntries(Object.entries(s.objects ?? {}).map(([oid, o]) => [oid, o.heldBy]));
+  // ---- beats, in time order ("^" chains on the previous beat of the script)
+  const bt = chainTimes(s.beats ?? [], lt);
+  const beats = [...(s.beats ?? [])].map((b, i) => ({ b, t: Math.max(0, Math.min(dur, bt[i]!)) })).sort((x, y) => x.t - y.t);
   let layer = 2;
   let grade: { name: string; keys: unknown[] } | undefined;
   const freezes: [number, number][] = [];
@@ -364,19 +412,35 @@ export async function buildScene(ep: Episode, index: number): Promise<BuiltScene
         break;
       }
       case "react": {
-        const r = EMOTIONS[b.name as EmotionName];
+        const r = REACTIONS[b.name]!;
         ensureClip(characters[c!] as Doc, `react_${b.name}`);
+        if (r.view) act({ action: "pose", control: "view", value: r.view, duration: 0.1 });
         act({ action: "pose", control: "emotion", value: r.emotion, duration: 0.08 });
         act({ action: "play", clip: `react_${b.name}`, layer: layer++, fadeIn: 0.05, fadeOut: 0.2 });
         if (r.fx) sc.push(V.faceFx(fr(t) + 2, A!, r.fx, 4) as unknown as Record<string, unknown>);
+        for (const [f, e] of r.seq ?? []) sc.push({ actor: A, at: R(t + f / fps), action: "pose", control: "emotion", value: e, duration: 0.06 });
+        if (r.burst && FX[r.burst]) { const x = FX[r.burst]!(fr(t) + (r.burstAt ?? 2), A!, {}); for (const y of Array.isArray(x) ? x : [x]) sc.push(y as Record<string, unknown>); }
+        // whole-body moves (a faint, a hop, a stumble): deltas on the placement, "forward" = facing
+        const fwd = (s.actors[A!]?.facing === "left") ? -1 : 1;
+        const base: Record<string, number> = { rotation: 0, y: s.actors[A!]?.y ?? set.floor, x: xNow[A!] ?? 0 };
+        for (const [ch, keys] of Object.entries(r.place ?? {})) {
+          for (let i = 1; i < keys!.length; i++) {
+            const [f0] = keys![i - 1]!, [f1, v, e] = keys![i]!;
+            const val = ch === "y" ? base.y! + v : ch === "x" ? base.x! + v * fwd : v * fwd;
+            sc.push({ actor: A, at: R(t + f0 / fps), action: "set", channel: ch, value: R(val), duration: R((f1 - f0) / fps), ease: e ?? "easeInOut" });
+          }
+          if (ch === "x") xNow[A!] = base.x! + keys![keys!.length - 1]![1] * fwd;
+        }
         break;
       }
       case "grab": {
         const h = Object.values(held).find((x) => x.id === b.prop);
-        act({ action: "grab", prop: b.prop, ...(h?.grab ?? { anchor: "hand" }) });
+        const od = s.objects?.[b.prop] ? objectDef(s.objects[b.prop]!.kind as ObjectKind, p.ink, p.line).grab : undefined;
+        act({ action: "grab", prop: b.prop, ...(h?.grab ?? od ?? { anchor: "hand" }) });
+        holderOf[b.prop] = A;
         break;
       }
-      case "release": act({ action: "release", prop: b.prop ?? held[A!]?.id }); break;
+      case "release": act({ action: "release", prop: b.prop ?? held[A!]?.id, ...(s.objects?.[b.prop ?? ""] ? { keep: true } : {}) }); if (b.prop) holderOf[b.prop] = undefined; break;
       case "fx": {
         const r = FX[b.fx]!(fr(t), A ?? "", { frames: b.frames, offset: b.offset, scale: b.scale });
         for (const x of Array.isArray(r) ? r : [r]) sc.push(x as Record<string, unknown>);
@@ -425,14 +489,37 @@ export async function buildScene(ep: Episode, index: number): Promise<BuiltScene
         if (b.x !== undefined) { act({ action: "set", channel: "x", value: b.x, duration: 0 }); xNow[A!] = b.x; }
         for (const x of V.poof(fr(t), A!, true)) sc.push(x as Record<string, unknown>);
         break;
+      case "obj": {
+        const o = objNow[b.object]!, K = objKeys[b.object]!, d = b.dur ?? 0.3, e = b.ease ?? "easeInOut";
+        const key = (ch: keyof typeof o, v: number, mid?: number) => {
+          const L = (K[ch] ??= [[0, o[ch]]]);
+          if (L[L.length - 1]![0] < R(t)) L.push([R(t), o[ch]]);
+          if (mid !== undefined) L.push([R(t + d / 2), mid, "easeOut"]);
+          L.push([R(t + d), v, mid !== undefined ? "easeIn" : e]);
+          o[ch] = v;
+        };
+        if (b.to) { key("x", b.to[0]); key("y", b.to[1], b.arc ? Math.min(o.y, b.to[1]) - b.arc : undefined); }
+        if (b.rotation !== undefined) key("rotation", b.rotation);
+        if (b.scale !== undefined) key("scale", b.scale * S);
+        if (b.opacity !== undefined) key("opacity", b.opacity);
+        break;
+      }
+      case "drop": {
+        const h = b.actor ?? holderOf[b.object];
+        if (h) { sc.push({ actor: h, at: R(t), action: "release", prop: b.object, ...(b.velocity ? { velocity: b.velocity } : {}) }); holderOf[b.object] = undefined; }
+        else sc.push({ at: R(t), action: "impulse", prop: b.object, vector: b.velocity ?? [0, 0] });
+        break;
+      }
     }
   }
+  for (const [oid, K] of Object.entries(objKeys)) for (const [ch, L] of Object.entries(K)) tracks[`props.${oid}.${ch}`] = L;
   if ((setArt.layers as { id: string }[]).some((l) => l.id === "clouds")) tracks["layers.clouds.x"] = [[0, 0], [R(dur), 46 * (dur / 10), "linear"]];
   const doc = (cam?: CameraOut): SceneDoc => ({
     format: "toon-scene", version: 1, width: 1080, height: 1920, fps, duration: dur, background: setArt.background,
     characters: Object.fromEntries([...usedChars].map((c) => [c, `${c}.toon.json`])),
     camera: { x: 540, y: 960, zoom: 1 },
     style: { smear: 0.5 },
+    ...(physics ? { world: { gravity: [0, 2600], ground: set.floor } } : {}),
     ...(grade ? { lighting: { grade: { ...V.GRADES[grade.name as keyof typeof V.GRADES], opacity: 0 } } } : {}),
     layers: setArt.layers,
     props,

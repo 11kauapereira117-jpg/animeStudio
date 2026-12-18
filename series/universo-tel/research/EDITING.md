@@ -46,3 +46,16 @@ their own shot (a cut, then a small push); the joke's payoff is a reaction shot,
 Rules kept: a move lands and the shot carries on (hold ≈ 1 f, then the action); never the same
 move twice in a row; reactions get a cut; blur only on camera moves; effects attached to what
 causes them. Shot lengths of the preview: 24–76 frames (the Vitinho range).
+
+## Frame study at 0.1 s (Stage 3.5, Vitinho clips available in the session)
+
+Only the two Vitinho clips provided were analysed frame by frame; Tito and Kaiser were not re-studied.
+- Shots last 0.4–1.2 s, and every shot has an action inside it (blink, entrance, gesture, fall).
+- Transitions: 1–2 frame whip/zoom-blur; a white radial ring flashes on impacts.
+- Extreme inserts on a graphic background (an eye) and graphic badges (a timer) explain a beat.
+- Giant foreground objects; physical gags the narration never mentions (a running gag).
+- Crowds of extras walk past; the camera drifts or dollies out slowly inside a shot.
+- Captions: 2 words, one highlighted in yellow.
+Applied in preview v2: a change every 0.3–1.2 s, object follows (ring, bouquet, charger, counter),
+reaction cuts motivated by looks, 3-frame freeze on the sneeze, background gags (padre walks off,
+photographer keeps shooting, mother faints).

@@ -46,6 +46,24 @@ export interface ActorSetup {
   scale?: number;
   /** Starts invisible (comes in with an "appear" beat). */
   hidden?: boolean;
+  /** Breathing and sway between beats (default true for people; false = stock still). */
+  life?: boolean;
+}
+
+/** A scene object (objects.ts): a ring, a bouquet, a box… placed, held, moved, dropped. */
+export interface ObjectSetup {
+  kind: import("../objects").ObjectKind;
+  x?: number;
+  y?: number;
+  z?: number;
+  scale?: number;
+  rotation?: number;
+  /** Text on it (a calendar's month, a counter's number). */
+  label?: string;
+  /** In this actor's hand from the start (anchor "hand", or `anchor`). */
+  heldBy?: string;
+  anchor?: string;
+  hidden?: boolean;
 }
 
 /** One beat: something that happens at a time. `actor` is required for actor beats. */
@@ -70,6 +88,10 @@ export type Beat = { at: TimeRef; actor?: string } & (
   /** Poof away / poof in (the sneeze teleport); `appear` at a new place: give `x`. */
   | { do: "vanish"; sound?: boolean }
   | { do: "appear"; x?: number; sound?: boolean }
+  /** Move an object by keyed tracks: to a point (optionally on an arc), turn, scale, fade. */
+  | { do: "obj"; object: string; to?: Vec; dur?: number; rotation?: number; scale?: number; opacity?: number; ease?: string; arc?: number }
+  /** Let go of a held object with a velocity (it falls with the physics), or kick a loose one. */
+  | { do: "drop"; object: string; velocity?: Vec }
 );
 
 /** Camera beats. A target is "tel" / "tel.head" / "tel.hand" (an anchor), "tel@footF" (a bone),
@@ -90,6 +112,7 @@ export interface SceneScript {
   set: string;
   setOptions?: Record<string, unknown>;
   actors: Record<string, ActorSetup>;
+  objects?: Record<string, ObjectSetup>;
   beats?: Beat[];
   camera?: CameraBeat[];
   /** Captions in this scene: zone preference, or false to hide them. */
@@ -117,7 +140,7 @@ export interface EpisodeScript {
   scenes: SceneScript[];
 }
 
-export const BEAT_KINDS = ["walk", "place", "face", "view", "emotion", "look", "clip", "react", "grab", "release", "fx", "sfx", "talk", "grade", "freeze", "sneeze", "vanish", "appear"] as const;
+export const BEAT_KINDS = ["walk", "place", "face", "view", "emotion", "look", "clip", "react", "grab", "release", "fx", "sfx", "talk", "grade", "freeze", "sneeze", "vanish", "appear", "obj", "drop"] as const;
 
 /** Problems found in a script, with where. Errors stop the build; warnings do not. */
 export interface Issue { level: "error" | "warning"; where: string; msg: string }

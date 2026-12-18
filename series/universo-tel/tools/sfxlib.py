@@ -15,6 +15,8 @@ import numpy as np
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "research"))
 import sfx10s as s  # noqa: E402
+sys.path.insert(0, os.path.dirname(__file__))
+import sfx2  # noqa: E402
 
 OUT = os.path.join(os.path.dirname(__file__), "..", "assets", "sfx")
 
@@ -52,6 +54,7 @@ def write(name, x):
 
 def main():
     os.makedirs(OUT, exist_ok=True)
+    LIBRARY.update(sfx2.LIBRARY)
     for name, fn in LIBRARY.items():
         write(name, fn())
         print(name)
