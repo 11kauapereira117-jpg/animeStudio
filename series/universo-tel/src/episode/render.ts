@@ -72,6 +72,8 @@ export function prepareSegment(dir: string, doc: SceneDoc, plan: SegmentPlan): n
     else todo.push(f);
   }
   writeFileSync(`${dir}/done-0.log`, keep.length ? keep.join("\n") + "\n" : "");
+  // a scene that got shorter leaves frames past its end in raw/: the encoder would play them too
+  for (const x of readdirSync(`${dir}/raw`)) { const m = /^f(\d+)\.png$/.exec(x); if (m && +m[1]! >= plan.frames) rmSync(`${dir}/raw/${x}`); }
   return todo;
 }
 
