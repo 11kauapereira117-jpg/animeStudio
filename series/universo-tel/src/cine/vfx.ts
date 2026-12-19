@@ -103,6 +103,9 @@ export const GRADES = {
   fantasy: { color: "#ffb3e6", blend: "soft-light" },
   embarrassed: { color: "#ff8a8a", blend: "soft-light" },
   gloom: { color: "#4a4f8a", blend: "multiply" },
+  // EP02: time of day on the outdoor sets (sunset in the square, the street at night)
+  dusk: { color: "#ff9a5a", blend: "multiply" },
+  night: { color: "#2a3570", blend: "multiply" },
 } as const;
 
 /** Scene `tracks` keys turning a grade on over `frames` and off later. */

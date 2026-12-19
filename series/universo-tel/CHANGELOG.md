@@ -1,5 +1,14 @@
 # Universo TEL — CHANGELOG
 
+## EP02 "Nessa cidade, tudo que tu pensa da tua ex sai em voz alta" (c1–c52, 2:42)
+
+- Narration from Lovable "Narrações de Animação" (free credits), 22 scenes in `episodes/ep02-ex-em-voz-alta/`
+  (gen.py → roteiro.json, PLANO.md). Bia/Júlia keep the EP01 looks (director's decision).
+- New sets `academia`, `banco`, `sala`, `mercado` (src/interiors3.ts); objects thought / multa / sign /
+  chat / glass / cart / bench (src/objects2.ts); clips coverMouth / touchMouth / headDown
+  (src/acting/clips4.ts); guests roberto, marido, esposa, fiscal, multado; grades dusk / night;
+  11 new SFX (tools/sfx3.py) and the `piano` bed.
+
 
 
 

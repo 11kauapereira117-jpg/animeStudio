@@ -17,6 +17,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "research"))
 import sfx10s as s  # noqa: E402
 sys.path.insert(0, os.path.dirname(__file__))
 import sfx2  # noqa: E402
+import sfx3  # noqa: E402
 
 OUT = os.path.join(os.path.dirname(__file__), "..", "assets", "sfx")
 
@@ -55,9 +56,15 @@ def write(name, x):
 def main():
     os.makedirs(OUT, exist_ok=True)
     LIBRARY.update(sfx2.LIBRARY)
+    LIBRARY.update(sfx3.LIBRARY)
+    only = sys.argv[1:]  # `python3 tools/sfxlib.py name …` writes only those sounds
     for name, fn in LIBRARY.items():
+        if only and name not in only:
+            continue
         write(name, fn())
         print(name)
+    if only:
+        return
     # the outdoor bed, 10 s, loopable by the audio bus (crossfaded ends)
     s.DUR = 10.0
     amb = s.ambience()

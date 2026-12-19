@@ -22,11 +22,13 @@ import { heldProp, type HeldProp } from "../props";
 import { panoramaD } from "../setD";
 import { panoramaD2 } from "../setD2";
 import { kitchen, wedding } from "../interiors";
+import { aisle, bank, gym, livingRoom } from "../interiors3";
 import { plantSteps } from "../acting/walk";
 import { authorClip, type ActSpec } from "../acting/author";
 import { ninaGasp, ninaLaugh, ninaWave, telLookUp, telNotice, telPhone, telWave } from "../acting/clips";
 import { telShame, telWaveHigh } from "../acting/clips3";
 import { SNEEZE_HIT, sneeze } from "../acting/sneeze";
+import { coverMouth, headDown, touchMouth } from "../acting/clips4";
 import { EMOTIONS, type Reaction } from "../acting/emotions";
 import { COMIC, type ComicReaction, lifeClip } from "../acting/comic";
 import { objectDef, OBJECT_KINDS, type ObjectKind } from "../objects";
@@ -56,6 +58,7 @@ export const CLIPS: Record<string, (d: Doc) => ActSpec> = {
   telWave: (d) => telWaveHigh(d), telWaveLow: (d) => telWave(d), telShame: (d) => telShame(d),
   ninaWave: (d) => ninaWave(d), ninaGasp: (d) => ninaGasp(d), ninaLaugh: () => ninaLaugh(),
   sneeze: (d) => sneeze(d),
+  coverMouth: (d) => coverMouth(d), touchMouth: (d) => touchMouth(d), headDown: (d) => headDown(d),
 };
 
 /** Sets by name. Options override the defaults (curbX, horizon, frontBushes…). */
@@ -67,6 +70,10 @@ export const SETS: Record<string, { floor: number; build: (o: Record<string, any
   loja: { floor: FLOOR, build: (o) => shop(o) },
   quarto: { floor: FLOOR, build: (o) => bedroom(o) },
   prefeitura: { floor: FLOOR, build: (o) => podium(o) },
+  academia: { floor: FLOOR, build: (o) => gym(o) },
+  banco: { floor: FLOOR, build: (o) => bank(o) },
+  sala: { floor: FLOOR, build: (o) => livingRoom(o) },
+  mercado: { floor: FLOOR, build: (o) => aisle(o) },
   praca_d: { floor: FLOOR, build: (o) => panoramaD({ curbX: 1100, floor: FLOOR, curbH: 40, horizon: 1010, vx: 540, x0: -700, x1: 2400, frontBushes: [140, 1790], ...o }) },
 };
 

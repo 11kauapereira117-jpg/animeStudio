@@ -262,6 +262,24 @@ def noite(d=6.0):
     return out
 
 
+def piano(d=8.0):
+    # EP02 heart-to-heart: soft felt piano, slow broken chords (I-V-vi-IV) and a sparse melody
+    out = np.zeros(int(d * SR))
+    beat = 60 / 72
+    chords = [[60, 67, 72, 76], [55, 62, 67, 71], [57, 64, 69, 72], [53, 60, 65, 69]]
+    mel = [79, None, 76, 74, 76, None, 72, None]
+    for bar in range(int(d / (beat * 4)) + 1):
+        ch = chords[bar % 4]
+        for i, n in enumerate(ch + ch[2:0:-1]):
+            at = bar * beat * 4 + i * beat * 4 / 6
+            if at < d:
+                place(out, pluck(n - 12 if i == 0 else n, 2.4, 0.08) * (0.26 if i == 0 else 0.16), at)
+        n = mel[bar % len(mel)]
+        if n and bar * beat * 4 + beat < d:
+            place(out, pluck(n, 2.8, 0.12) * 0.2, bar * beat * 4 + beat)
+    return lp(out, 3200)
+
+
 def write(name, x):
     x = np.asarray(x, float)
     x = x * (0.6 / max(1e-6, np.abs(x).max()))
@@ -274,10 +292,14 @@ def write(name, x):
         w.writeframes((x * 32767).astype("<i2").tobytes())
 
 
-BEDS = {"casamento": casamento, "desafina": desafina, "drama": drama, "almoco": almoco, "comica": comica, "festa": festa, "romance": romance, "suspense": suspense, "valsa": valsa, "montagem": montagem, "noite": noite}
+BEDS = {"casamento": casamento, "desafina": desafina, "drama": drama, "almoco": almoco, "comica": comica, "festa": festa, "romance": romance, "suspense": suspense, "valsa": valsa, "montagem": montagem, "noite": noite, "piano": piano}
 
 if __name__ == "__main__":
     os.makedirs(OUT, exist_ok=True)
+    import sys
+    only = sys.argv[1:]  # `python3 tools/musiclib.py piano` writes only that bed
     for k, fn in BEDS.items():
+        if only and k not in only:
+            continue
         write(k, fn())
         print(k)

@@ -7,7 +7,7 @@ import type { AnimalLook, CartoonLook } from "@anime-studio/kit";
 
 export type MainCastId = "tel" | "nina" | "otavio";
 /** Episode 1 cast ("Cada espirro te faz voltar pro ex"): original characters in style D. */
-export type GuestCastId = "julia" | "bia" | "mae" | "pai" | "sogra" | "garcom" | "noiva" | "noivo" | "exNoiva" | "senhora" | "senhor" | "carente" | "prefeito" | "padre" | "fotografo" | "maeNoiva";
+export type GuestCastId = "julia" | "bia" | "mae" | "pai" | "sogra" | "garcom" | "noiva" | "noivo" | "exNoiva" | "senhora" | "senhor" | "carente" | "prefeito" | "padre" | "fotografo" | "maeNoiva" | "roberto" | "marido" | "esposa" | "fiscal" | "multado";
 export type CastId = MainCastId | GuestCastId;
 
 export interface CastMember {
@@ -252,6 +252,62 @@ const GUESTS: Record<GuestCastId, CastMember> = {
       name: "Carente", build: "teen", female: true, skin: "#c98a62",
       hair: "bob", hairColor: "#7a3a5a", top: "tee", topColor: "#f2a6c0", bottom: "shorts", bottomColor: "#b9a2d6",
       shoes: "flipflops", shoeColor: "#f08fb0", limbs: "normal",
+    },
+    detail: {},
+    prop: "phone",
+  },
+  // ---- EP02 ("ex out loud"): new guests, silhouettes kept far from the main cast
+  roberto: {
+    id: "roberto", role: "Mom's new boyfriend — tall and thin, combed grey hair, goatee, wine dress shirt (nothing like Jorge)",
+    look: {
+      name: "Roberto", build: "man", tall: 1.08, skin: "#d9a27c", limbs: "normal",
+      hair: "sidePart", hairColor: "#b9bcc4", goatee: true, nose: "long", jaw: "square",
+      top: "shirt", topColor: "#8e2f3e", bottom: "pants", bottomColor: "#3b3f4e",
+      shoes: "dress", shoeColor: "#2a1c14",
+    },
+    detail: { watch: "#c9c9c9" },
+    prop: "mug",
+  },
+  marido: {
+    id: "marido", role: "The husband at the anniversary dinner — curly perm, stubble, checked shirt",
+    look: {
+      name: "Marido", build: "man", heavy: 0.3, skin: "#c98a62", limbs: "normal",
+      hair: "perm", hairColor: "#2a1c14", stubble: true, nose: "round",
+      top: "shirt", topColor: "#7aa7d8", bottom: "pants", bottomColor: "#2e3a56",
+      shoes: "dress", shoeColor: "#2a1c14",
+    },
+    detail: { pattern: "checks", stripe: "#4a6fa8" },
+    prop: "mug",
+  },
+  esposa: {
+    id: "esposa", role: "His wife — sleek bob, emerald dress, gold earrings (one eyebrow rises slowly)",
+    look: {
+      name: "Esposa", build: "woman", female: true, skin: "#f0c3a0", limbs: "normal",
+      hair: "bob", hairColor: "#5a3420", top: "dress", topColor: "#2f8f6a", top2: "#2f8f6a",
+      bottom: "skirt", bottomColor: "#2f8f6a", shoes: "heels", shoeColor: "#1f1b26",
+      earrings: true, lipstick: "#b8243c", jaw: "pointy",
+    },
+    detail: { necklace: { kind: "chain", color: "#e8c25a" } },
+    prop: "mug",
+  },
+  fiscal: {
+    id: "fiscal", role: "The city inspector — flat cap, glasses, moustache, navy uniform jacket, stern (writes the fines)",
+    look: {
+      name: "Fiscal", build: "man", heavy: 0.15, skin: "#e8b28a", limbs: "normal",
+      hair: "buzz", hairColor: "#3a2a24", hat: "flatCap", hatColor: "#23324e", glasses: true, moustache: true,
+      top: "jacket", topColor: "#2e3f66", top2: "#f2c94c", bottom: "pants", bottomColor: "#23324e",
+      shoes: "dress", shoeColor: "#141218",
+    },
+    detail: {},
+    prop: "mug",
+  },
+  multado: {
+    id: "multado", role: "The fined man (Patrícia's ex) — spiky hair, orange tee, shorts, outraged",
+    look: {
+      name: "Multado", build: "man", skin: "#8d5a3b", limbs: "normal",
+      hair: "spiky", hairColor: "#1d1a22", nose: "wide",
+      top: "tee", topColor: "#e7883a", bottom: "shorts", bottomColor: "#6b7a4a",
+      shoes: "sneakers", shoeColor: "#f4f1ea",
     },
     detail: {},
     prop: "phone",

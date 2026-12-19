@@ -46,6 +46,11 @@ export const GRIPS: Partial<Record<ObjectKind, Grip>> = {
   fork: { fit: upright([0, 40], [0, -40], -80), pose: "cup", hand: "grip" },
   pepper: { fit: upright([0, 50], [0, -20], -70), pose: "cup", hand: "grip" },
   hanky: { pose: "open", hand: "grip" },
+  // EP02
+  multa: { level: [[-64, -40], [64, -40]], pose: "paper", hand: "grip" },
+  glass: { fit: upright([0, -10], [0, -60]), pose: "cup", hand: "grip" },
+  // the cart by its handle: hand low and forward, the basket runs ahead (no fixed angle: it rolls level)
+  cart: { pose: "cup", hand: "fist", dx: [0, 60, 30] },
 };
 
 /** The `grab` options for a kind (engine action fields), merged over the object's own. */

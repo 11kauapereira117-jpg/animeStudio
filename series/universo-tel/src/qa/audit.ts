@@ -54,6 +54,13 @@ export async function auditScene(ep: Episode, i: number, b?: BuiltScene): Promis
   const lt = (r: string | number) => localTime(r, ep, sc.start);
   const head = (id: string, t: number) => screenPoint(c, anchorPosition(c, id, "head", t) as Vec, t) as Vec;
   const opa = (id: string, t: number) => actorPlacementState((b.compiled as any).actors.find((a: any) => a.id === id), t).opacity;
+  /** A scene object's opacity from its `props.<id>.opacity` track (last key at or before t). */
+  const propOpa = (oid: string, t: number) => {
+    const K = ((b.doc as any).tracks?.[`props.${oid}.opacity`] ?? []) as [number, number][];
+    let v = 1;
+    for (const [kt, kv] of K) if (kt <= t + 1e-6) v = kv;
+    return v;
+  };
   const zoomAt = (f: number) => b.cam.zoom[Math.min(f, b.cam.zoom.length - 1)] ?? 1;
   const scaleOf = (id: string) => ((b.doc as any).actors.find((a: any) => a.id === id)?.scale ?? 1) as number;
 
@@ -100,7 +107,8 @@ export async function auditScene(ep: Episode, i: number, b?: BuiltScene): Promis
         }
       } else if (rel !== undefined && t > rel + LIMITS.floatFor) {
         const still = Math.abs(pl.y - lastY) < 0.5;
-        if (still && pl.y < floor - 40) floatRun++; else floatRun = 0;
+        // a hidden prop (faded out after it fell behind a table, say) cannot be seen floating
+        if (still && pl.y < floor - 40 && propOpa(oid, t) > 0.05) floatRun++; else floatRun = 0;
         if (floatRun >= 6 && !flagged.fl) { add(f, "PROP_FLOATING", "error", `${oid} (${o.kind}) rests in the air at y ${Math.round(pl.y)} (floor ${floor})`); flagged.fl = true; }
       }
       lastY = pl.y;

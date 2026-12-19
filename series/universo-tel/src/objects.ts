@@ -5,7 +5,9 @@
  * Art origin = the point the hand holds (or the bottom centre for things that sit), in scene px at
  * scale 1 (a character is ~560 px tall).
  */
-export type ObjectKind = "ring" | "bouquet" | "hanky" | "giftBox" | "charger" | "fork" | "camera" | "calendar" | "mask" | "pepper" | "crumb" | "counter" | "phone" | "pepperMill" | "broom" | "menu" | "pills" | "status";
+import { objectDef2, OBJECT_KINDS2, type ObjectKind2 } from "./objects2";
+
+export type ObjectKind = "ring" | "bouquet" | "hanky" | "giftBox" | "charger" | "fork" | "camera" | "calendar" | "mask" | "pepper" | "crumb" | "counter" | "phone" | "pepperMill" | "broom" | "menu" | "pills" | "status" | ObjectKind2;
 
 export interface ObjectDef {
   art: string;
@@ -15,9 +17,10 @@ export interface ObjectDef {
   grab?: Record<string, unknown>;
 }
 
-export const OBJECT_KINDS: ObjectKind[] = ["ring", "bouquet", "hanky", "giftBox", "charger", "fork", "camera", "calendar", "mask", "pepper", "crumb", "counter", "phone", "pepperMill", "broom", "menu", "pills", "status"];
+export const OBJECT_KINDS: ObjectKind[] = ["ring", "bouquet", "hanky", "giftBox", "charger", "fork", "camera", "calendar", "mask", "pepper", "crumb", "counter", "phone", "pepperMill", "broom", "menu", "pills", "status", ...OBJECT_KINDS2];
 
 export function objectDef(kind: ObjectKind, ink: string, line: number, label = ""): ObjectDef {
+  if ((OBJECT_KINDS2 as string[]).includes(kind)) return objectDef2(kind as ObjectKind2, ink, line, label);
   const s = (fill: string, w = line * 2) => `fill="${fill}" stroke="${ink}" stroke-width="${w}" stroke-linejoin="round"`;
   switch (kind) {
     case "ring":
@@ -82,4 +85,5 @@ export function objectDef(kind: ObjectKind, ink: string, line: number, label = "
       return { art: `<rect x="-300" y="-180" width="600" height="360" rx="28" ${s("#ffffff")}/><rect x="-300" y="-180" width="600" height="90" rx="28" fill="#5b6fd8"/><rect x="-300" y="-120" width="600" height="30" fill="#5b6fd8"/><circle cx="-200" cy="-60" r="62" ${s("#f2c94c")}/><circle cx="-200" cy="-74" r="26" fill="#3b2a22"/><path d="M-246 -20 q46 -50 92 0" fill="#3b2a22"/><text x="20" y="-40" font-family="Inter, DejaVu Sans, sans-serif" font-weight="900" font-size="40" text-anchor="middle" fill="#23212f">Tel</text><path d="M-250 40 h500" stroke="#e6e2dc" stroke-width="4"/><text x="-250" y="100" font-family="Inter, DejaVu Sans, sans-serif" font-weight="800" font-size="34" fill="#c8324a">♥ ${t}</text>` };
     }
   }
+  return { art: "" };
 }
