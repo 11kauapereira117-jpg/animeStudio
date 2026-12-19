@@ -52,7 +52,7 @@ export const GRIPS: Partial<Record<ObjectKind, Grip>> = {
   // the cart by its handle: hand low and forward, the basket runs ahead (no fixed angle: it rolls level)
   cart: { pose: "cup", hand: "fist", dx: [0, 60, 30] },
   // EP03
-  notebook: { level: [[-90, 40], [90, 40]], pose: "paper", hand: "grip" },
+  notebook: { level: [[-90, -50], [90, -50]], pose: "paper", hand: "grip" },
   shampoo: { fit: upright([0, -20], [0, -100]), pose: "cup", hand: "grip" },
   cup: { fit: upright([0, -20], [0, -60]), pose: "cup", hand: "grip" },
   bags: { fit: [{ point: [0, -50], anchor: "hand" }, { point: [0, 60], angle: 90, fixed: true }], pose: "open", hand: "fist" },

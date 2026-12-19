@@ -121,7 +121,6 @@
    "start": "start",
    "end": "c3.end+0.25",
    "set": "escola",
-   "captions": "bottom",
    "note": "Tel com o caderno vazio; a professora aponta; 'Minha mãe jogou meu dever fora!'; MENTIRA!; POF: Dona Lia de roupão, espuma e shampoo",
    "actors": {
     "tel": {
@@ -1294,7 +1293,6 @@
      "w": 640
     }
    },
-   "captions": "top",
    "note": "'Você ainda conversa com sua ex?' 'Claro que não, amor!' MENTIRA; POF: a mãe dele com sacolas; ele congela; ela pousa a xícara",
    "actors": {
     "namorado": {
@@ -2078,7 +2076,6 @@
    "start": "s07.end",
    "end": "c16.end+0.5",
    "set": "rua",
-   "captions": "top",
    "note": "Tel andando, começa a chover; lâmpada; 'Eu adoro andar na chuva!' MENTIRA; POF: a mãe com guarda-chuva e cesto; 'Oi, mãe!'; 'aplicativo de transporte?'",
    "actors": {
     "tel": {
@@ -2435,7 +2432,6 @@
    "start": "s08.end",
    "end": "c19.end+0.5",
    "set": "feira",
-   "captions": "top",
    "note": "Tel e Dona Lia passam pela feira cheia; a música cômica some, entra o piano; um menino chorando perto da barraca; Tel se abaixa",
    "actors": {
     "tel": {
@@ -2646,7 +2642,6 @@
    "start": "s09.end",
    "end": "c24.end+0.35",
    "set": "feira",
-   "captions": "top",
    "pacing": {
     "maxShot": 1.8
    },
@@ -2951,7 +2946,6 @@
    "start": "s10.end",
    "end": "c28-0.2",
    "set": "feira",
-   "captions": "top",
    "pacing": {
     "maxShot": 2.4
    },
@@ -3234,7 +3228,6 @@
    "start": "s11.end",
    "end": "c30:4",
    "set": "rua",
-   "captions": "top",
    "note": "fim de tarde; Tel e Dona Lia andando; 'eu NUNCA menti pra minha mãe!' MENTIRA; pausa; POF forte: a avó atrás dela, braços cruzados",
    "actors": {
     "tel": {
@@ -3528,7 +3521,6 @@
    "setOptions": {
     "burnt": true
    },
-   "captions": "top",
    "note": "flashback rápido em sépia: Dona Lia criança com o fósforo apagado, a cortina chamuscada; o cachorro indignado",
    "actors": {
     "liaKid": {
@@ -3631,7 +3623,6 @@
    "start": "s13.end",
    "end": "end",
    "set": "rua",
-   "captions": "top",
    "note": "Tel vira a cabeça devagar pra mãe; 'Então é de família!'; Dona Lia vermelha; a avó de braços cruzados; congela; ba-dum-tss",
    "actors": {
     "tel": {

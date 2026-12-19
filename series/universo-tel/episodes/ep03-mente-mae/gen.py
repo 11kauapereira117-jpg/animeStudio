@@ -49,7 +49,7 @@ def desks():
     return {"desk"+k[-1]:{"kind":"desk","x":x,"y":1352,"scale":0.82,"z":-2.5} for k,x in KIDS.items()}
 
 # ================= CENA 1 — gancho: a mentira na sala, a mãe de roupão com espuma (c1-c3)
-s01={"id":"s01","start":"start","end":"c3.end+0.25","set":"escola","captions":"bottom",
+s01={"id":"s01","start":"start","end":"c3.end+0.25","set":"escola",
  "note":"Tel com o caderno vazio; a professora aponta; 'Minha mãe jogou meu dever fora!'; MENTIRA!; POF: Dona Lia de roupão, espuma e shampoo",
  "actors":{"tel":{"x":330,"facing":"right","view":"q24","emotion":"nervous"},
   "professora":{"x":860,"facing":"left","view":"q24","emotion":{"angry":0.35}},
@@ -132,7 +132,7 @@ s05={"id":"s05","start":"s04.end","end":"c6.end+0.4","set":"rua",
   cam("c6:10","whip",{"mix":["extra43.head","extra44.head"]},1.9), cam("c6.end-0.4","whip",{"mix":["extra45.head","extra46.head"]},1.8)]}
 
 # ================= CENA 6 — o namorado na cafeteria (c7-c9)
-s06={"id":"s06","start":"s05.end","end":"c9.end+0.7","set":"cafe","setOptions":{"table":{"x":545,"w":640}},"captions":"top",
+s06={"id":"s06","start":"s05.end","end":"c9.end+0.7","set":"cafe","setOptions":{"table":{"x":545,"w":640}},
  "note":"'Você ainda conversa com sua ex?' 'Claro que não, amor!' MENTIRA; POF: a mãe dele com sacolas; ele congela; ela pousa a xícara",
  "actors":{"namorado":{"x":340,"seated":True,"facing":"right","view":"q24","emotion":"happy"},
   "namorada":{"x":760,"seated":True,"facing":"left","view":"q24","emotion":{"angry":0.3}},
@@ -184,7 +184,7 @@ s07={"id":"s07","start":"s06.end","end":"c12.end+0.6","set":"escritorio","setOpt
   hold(cam("c12.end-0.3","object","prop:chartDown",1.9,lag=1)), hold(cam("c12.end+0.3","punch",[420,1250],1.9))]}
 
 # ================= CENA 8 — a ideia: chuva (c13-c16)
-s08={"id":"s08","start":"s07.end","end":"c16.end+0.5","set":"rua","captions":"top",
+s08={"id":"s08","start":"s07.end","end":"c16.end+0.5","set":"rua",
  "note":"Tel andando, começa a chover; lâmpada; 'Eu adoro andar na chuva!' MENTIRA; POF: a mãe com guarda-chuva e cesto; 'Oi, mãe!'; 'aplicativo de transporte?'",
  "actors":{"tel":{"x":160,"facing":"right","view":"q24","emotion":"calm"},
   "mae":{"x":690,"facing":"left","view":"q24","emotion":"surprised","hidden":True},
@@ -206,7 +206,7 @@ s08={"id":"s08","start":"s07.end","end":"c16.end+0.5","set":"rua","captions":"to
   cam("c16","punch","mae.head",2.6)]}
 
 # ================= CENA 9 — a feira; o menino chorando (c17-c19)
-s09={"id":"s09","start":"s08.end","end":"c19.end+0.5","set":"feira","captions":"top",
+s09={"id":"s09","start":"s08.end","end":"c19.end+0.5","set":"feira",
  "note":"Tel e Dona Lia passam pela feira cheia; a música cômica some, entra o piano; um menino chorando perto da barraca; Tel se abaixa",
  "actors":{"tel":{"x":-120,"facing":"right","view":"q24","emotion":"calm"},"mae":{"x":-300,"facing":"right","view":"q24","emotion":"calm"},
   "menino":{"x":860,"facing":"left","view":"q24","emotion":"sad"},
@@ -223,7 +223,7 @@ s09={"id":"s09","start":"s08.end","end":"c19.end+0.5","set":"feira","captions":"
   cam("c18","cut",{"mix":["tel.head","menino.head"]},1.8,offset=[0,80]), hold(cam("c19","emotional","menino.head",2.5,lag=10))]}
 
 # ================= CENA 10 — a ideia (c20-c24)
-s10={"id":"s10","start":"s09.end","end":"c24.end+0.35","set":"feira","captions":"top","pacing":{"maxShot":1.8},
+s10={"id":"s10","start":"s09.end","end":"c24.end+0.35","set":"feira","pacing":{"maxShot":1.8},
  "note":"Tel olha pra mãe; lembra das aparições (balão com a mãe de verdade); 'fala que você não tá com medo'; o menino enxuga as lágrimas, respira e mente",
  "actors":{"tel":{"x":690,"facing":"right","view":"q24","emotion":"sad"},"mae":{"x":200,"facing":"right","view":"q24","emotion":"calm"},
   "menino":{"x":860,"facing":"left","view":"q24","emotion":"sad"},
@@ -243,7 +243,7 @@ s10={"id":"s10","start":"s09.end","end":"c24.end+0.35","set":"feira","captions":
 think(s10,"memo","maeBanho",420,860,"c20:6","c20.end-0.2",act="raiva",emotion="angry",zoom=1.35)
 
 # ================= CENA 11 — o reencontro (c25-c27) — não acelerar
-s11={"id":"s11","start":"s10.end","end":"c28-0.2","set":"feira","captions":"top","pacing":{"maxShot":2.4},
+s11={"id":"s11","start":"s10.end","end":"c28-0.2","set":"feira","pacing":{"maxShot":2.4},
  "note":"POF suave: a mãe do menino com o ursinho; 'FILHO!' 'MÃE!'; correm e se abraçam (ela ajoelhada); luz quente; Dona Lia põe a mão no ombro do Tel",
  "actors":{"tel":{"x":640,"facing":"right","view":"q24","emotion":"happy"},"mae":{"x":200,"facing":"right","view":"q24","emotion":"calm"},
   "menino":{"x":820,"facing":"left","view":"q24","emotion":"surprised"},
@@ -262,7 +262,7 @@ s11={"id":"s11","start":"s10.end","end":"c28-0.2","set":"feira","captions":"top"
   hold(cam("c27:4","emotional",{"mix":["tel.head","mae.head"]},1.7,lag=14))]}
 
 # ================= CENA 12 — voltando pra casa: 'eu NUNCA menti' (c28-c30:4)
-s12={"id":"s12","start":"s11.end","end":"c30:4","set":"rua","captions":"top",
+s12={"id":"s12","start":"s11.end","end":"c30:4","set":"rua",
  "note":"fim de tarde; Tel e Dona Lia andando; 'eu NUNCA menti pra minha mãe!' MENTIRA; pausa; POF forte: a avó atrás dela, braços cruzados",
  "actors":{"tel":{"x":200,"facing":"right","view":"q24","emotion":"happy"},"mae":{"x":420,"facing":"right","view":"q24","emotion":"calm"},
   "avo":{"x":800,"facing":"left","view":"q24","emotion":"smug","hidden":True,"z":-0.5}},
@@ -280,7 +280,7 @@ s12={"id":"s12","start":"s11.end","end":"c30:4","set":"rua","captions":"top",
   {"at":"c29.end+0.6","shake":10,"frames":10}, cam("c30","snap","avo.head",2.3)]}
 
 # ================= CENA 13 — flashback: a cortina e o cachorro (c30:4-c30.end)
-s13={"id":"s13","start":"s12.end","end":"c30.end+0.25","set":"casaAvo","setOptions":{"burnt":True},"captions":"top",
+s13={"id":"s13","start":"s12.end","end":"c30.end+0.25","set":"casaAvo","setOptions":{"burnt":True},
  "note":"flashback rápido em sépia: Dona Lia criança com o fósforo apagado, a cortina chamuscada; o cachorro indignado",
  "actors":{"liaKid":{"x":360,"facing":"right","view":"q24","emotion":"nervous"},
   "cachorro":{"x":760,"facing":"left","emotion":"angry"}},
@@ -291,7 +291,7 @@ s13={"id":"s13","start":"s12.end","end":"c30.end+0.25","set":"casaAvo","setOptio
  "camera":[hold(cam("+0","cut",[600,1100],1.05,lag=3)), hold(cam("c30:9","snap","liaKid.head",2.0)), hold(cam("c30:12","punch","cachorro.head",2.6))]}
 
 # ================= CENA 14 — 'Então é de família!' (c30.end-fim)
-s14={"id":"s14","start":"s13.end","end":"end","set":"rua","captions":"top",
+s14={"id":"s14","start":"s13.end","end":"end","set":"rua",
  "note":"Tel vira a cabeça devagar pra mãe; 'Então é de família!'; Dona Lia vermelha; a avó de braços cruzados; congela; ba-dum-tss",
  "actors":{"tel":{"x":360,"facing":"right","view":"q24","emotion":"surprised"},"mae":{"x":560,"facing":"left","view":"q24","emotion":"embarrassed"},
   "avo":{"x":800,"facing":"left","view":"q24","emotion":"smug","z":-0.5}},
