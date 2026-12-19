@@ -1,5 +1,14 @@
 # Universo TEL — CHANGELOG
 
+
+## Performance Engine V4.1 (Turbo, default renderer)
+
+- Turbo (engine B) is the default for `stills`/`render`; `--engine legacy` keeps the original engine.
+- Persistent worker pool with work stealing (`--pool 0` = V4 per-scene workers).
+- Engine core fork `engine/core-v41` (off-frame culling); `packages/core` untouched.
+- Faster in-memory post blur, byte-identical output.
+- Validation: 536/536 frames byte-identical to V4 at 1080; 186 s → 168 s. See research/PERFORMANCE.md.
+
 ## Performance Engine V4 ("Turbo") — 2026-12-19
 - Renderer B (`src/perf/`): fast rasterizer copy (small layer pads, opacity folding, filter regions
   cut to the canvas, blend mode kept), camera blur in memory, captions in the workers, character

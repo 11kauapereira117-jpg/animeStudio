@@ -49,3 +49,23 @@ the director's approval.
 `render --mode draft|preview|final` (360 px, half the frames drawn, no camera blur / 720 / 1080),
 `--engine legacy` for A, `--tag x` for a separate output folder, `--only s01,s03` for changed scenes.
 Changing narration, music or captions re-mixes and re-encodes without redrawing frames.
+
+## V4.1 (rig + pool) — measured, 2026-12-19
+
+All changes are **exact**: the final 1080 render of the preview v2 (536 frames) is byte-identical to
+V4 (`framecmp`/sha: 0 of 536 PNGs differ). Same aesthetics, expressions, camera and animation.
+
+| Change | Where | Effect |
+|---|---|---|
+| Persistent worker pool, 12-frame chunks stolen across all segments; frames with the same time + post linked, not redrawn | `src/perf/pool.ts`, `pool-worker.ts` | warm-up paid once per worker instead of once per scene; no idle cores at segment ends |
+| Off-frame culling: an actor whose screen box is >25% outside the frame is not drawn (skipped when ghosts, afterimages, composites or over/under parts are involved) | `engine/core-v41/src/scene/evaluate.ts` (series fork of `packages/core`, `CULL=0` turns it off) | s01 crowd shots: fewer `castSolid` calls |
+| In-memory post: zoom blur with per-row/column sample tables; motion blur builds its line tables once for the 3 passes (float32 sums kept, `Math.fround`) | `src/perf/post-mem.ts` | 1080 frame: zoom 363→301 ms, motion 522→464, both 811→703; sha identical |
+
+Final 1080, 536 frames, 4 cores: V4 186 s → V4.1 168 s (pool 152.8 s, 0.285 s/frame across 4 workers).
+**Projection for a 2-min episode (3600 frames): ~17–18 min.** The 10–15 min target is not reached on
+this 4-core container. Remaining bottleneck (per-op averages at 1080): the rig in crowd shots
+(`evaluateScene` ≈ 90% `castSolid` ray-marching: s01 515 ms/frame) and large blurred sky/cloud
+layers in resvg (s03 raster 1230 ms/frame). Static-element cache: measured not worth it here — the
+set layers move with the camera every frame (parallax), and resvg's raster of the set is a small
+share outside s03; s03's cost is the blur filter itself, which a cache cannot reuse while the camera moves.
+Rejected: 6 workers (slower on 4 cores); approximate blur (not equivalent).

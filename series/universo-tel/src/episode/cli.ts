@@ -21,7 +21,8 @@ import { execFileSync } from "node:child_process";
 import { Rasterizer } from "@anime-studio/cli";
 import { evaluateScene, frameToSVG } from "@anime-studio/core";
 import { FastRasterizer } from "../perf/raster-fast";
-import { type FastPlan, drawFramesB, fillDraftFrames, encodeSegmentB, prepareSegmentB } from "../perf/render-fast";
+import { type PoolSegment, drawEpisode } from "../perf/pool";
+import { type FastPlan, drawFramesB, encodeSegmentAsync, fillDraftFrames, encodeSegmentB, prepareSegmentB } from "../perf/render-fast";
 import { applyPost } from "../cine/render";
 import { renderAudio, rmsDb, type BusClip } from "./audio";
 import { audioPlan, avoidBoxes, beatSounds, type BuiltScene, buildScene, cast, type Episode, loadEpisode, localTime, validate } from "./build";
@@ -119,6 +120,9 @@ async function main() {
     const only = opt("only", "").split(",").filter(Boolean);
     const workers = +opt("workers", "4"), crf = +opt("crf", "17");
     const dirs: string[] = [];
+    const pool = engine !== "legacy" && opt("pool", "1") !== "0";
+    const poolSegs: PoolSegment[] = [];
+    const tAll = performance.now();
     for (const b of built) {
       const dir = `${OUT}/seg-${b.id}`;
       dirs.push(dir);
@@ -128,6 +132,14 @@ async function main() {
         captions: b.times.map((_, f) => capAt(caps, (b.f0 + f) / ep.fps, ep.fps)),
         sceneKey: sha(JSON.stringify(b.doc)), charsKey,
       };
+      if (pool) {
+        // V4.1: one persistent worker pool for the whole episode (src/perf/pool.ts)
+        const fp: FastPlan = { ...plan, engine: "fast", ...(mode === "draft" ? { draft: true } : {}) };
+        const todo = prepareSegmentB(dir, b.doc, fp);
+        console.log(`${b.id}: ${fp.frames - todo.length}/${fp.frames} frames cached, drawing ${todo.length} (engine B v4.1${fp.draft ? ", draft" : ""})`);
+        poolSegs.push({ dir, plan: fp, todo, onDone: async () => { fillDraftFrames(dir, fp); const e = await encodeSegmentAsync(dir, fp, crf); console.log(`${b.id}: ${e ? "encoded" : "unchanged"} at ${((performance.now() - tAll) / 1000).toFixed(1)} s`); } });
+        continue;
+      }
       const t0 = performance.now();
       if (engine === "legacy") {
         const todo = prepareSegment(dir, b.doc, plan);
@@ -147,6 +159,11 @@ async function main() {
         console.log(`${b.id}: draw ${((t2 - t1) / 1000).toFixed(1)} s (${todo.length ? ((t2 - t1) / 1000 / todo.length).toFixed(3) : "-"} s/frame), encode ${((performance.now() - t2) / 1000).toFixed(1)} s${enc ? "" : " (unchanged)"}`);
       }
       console.log(`${b.id}: ${((performance.now() - t0) / 1000).toFixed(1)} s`);
+    }
+    if (pool && poolSegs.length) {
+      const r = await drawEpisode(poolSegs, `${OUT}/characters.json`, workers);
+      const n = poolSegs.reduce((a, x) => a + x.todo.length, 0);
+      console.log(`pool: ${r.drawn} frames drawn, ${r.linked} linked (same time), ${((performance.now() - tAll) / 1000).toFixed(1)} s for ${n} frames (${n ? ((performance.now() - tAll) / 1000 / n).toFixed(3) : "-"} s/frame)`);
     }
     if (dirs.every((d) => existsSync(`${d}/seg.mp4`))) {
       const out = `${OUT}/${id}.mp4`;
