@@ -2,8 +2,8 @@
  "episode": "ep03-mente-mae",
  "title": "Nessa cidade, toda vez que você mente, sua mãe aparece!",
  "fps": 30,
- "narration": "guia.wav",
- "subtitles": "guia.srt",
+ "narration": "narracao.mp3",
+ "subtitles": "narracao.srt",
  "captions": {
   "enabled": true,
   "prefer": "low"
@@ -1059,7 +1059,7 @@
   {
    "id": "s05",
    "start": "s04.end",
-   "end": "c6.end+0.4",
+   "end": "c6.end+0.15",
    "set": "rua",
    "note": "vista da rua: POF aqui, POF ali — mães aparecendo do lado dos filhos mentirosos",
    "actors": {
@@ -2640,7 +2640,7 @@
   {
    "id": "s10",
    "start": "s09.end",
-   "end": "c24.end+0.35",
+   "end": "c24.end+0.2",
    "set": "feira",
    "pacing": {
     "maxShot": 1.8

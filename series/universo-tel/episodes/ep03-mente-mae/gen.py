@@ -118,7 +118,7 @@ s04={"id":"s04","start":"s03.end","end":"c6:6","set":"escola",
   cam("+0.5","punch","tel.head",2.3), cam("+1.0","reaction","professora.head",2.1)]}
 
 # ================= CENA 5 — a cidade virou um caos (c6)
-s05={"id":"s05","start":"s04.end","end":"c6.end+0.4","set":"rua",
+s05={"id":"s05","start":"s04.end","end":"c6.end+0.15","set":"rua",
  "note":"vista da rua: POF aqui, POF ali — mães aparecendo do lado dos filhos mentirosos",
  "actors":{"extra41":{"x":120,"facing":"right","view":"q24","emotion":"smug"},"extra42":{"x":250,"facing":"left","view":"q24","emotion":"angry","hidden":True},
   "extra43":{"x":560,"facing":"right","view":"q24","emotion":"happy"},"extra44":{"x":690,"facing":"left","view":"q24","emotion":"angry","hidden":True},
@@ -223,7 +223,7 @@ s09={"id":"s09","start":"s08.end","end":"c19.end+0.5","set":"feira",
   cam("c18","cut",{"mix":["tel.head","menino.head"]},1.8,offset=[0,80]), hold(cam("c19","emotional","menino.head",2.5,lag=10))]}
 
 # ================= CENA 10 — a ideia (c20-c24)
-s10={"id":"s10","start":"s09.end","end":"c24.end+0.35","set":"feira","pacing":{"maxShot":1.8},
+s10={"id":"s10","start":"s09.end","end":"c24.end+0.2","set":"feira","pacing":{"maxShot":1.8},
  "note":"Tel olha pra mãe; lembra das aparições (balão com a mãe de verdade); 'fala que você não tá com medo'; o menino enxuga as lágrimas, respira e mente",
  "actors":{"tel":{"x":690,"facing":"right","view":"q24","emotion":"sad"},"mae":{"x":200,"facing":"right","view":"q24","emotion":"calm"},
   "menino":{"x":860,"facing":"left","view":"q24","emotion":"sad"},
