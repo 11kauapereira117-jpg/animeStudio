@@ -14,7 +14,7 @@
 import { tone } from "./sets";
 import type { Panorama } from "./setD";
 
-const INK = "#262234";
+export const INK = "#262234";
 const LW = 3.4;
 const f = (n: number) => Math.round(n * 10) / 10;
 const s = (fill: string, w = LW) => `fill="${fill}" stroke="${INK}" stroke-width="${w}" stroke-linejoin="round"`;
@@ -30,13 +30,13 @@ export interface InteriorOpts {
   x1?: number;
 }
 
-const screenLayer = (warm = "#fff2c8", vig = 0.34) => `<defs>
+export const screenLayer = (warm = "#fff2c8", vig = 0.34) => `<defs>
     <radialGradient id="iSun" cx="0.5" cy="0.05" r="0.95"><stop offset="0" stop-color="${warm}" stop-opacity="0.42"/><stop offset="0.55" stop-color="${warm}" stop-opacity="0.08"/><stop offset="1" stop-color="${warm}" stop-opacity="0"/></radialGradient>
     <radialGradient id="iVig" cx="0.5" cy="0.5" r="0.78"><stop offset="0.6" stop-color="#1b1020" stop-opacity="0"/><stop offset="1" stop-color="#1b1020" stop-opacity="${vig}"/></radialGradient>
   </defs><rect x="0" y="0" width="1080" height="1920" fill="url(#iSun)"/><rect x="0" y="0" width="1080" height="1920" fill="url(#iVig)"/>`;
 
 /** Floor in perspective: boards or checkered tiles converging to (vx, wallBase). */
-function perspectiveFloor(o: Required<InteriorOpts>, kind: "boards" | "checks", c1: string, c2: string) {
+export function perspectiveFloor(o: Required<InteriorOpts>, kind: "boards" | "checks", c1: string, c2: string) {
   const { wallBase: WB, vx: VX, x0, x1 } = o;
   const H = 2400, W = x1 - x0;
   let g = `<rect x="${x0 - 600}" y="${WB}" width="${W + 1200}" height="${H - WB}" fill="${c1}"/>`;

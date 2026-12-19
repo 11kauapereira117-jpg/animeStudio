@@ -1,6 +1,15 @@
 # Universo TEL — CHANGELOG
 
 
+
+## EP01 full episode (c1–c69)
+
+- `episodes/ep01-espirro/gen.py` → `roteiro.json`: 26 scenes over the director's narration (3:13.5).
+- New sets `src/interiors2.ts`: restaurante, loja (farmácia / empório with the R$ 999 pepper), quarto
+  (03:00), prefeitura (TV lower third). New objects; guest look `prefeito`; 5 new music beds.
+- Engine fork setup note: `engine/core-v41/node_modules` is a local symlink to
+  `packages/core/node_modules` (`ln -s ../../../../packages/core/node_modules engine/core-v41/node_modules`).
+
 ## Performance Engine V4.1 (Turbo, default renderer)
 
 - Turbo (engine B) is the default for `stills`/`render`; `--engine legacy` keeps the original engine.

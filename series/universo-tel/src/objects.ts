@@ -5,7 +5,7 @@
  * Art origin = the point the hand holds (or the bottom centre for things that sit), in scene px at
  * scale 1 (a character is ~560 px tall).
  */
-export type ObjectKind = "ring" | "bouquet" | "hanky" | "giftBox" | "charger" | "fork" | "camera" | "calendar" | "mask" | "pepper" | "crumb" | "counter";
+export type ObjectKind = "ring" | "bouquet" | "hanky" | "giftBox" | "charger" | "fork" | "camera" | "calendar" | "mask" | "pepper" | "crumb" | "counter" | "phone" | "pepperMill" | "broom" | "menu" | "pills" | "status";
 
 export interface ObjectDef {
   art: string;
@@ -15,7 +15,7 @@ export interface ObjectDef {
   grab?: Record<string, unknown>;
 }
 
-export const OBJECT_KINDS: ObjectKind[] = ["ring", "bouquet", "hanky", "giftBox", "charger", "fork", "camera", "calendar", "mask", "pepper", "crumb", "counter"];
+export const OBJECT_KINDS: ObjectKind[] = ["ring", "bouquet", "hanky", "giftBox", "charger", "fork", "camera", "calendar", "mask", "pepper", "crumb", "counter", "phone", "pepperMill", "broom", "menu", "pills", "status"];
 
 export function objectDef(kind: ObjectKind, ink: string, line: number, label = ""): ObjectDef {
   const s = (fill: string, w = line * 2) => `fill="${fill}" stroke="${ink}" stroke-width="${w}" stroke-linejoin="round"`;
@@ -65,5 +65,21 @@ export function objectDef(kind: ObjectKind, ink: string, line: number, label = "
       return { art: `<ellipse cx="0" cy="0" rx="9" ry="6" ${s("#c98a62", line)}/>`, body: { type: "dynamic", shape: { circle: 7 }, restitution: 0.3, angularVelocity: 8 } };
     case "counter":
       return { art: `<rect x="-150" y="-110" width="300" height="220" rx="16" ${s("#2f4c3e")}/><rect x="-136" y="-96" width="272" height="192" rx="10" fill="#3f6a52"/><text x="0" y="22" font-family="Inter, DejaVu Sans, sans-serif" font-weight="900" font-size="120" text-anchor="middle" fill="#f4f1ea">${label || "8"}</text><text x="0" y="78" font-family="Inter, DejaVu Sans, sans-serif" font-weight="900" font-size="26" text-anchor="middle" fill="#f2c94c">MESES SEM ESPIRRAR</text>` };
+    case "phone":
+      // a phone in the hand, screen lit (label = who is calling, optional)
+      return { art: `<rect x="-26" y="-50" width="52" height="96" rx="10" ${s("#23212f")}/><rect x="-20" y="-42" width="40" height="76" rx="5" fill="#9fd8f0"/><circle cx="0" cy="-14" r="10" fill="#f2a6c0"/><rect x="-14" y="4" width="28" height="6" rx="3" fill="#ffffff"/><circle cx="-9" cy="24" r="6" fill="#3fa36a"/><circle cx="9" cy="24" r="6" fill="#e8343a"/>` };
+    case "pepperMill":
+      return { art: `<path d="M-16 -150 q16 -22 32 0 v20 h-32 Z" ${s("#3d2a22")}/><path d="M-22 -130 h44 q-8 40 4 80 q10 40 -4 80 h-44 q-14 -40 -4 -80 q12 -40 4 -80 Z" ${s("#8a5a3c")}/><path d="M-18 -60 h36" stroke="#c9a24a" stroke-width="8"/><rect x="-24" y="30" width="48" height="16" rx="4" ${s("#c9a24a")}/>`, grab: { anchor: "hand" } };
+    case "broom":
+      return { art: `<rect x="-6" y="-260" width="12" height="300" rx="6" ${s("#c98a62")}/><path d="M-50 40 h100 l20 90 h-140 Z" ${s("#e7c36a")}/>` + Array.from({ length: 9 }, (_, i) => `<path d="M${-56 + i * 14} 60 l${-6 + i * 1.5} 66" stroke="#b8923a" stroke-width="4"/>`).join("") + `<rect x="-54" y="36" width="108" height="16" rx="4" ${s("#c8324a")}/>` };
+    case "menu":
+      return { art: `<rect x="-60" y="-90" width="120" height="170" rx="6" ${s("#8e2f3e")}/><rect x="-48" y="-78" width="96" height="146" rx="4" fill="#f7f0de"/><text x="0" y="-44" font-family="DejaVu Serif, serif" font-style="italic" font-weight="700" font-size="24" text-anchor="middle" fill="#8e2f3e">Doces</text><path d="M-34 -20 h68 M-34 0 h56 M-34 20 h64 M-34 40 h48" stroke="#c9b48a" stroke-width="6" stroke-linecap="round"/>` };
+    case "pills":
+      return { art: `<rect x="-70" y="-60" width="140" height="80" rx="8" ${s("#ffffff")}/><rect x="-70" y="-60" width="140" height="26" rx="8" fill="#3fa36a"/><text x="0" y="0" font-family="Inter, DejaVu Sans, sans-serif" font-weight="900" font-size="20" text-anchor="middle" fill="#23212f">ANTIALÉRGICO</text>` };
+    case "status": {
+      // a social-profile card shown big (generic UI, no real brand): label = the status line
+      const t = label || "Em um relacionamento sério";
+      return { art: `<rect x="-300" y="-180" width="600" height="360" rx="28" ${s("#ffffff")}/><rect x="-300" y="-180" width="600" height="90" rx="28" fill="#5b6fd8"/><rect x="-300" y="-120" width="600" height="30" fill="#5b6fd8"/><circle cx="-200" cy="-60" r="62" ${s("#f2c94c")}/><circle cx="-200" cy="-74" r="26" fill="#3b2a22"/><path d="M-246 -20 q46 -50 92 0" fill="#3b2a22"/><text x="20" y="-40" font-family="Inter, DejaVu Sans, sans-serif" font-weight="900" font-size="40" text-anchor="middle" fill="#23212f">Tel</text><path d="M-250 40 h500" stroke="#e6e2dc" stroke-width="4"/><text x="-250" y="100" font-family="Inter, DejaVu Sans, sans-serif" font-weight="800" font-size="34" fill="#c8324a">♥ ${t}</text>` };
+    }
   }
 }

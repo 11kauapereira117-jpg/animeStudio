@@ -7,6 +7,7 @@
  * (acting/emotions), the held props, the D2 square, the CameraDirector and the VFX library. The
  * builder only translates the script's beats into engine actions at the right times.
  */
+import { bedroom, podium, restaurant, shop } from "../interiors2";
 import { existsSync, readFileSync } from "node:fs";
 import { type CompiledScene, cuesFromText, type SceneDoc, screenPoint, type ToonDoc } from "@anime-studio/core";
 import { decodeAudio } from "@anime-studio/cli";
@@ -60,6 +61,10 @@ export const SETS: Record<string, { floor: number; build: (o: Record<string, any
   praca: { floor: FLOOR, build: (o) => panoramaD2({ curbX: 1100, floor: FLOOR, curbH: 40, horizon: 1010, vx: 540, x0: -700, x1: 2400, frontBushes: [140, 1790], ...o }) },
   igreja: { floor: FLOOR, build: (o) => wedding(o) },
   cozinha: { floor: FLOOR, build: (o) => kitchen(o) },
+  restaurante: { floor: FLOOR, build: (o) => restaurant(o) },
+  loja: { floor: FLOOR, build: (o) => shop(o) },
+  quarto: { floor: FLOOR, build: (o) => bedroom(o) },
+  prefeitura: { floor: FLOOR, build: (o) => podium(o) },
   praca_d: { floor: FLOOR, build: (o) => panoramaD({ curbX: 1100, floor: FLOOR, curbH: 40, horizon: 1010, vx: 540, x0: -700, x1: 2400, frontBushes: [140, 1790], ...o }) },
 };
 

@@ -7,7 +7,7 @@ import type { AnimalLook, CartoonLook } from "@anime-studio/kit";
 
 export type MainCastId = "tel" | "nina" | "otavio";
 /** Episode 1 cast ("Cada espirro te faz voltar pro ex"): original characters in style D. */
-export type GuestCastId = "julia" | "bia" | "mae" | "pai" | "sogra" | "garcom" | "noiva" | "noivo" | "exNoiva" | "senhora" | "senhor" | "carente" | "padre" | "fotografo" | "maeNoiva";
+export type GuestCastId = "julia" | "bia" | "mae" | "pai" | "sogra" | "garcom" | "noiva" | "noivo" | "exNoiva" | "senhora" | "senhor" | "carente" | "prefeito" | "padre" | "fotografo" | "maeNoiva";
 export type CastId = MainCastId | GuestCastId;
 
 export interface CastMember {
@@ -223,6 +223,17 @@ const GUESTS: Record<GuestCastId, CastMember> = {
     },
     detail: { necklace: { kind: "pearls" } },
     prop: "mug",
+  },
+  prefeito: {
+    id: "prefeito", role: "The mayor (EP01 TV news) — grey side parting, big moustache, navy suit, green-yellow sash",
+    look: {
+      name: "Prefeito", build: "man", heavy: 0.55, skin: "#e2a982",
+      hair: "sidePart", hairColor: "#9aa3b5", moustache: true, nose: "wide", jaw: "square",
+      top: "blazer", topColor: "#f7f5ef", top2: "#2f3f6e", bottom: "pants", bottomColor: "#2f3f6e",
+      shoes: "dress", shoeColor: "#141218", tie: "#3fa36a", limbs: "normal",
+    },
+    detail: {},
+    prop: "book",
   },
   senhor: {
     id: "senhor", role: "Old man, 80 — flat cap, braces, tie",
