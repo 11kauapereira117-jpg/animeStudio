@@ -69,3 +69,8 @@ layers in resvg (s03 raster 1230 ms/frame). Static-element cache: measured not w
 set layers move with the camera every frame (parallax), and resvg's raster of the set is a small
 share outside s03; s03's cost is the blur filter itself, which a cache cannot reuse while the camera moves.
 Rejected: 6 workers (slower on 4 cores); approximate blur (not equivalent).
+
+### V4.1 on the full EP01 (measured)
+Final 1080×1920, 30 fps, 3:13.5 = 5806 frames: **1053.9 s (17.6 min) wall, 0.182 s/frame** (4 workers,
+5799 drawn, 7 linked). Pro rata a 2-min episode (3600 frames) ≈ **10.9 min**, inside the 10–15 min target
+for scenes like these (fewer crowd shots than the preview's wedding).
