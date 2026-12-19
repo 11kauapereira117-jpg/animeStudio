@@ -150,10 +150,73 @@ export function guardLayers(input: string): string {
     if (name === "g" && !self) return `${tag}${padNear(m, firstInside(offset + tag.length))}`;
     if (self && LEAVES.has(name)) {
       const moved: string[] = (attrs.match(MOVED) ?? []).filter((a: string) => clips || !/^\s*(?:clip-path|mask)/.test(a));
+      // a blend mode goes with the opacity onto the group (inside the isolated group it would blend with nothing)
+      const blend = attrs.match(/\sstyle\s*=\s*"[^"]*mix-blend-mode[^"]*"/)?.[0];
+      if (blend) moved.push(blend);
       if (!moved.some((a: string) => !/^\s*transform/.test(a))) return tag;
       return `<g${moved.join("")}>${padNear(m, firstPoint(name, attrs))}<${name}${moved.reduce((rest: string, a: string) => rest.replace(a, ""), attrs)}/></g>`;
     }
     return tag;
+  });
+}
+
+/**
+ * A filter applied to a drawing much larger than the frame (the depth blur of a set layer) is
+ * computed by resvg over the whole drawing. Its region is cut to the visible canvas plus a margin
+ * of 3σ (where a Gaussian has no reach left): the same pixels on the canvas, a fraction of the work.
+ * Only filters used once, made of blur / colour primitives, under a known transform.
+ */
+const SAFE_PRIMS = new Set(["feGaussianBlur", "feColorMatrix", "feComponentTransfer", "feFuncR", "feFuncG", "feFuncB", "feFuncA", "feComposite", "feMerge", "feMergeNode", "feBlend", "feFlood"]);
+export function clipFilterRegions(svg: string): string {
+  if (!svg.includes("<filter")) return svg;
+  const vb = svg.match(/<svg\b[^>]*\sviewBox\s*=\s*["']\s*([-\d.]+)[\s,]+([-\d.]+)[\s,]+([-\d.]+)[\s,]+([-\d.]+)/);
+  if (!vb) return svg;
+  const [X0, Y0, W, H] = vb.slice(1, 5).map(Number) as [number, number, number, number];
+  const uses = new Map<string, number>();
+  for (const m of svg.matchAll(/\sfilter\s*=\s*["']url\(#([^)]+)\)["']/g)) uses.set(m[1]!, (uses.get(m[1]!) ?? 0) + 1);
+  // filter definitions: safe? max σ
+  const defs = new Map<string, number>();
+  for (const m of svg.matchAll(/<filter\b([^>]*)>([\s\S]*?)<\/filter>/g)) {
+    const id = attr(m[1]!, "id");
+    if (!id || uses.get(id) !== 1 || /filterUnits\s*=\s*["']userSpaceOnUse|primitiveUnits\s*=\s*["']objectBoundingBox/.test(m[1]!)) continue;
+    const prims = [...m[2]!.matchAll(/<([a-zA-Z]+)/g)].map((x) => x[1]!);
+    if (!prims.every((p) => SAFE_PRIMS.has(p))) continue;
+    let sigma = 0;
+    for (const b of m[2]!.matchAll(/stdDeviation\s*=\s*["']([^"']+)["']/g)) sigma = Math.max(sigma, ...b[1]!.split(/[\s,]+/).map(Number));
+    if (!Number.isFinite(sigma)) continue;
+    defs.set(id, sigma);
+  }
+  if (!defs.size) return svg;
+  // the transform of the one element using each filter
+  const region = new Map<string, string>();
+  const stack: (M6 | undefined)[] = [];
+  const tags = new RegExp(TAG.source, "g");
+  for (let x = tags.exec(svg); x; x = tags.exec(svg)) {
+    const closing = x[1], name = x[2]!, attrs = x[3] ?? "", self = x[4];
+    if (closing) { stack.pop(); continue; }
+    const top = stack.length ? stack[stack.length - 1] : I6;
+    const own = name === "svg" ? I6 : parseTransform(attr(attrs, "transform"));
+    const m = top && own ? mul(top, own) : undefined;
+    const fid = attrs.match(/\sfilter\s*=\s*["']url\(#([^)]+)\)["']/)?.[1];
+    if (fid && defs.has(fid) && m) {
+      const det = m[0] * m[3] - m[1] * m[2];
+      if (Math.abs(det) > 1e-12) {
+        const scale = Math.sqrt(Math.abs(det)), margin = 3 * defs.get(fid)! + 4 / scale;
+        const inv = (px: number, py: number) => { const dx = px - m[4], dy = py - m[5]; return [(m[3] * dx - m[2] * dy) / det, (-m[1] * dx + m[0] * dy) / det]; };
+        const pts = [inv(X0, Y0), inv(X0 + W, Y0), inv(X0, Y0 + H), inv(X0 + W, Y0 + H)];
+        const xs = pts.map((p) => p[0]!), ys = pts.map((p) => p[1]!);
+        const f = (v: number) => +v.toPrecision(9);
+        const x0 = Math.min(...xs) - margin, y0 = Math.min(...ys) - margin, x1 = Math.max(...xs) + margin, y1 = Math.max(...ys) + margin;
+        region.set(fid, ` filterUnits="userSpaceOnUse" x="${f(x0)}" y="${f(y0)}" width="${f(x1 - x0)}" height="${f(y1 - y0)}"`);
+      }
+    }
+    if (!self) stack.push(m);
+  }
+  return svg.replace(/<filter\b([^>]*)>/g, (tag, a: string) => {
+    const id = attr(a, "id");
+    const r = id ? region.get(id) : undefined;
+    if (!r) return tag;
+    return `<filter${a.replace(/\s(?:x|y|width|height|filterUnits)\s*=\s*["'][^"']*["']/g, "")}${r}>`;
   });
 }
 
@@ -162,7 +225,7 @@ export class FastRasterizer {
   readonly fonts: FontResolver;
   constructor(private opts: { width: number; height: number; fonts?: string[] }) { this.fonts = new FontResolver(opts.fonts); }
   render(svg: string) {
-    return new Resvg(guardLayers(svg), { fitTo: { mode: "width", value: this.opts.width }, font: this.fonts.fontOptions(svg), shapeRendering: 2, textRendering: 1, imageRendering: 0 }).render();
+    return new Resvg(guardLayers(process.env.NOCLIPF ? svg : clipFilterRegions(svg)), { fitTo: { mode: "width", value: this.opts.width }, font: this.fonts.fontOptions(svg), shapeRendering: 2, textRendering: 1, imageRendering: 0 }).render();
   }
   rgba(svg: string): Buffer {
     const img = this.render(svg), { width, height } = this.opts;

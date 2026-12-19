@@ -13,6 +13,7 @@ import { decodeAudio } from "@anime-studio/cli";
 import { voicedSegments } from "@anime-studio/lipsync";
 import { prepareScene } from "@anime-studio/rigid";
 import { buildAnimal, buildCharacter, buildFromLook } from "../build";
+import { cachedBuild } from "../perf/charcache";
 import { ALL_CAST_IDS, ANIMALS, type CastId, extraLook } from "../looks";
 import { PROPOSALS } from "../proposals";
 import { heldProp, type HeldProp } from "../props";
@@ -126,6 +127,11 @@ let castCache: { characters: Record<string, ToonDoc>; height: number } | null = 
 export const isAnimal = (c: string) => c in ANIMALS;
 /** Builds one character of the series on demand: the cast (looks.ts), "extraN" background people, animals. */
 function buildOne(id: string): ToonDoc {
+  // (cached on disk between runs: src/perf/charcache.ts)
+  const m0 = id.match(/^extra(\d+)$/);
+  return cachedBuild(`char-${id}`, m0 ? extraLook(+m0[1]!) : null, () => buildOneFresh(id));
+}
+function buildOneFresh(id: string): ToonDoc {
   if (isAnimal(id)) return buildAnimal(id).doc;
   const m = id.match(/^extra(\d+)$/);
   const b = m ? buildFromLook(extraLook(+m[1]!), "D") : buildCharacter(id as CastId, "D");
@@ -143,7 +149,7 @@ export function cast(): { characters: Record<string, ToonDoc>; height: number } 
   if (castCache) return castCache;
   const built: Record<string, ToonDoc> = {};
   const characters = new Proxy(built, { get: (t, id: string) => (typeof id === "string" && !(id in t) && isCharacterId(id) ? (t[id] = buildOne(id)) : t[id]) });
-  castCache = { characters, height: buildCharacter("tel", "D").height };
+  castCache = { characters, height: cachedBuild("height-tel", null, () => buildCharacter("tel", "D").height) };
   return castCache;
 }
 const isCharacterId = (id: string) => (ALL_CAST_IDS as string[]).includes(id) || isAnimal(id) || /^extra\d+$/.test(id);

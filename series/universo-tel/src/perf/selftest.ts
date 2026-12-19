@@ -17,6 +17,8 @@ export const CASES: Record<string, string> = {
   "clip on canvas (mouth-like)": `<defs><clipPath id="m"><path d="M500 900 C540 880 580 880 620 900 C580 940 540 940 500 900Z"/></clipPath></defs><g transform="rotate(12 560 910)"><path d="M480 890 H640 V950 H480Z" fill="#d8606a" clip-path="url(#m)"/></g>`,
   "folded leaf opacity": `<rect x="100" y="100" width="300" height="300" fill="#e8665a" opacity="0.92"/><line x1="0" y1="0" x2="1080" y2="1920" stroke="#000" stroke-width="9" opacity="0.4"/>`,
   "group with a filter inside": `<defs><filter id="b"><feGaussianBlur stdDeviation="6"/></filter></defs><g opacity="0.7"><circle cx="540" cy="960" r="100" fill="orange" filter="url(#b)"/></g>`,
+  "blend + opacity leaf (memory grade)": `<rect x="200" y="200" width="600" height="600" fill="#3a6"/><rect width="1080" height="1920" fill="#c9a77a" opacity="0.55" style="mix-blend-mode:multiply"/>`,
+  "big blurred layer": `<defs><filter id="bl" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="3"/></filter></defs><g transform="matrix(1.27 0 0 1.27 -157 -376)"><g filter="url(#bl)"><rect x="-700" y="0" width="3100" height="900" fill="#7bb8e3"/><circle cx="500" cy="400" r="80" fill="#fff"/></g></g>`,
   "zero-scale group": `<g transform="matrix(0 0 0 0 0 0)" opacity="0.5"><rect width="10" height="10"/></g>`,
 };
 
@@ -27,7 +29,9 @@ if (process.argv[2] === "one") {
   try { A = new Rasterizer({ width: w, height: h }).rgba(svg); } catch { A = undefined; }
   let n = 0;
   if (A) for (let i = 0; i < A.length; i += 4) if (Math.max(...[0, 1, 2, 3].map((k) => Math.abs(A![i + k]! - B[i + k]!))) > 8) n++;
-  console.log(JSON.stringify({ diff: A ? n : null }));
+  // the pixel at (250, 250) of the 360-px frame (inside the green square)
+  const at = ((250 * w) + 250) * 4;
+  console.log(JSON.stringify({ diff: A ? n : null, px: [B[at], B[at + 1], B[at + 2]] }));
 } else {
   let bad = 0;
   const ok = (c: boolean, m: string) => { if (!c) { bad++; console.log("FAIL", m); } else console.log("ok  ", m); };
@@ -40,7 +44,13 @@ if (process.argv[2] === "one") {
   for (const name of Object.keys(CASES)) {
     const r = spawnSync(process.execPath, ["--import", "tsx", import.meta.filename, "one", name], { encoding: "utf8" });
     if (r.status !== 0) { ok(false, `${name}: crashed (${(r.stderr || "").split("\n").find((l) => /panick|error/i.test(l)) ?? r.status})`); continue; }
-    const { diff } = JSON.parse(r.stdout.trim().split("\n").pop()!);
+    const { diff, px } = JSON.parse(r.stdout.trim().split("\n").pop()!);
+    if (name.startsWith("blend")) {
+      // multiply at 55 %: c' = c·(1 − 0.55) + c·k·0.55 with k = #c9a77a (A drops the blend: a known engine bug)
+      const want = [0x33, 0xaa, 0x66].map((c, i) => Math.round(c * 0.45 + (c * [0xc9, 0xa7, 0x7a][i]!) / 255 * 0.55));
+      ok(px.every((v: number, i: number) => Math.abs(v - want[i]!) <= 3), `${name}: multiply applied (${px} ≈ ${want})`);
+      continue;
+    }
     ok(diff === null || diff < 60, `${name}: renders; ${diff === null ? "A crashed" : `${diff} px differ from A`}`);
   }
   console.log(bad ? `${bad} failure(s)` : "all passed");

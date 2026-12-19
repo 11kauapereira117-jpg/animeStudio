@@ -65,6 +65,8 @@ async function worker(dir: string, charsFile: string, k: number, n: number) {
   const c = await prepareScene(scene, { characters: JSON.parse(readFileSync(charsFile, "utf8")) });
   const ras = new FastRasterizer({ width: plan.width, height: Math.round((scene.height * plan.width) / scene.width) });
   const jobs = JSON.parse(readFileSync(`${dir}/jobs.json`, "utf8")) as number[];
+  const capRas = new FastRasterizer({ width: plan.width, height: Math.round((1920 * plan.width) / 1080), fonts: [FONT_FILE] });
+  mkdirSync(`${dir}/capcache`, { recursive: true });
   appendFileSync(`${dir}/perf-${k}.log`, `prepare ${(performance.now() - t0).toFixed(0)}\n`);
   for (let i = k - 1; i < jobs.length; i += n) {
     const f = jobs[i]!, file = `${dir}/raw/f${pad5(f)}.png`, tmp = `${file}.part.png`;
@@ -84,6 +86,9 @@ async function worker(dir: string, charsFile: string, k: number, n: number) {
     writeFileSync(tmp, png);
     const h = performance.now();
     renameSync(tmp, file);
+    // this frame's caption, rasterized once per distinct caption (shared cache of the segment)
+    const ck = capFile(dir, plan.captions[f] ?? "");
+    if (!existsSync(ck)) { writeFileSync(`${ck}.${k}.part`, capRas.png(plan.captions[f] || BLANK)); renameSync(`${ck}.${k}.part`, ck); }
     appendFileSync(`${dir}/done-${k}.log`, `${f} ${frameKeyB(plan, f)}\n`);
     appendFileSync(`${dir}/perf-${k}.log`, `frame ${f} eval ${(b - a).toFixed(0)} svg ${(cc - b).toFixed(0)} raster ${(d - cc).toFixed(0)} post ${(e - d).toFixed(0)} png ${(g - e).toFixed(0)} write ${(h - g).toFixed(0)} total ${(performance.now() - a).toFixed(0)}\n`);
   }
@@ -104,21 +109,21 @@ export function fillDraftFrames(dir: string, plan: FastPlan) {
 
 export const segmentKeyB = (p: FastPlan, crf: number) => sha(Array.from({ length: p.frames }, (_, f) => frameKeyB(p, f)).join(",") + "|" + p.captions.map(sha).join(",") + `|crf${crf}`);
 
-/** Captions: one PNG per distinct caption, linked per frame; FFmpeg overlays them while encoding. */
+const BLANK = `<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1920" viewBox="0 0 1080 1920"/>`;
+const capFile = (dir: string, svg: string) => `${dir}/capcache/${sha(`${svg}`)}.png`;
+
+/** Captions: one PNG per distinct caption (drawn by the workers, capcache/), linked per frame; FFmpeg overlays them while encoding. */
 export function encodeSegmentB(dir: string, plan: FastPlan, crf = 17): boolean {
   const key = segmentKeyB(plan, crf);
   if (existsSync(`${dir}/seg.mp4`) && existsSync(`${dir}/seg.key`) && readFileSync(`${dir}/seg.key`, "utf8") === key) return false;
   const capDir = `${dir}/cap`;
   rmSync(capDir, { recursive: true, force: true });
-  mkdirSync(`${capDir}/u`, { recursive: true });
-  const h = Math.round((1920 * plan.width) / 1080);
-  const ras = new FastRasterizer({ width: plan.width, height: h, fonts: [FONT_FILE] });
-  const blank = `<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1920" viewBox="0 0 1080 1920"/>`;
-  const made = new Map<string, string>();
+  mkdirSync(capDir, { recursive: true });
+  mkdirSync(`${dir}/capcache`, { recursive: true });
+  let ras: FastRasterizer | undefined; // only for captions edited after the frames were drawn
   for (let f = 0; f < plan.frames; f++) {
-    const svg = plan.captions[f] || blank, k = sha(svg);
-    let file = made.get(k);
-    if (!file) { file = `${capDir}/u/${k}.png`; writeFileSync(file, ras.png(svg)); made.set(k, file); }
+    const file = capFile(dir, plan.captions[f] ?? "");
+    if (!existsSync(file)) { ras ??= new FastRasterizer({ width: plan.width, height: Math.round((1920 * plan.width) / 1080), fonts: [FONT_FILE] }); writeFileSync(file, ras.png(plan.captions[f] || BLANK)); }
     linkSync(file, `${capDir}/c${pad5(f)}.png`);
   }
   execFileSync("ffmpeg", ["-y", "-loglevel", "error", "-framerate", String(plan.fps), "-i", `${dir}/raw/f%05d.png`, "-framerate", String(plan.fps), "-i", `${capDir}/c%05d.png`,
