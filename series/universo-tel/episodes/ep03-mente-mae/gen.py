@@ -17,7 +17,8 @@ def B(at,do,actor=None,**k):
     d.update(k); return d
 def sfx(at,s,v=0.8): return B(at,"sfx",sound=s,volume=v)
 def cam(at,move,target,zoom,**k): d={"at":at,"move":move,"target":target,"zoom":zoom}; d.update(k); return d
-def hold(c): c["hold"]=True; return c
+def hold(c): return c
+def keep(c): c["hold"]=True; return c
 def show(o,at,dur=0.05): return B(at,"obj",object=o,opacity=1,dur=dur)
 def hide(o,at,dur=0.05): return B(at,"obj",object=o,opacity=0,dur=dur)
 def pop(o,at,s=1.0,snd="bubble_pop"): return [show(o,at,0.08), B(at,"obj",object=o,scale=s,dur=0.18,ease="easeOut")] + ([sfx(at,snd,0.6)] if snd else [])
@@ -38,7 +39,7 @@ def think(sc, key, who, x, y, at, until=None, k=1.0, act="alegria", emotion="hap
     sc["objects"][key] = {"kind":"thought","label":"vazio","x":x,"y":y,"scale":1.6*k,"z":9,"hidden":True}
     sc["actors"][aid] = {"character":who,"x":x+8*k,"y":y+62*k,"scale":0.42*k,"facing":"left" if x > 540 else "right","view":"q24","emotion":emotion,"z":9.5,"hidden":True,"cam":False,"life":True}
     sc["beats"] += [*pop(key,at,1.6*k), B(at+"+0.06","appear",aid,sound=False), B(at+"+0.3","react",aid,name=act)]
-    sc["camera"] = [c for c in sc["camera"] if c.get("at") != at] + [hold(cam(at,"snap",{"mix":[thinker+".head","prop:"+key]},zoom,lag=3))]
+    sc["camera"] = [c for c in sc["camera"] if c.get("at") != at] + [keep(cam(at,"snap",{"mix":[thinker+".head","prop:"+key]},zoom,lag=3))]
     if until: sc["beats"] += [B(until,"vanish",aid), hide(key,until,0.2)]
     return sc
 
@@ -48,8 +49,26 @@ def kids(face="right"):
 def desks():
     return {"desk"+k[-1]:{"kind":"desk","x":x,"y":1352,"scale":0.82,"z":-2.5} for k,x in KIDS.items()}
 
+
+# ================= GANCHO (c1) — começa já: três mentiras, três mães, três lugares, em 4 s
+def hookScene(i, st, a, b, liar, mom, lx, mx, emo="smug", opts=None):
+    sc={"id":"h%d"%i,"start":a,"end":b,"set":st,
+     "actors":{liar:{"x":lx,"facing":"right" if lx<mx else "left","view":"q24","emotion":emo},
+               mom:{"x":mx,"facing":"left" if lx<mx else "right","view":"q24","emotion":"angry","hidden":True}},
+     "objects":{"lie":stamp(lx,1010)},
+     "beats":[*lie("lie","+0","+0.35"), *tele(mom,"+0.12"), B("+0.18","react",liar,name="susto"), FX(mom,"+0.2","vein"),
+              B("+0.25","clip",mom,clip="point",dur=0.8), FX(liar,"+0.2","faceSweat")],
+     "camera":[cam("+0","punch",liar+".head",2.6,offset=[0,40]), cam("+0.12","whip",{"mix":[liar+".head",mom+".head"]},1.75,offset=[0,120]),
+               cam("+0.6","snap",mom+".head",2.5,lag=2)]}
+    if opts: sc["setOptions"]=opts
+    return sc
+h1=hookScene(1,"academia","start","c1:3-0.05","extra60","extra61",380,720)
+h2=hookScene(2,"restaurante","h1.end","c1:8-0.05","extra62","extra63",700,360,"happy")
+h3=hookScene(3,"loja","h2.end","c1.end+0.05","extra64","extra65",380,720)
+h1["beats"].insert(0,sfx("+0","whoosh_short",0.6))
+
 # ================= CENA 1 — gancho: a mentira na sala, a mãe de roupão com espuma (c1-c3)
-s01={"id":"s01","start":"start","end":"c3.end+0.25","set":"escola",
+s01={"id":"s01","start":"c1.end+0.05","end":"c3.end+0.25","set":"escola",
  "note":"Tel com o caderno vazio; a professora aponta; 'Minha mãe jogou meu dever fora!'; MENTIRA!; POF: Dona Lia de roupão, espuma e shampoo",
  "actors":{"tel":{"x":330,"facing":"right","view":"q24","emotion":"nervous"},
   "professora":{"x":860,"facing":"left","view":"q24","emotion":{"angry":0.35}},
@@ -61,7 +80,7 @@ s01={"id":"s01","start":"start","end":"c3.end+0.25","set":"escola",
   "lie1":stamp(330), "pencil":{"kind":"pencil","x":740,"y":1168,"scale":0.8,"z":-2.4},
   **desks()},
  "beats":[sfx("+0","whoosh_short",0.5), B("+0","clip","professora",clip="point",dur=1.6), FX("tel","+0.3","faceSweat"),
-  B("c1:5","look","tel",target="professora"), B("c1:6","react","tel",name="desespero"),
+  B("+0.1","look","tel",target="professora"), B("+0.1","react","tel",name="desespero"),
   say("tel","c2"), B("c2","clip","tel",clip="shrug",dur=0.9), *lie("lie1","c2.end-0.1","c2.end+0.5"),
   B("c2:3","react","professora",name="desconfianca"),
   *tele("maeBanho","c2.end+0.2",props=("foam","sh")),
@@ -70,7 +89,7 @@ s01={"id":"s01","start":"start","end":"c3.end+0.25","set":"escola",
   B("c2.end+0.3","react","colegaC",name="susto"), B("c2.end+0.38","drop",object="pencil",velocity=[60,-120]), sfx("c2.end+0.5","pencil_drop",0.8),
   say("maeBanho","c3"), B("c3","react","maeBanho",name="raiva"), FX("maeBanho","c3","vein"), FX("maeBanho","c3","bgRed",34),
   B("c3:2","react","colegaB",name="susto")],
- "camera":[cam("+0","object","prop:nb",2.6,lag=2), cam("c1:4","cut",{"mix":["tel.head","professora.head"]},1.45,offset=[0,200]),
+ "camera":[cam("+0","snap","tel.head",2.4,lag=2),
   cam("c2","snap","tel.head",2.3,lag=2), hold(cam("c2.end-0.12","punch","tel.head",3.6,offset=[0,30])),
   hold(cam("c2.end+0.2","whip",{"mix":["maeBanho.head","tel.head"]},1.55,offset=[0,160])),
   cam("c3","punch","maeBanho.head",2.5,offset=[0,40]), {"at":"c3:2","shake":8,"frames":8},
@@ -88,7 +107,7 @@ s02={"id":"s02","start":"s01.end","end":"c5:4","set":"escola",
   FX("tel","c4:9","blush"), FX("tel","c4:9","bgBlue",40), B("c4:10","react","tel",name="vergonha"),
   B("c4:3","react","colegaD",name="alegria"),
   say("maeBanho","c5"), B("c5","clip","maeBanho",clip="point",dur=1.2), FX("maeBanho","c5","anger",30)],
- "camera":[cam("+0","object","prop:foam",2.6,lag=2), cam("c4:5","reveal",[600,1250],1.35,lag=5),
+ "camera":[cam("+0","object","prop:foam",2.6,lag=2), cam("c4:5","reveal",[600,1150],1.6,lag=5),
   cam("c4:9","reaction","tel.head",2.4), cam("c5","snap","maeBanho.head",2.2)]}
 
 # ================= CENA 3 — flashback: Tel jogando às 2 da manhã (c5:4-c5.end)
@@ -114,7 +133,7 @@ s04={"id":"s04","start":"s03.end","end":"c6:6","set":"escola",
  "beats":[sfx("+0","whoosh_up",0.5), sfx("+0","kids_laugh",0.9), *[B("+0.05","clip",k,clip="laugh",dur=1.6) for k in KIDS],
   B("+0.1","clip","tel",clip="hideBehind",dur=1.4), FX("tel","+0.1","blush"), FX("tel","+0.15","bgBlue",30),
   B("+0.6","clip","professora",clip="facepalm",dur=1.0)],
- "camera":[cam("+0","cut",{"mix":["colegaA.head","colegaB.head","colegaD.head"]},1.2,offset=[0,120]),
+ "camera":[cam("+0","cut",{"mix":["colegaA.head","colegaB.head","colegaD.head"]},1.5,offset=[0,120]),
   cam("+0.5","punch","tel.head",2.3), cam("+1.0","reaction","professora.head",2.1)]}
 
 # ================= CENA 5 — a cidade virou um caos (c6)
@@ -128,7 +147,7 @@ s05={"id":"s05","start":"s04.end","end":"c6.end+0.15","set":"rua",
  "beats":[B("+0","walk","extra47",to=700,dur=4), *tele("extra42","c6:7"), B("c6:7+0.2","react","extra41",name="susto"),
   *tele("extra44","c6:10"), B("c6:10+0.2","react","extra43",name="susto"),
   *tele("extra46","c6.end-0.4"), B("c6.end-0.2","react","extra45",name="desespero")],
- "camera":[cam("+0","cut",[540,1250],1.0,lag=3), cam("c6:7","punch",{"mix":["extra41.head","extra42.head"]},1.9),
+ "camera":[cam("+0","cut",[540,1150],1.5,lag=3), cam("c6:7","punch",{"mix":["extra41.head","extra42.head"]},1.9),
   cam("c6:10","whip",{"mix":["extra43.head","extra44.head"]},1.9), cam("c6.end-0.4","whip",{"mix":["extra45.head","extra46.head"]},1.8)]}
 
 # ================= CENA 6 — o namorado na cafeteria (c7-c9)
@@ -178,13 +197,13 @@ s07={"id":"s07","start":"s06.end","end":"c12.end+0.6","set":"escritorio","setOpt
   hide("bubble","c12.end-0.3",0.15), hide("money","c12.end-0.3",0.15),
   B("c12.end-0.2","walk","empresario",to=560,dur=0.6), B("c12.end+0.35","clip","empresario",clip="point",dur=0.4),
   hide("lap","c12.end+0.42"), show("lapC","c12.end+0.42"), sfx("c12.end+0.42","box_thud",0.6), B("c12.end+0.42","emotion","empresario",value="sad")],
- "camera":[cam("+0","cut",[560,1150],1.15,lag=3), cam("c11","snap","empresario.head",2.1),
+ "camera":[cam("+0","cut",[560,1100],1.5,lag=3), cam("c11","snap","empresario.head",2.1),
   hold(cam("c11.end+0.25","whip",{"mix":["maeEmp.head","empresario.head"]},1.6,offset=[0,140])),
   cam("c12:2","snap","maeEmp.head",2.4), hold(cam("c12:8","snap",{"mix":["maeEmp.head","prop:bubble"]},1.7,lag=2)),
   hold(cam("c12.end-0.3","object","prop:chartDown",1.9,lag=1)), hold(cam("c12.end+0.3","punch",[420,1250],1.9))]}
 
 # ================= CENA 8 — a ideia: chuva (c13-c16)
-s08={"id":"s08","start":"s07.end","end":"c16.end+0.5","set":"rua",
+s08={"id":"s08","start":"s07.end","end":"c16.end+0.5","set":"parque",
  "note":"Tel andando, começa a chover; lâmpada; 'Eu adoro andar na chuva!' MENTIRA; POF: a mãe com guarda-chuva e cesto; 'Oi, mãe!'; 'aplicativo de transporte?'",
  "actors":{"tel":{"x":160,"facing":"right","view":"q24","emotion":"calm"},
   "mae":{"x":690,"facing":"left","view":"q24","emotion":"surprised","hidden":True},
@@ -223,7 +242,7 @@ s09={"id":"s09","start":"s08.end","end":"c19.end+0.5","set":"feira",
   cam("c18","cut",{"mix":["tel.head","menino.head"]},1.8,offset=[0,80]), hold(cam("c19","emotional","menino.head",2.5,lag=10))]}
 
 # ================= CENA 10 — a ideia (c20-c24)
-s10={"id":"s10","start":"s09.end","end":"c24.end+0.2","set":"feira","pacing":{"maxShot":1.8},
+s10={"id":"s10","start":"s09.end","end":"c24.end+0.2","set":"feira",
  "note":"Tel olha pra mãe; lembra das aparições (balão com a mãe de verdade); 'fala que você não tá com medo'; o menino enxuga as lágrimas, respira e mente",
  "actors":{"tel":{"x":690,"facing":"right","view":"q24","emotion":"sad"},"mae":{"x":200,"facing":"right","view":"q24","emotion":"calm"},
   "menino":{"x":860,"facing":"left","view":"q24","emotion":"sad"},
@@ -243,7 +262,7 @@ s10={"id":"s10","start":"s09.end","end":"c24.end+0.2","set":"feira","pacing":{"m
 think(s10,"memo","maeBanho",420,860,"c20:6","c20.end-0.2",act="raiva",emotion="angry",zoom=1.35)
 
 # ================= CENA 11 — o reencontro (c25-c27) — não acelerar
-s11={"id":"s11","start":"s10.end","end":"c28-0.2","set":"feira","pacing":{"maxShot":2.4},
+s11={"id":"s11","start":"s10.end","end":"c28-0.2","set":"feira","pacing":{"maxShot":1.3},
  "note":"POF suave: a mãe do menino com o ursinho; 'FILHO!' 'MÃE!'; correm e se abraçam (ela ajoelhada); luz quente; Dona Lia põe a mão no ombro do Tel",
  "actors":{"tel":{"x":640,"facing":"right","view":"q24","emotion":"happy"},"mae":{"x":200,"facing":"right","view":"q24","emotion":"calm"},
   "menino":{"x":820,"facing":"left","view":"q24","emotion":"surprised"},
@@ -262,7 +281,7 @@ s11={"id":"s11","start":"s10.end","end":"c28-0.2","set":"feira","pacing":{"maxSh
   hold(cam("c27:4","emotional",{"mix":["tel.head","mae.head"]},1.7,lag=14))]}
 
 # ================= CENA 12 — voltando pra casa: 'eu NUNCA menti' (c28-c30:4)
-s12={"id":"s12","start":"s11.end","end":"c30:4","set":"rua",
+s12={"id":"s12","start":"s11.end","end":"c30:4","set":"praca","setOptions":{"frontBushes":[]},
  "note":"fim de tarde; Tel e Dona Lia andando; 'eu NUNCA menti pra minha mãe!' MENTIRA; pausa; POF forte: a avó atrás dela, braços cruzados",
  "actors":{"tel":{"x":200,"facing":"right","view":"q24","emotion":"happy"},"mae":{"x":420,"facing":"right","view":"q24","emotion":"calm"},
   "avo":{"x":800,"facing":"left","view":"q24","emotion":"smug","hidden":True,"z":-0.5}},
@@ -275,7 +294,7 @@ s12={"id":"s12","start":"s11.end","end":"c30:4","set":"rua",
   *tele("avo","c29.end+0.6","mom_tele_big",1.0), sfx("c29.end+0.65","reveal_sting",0.8), FX("avo","c29.end+0.6","bgDark",40),
   B("c29.end+0.7","react","mae",name="susto"), B("c29.end+0.9","clip","avo",clip="crossArms",until="end"),
   say("avo","c30"), B("c30","look","mae",target="avo")],
- "camera":[cam("+0","track",{"mix":["tel.head","mae.head"]},1.5,offset=[0,160],lag=8), cam("c29","snap","mae.head",2.2),
+ "camera":[cam("+0","track",{"mix":["tel.head","mae.head"]},2.0,offset=[0,90],lag=8), cam("c29","snap","mae.head",2.2),
   hold(cam("c29.end+0.1","punch","mae.head",2.8)), hold(cam("c29.end+0.6","reveal",{"mix":["avo.head","mae.head"]},1.7,offset=[0,120])),
   {"at":"c29.end+0.6","shake":10,"frames":10}, cam("c30","snap","avo.head",2.3)]}
 
@@ -288,10 +307,10 @@ s13={"id":"s13","start":"s12.end","end":"c30.end+0.25","set":"casaAvo","setOptio
  "beats":[sfx("+0","whoosh_down",0.6), B("+0","grade",grade="memory",until="end",opacity=0.45),
   FX("liaKid","+0.2","faceSweat"), B("c30:9","look","liaKid",target="cachorro"), B("c30:10","clip","liaKid",clip="point",dur=1.0),
   FX("cachorro","c30:13","anger",30), sfx("c30:13","wahwah",0.5)],
- "camera":[hold(cam("+0","cut",[600,1100],1.05,lag=3)), hold(cam("c30:9","snap","liaKid.head",2.0)), hold(cam("c30:12","punch","cachorro.head",2.6))]}
+ "camera":[hold(cam("+0","cut",[600,1050],1.5,lag=3)), hold(cam("c30:9","snap","liaKid.head",2.0)), hold(cam("c30:12","punch","cachorro.head",2.6))]}
 
 # ================= CENA 14 — 'Então é de família!' (c30.end-fim)
-s14={"id":"s14","start":"s13.end","end":"end","set":"rua",
+s14={"id":"s14","start":"s13.end","end":"end","set":"praca","setOptions":{"frontBushes":[]},
  "note":"Tel vira a cabeça devagar pra mãe; 'Então é de família!'; Dona Lia vermelha; a avó de braços cruzados; congela; ba-dum-tss",
  "actors":{"tel":{"x":360,"facing":"right","view":"q24","emotion":"surprised"},"mae":{"x":560,"facing":"left","view":"q24","emotion":"embarrassed"},
   "avo":{"x":800,"facing":"left","view":"q24","emotion":"smug","z":-0.5}},
@@ -300,21 +319,21 @@ s14={"id":"s14","start":"s13.end","end":"end","set":"rua",
   say("tel","c31"), B("c31","clip","tel",clip="point",dur=1.0),
   B("c31.end-0.1","emotion","mae",value="embarrassed"), FX("mae","c31.end-0.1","blush"), FX("mae","c31.end-0.05","bgRed",30), FX("mae","c31.end","sweat",30),
   B("c31.end+0.25","freeze",frames=18), sfx("c31.end+0.2","rimshot",0.9)],
- "camera":[hold(cam("+0","cut",{"mix":["tel.head","mae.head","avo.head"]},1.4,offset=[0,140])),
+ "camera":[hold(cam("+0","cut",{"mix":["tel.head","mae.head","avo.head"]},1.7,offset=[0,100])),
   hold(cam("+0.2","emotional","tel.head",2.3,lag=12)), cam("c31","snap","tel.head",2.4),
   hold(cam("c31.end-0.1","punch","mae.head",2.9)), hold(cam("c31.end+0.25","comic",{"mix":["mae.head","avo.head","tel.head"]},1.6,offset=[0,120]))]}
 
 # a clip held "until end" means to the end of ITS scene
-for sc in [s01,s02,s03,s04,s05,s06,s07,s08,s09,s10,s11,s12,s13,s14]:
+for sc in [h1,h2,h3,s01,s02,s03,s04,s05,s06,s07,s08,s09,s10,s11,s12,s13,s14]:
     for b in sc["beats"]:
         if b.get("until") == "end" and b["do"] != "grade": b["until"] = sc["id"] + ".end"
 d={"episode":"ep03-mente-mae","title":"Nessa cidade, toda vez que você mente, sua mãe aparece!","fps":30,
- "narration":"guia.wav" if GUIDE else "narracao.mp3","subtitles":"guia.srt" if GUIDE else "narracao.srt",
- "captions":{"enabled":True,"prefer":"low"},"pacing":{"maxShot":1.2,"minShot":0.45},
+ "narration":"guia.wav" if GUIDE else "narracao.mp3","subtitles":"guia.srt" if GUIDE else "narracao.srt", **({} if GUIDE else {"words":"palavras.json"}),
+ "captions":{"enabled":True,"prefer":"low"},"pacing":{"maxShot":0.85,"minShot":0.33},
  "music":[mu("comica",0,"c9.end+0.1",0.36,0.05,0.05), mu("comica","c10","c12.end+0.4",0.36,0.1,0.2),
   mu("montagem","c13","c16.end+0.3",0.36), mu("piano","c17:6","c27.end+0.5",0.4,1.2,0.8),
   mu("comica","c28","c29.end+0.4",0.34,0.4,0.05), mu("suspense","c29.end+0.7","c30.end+0.2",0.36,0.05,0.2), mu("comica","c31","end",0.34,0.05,0.05)],
  "ambience":[amb("murmur",0,"c6:3",0.12), amb("murmur","c7-0.6","c9.end+0.6",0.16), amb("rain_amb","c13:3","c16.end+0.5",0.3), amb("murmur","c17","c27.end",0.12)],
- "scenes":[s01,s02,s03,s04,s05,s06,s07,s08,s09,s10,s11,s12,s13,s14]}
+ "scenes":[h1,h2,h3,s01,s02,s03,s04,s05,s06,s07,s08,s09,s10,s11,s12,s13,s14]}
 json.dump(d,open(os.path.join(here,"roteiro.json"),"w"),ensure_ascii=False,indent=1)
 print("roteiro.json:", "GUIDE clock" if GUIDE else "real narration")
