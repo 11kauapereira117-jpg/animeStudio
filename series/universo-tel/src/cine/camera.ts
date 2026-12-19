@@ -281,14 +281,15 @@ export class CameraDirector {
 }
 
 /** Camera tracks (scene `tracks` keys) from an evaluated camera. */
-export function cameraTracks(cam: CameraOut, fps = 30): Record<string, [number, number, string][]> {
+export function cameraTracks(cam: CameraOut, fps = 30, dof = false): Record<string, [number, number, string][]> {
   const t = (f: number) => Math.round((f / fps) * 10000) / 10000;
   const r = (v: number) => Math.round(v * 100) / 100;
   const keys = (a: number[]) => a.map((v, f) => [t(f), r(v), "linear"] as [number, number, string]);
   // EP03 (Vitinho): on close shots the set behind goes soft (depth of field on the set layers,
   // parallax ≠ 1); wide shots stay sharp. Up to 6 px from zoom 1.8 to 2.6.
-  // off for now: resvg blurs the whole (very wide) set layer and the render gets ~5× slower
-  const blur = cam.zoom.map(() => 0);
+  // only in scenes that ask for it (`dof: true`, e.g. the cold open): resvg blurs the whole (very
+  // wide) set layer and those frames render ~5× slower
+  const blur = cam.zoom.map((z) => (dof ? Math.max(0, Math.min(6, (z - 1.8) * 7.5)) : 0));
   return { "camera.x": keys(cam.x), "camera.y": keys(cam.y), "camera.zoom": keys(cam.zoom.map((z) => Math.round(z * 10000) / 10000)), "camera.rotation": keys(cam.rotation),
     "camera.blur": keys(blur), "camera.focus": [[0, 1, "linear"]], "camera.focusRange": [[0, 0.15, "linear"]] };
 }

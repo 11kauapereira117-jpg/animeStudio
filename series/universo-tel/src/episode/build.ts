@@ -639,7 +639,7 @@ export async function buildScene(ep: Episode, index: number): Promise<BuiltScene
     props,
     actors,
     script: sc,
-    tracks: { ...tracks, ...(cam ? cameraTracks(cam, fps) : {}) },
+    tracks: { ...tracks, ...(cam ? cameraTracks(cam, fps, (s as any).dof === true) : {}) },
   }) as unknown as SceneDoc;
   // ---- camera, resolved on the compiled scene
   const chars = Object.fromEntries([...usedChars].map((c) => [c, characters[c]!]));

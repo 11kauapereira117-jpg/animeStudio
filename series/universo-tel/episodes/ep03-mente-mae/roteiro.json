@@ -137,6 +137,7 @@
    "end": "c1:3-0.05",
    "set": "rua",
    "pacing": false,
+   "dof": true,
    "actors": {
     "extra66": {
      "x": 540,
@@ -223,6 +224,7 @@
    "start": "h0.end",
    "end": "c1:7-0.05",
    "set": "academia",
+   "dof": true,
    "actors": {
     "extra60": {
      "x": 330,
@@ -372,6 +374,7 @@
    "start": "h1.end",
    "end": "c1.end+0.05",
    "set": "restaurante",
+   "dof": true,
    "actors": {
     "extra62": {
      "x": 750,

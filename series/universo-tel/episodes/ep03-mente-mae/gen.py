@@ -52,7 +52,7 @@ def desks():
 
 # ================= GANCHO (c1) — começa já: três mentiras, três mães, três lugares, em 4 s
 def hookScene(i, st, a, b, liar, mom, lx, mx, emo="smug", opts=None):
-    sc={"id":"h%d"%i,"start":a,"end":b,"set":st,
+    sc={"id":"h%d"%i,"start":a,"end":b,"set":st,"dof":True,
      "actors":{liar:{"x":lx,"facing":"right" if lx<mx else "left","view":"q24","emotion":emo},
                mom:{"x":mx,"facing":"left" if lx<mx else "right","view":"q24","emotion":"angry","hidden":True}},
      "objects":{"lie":stamp(lx,1010)},
@@ -62,7 +62,7 @@ def hookScene(i, st, a, b, liar, mom, lx, mx, emo="smug", opts=None):
                cam("+0.6","snap",mom+".head",2.5,lag=2)]}
     if opts: sc["setOptions"]=opts
     return sc
-h0={"id":"h0","start":"start","end":"c1:3-0.05","set":"rua","pacing":False,
+h0={"id":"h0","start":"start","end":"c1:3-0.05","set":"rua","pacing":False,"dof":True,
  "actors":{"extra66":{"x":540,"facing":"right","view":"q24","emotion":"happy"},
   "extra67":{"x":180,"y":1450,"scale":0.72,"z":-3,"facing":"right","view":"q24","emotion":"calm"},
   "extra68":{"x":900,"y":1450,"scale":0.72,"z":-3,"facing":"left","view":"q24","emotion":"calm"}},
