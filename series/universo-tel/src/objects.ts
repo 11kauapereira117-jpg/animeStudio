@@ -6,8 +6,9 @@
  * scale 1 (a character is ~560 px tall).
  */
 import { objectDef2, OBJECT_KINDS2, type ObjectKind2 } from "./objects2";
+import { objectDef3, OBJECT_KINDS3, type ObjectKind3 } from "./objects3";
 
-export type ObjectKind = "ring" | "bouquet" | "hanky" | "giftBox" | "charger" | "fork" | "camera" | "calendar" | "mask" | "pepper" | "crumb" | "counter" | "phone" | "pepperMill" | "broom" | "menu" | "pills" | "status" | ObjectKind2;
+export type ObjectKind = "ring" | "bouquet" | "hanky" | "giftBox" | "charger" | "fork" | "camera" | "calendar" | "mask" | "pepper" | "crumb" | "counter" | "phone" | "pepperMill" | "broom" | "menu" | "pills" | "status" | ObjectKind2 | ObjectKind3;
 
 export interface ObjectDef {
   art: string;
@@ -17,10 +18,11 @@ export interface ObjectDef {
   grab?: Record<string, unknown>;
 }
 
-export const OBJECT_KINDS: ObjectKind[] = ["ring", "bouquet", "hanky", "giftBox", "charger", "fork", "camera", "calendar", "mask", "pepper", "crumb", "counter", "phone", "pepperMill", "broom", "menu", "pills", "status", ...OBJECT_KINDS2];
+export const OBJECT_KINDS: ObjectKind[] = ["ring", "bouquet", "hanky", "giftBox", "charger", "fork", "camera", "calendar", "mask", "pepper", "crumb", "counter", "phone", "pepperMill", "broom", "menu", "pills", "status", ...OBJECT_KINDS2, ...OBJECT_KINDS3];
 
 export function objectDef(kind: ObjectKind, ink: string, line: number, label = ""): ObjectDef {
   if ((OBJECT_KINDS2 as string[]).includes(kind)) return objectDef2(kind as ObjectKind2, ink, line, label);
+  if ((OBJECT_KINDS3 as string[]).includes(kind)) return objectDef3(kind as ObjectKind3, ink, line, label);
   const s = (fill: string, w = line * 2) => `fill="${fill}" stroke="${ink}" stroke-width="${w}" stroke-linejoin="round"`;
   switch (kind) {
     case "ring":

@@ -18,6 +18,7 @@ import sfx10s as s  # noqa: E402
 sys.path.insert(0, os.path.dirname(__file__))
 import sfx2  # noqa: E402
 import sfx3  # noqa: E402
+import sfx4  # noqa: E402
 
 OUT = os.path.join(os.path.dirname(__file__), "..", "assets", "sfx")
 
@@ -57,6 +58,7 @@ def main():
     os.makedirs(OUT, exist_ok=True)
     LIBRARY.update(sfx2.LIBRARY)
     LIBRARY.update(sfx3.LIBRARY)
+    LIBRARY.update(sfx4.LIBRARY)
     only = sys.argv[1:]  # `python3 tools/sfxlib.py name …` writes only those sounds
     for name, fn in LIBRARY.items():
         if only and name not in only:

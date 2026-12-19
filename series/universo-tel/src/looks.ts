@@ -7,7 +7,7 @@ import type { AnimalLook, CartoonLook } from "@anime-studio/kit";
 
 export type MainCastId = "tel" | "nina" | "otavio";
 /** Episode 1 cast ("Cada espirro te faz voltar pro ex"): original characters in style D. */
-export type GuestCastId = "julia" | "bia" | "mae" | "pai" | "sogra" | "garcom" | "noiva" | "noivo" | "exNoiva" | "senhora" | "senhor" | "carente" | "prefeito" | "padre" | "fotografo" | "maeNoiva" | "roberto" | "marido" | "esposa" | "fiscal" | "multado";
+export type GuestCastId = "julia" | "bia" | "mae" | "pai" | "sogra" | "garcom" | "noiva" | "noivo" | "exNoiva" | "senhora" | "senhor" | "carente" | "prefeito" | "padre" | "fotografo" | "maeNoiva" | "roberto" | "marido" | "esposa" | "fiscal" | "multado" | "professora" | "colegaA" | "colegaB" | "colegaC" | "colegaD" | "empresario" | "maeEmp" | "namorado" | "namorada" | "maeNamorado" | "menino" | "maeMenino" | "avo" | "liaKid" | "maeBanho";
 export type CastId = MainCastId | GuestCastId;
 
 export interface CastMember {
@@ -312,6 +312,87 @@ const GUESTS: Record<GuestCastId, CastMember> = {
     detail: {},
     prop: "phone",
   },
+  // ---- EP03 ("every lie brings your mom"): each guest a silhouette of their own
+  professora: {
+    id: "professora", role: "The teacher — tall, auburn ponytail, cat-eye glasses, teal blazer, long grey skirt (disappointed)",
+    look: { name: "Professora", build: "woman", female: true, tall: 1.05, skin: "#f0c3a0", limbs: "normal",
+      hair: "ponytail", hairColor: "#9a4a2a", glasses: true, earrings: true, jaw: "pointy",
+      top: "blazer", topColor: "#f4f1ea", top2: "#2f8f8a", bottom: "longSkirt", bottomColor: "#6b7280",
+      shoes: "heels", shoeColor: "#2a1c14", lipstick: "#b8546a" },
+    detail: { necklace: { kind: "pearls" } }, prop: "book",
+  },
+  colegaA: { id: "colegaA", role: "Classmate — small boy, afro, red tee", look: { name: "ColegaA", build: "kid", skin: "#8d5a3b", limbs: "normal",
+    hair: "afro", hairColor: "#1d1a22", top: "tee", topColor: "#e8665a", bottom: "pants", bottomColor: "#3c5a86", shoes: "sneakers", shoeColor: "#f4f1ea" }, detail: {}, prop: "book" },
+  colegaB: { id: "colegaB", role: "Classmate — girl, two puffs, pink striped top", look: { name: "ColegaB", build: "kid", female: true, skin: "#e8b28a", limbs: "normal",
+    hair: "puffs", hairColor: "#5a3420", top: "stripes", topColor: "#f08fb0", top2: "#fff6dc", bottom: "skirt", bottomColor: "#6b4a8a", shoes: "canvas", shoeColor: "#ffffff" }, detail: {}, prop: "book" },
+  colegaC: { id: "colegaC", role: "Classmate — boy, bowl cut, round glasses, green jersey (drops his pencil)", look: { name: "ColegaC", build: "kid", skin: "#f0c3a0", limbs: "normal",
+    hair: "bowl", hairColor: "#c9a26a", glasses: true, top: "jersey", topColor: "#3fa36a", top2: "#f4f1ea", bottom: "shorts", bottomColor: "#4a5568", shoes: "sneakers", shoeColor: "#e8665a" }, detail: {}, prop: "book" },
+  colegaD: { id: "colegaD", role: "Classmate — girl, long braids, purple hoodie-like jacket", look: { name: "ColegaD", build: "kid", female: true, skin: "#6b4430", limbs: "normal",
+    hair: "braids", hairColor: "#1d1a22", top: "jacket", topColor: "#8a5ac8", top2: "#f2c94c", bottom: "pants", bottomColor: "#2e3a56", shoes: "canvas", shoeColor: "#f2c94c", earrings: true }, detail: {}, prop: "book" },
+  empresario: {
+    id: "empresario", role: "The businessman, ~45 — slick black hair with grey temples, navy suit, gold tie, smug",
+    look: { name: "Empresário", build: "man", tall: 1.04, heavy: 0.25, skin: "#e2a982", limbs: "normal",
+      hair: "slick", hairColor: "#2a2630", jaw: "square", nose: "long",
+      top: "blazer", topColor: "#f7f5ef", top2: "#1f2f54", bottom: "pants", bottomColor: "#1f2f54", shoes: "dress", shoeColor: "#141218", tie: "#e8b83a" },
+    detail: { watch: "#e8c25a" }, prop: "phone",
+  },
+  maeEmp: {
+    id: "maeEmp", role: "His old mother — lavender perm, big glasses, mustard cardigan, knitting in a rocking chair",
+    look: { name: "Mãe do empresário", build: "elder", female: true, heavy: 0.3, skin: "#e8b8a0", limbs: "normal",
+      hair: "perm", hairColor: "#c8c0dc", glasses: true, wrinkles: true,
+      top: "cardigan", topColor: "#f4f1ea", top2: "#d9a43a", bottom: "longSkirt", bottomColor: "#7a5a3a", shoes: "sandals", shoeColor: "#6b4a3a" },
+    detail: { necklace: { kind: "pearls" } }, prop: "mug",
+  },
+  namorado: {
+    id: "namorado", role: "The boyfriend — curtains haircut, denim jacket over white tee (freezes)",
+    look: { name: "Namorado", build: "teen", skin: "#d6a07a", limbs: "normal", hair: "curtains", hairColor: "#3b2a22",
+      top: "jacket", topColor: "#4f7fb8", top2: "#f4f1ea", bottom: "pants", bottomColor: "#2a2f3e", shoes: "sneakers", shoeColor: "#f4f1ea" },
+    detail: {}, prop: "mug",
+  },
+  namorada: {
+    id: "namorada", role: "The girlfriend — long wavy copper hair, green blouse, hoop earrings (puts the cup down slowly)",
+    look: { name: "Namorada", build: "teen", female: true, skin: "#f0c3a0", limbs: "normal", hair: "long", hairColor: "#b0542e",
+      top: "blouse", topColor: "#3fa36a", bottom: "pants", bottomColor: "#f4f1ea", shoes: "heels", shoeColor: "#3fa36a", earrings: true, lipstick: "#c8324a", jaw: "pointy" },
+    detail: { necklace: { kind: "chain", color: "#e8c25a" } }, prop: "mug",
+  },
+  maeNamorado: {
+    id: "maeNamorado", role: "The boyfriend's mother — short black perm, orange polka dress, big earrings, carries shopping bags",
+    look: { name: "Mãe do namorado", build: "woman", female: true, heavy: 0.55, skin: "#d6a07a", limbs: "normal",
+      hair: "perm", hairColor: "#1d1a22", top: "dress", topColor: "#e7883a", bottom: "longSkirt", bottomColor: "#e7883a",
+      shoes: "sandals", shoeColor: "#8a5a3c", earrings: true, lipstick: "#b8243c" },
+    detail: { pattern: "polka", stripe: "#fff6dc" }, prop: "mug",
+  },
+  menino: {
+    id: "menino", role: "The little lost boy, ~5 — buzz cut, yellow and blue striped tee, red shorts",
+    look: { name: "Menino", build: "child", skin: "#c98a62", limbs: "normal", hair: "buzz", hairColor: "#2a1c14",
+      top: "stripes", topColor: "#f2c94c", top2: "#3d8fe0", bottom: "shorts", bottomColor: "#e8665a", shoes: "sneakers", shoeColor: "#3d8fe0" },
+    detail: {}, prop: "mug",
+  },
+  maeMenino: {
+    id: "maeMenino", role: "The boy's mother — high ponytail, teal tee, jeans, a teddy bear in her hand",
+    look: { name: "Mãe do menino", build: "woman", female: true, skin: "#c98a62", limbs: "normal", hair: "ponytail", hairColor: "#2a1c14",
+      top: "tee", topColor: "#2fa8a0", bottom: "pants", bottomColor: "#3c5a86", shoes: "sneakers", shoeColor: "#f4f1ea", earrings: true },
+    detail: {}, prop: "mug",
+  },
+  avo: {
+    id: "avo", role: "Tel's grandmother (Dona Lia's mother) — white bun, round glasses, wine shawl-cardigan over a floral-dot dress, arms crossed",
+    look: { name: "Avó", build: "elder", female: true, heavy: 0.4, skin: "#e8b28a", limbs: "normal", hair: "bun", hairColor: "#f1eee8",
+      glasses: true, wrinkles: true, top: "cardigan", topColor: "#b9a2d6", top2: "#8e2f3e", bottom: "longSkirt", bottomColor: "#8e2f3e",
+      shoes: "sandals", shoeColor: "#5a3420", earrings: true },
+    detail: { pattern: "polka", stripe: "#f4f1ea" }, prop: "mug",
+  },
+  liaKid: {
+    id: "liaKid", role: "Dona Lia as a little girl (flashback) — the same dark bun and lilac, a pinafore",
+    look: { name: "Lia criança", build: "child", female: true, skin: "#e8b28a", limbs: "normal", hair: "bun", hairColor: "#3a2a24",
+      top: "dress", topColor: "#b9a2d6", bottom: "skirt", bottomColor: "#b9a2d6", shoes: "canvas", shoeColor: "#c8324a", socks: "#ffffff", apron: "#f4f1ea" },
+    detail: {}, prop: "mug",
+  },
+  maeBanho: {
+    id: "maeBanho", role: "Dona Lia caught in the shower — the same face and bun, a pink bathrobe, slippers (shampoo foam on the hair is a prop)",
+    look: { name: "Mãe (banho)", build: "woman", female: true, heavy: 0.25, skin: "#e8b28a", limbs: "normal", hair: "bun", hairColor: "#3a2a24",
+      top: "dress", topColor: "#f6b8c8", top2: "#f6b8c8", bottom: "longSkirt", bottomColor: "#f6b8c8", shoes: "sandals", shoeColor: "#f4f1ea", earrings: true },
+    detail: { stripe: "#ffffff" }, prop: "mug",
+  },
 };
 Object.assign(CAST, GUESTS);
 export const GUEST_IDS = Object.keys(GUESTS) as GuestCastId[];
@@ -320,6 +401,7 @@ export const ALL_CAST_IDS: CastId[] = [...CAST_IDS, ...GUEST_IDS];
 /** Animals of the series (kit `animalCharacter`), in style D's ink. */
 export const ANIMALS: Record<string, AnimalLook> = {
   // Júlia's cat — the allergy weapon: a smug ginger tabby with a red collar (her colour).
+  cachorro: { name: "Cachorro", species: "dog", color: "#c9894a", color2: "#f6e7cf", markings: ["muzzle", "chest"], collar: "#3d8fe0", build: "chunky", eyes: 1.15 },
   gato: { name: "Gato", species: "cat", color: "#e09a4a", color2: "#fbeedd", markings: ["muzzle", "chest", "stripes", "socks"], collar: "#c8324a", build: "chunky", eyes: 1.15 },
 };
 

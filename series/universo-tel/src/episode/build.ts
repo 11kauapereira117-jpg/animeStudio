@@ -24,12 +24,14 @@ import { panoramaD2 } from "../setD2";
 import { kitchen, wedding } from "../interiors";
 import { aisle, bank, gym, livingRoom } from "../interiors3";
 import { park, street } from "../exteriors";
+import { cafe, classroom, market, office, oldRoom } from "../interiors4";
 import { plantSteps } from "../acting/walk";
 import { authorClip, type ActSpec } from "../acting/author";
 import { ninaGasp, ninaLaugh, ninaWave, telLookUp, telNotice, telPhone, telWave } from "../acting/clips";
 import { telShame, telWaveHigh } from "../acting/clips3";
 import { SNEEZE_HIT, sneeze } from "../acting/sneeze";
 import { coverMouth, headDown, touchMouth } from "../acting/clips4";
+import { crossArms, crouchDown, handOnShoulder, hideBehind, hug, knit, shiver, wipeTears } from "../acting/clips5";
 import { EMOTIONS, type Reaction } from "../acting/emotions";
 import { COMIC, type ComicReaction, lifeClip } from "../acting/comic";
 import { objectDef, OBJECT_KINDS, type ObjectKind } from "../objects";
@@ -37,6 +39,7 @@ import { CARRY_SPEC, GRIPS, gripGrab, holdClipName, holdSpec } from "../interact
 import { PROP_SCALE } from "../acting/sheets";
 import { CameraDirector, type CameraOut, cameraTracks, type FocusTarget, type PostOp, PROFILES, resolver, type ZoomKind } from "../cine/camera";
 import * as V from "../cine/vfx";
+import * as V3 from "../cine/vfx3";
 import { autoPace } from "../cine/pacing";
 import { type AudioPlan, BUS_GAIN_DEFAULT, type BusClip, monoOf, speechStretches } from "./audio";
 import type { Box } from "./captions";
@@ -61,6 +64,8 @@ export const CLIPS: Record<string, (d: Doc) => ActSpec> = {
   ninaWave: (d) => ninaWave(d), ninaGasp: (d) => ninaGasp(d), ninaLaugh: () => ninaLaugh(),
   sneeze: (d) => sneeze(d),
   coverMouth: (d) => coverMouth(d), touchMouth: (d) => touchMouth(d), headDown: (d) => headDown(d),
+  crossArms: (d) => crossArms(d), hug: (d) => hug(d), crouchDown: (d) => crouchDown(d), handOnShoulder: (d) => handOnShoulder(d),
+  wipeTears: (d) => wipeTears(d), hideBehind: (d) => hideBehind(d), knit: (d) => knit(d), shiver: (d) => shiver(d),
 };
 
 /** Sets by name. Options override the defaults (curbX, horizon, frontBushes…). */
@@ -78,6 +83,11 @@ export const SETS: Record<string, { floor: number; build: (o: Record<string, any
   mercado: { floor: FLOOR, build: (o) => aisle(o) },
   rua: { floor: FLOOR, build: (o) => street(o) },
   parque: { floor: FLOOR, build: (o) => park(o) },
+  escola: { floor: FLOOR, build: (o) => classroom(o) },
+  cafe: { floor: FLOOR, build: (o) => cafe(o) },
+  escritorio: { floor: FLOOR, build: (o) => office(o) },
+  feira: { floor: FLOOR, build: (o) => market(o) },
+  casaAvo: { floor: FLOOR, build: (o) => oldRoom(o) },
   praca_d: { floor: FLOOR, build: (o) => panoramaD({ curbX: 1100, floor: FLOOR, curbH: 40, horizon: 1010, vx: 540, x0: -700, x1: 2400, frontBushes: [140, 1790], ...o }) },
 };
 
@@ -89,10 +99,18 @@ export const FX: Record<string, FxFn> = {
   confusion: (f, a, b) => V.confusion(f, a, b.frames), gloom: (f, a, b) => V.shameShade(f, a, b.frames), blush: (f, a, b) => V.blush(f, a, b.frames),
   tears: (f, a) => V.tears(f, a), wideEyes: (f, a, b) => V.wideEyes(f, a, b.frames), impact: (f, a, b) => V.impactStar(f, a, "hand", b.scale),
   squash: (f, a, b) => V.squash(f, a, -0.1, b.frames ?? 10), dust: (f, a, b) => V.dust(f, a, b.offset, b.scale), speedLines: (f, _a, b) => V.speedLines(f, b.frames ?? 9, 0),
-  focusLines: (f, _a, b) => V.radialLines(f, b.frames ?? 12), smear: (f, a, b) => V.smear(f, a, b.frames ?? 6), trail: (f, a, b) => V.trail(f, a, b.frames ?? 8),
+  focusLines: (f, _a, b) => V.radialLines(f, b.frames ?? 12),
+  // EP03 comic grammar (cine/vfx3)
+  bgRed: (f, a, b) => V3.moodBg(f, b.frames ?? 30, "red", a || undefined), bgBlue: (f, a, b) => V3.moodBg(f, b.frames ?? 30, "blue", a || undefined),
+  bgDark: (f, a, b) => V3.moodBg(f, b.frames ?? 30, "dark", a || undefined), bgGold: (f, a, b) => V3.moodBg(f, b.frames ?? 30, "gold", a || undefined),
+  bgPink: (f, a, b) => V3.moodBg(f, b.frames ?? 30, "pink", a || undefined),
+  rain: (f, _a, b) => V3.rain(f, b.frames ?? 90, b.scale ?? 1), teleSmoke: (f, a) => V3.teleSmoke(f, a),
+  vein: (f, a) => V3.vein(f, a), cry: (f, a) => V3.cry(f, a), teary: (f, a) => V3.teary(f, a), faceSweat: (f, a) => V3.faceSweat(f, a), faceClear: (f, a) => V3.faceClear(f, a),
+  bulb: (f, a, b) => V3.bulb(f, a, b.frames ?? 36), goldAura: (f, a, b) => V3.goldAura(f, a, b.frames ?? 30), shock: (f, a) => V3.shock(f, a),
+  anger: (f, a, b) => V3.angerMark(f, a, b.frames ?? 30), confetti: (f, a) => V3.confetti(f, a), smear: (f, a, b) => V.smear(f, a, b.frames ?? 6), trail: (f, a, b) => V.trail(f, a, b.frames ?? 8),
 };
 /** Effects that need no actor. */
-const SCENE_FX = new Set(["speedLines", "focusLines"]);
+const SCENE_FX = new Set(["speedLines", "focusLines", "rain", "bgRed", "bgBlue", "bgDark", "bgGold", "bgPink"]);
 
 // ---------------------------------------------------------------- loading
 export interface Episode {
