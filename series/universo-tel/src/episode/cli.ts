@@ -20,6 +20,8 @@ import { basename, resolve } from "node:path";
 import { execFileSync } from "node:child_process";
 import { Rasterizer } from "@anime-studio/cli";
 import { evaluateScene, frameToSVG } from "@anime-studio/core";
+import { FastRasterizer } from "../perf/raster-fast";
+import { type FastPlan, drawFramesB, fillDraftFrames, encodeSegmentB, prepareSegmentB } from "../perf/render-fast";
 import { applyPost } from "../cine/render";
 import { renderAudio, rmsDb, type BusClip } from "./audio";
 import { audioPlan, avoidBoxes, beatSounds, type BuiltScene, buildScene, cast, type Episode, loadEpisode, localTime, validate } from "./build";
@@ -59,7 +61,7 @@ async function main() {
   if (!existsSync(`${folder}/roteiro.json`)) throw new Error(`no roteiro.json in ${folder}`);
   const ep = await loadEpisode(folder);
   const id = ep.script.episode ?? basename(folder);
-  const OUT = `${ROOT}/out/episodes/${id}`;
+  const OUT = `${ROOT}/out/episodes/${id}${opt("tag", "") ? `-${opt("tag", "")}` : ""}`; // --tag: a separate output folder (benchmarks)
   mkdirSync(OUT, { recursive: true });
   const issues = validate(ep);
   console.log(`${id} — ${ep.script.title ?? ""}\nnarration ${fmt(ep.duration)} (${ep.frames} frames @ ${ep.fps}) · ${ep.cues.length} subtitles · ${ep.words.length} words${ep.script.words ? " (word file)" : " (estimated from the voice)"}`);
@@ -90,10 +92,13 @@ async function main() {
   const charsKey = sha(JSON.stringify(characters));
   const caps = captionsFor(ep, built);
   writeFileSync(`${OUT}/captions.json`, JSON.stringify(caps.map((c) => ({ start: c.group.start, end: c.group.end, text: c.group.words.map((w) => w.text).join(" "), zone: c.zone, size: c.layout.size, lines: c.layout.lines.length }))));
-  const width = +opt("width", cmd === "stills" ? "540" : "1080");
+  // production modes (Performance Engine V4): draft = 360 px, no camera post blur; preview = 720; final = 1080
+  const mode = opt("mode", "");
+  const engine = opt("engine", "fast");
+  const width = +opt("width", mode === "draft" ? "360" : mode === "preview" ? "720" : mode === "final" ? "1080" : cmd === "stills" ? "540" : "1080");
 
   if (cmd === "stills") {
-    const ras = new Rasterizer({ width, height: Math.round((1920 * width) / 1080), fonts: [FONT_FILE] });
+    const ras = engine === "legacy" ? new Rasterizer({ width, height: Math.round((1920 * width) / 1080), fonts: [FONT_FILE] }) : new FastRasterizer({ width, height: Math.round((1920 * width) / 1080), fonts: [FONT_FILE] });
     const dir = `${OUT}/stills`;
     mkdirSync(dir, { recursive: true });
     for (const t of (args[2] ?? "0").split(",").map(Number)) {
@@ -123,11 +128,25 @@ async function main() {
         captions: b.times.map((_, f) => capAt(caps, (b.f0 + f) / ep.fps, ep.fps)),
         sceneKey: sha(JSON.stringify(b.doc)), charsKey,
       };
-      const todo = prepareSegment(dir, b.doc, plan);
-      console.log(`${b.id}: ${plan.frames - todo.length}/${plan.frames} frames cached, drawing ${todo.length}`);
-      await drawFrames(dir, `${OUT}/characters.json`, todo, workers);
-      if (encodeSegment(dir, plan, crf)) console.log(`${b.id}: encoded`);
-      else console.log(`${b.id}: unchanged`);
+      const t0 = performance.now();
+      if (engine === "legacy") {
+        const todo = prepareSegment(dir, b.doc, plan);
+        console.log(`${b.id}: ${plan.frames - todo.length}/${plan.frames} frames cached, drawing ${todo.length} (engine A, legacy)`);
+        await drawFrames(dir, `${OUT}/characters.json`, todo, workers);
+        if (encodeSegment(dir, plan, crf)) console.log(`${b.id}: encoded`);
+        else console.log(`${b.id}: unchanged`);
+      } else {
+        const fp: FastPlan = { ...plan, engine: "fast", ...(mode === "draft" ? { draft: true } : {}) };
+        const todo = prepareSegmentB(dir, b.doc, fp);
+        console.log(`${b.id}: ${fp.frames - todo.length}/${fp.frames} frames cached, drawing ${todo.length} (engine B, fast${fp.draft ? ", draft" : ""})`);
+        const t1 = performance.now();
+        await drawFramesB(dir, `${OUT}/characters.json`, todo, workers);
+        fillDraftFrames(dir, fp);
+        const t2 = performance.now();
+        const enc = encodeSegmentB(dir, fp, crf);
+        console.log(`${b.id}: draw ${((t2 - t1) / 1000).toFixed(1)} s (${todo.length ? ((t2 - t1) / 1000 / todo.length).toFixed(3) : "-"} s/frame), encode ${((performance.now() - t2) / 1000).toFixed(1)} s${enc ? "" : " (unchanged)"}`);
+      }
+      console.log(`${b.id}: ${((performance.now() - t0) / 1000).toFixed(1)} s`);
     }
     if (dirs.every((d) => existsSync(`${d}/seg.mp4`))) {
       const out = `${OUT}/${id}.mp4`;

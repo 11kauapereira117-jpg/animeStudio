@@ -1,0 +1,134 @@
+/**
+ * Performance Engine V4 — renderer "B": the segmented episode render of src/episode/render.ts
+ * (kept untouched as the reference "A") with:
+ *  - FastRasterizer (raster-fast.ts): canvas-local layer pads + leaf-opacity folding;
+ *  - captions rasterized once per distinct caption (not per frame) and laid over the frames by
+ *    FFmpeg's overlay filter in the encode (no ImageMagick process per frame);
+ *  - per-operation timings logged by every worker (perf-<k>.log) for the benchmark;
+ *  - camera post blur in memory on the RGBA (post-mem.ts) and one PNG encode (no ImageMagick);
+ *  - draft mode: no camera post blur (the cut and movement check), same 30 fps.
+ * Same checkpoints and frame cache as A; the frame key also names the engine, so A and B frames
+ * are never mixed in one segment.
+ */
+import { execFileSync, spawn } from "node:child_process";
+import { appendFileSync, existsSync, linkSync, mkdirSync, readdirSync, readFileSync, renameSync, rmSync, writeFileSync } from "node:fs";
+import { evaluateScene, frameToSVG, type SceneDoc } from "@anime-studio/core";
+import { prepareScene } from "@anime-studio/rigid";
+import { postRGBA } from "./post-mem";
+import { encodePNG } from "./png";
+import { FONT_FILE } from "../episode/captions";
+import { pad5, sha, type SegmentPlan } from "../episode/render";
+import { FastRasterizer } from "./raster-fast";
+
+export interface FastPlan extends SegmentPlan { engine: "fast"; draft?: boolean }
+
+export const frameKeyB = (p: FastPlan, f: number) => sha(`B|${p.draft ? "draft" : ""}|${p.sceneKey}|${p.charsKey}|${p.times[f]}|${JSON.stringify(p.draft ? null : p.post[f] ?? null)}|${p.width}`);
+
+function doneKeys(dir: string): Map<number, string> {
+  const m = new Map<number, string>();
+  if (!existsSync(dir)) return m;
+  for (const f of readdirSync(dir).filter((x) => /^done-\d+\.log$/.test(x)))
+    for (const line of readFileSync(`${dir}/${f}`, "utf8").split("\n")) { const [a, k] = line.split(" "); if (a && k) m.set(+a, k); }
+  return m;
+}
+
+export function prepareSegmentB(dir: string, doc: SceneDoc, plan: FastPlan): number[] {
+  mkdirSync(`${dir}/raw`, { recursive: true });
+  writeFileSync(`${dir}/scene.json`, JSON.stringify(doc));
+  writeFileSync(`${dir}/plan.json`, JSON.stringify(plan));
+  const done = doneKeys(dir);
+  for (const f of readdirSync(dir).filter((x) => /^(done|perf)-\d+\.log$/.test(x))) rmSync(`${dir}/${f}`);
+  const keep: string[] = [], todo: number[] = [];
+  for (let f = 0; f < plan.frames; f++) {
+    const k = frameKeyB(plan, f);
+    if (done.get(f) === k && existsSync(`${dir}/raw/f${pad5(f)}.png`)) keep.push(`${f} ${k}`);
+    else if (!plan.draft || f % 2 === 0) todo.push(f);
+  }
+  writeFileSync(`${dir}/done-0.log`, keep.length ? keep.join("\n") + "\n" : "");
+  return todo;
+}
+
+export async function drawFramesB(dir: string, characters: string, todo: number[], workers: number) {
+  if (!todo.length) return;
+  writeFileSync(`${dir}/jobs.json`, JSON.stringify(todo));
+  const n = Math.max(1, Math.min(workers, todo.length));
+  await Promise.all(Array.from({ length: n }, (_, k) => new Promise<void>((res, rej) => {
+    const pr = spawn(process.execPath, ["--import", "tsx", import.meta.filename, "worker", dir, characters, String(k + 1), String(n)], { stdio: "inherit" });
+    pr.on("exit", (code) => (code === 0 ? res() : rej(new Error(`render worker ${k + 1} exited ${code}`))));
+  })));
+}
+
+async function worker(dir: string, charsFile: string, k: number, n: number) {
+  const t0 = performance.now();
+  const plan = JSON.parse(readFileSync(`${dir}/plan.json`, "utf8")) as FastPlan;
+  const scene = JSON.parse(readFileSync(`${dir}/scene.json`, "utf8")) as SceneDoc;
+  const c = await prepareScene(scene, { characters: JSON.parse(readFileSync(charsFile, "utf8")) });
+  const ras = new FastRasterizer({ width: plan.width, height: Math.round((scene.height * plan.width) / scene.width) });
+  const jobs = JSON.parse(readFileSync(`${dir}/jobs.json`, "utf8")) as number[];
+  appendFileSync(`${dir}/perf-${k}.log`, `prepare ${(performance.now() - t0).toFixed(0)}\n`);
+  for (let i = k - 1; i < jobs.length; i += n) {
+    const f = jobs[i]!, file = `${dir}/raw/f${pad5(f)}.png`, tmp = `${file}.part.png`;
+    const a = performance.now();
+    const ev = evaluateScene(c, plan.times[f]!);
+    const b = performance.now();
+    const svg = frameToSVG(ev);
+    const cc = performance.now();
+    const img = ras.render(svg);
+    const d = performance.now();
+    // camera post blur in memory (post-mem.ts), then one PNG encode
+    const op = plan.draft ? null : plan.post[f];
+    const px = op ? postRGBA(img.pixels, img.width, img.height, op) : undefined;
+    const e = performance.now();
+    const png = px ? encodePNG(px, img.width, img.height) : img.asPng();
+    const g = performance.now();
+    writeFileSync(tmp, png);
+    const h = performance.now();
+    renameSync(tmp, file);
+    appendFileSync(`${dir}/done-${k}.log`, `${f} ${frameKeyB(plan, f)}\n`);
+    appendFileSync(`${dir}/perf-${k}.log`, `frame ${f} eval ${(b - a).toFixed(0)} svg ${(cc - b).toFixed(0)} raster ${(d - cc).toFixed(0)} post ${(e - d).toFixed(0)} png ${(g - e).toFixed(0)} write ${(h - g).toFixed(0)} total ${(performance.now() - a).toFixed(0)}\n`);
+  }
+}
+
+/** Draft: every odd frame repeats the even one before it (half the drawing, still 30 fps). */
+export function fillDraftFrames(dir: string, plan: FastPlan) {
+  if (!plan.draft) return;
+  const log: string[] = [];
+  for (let f = 1; f < plan.frames; f += 2) {
+    const out = `${dir}/raw/f${pad5(f)}.png`;
+    rmSync(out, { force: true });
+    linkSync(`${dir}/raw/f${pad5(f - 1)}.png`, out);
+    log.push(`${f} ${frameKeyB(plan, f)}`);
+  }
+  if (log.length) appendFileSync(`${dir}/done-0.log`, log.join("\n") + "\n");
+}
+
+export const segmentKeyB = (p: FastPlan, crf: number) => sha(Array.from({ length: p.frames }, (_, f) => frameKeyB(p, f)).join(",") + "|" + p.captions.map(sha).join(",") + `|crf${crf}`);
+
+/** Captions: one PNG per distinct caption, linked per frame; FFmpeg overlays them while encoding. */
+export function encodeSegmentB(dir: string, plan: FastPlan, crf = 17): boolean {
+  const key = segmentKeyB(plan, crf);
+  if (existsSync(`${dir}/seg.mp4`) && existsSync(`${dir}/seg.key`) && readFileSync(`${dir}/seg.key`, "utf8") === key) return false;
+  const capDir = `${dir}/cap`;
+  rmSync(capDir, { recursive: true, force: true });
+  mkdirSync(`${capDir}/u`, { recursive: true });
+  const h = Math.round((1920 * plan.width) / 1080);
+  const ras = new FastRasterizer({ width: plan.width, height: h, fonts: [FONT_FILE] });
+  const blank = `<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1920" viewBox="0 0 1080 1920"/>`;
+  const made = new Map<string, string>();
+  for (let f = 0; f < plan.frames; f++) {
+    const svg = plan.captions[f] || blank, k = sha(svg);
+    let file = made.get(k);
+    if (!file) { file = `${capDir}/u/${k}.png`; writeFileSync(file, ras.png(svg)); made.set(k, file); }
+    linkSync(file, `${capDir}/c${pad5(f)}.png`);
+  }
+  execFileSync("ffmpeg", ["-y", "-loglevel", "error", "-framerate", String(plan.fps), "-i", `${dir}/raw/f%05d.png`, "-framerate", String(plan.fps), "-i", `${capDir}/c%05d.png`,
+    "-filter_complex", "[0:v][1:v]overlay=0:0:format=auto", "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", String(crf), "-preset", "medium", "-r", String(plan.fps), `${dir}/seg.mp4`]);
+  writeFileSync(`${dir}/seg.key`, key);
+  rmSync(capDir, { recursive: true, force: true });
+  return true;
+}
+
+if (import.meta.url === `file://${process.argv[1]}` && process.argv[2] === "worker") {
+  const [dir, chars, k, n] = process.argv.slice(3);
+  await worker(dir!, chars!, +k!, +n!);
+}

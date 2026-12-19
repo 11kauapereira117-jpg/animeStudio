@@ -1,0 +1,12 @@
+import { copyFileSync } from "node:fs";
+import { execFileSync } from "node:child_process";
+import { applyPost } from "../cine/render";
+import { applyPostFast } from "./post-fast";
+const src = process.argv[2]!, S = "/tmp/claude-0/s/955142155581/scratchpad/";
+const op = { motion: { length: 36, angle: 61.66 }, zoom: { amount: 0.12, centre: [0.5, 0.5] as [number, number] } };
+const run = (name: string, f: (p: string) => void) => { copyFileSync(src, S + name); const t = performance.now(); f(S + name); return performance.now() - t; };
+const a = run("pA.png", (p) => applyPost(p, op, 720));
+const b = run("pB.png", (p) => applyPostFast(p, op, 720));
+const c = run("pC.png", (p) => applyPostFast(p, op, 720, { bilinear: false }));
+const cmp = (x: string) => { try { return execFileSync("compare", ["-metric", "PSNR", S + "pA.png", S + x, "null:"], { encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] }); } catch (e: any) { return String(e.stderr).trim(); } };
+console.log(`A ${a.toFixed(0)} ms | B (1 thread + bilinear) ${b.toFixed(0)} ms PSNR ${cmp("pB.png")} dB | C (1 thread only) ${c.toFixed(0)} ms PSNR ${cmp("pC.png")}`);
