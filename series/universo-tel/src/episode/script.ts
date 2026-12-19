@@ -26,6 +26,8 @@ import type { Zone } from "./captions";
 export type Vec = [number, number];
 
 export interface ActorSetup {
+  /** false: the automatic pacing never frames this actor (a figure inside a thought bubble). */
+  cam?: boolean;
   /** Which cast member (default: the actor id itself when it is a cast id). */
   character?: CastId;
   /** Feet x in scene px (the frame is 1080 wide at zoom 1; sets span −700…2400). */
@@ -126,6 +128,8 @@ export interface SceneScript {
   camera?: CameraBeat[];
   /** Captions in this scene: zone preference, or false to hide them. */
   captions?: Zone | false;
+  /** Automatic pacing (cine/pacing.ts) for this scene: false = off; overrides the episode's. */
+  pacing?: false | { maxShot?: number; minShot?: number };
   /** Free notes for the director (ignored by the build). */
   note?: string;
 }
@@ -144,6 +148,8 @@ export interface EpisodeScript {
   music?: TrackSpec[];
   ambience?: TrackSpec[];
   captions?: { enabled?: boolean; prefer?: Zone; zones?: { from: TimeRef; to: TimeRef; zone: Zone }[] };
+  /** Automatic pacing (cine/pacing.ts): fill camera holds longer than maxShot s (EP02: 1.2). */
+  pacing?: { maxShot?: number; minShot?: number };
   /** Bus gains override (narration, music, ambience, sfx, edit). */
   mix?: Partial<Record<Bus, number>>;
   scenes: SceneScript[];

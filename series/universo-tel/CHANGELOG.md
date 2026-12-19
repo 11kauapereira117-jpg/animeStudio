@@ -1,5 +1,12 @@
 # Universo TEL — CHANGELOG
 
+## EP02 v2 — director's notes (Vitinho editing, real Júlia in the thought, one-eyed women, sets)
+
+- `src/cine/pacing.ts` automatic pacing (episode/scene `pacing`, camera `hold`), `think()` bubbles with
+  the real character rig (actor `cam: false`), women never in q64/profile (`viewFor`), new filled
+  outdoor sets `rua` (day/night) and `parque` (src/exteriors.ts), more background extras.
+  Lessons: research/LICOES_EP02.md.
+
 ## EP02 "Nessa cidade, tudo que tu pensa da tua ex sai em voz alta" (c1–c52, 2:42)
 
 - Narration from Lovable "Narrações de Animação" (free credits), 22 scenes in `episodes/ep02-ex-em-voz-alta/`

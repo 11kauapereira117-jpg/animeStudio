@@ -45,3 +45,9 @@ the table, reactions moved into frame, walkers kept in frame, cart no longer lif
 The audit now ignores props faded out by their opacity track.
 Deliverables: out/ep02-ex-em-voz-alta-1080.mp4, narracao.mp3 (separate narration), narracao.srt (52
 narration cues), legendas_dinamicas.srt (the 129 on-screen caption blocks, ≤ 4 words).
+
+## v2 (director's notes)
+
+Automatic Vitinho pacing (max shot 1.2 s, cuts on every reaction), the real Júlia/Bia rig inside the thought bubbles,
+women never shown in near-profile (no one-eyed faces), new filled sets `rua` (day/night) and `parque`, Júlia's
+kitchen, more extras. Full render: 10 min 31 s (4863 frames, warm pool); fix pass: 2 min 30 s. QA: 0 errors.

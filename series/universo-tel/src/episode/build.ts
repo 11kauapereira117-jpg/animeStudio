@@ -16,13 +16,14 @@ import { voicedSegments } from "@anime-studio/lipsync";
 import { prepareScene } from "@anime-studio/rigid";
 import { buildAnimal, buildCharacter, buildFromLook } from "../build";
 import { cachedBuild } from "../perf/charcache";
-import { ALL_CAST_IDS, ANIMALS, type CastId, extraLook } from "../looks";
+import { ALL_CAST_IDS, ANIMALS, CAST, type CastId, extraLook } from "../looks";
 import { PROPOSALS } from "../proposals";
 import { heldProp, type HeldProp } from "../props";
 import { panoramaD } from "../setD";
 import { panoramaD2 } from "../setD2";
 import { kitchen, wedding } from "../interiors";
 import { aisle, bank, gym, livingRoom } from "../interiors3";
+import { park, street } from "../exteriors";
 import { plantSteps } from "../acting/walk";
 import { authorClip, type ActSpec } from "../acting/author";
 import { ninaGasp, ninaLaugh, ninaWave, telLookUp, telNotice, telPhone, telWave } from "../acting/clips";
@@ -36,6 +37,7 @@ import { CARRY_SPEC, GRIPS, gripGrab, holdClipName, holdSpec } from "../interact
 import { PROP_SCALE } from "../acting/sheets";
 import { CameraDirector, type CameraOut, cameraTracks, type FocusTarget, type PostOp, PROFILES, resolver, type ZoomKind } from "../cine/camera";
 import * as V from "../cine/vfx";
+import { autoPace } from "../cine/pacing";
 import { type AudioPlan, BUS_GAIN_DEFAULT, type BusClip, monoOf, speechStretches } from "./audio";
 import type { Box } from "./captions";
 import type { Beat, CamTarget, EpisodeScript, Issue, SceneScript } from "./script";
@@ -74,6 +76,8 @@ export const SETS: Record<string, { floor: number; build: (o: Record<string, any
   banco: { floor: FLOOR, build: (o) => bank(o) },
   sala: { floor: FLOOR, build: (o) => livingRoom(o) },
   mercado: { floor: FLOOR, build: (o) => aisle(o) },
+  rua: { floor: FLOOR, build: (o) => street(o) },
+  parque: { floor: FLOOR, build: (o) => park(o) },
   praca_d: { floor: FLOOR, build: (o) => panoramaD({ curbX: 1100, floor: FLOOR, curbH: 40, horizon: 1010, vx: 540, x0: -700, x1: 2400, frontBushes: [140, 1790], ...o }) },
 };
 
@@ -167,6 +171,18 @@ export function cast(): { characters: Record<string, ToonDoc>; height: number } 
   return castCache;
 }
 const isCharacterId = (id: string) => (ALL_CAST_IDS as string[]).includes(id) || isAnimal(id) || /^extra\d+$/.test(id);
+
+/**
+ * EP02 rule (director's note "mulheres com um olho"): in the near-profile views a woman's far eye
+ * disappears behind the hair and she reads one-eyed, so women are never drawn in q64 / profile —
+ * they turn to q50 (walking still reads, both eyes stay).
+ */
+function viewFor(c: string, v: string): string {
+  if (v !== "q64" && v !== "profile") return v;
+  const m = c.match(/^extra(\d+)$/);
+  const female = m ? extraLook(+m[1]!).female : (CAST as Record<string, { look: { female?: boolean } }>)[c]?.look.female;
+  return female ? "q50" : v;
+}
 
 /** Makes sure a named clip exists on a character (authoring directed clips and reactions on demand). */
 function ensureClip(doc: Doc, name: string): boolean {
@@ -383,7 +399,7 @@ export async function buildScene(ep: Episode, index: number): Promise<BuiltScene
       if ((characters[c] as Doc).clips.idle) sc.push({ actor: id, at: 0, action: "play", clip: "idle", loop: true, layer: -1 });
       continue;
     }
-    sc.push({ actor: id, at: 0, action: "pose", control: "view", value: a.view ?? "q64", duration: 0 });
+    sc.push({ actor: id, at: 0, action: "pose", control: "view", value: viewFor(c, a.view ?? "q64"), duration: 0 });
     sc.push({ actor: id, at: 0, action: "pose", control: "emotion", value: a.emotion ?? "neutral", duration: 0 });
     sc.push({ actor: id, at: 0, action: "play", clip: "idle", loop: true, layer: -1 });
     if (a.life !== false) {
@@ -470,7 +486,7 @@ export async function buildScene(ep: Episode, index: number): Promise<BuiltScene
         xNow[A!] = b.x;
         break;
       case "face": act({ action: "face", direction: b.dir }); break;
-      case "view": act({ action: "pose", control: "view", value: b.view, duration: 0.1 }); break;
+      case "view": act({ action: "pose", control: "view", value: viewFor(characterOf(A!, s)!, b.view), duration: 0.1 }); break;
       case "emotion": act({ action: "pose", control: "emotion", value: b.value, duration: b.dur ?? 0.12 }); break;
       case "look": act({ action: "lookAt", target: b.target }); break;
       case "clip": {
@@ -612,6 +628,20 @@ export async function buildScene(ep: Episode, index: number): Promise<BuiltScene
   if (!cams.some((x) => "move" in x.cb && x.f === 0)) {
     const heads = Object.keys(s.actors).map((id) => ({ actor: id, anchor: "head" }) as FocusTarget);
     cd.cut(0, { target: heads.length > 1 ? { mix: heads, offset: [0, 260] } : { ...heads[0]!, offset: [0, 220] } as FocusTarget, zoom: heads.length > 1 ? 1.35 : 1.8, lag: 6 });
+  }
+  // ---- EP02 automatic pacing: holds longer than maxShot get motivated cuts (cine/pacing.ts)
+  const pace = s.pacing === false ? undefined : { ...(ep.script.pacing ?? {}), ...(s.pacing ?? {}) };
+  if (pace && (ep.script.pacing || s.pacing)) {
+    const vis = Object.entries(s.actors).filter(([, a]) => a.cam !== false).map(([id, a]) => {
+      const bs = (s.beats ?? []).filter((b) => "actor" in b && b.actor === id);
+      const ap = bs.find((b) => b.do === "appear"), va = bs.find((b) => b.do === "vanish" || (b.do === "sneeze" && (b as any).vanish));
+      return { id, from: a.hidden ? (ap ? fr(lt(ap.at)) + 4 : n) : 0, to: va ? fr(lt(va.at)) : n };
+    });
+    const speech = (s.beats ?? []).filter((b) => b.do === "talk").map((b: any) => ({ actor: b.actor, f0: fr(lt(b.at)), f1: b.until ? fr(lt(b.until)) : fr(lt(b.at)) + 30 }));
+    const events = (s.beats ?? []).filter((b: any) => b.actor && ["react", "clip", "appear", "sneeze"].includes(b.do) && s.actors[b.actor]?.cam !== false).map((b: any) => ({ actor: b.actor, f: fr(lt(b.at)) }));
+    const maxShot = Math.round((pace.maxShot ?? 1.2) * fps), minShot = Math.round((pace.minShot ?? 0.45) * fps);
+    cams.push(...autoPace(cams, { n, actors: vis, speech, events, maxShot, minShot }) as typeof cams);
+    cams.sort((x, y) => x.f - y.f);
   }
   for (const { cb, f } of cams) {
     if ("move" in cb) cd.move(f, cb.move as ZoomKind, { target: focus(cb.target, s, cb.offset), zoom: cb.zoom, ...(cb.screen ? { screen: cb.screen } : {}), lag: cb.lag ?? 3, ...(cb.level !== undefined ? { levelY: cb.level } : {}) }, cb.frames ? { frames: cb.frames } : undefined);
