@@ -46,7 +46,7 @@ export { captionsFor };
 
 const capAt = (caps: PlacedCaption[], t: number, fps: number) => {
   const c = caps.find((p) => t >= p.group.start && t < p.group.end);
-  return c ? captionSvg(c.group, c.layout, c.zone, t, undefined, fps) : "";
+  return c ? captionSvg(c.group, c.layout, c.zone, t, c.style, fps) : "";
 };
 
 async function main() {
@@ -97,7 +97,9 @@ async function main() {
       const b = built.find((x) => t * ep.fps >= x.f0 && t * ep.fps < x.f1) ?? built[built.length - 1]!;
       const f = Math.min(b.times.length - 1, Math.round(t * ep.fps) - b.f0);
       const file = `${dir}/t${t.toFixed(2)}.png`;
-      writeFileSync(file, ras.png(frameToSVG(evaluateScene(b.compiled, b.times[f]!))));
+      const svg = frameToSVG(evaluateScene(b.compiled, b.times[f]!));
+      if (process.env.DUMP_SVG) writeFileSync(`${file}.svg`, svg);
+      writeFileSync(file, ras.png(svg));
       const op = b.post[f];
       if (op) applyPost(file, op, width);
       const cap = capAt(caps, (b.f0 + f) / ep.fps, ep.fps);

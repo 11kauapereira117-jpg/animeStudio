@@ -23,9 +23,18 @@ export interface PaceCtx {
   events: { actor: string; f: number }[];
   maxShot: number;
   minShot: number;
+  /** The scene's protagonist (the liar, Tel): reaction shots and wides centre on them (EP03 note). */
+  focus?: string;
 }
 
 const ROT = ["close", "listener", "wide", "punch"] as const;
+/**
+ * EP03 director's note: someone is always in the centre of the frame (no two-shot centred on the
+ * empty gap between two heads), and the camera does not stay on the speaker: speaker → the
+ * protagonist reacting → a wide centred on the protagonist with the background (people laughing)
+ * → a punch-in on the protagonist; the speaker gets at most one shot per rotation.
+ */
+const ROT_FOCUS = ["close", "focus", "wide", "punch"] as const;
 
 export function autoPace(cams: PaceCam[], ctx: PaceCtx): PaceCam[] {
   const moves = cams.filter((c) => "move" in c.cb).sort((a, b) => a.f - b.f);
@@ -55,12 +64,20 @@ export function autoPace(cams: PaceCam[], ctx: PaceCtx): PaceCam[] {
         cb = { move: lastMove === "reaction" ? "snap" : "reaction", target: `${ev.actor}.head`, zoom: extra ? 1.9 : 2.6, offset: [0, extra ? 140 : 50], lag: 3 };
         lastActor = ev.actor;
       } else {
-        const kind = ROT[rot % ROT.length]!;
+        const F = ctx.focus && visible(ctx.focus, f) ? ctx.focus : undefined;
+        const kind = F ? ROT_FOCUS[rot % ROT_FOCUS.length]! : ROT[rot % ROT.length]!;
         rot++;
         const sp = speakerAt(f);
         const leads = lead(here);
         const others = leads.filter((x) => x !== sp && x !== lastActor);
-        if (kind === "wide" && here.length > 1) cb = { move: "cut", target: { mix: here.map((x) => `${x}.head`) }, zoom: 1.5, offset: [0, 230], lag: 4 };
+        if (F && kind !== "close") {
+          if (kind === "wide") cb = { move: "cut", target: `${F}.head`, zoom: 1.9, offset: [0, 230], lag: 4 };
+          else if (kind === "punch") cb = { move: "punch", target: `${F}.head`, zoom: 2.7, offset: [0, 70] };
+          else cb = { move: lastMove === "snap" ? "cut" : "snap", target: `${F}.head`, zoom: 2.2, offset: [0, 120], lag: 3 };
+          lastActor = F;
+        } else if (F && kind === "close" && sp && sp !== F && here.includes(sp)) { lastActor = sp; cb = { move: lastMove === "snap" ? "cut" : "snap", target: `${sp}.head`, zoom: 2.2, offset: [0, 120], lag: 3 }; }
+        else if (F) { lastActor = F; cb = { move: "reaction", target: `${F}.head`, zoom: 2.3, offset: [0, 70], lag: 3 }; }
+        else if (kind === "wide" && here.length > 1) cb = { move: "cut", target: { mix: here.map((x) => `${x}.head`) }, zoom: 1.5, offset: [0, 230], lag: 4 };
         else if (kind === "listener" && others.length) { lastActor = others[0]!; cb = { move: "cut", target: `${lastActor}.head`, zoom: 2.4, offset: [0, 70], lag: 3 }; }
         else if (kind === "punch" && lastActor) cb = { move: "punch", target: `${lastActor}.head`, zoom: 3.0, offset: [0, 40] };
         else { lastActor = sp && here.includes(sp) ? sp : leads[rot % leads.length]!; cb = { move: lastMove === "snap" ? "cut" : "snap", target: `${lastActor}.head`, zoom: 2.7, offset: [0, 55], lag: 3 }; }

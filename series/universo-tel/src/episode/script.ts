@@ -21,7 +21,7 @@ import type { CastId } from "../looks";
 import type { ZoomKind } from "../cine/camera";
 import type { TimeRef } from "./timing";
 import type { Bus } from "./audio";
-import type { Zone } from "./captions";
+import type { CaptionStyle, Zone } from "./captions";
 
 export type Vec = [number, number];
 
@@ -147,7 +147,7 @@ export interface EpisodeScript {
   words?: string;
   music?: TrackSpec[];
   ambience?: TrackSpec[];
-  captions?: { enabled?: boolean; prefer?: Zone; zones?: { from: TimeRef; to: TimeRef; zone: Zone }[] };
+  captions?: { enabled?: boolean; prefer?: Zone; zones?: { from: TimeRef; to: TimeRef; zone: Zone }[]; /** Overrides of the caption style (size, minSize, maxWords, pop…), e.g. one fixed size. */ style?: Partial<CaptionStyle> };
   /** Automatic pacing (cine/pacing.ts): fill camera holds longer than maxShot s (EP02: 1.2). */
   pacing?: { maxShot?: number; minShot?: number };
   /** Bus gains override (narration, music, ambience, sfx, edit). */

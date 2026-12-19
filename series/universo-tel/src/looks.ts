@@ -388,9 +388,9 @@ const GUESTS: Record<GuestCastId, CastMember> = {
     detail: {}, prop: "mug",
   },
   maeBanho: {
-    id: "maeBanho", role: "Dona Lia caught in the shower — the same face and bun, a pink bathrobe, slippers (shampoo foam on the hair is a prop)",
+    id: "maeBanho", role: "Dona Lia caught in the shower — the same face and bun, wrapped in a striped bath towel (bare shoulders and arms), flip-flops (shampoo foam on the hair is a prop on her head)",
     look: { name: "Mãe (banho)", build: "woman", female: true, heavy: 0.25, skin: "#e8b28a", limbs: "normal", hair: "bun", hairColor: "#3a2a24",
-      top: "dress", topColor: "#f6b8c8", top2: "#f6b8c8", bottom: "longSkirt", bottomColor: "#f6b8c8", shoes: "sandals", shoeColor: "#f4f1ea", earrings: true },
+      top: "tank", topColor: "#8fd0ee", top2: "#8fd0ee", pattern: "stripes", stripe: "#ffffff", bottom: "skirt", bottomColor: "#8fd0ee", shoes: "flipflops", shoeColor: "#f26d7d", earrings: true },
     detail: { stripe: "#ffffff" }, prop: "mug",
   },
 };

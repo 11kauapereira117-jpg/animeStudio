@@ -62,10 +62,14 @@ def hookScene(i, st, a, b, liar, mom, lx, mx, emo="smug", opts=None):
                cam("+0.6","snap",mom+".head",2.5,lag=2)]}
     if opts: sc["setOptions"]=opts
     return sc
-h1=hookScene(1,"academia","start","c1:3-0.05","extra60","extra61",380,720)
-h2=hookScene(2,"restaurante","h1.end","c1:8-0.05","extra62","extra63",700,360,"happy")
-h3=hookScene(3,"loja","h2.end","c1.end+0.05","extra64","extra65",380,720)
-h1["beats"].insert(0,sfx("+0","whoosh_short",0.6))
+h0={"id":"h0","start":"start","end":"c1:3-0.05","set":"rua","pacing":False,
+ "actors":{"extra66":{"x":540,"facing":"right","view":"q24","emotion":"happy"},
+  "extra67":{"x":180,"y":1450,"scale":0.72,"z":-3,"facing":"right","view":"q24","emotion":"calm"},
+  "extra68":{"x":900,"y":1450,"scale":0.72,"z":-3,"facing":"left","view":"q24","emotion":"calm"}},
+ "beats":[sfx("+0","whoosh_up",0.6), B("+0","walk","extra67",to=420,dur=1.4), B("+0","walk","extra68",to=700,dur=1.4), B("+0.2","clip","extra66",clip="wave",dur=0.8)],
+ "camera":[dict(cam("+0","cut","extra66.head",2.6,offset=[0,80]),keepZoom=True), dict(cam("+0.05","reveal",[540,1000],1.0,lag=2,frames=30),keepZoom=True)]}
+h1=hookScene(1,"academia","h0.end","c1:7-0.05","extra60","extra61",330,750)
+h2=hookScene(2,"restaurante","h1.end","c1.end+0.05","extra62","extra63",750,330,"happy")
 
 # ================= CENA 1 — gancho: a mentira na sala, a mãe de roupão com espuma (c1-c3)
 s01={"id":"s01","start":"c1.end+0.05","end":"c3.end+0.25","set":"escola",
@@ -75,7 +79,7 @@ s01={"id":"s01","start":"c1.end+0.05","end":"c3.end+0.25","set":"escola",
   "maeBanho":{"x":600,"facing":"left","view":"q24","emotion":"angry","hidden":True},
   **kids()},
  "objects":{"nb":{"kind":"notebook","heldBy":"tel","anchor":"hand"},
-  "foam":{"kind":"foam","x":600,"y":1052,"scale":0.95,"z":0.6,"hidden":True},
+  "foam":{"kind":"foam","x":600,"y":1090,"scale":1.0,"z":9,"hidden":True},
   "sh":{"kind":"shampoo","heldBy":"maeBanho","anchor":"hand","hidden":True},
   "lie1":stamp(330), "pencil":{"kind":"pencil","x":740,"y":1168,"scale":0.8,"z":-2.4},
   **desks()},
@@ -86,28 +90,28 @@ s01={"id":"s01","start":"c1.end+0.05","end":"c3.end+0.25","set":"escola",
   *tele("maeBanho","c2.end+0.2",props=("foam","sh")),
   B("c2.end+0.25","react","tel",name="susto"), FX("tel","c2.end+0.25","wideEyes",16),
   B("c2.end+0.3","look","colegaA",target="maeBanho"), B("c2.end+0.35","look","colegaB",target="maeBanho"), B("c2.end+0.4","look","colegaD",target="maeBanho"),
-  B("c2.end+0.3","react","colegaC",name="susto"), B("c2.end+0.38","drop",object="pencil",velocity=[60,-120]), sfx("c2.end+0.5","pencil_drop",0.8),
+  B("c2.end+0.3","react","colegaC",name="alegria"), FX("colegaC","c3.end-0.35","hearts",45), B("c3.end-0.35","emotion","colegaC",value="happy"), B("c2.end+0.38","drop",object="pencil",velocity=[60,-120]), sfx("c2.end+0.5","pencil_drop",0.8),
   say("maeBanho","c3"), B("c3","react","maeBanho",name="raiva"), FX("maeBanho","c3","vein"), FX("maeBanho","c3","bgRed",34),
-  B("c3:2","react","colegaB",name="susto")],
+  B("c3:2","react","colegaB",name="susto"), *[B("c3.end-0.3","clip",k,clip="laugh",dur=1.4) for k in KIDS], sfx("c3.end-0.3","kids_laugh",0.7)],
  "camera":[cam("+0","snap","tel.head",2.4,lag=2),
   cam("c2","snap","tel.head",2.3,lag=2), hold(cam("c2.end-0.12","punch","tel.head",3.6,offset=[0,30])),
   hold(cam("c2.end+0.2","whip",{"mix":["maeBanho.head","tel.head"]},1.55,offset=[0,160])),
   cam("c3","punch","maeBanho.head",2.5,offset=[0,40]), {"at":"c3:2","shake":8,"frames":8},
-  cam("c3.end-0.3","reaction","colegaC.head",2.0)]}
+  cam("c3.end-0.35","snap","colegaC.head",2.4,offset=[0,60])]}
 
 # ================= CENA 2 — o constrangimento (c4-c5)
-s02={"id":"s02","start":"s01.end","end":"c5:4","set":"escola",
+s02={"id":"s02","start":"s01.end","end":"c5:4","set":"escola","focus":"maeBanho","uncut":False,"pacing":{"maxShot":0.9},
  "note":"a mãe exatamente como estava: espuma escorrendo, shampoo na mão, chinelo; Tel azul de vergonha; ela aponta",
  "actors":{"tel":{"x":330,"facing":"right","view":"q24","emotion":"embarrassed"},
   "professora":{"x":860,"facing":"left","view":"q24","emotion":"surprised"},
   "maeBanho":{"x":600,"facing":"left","view":"q24","emotion":"angry"}, **kids()},
- "objects":{"nb":{"kind":"notebook","heldBy":"tel","anchor":"hand"},"foam":{"kind":"foam","x":600,"y":1052,"scale":0.95,"z":0.6},
+ "objects":{"nb":{"kind":"notebook","heldBy":"tel","anchor":"hand"},"foam":{"kind":"foam","x":600,"y":1090,"scale":1.0,"z":9},
   "sh":{"kind":"shampoo","heldBy":"maeBanho","anchor":"hand"}, **desks()},
- "beats":[B("+0","look","maeBanho",target="tel"), B("c4:4","clip","maeBanho",clip="shrug",dur=0.8), sfx("c4:7","plip",0.6),
+ "beats":[FX("maeBanho","+0","bgPink",150), B("+0","look","maeBanho",target="tel"), B("c4:4","clip","maeBanho",clip="shrug",dur=0.8), sfx("c4:7","plip",0.6),
   FX("tel","c4:9","blush"), FX("tel","c4:9","bgBlue",40), B("c4:10","react","tel",name="vergonha"),
   B("c4:3","react","colegaD",name="alegria"),
-  say("maeBanho","c5"), B("c5","clip","maeBanho",clip="point",dur=1.2), FX("maeBanho","c5","anger",30)],
- "camera":[cam("+0","object","prop:foam",2.6,lag=2), cam("c4:5","reveal",[600,1150],1.6,lag=5),
+  say("maeBanho","c5"), B("c5","clip","maeBanho",clip="point",dur=1.2), FX("maeBanho","c5","anger",30), *[B("c5:3","clip",k,clip="laugh",dur=1.2) for k in ("colegaA","colegaD")], FX("tel","c5:2","faceSweat")],
+ "camera":[cam("+0","snap","maeBanho.head",2.6,offset=[0,40]), cam("c4:6","reveal","maeBanho.head",1.7,offset=[0,300],lag=5),
   cam("c4:9","reaction","tel.head",2.4), cam("c5","snap","maeBanho.head",2.2)]}
 
 # ================= CENA 3 — flashback: Tel jogando às 2 da manhã (c5:4-c5.end)
@@ -128,7 +132,7 @@ s04={"id":"s04","start":"s03.end","end":"c6:6","set":"escola",
  "actors":{"tel":{"x":330,"facing":"right","view":"q24","emotion":"embarrassed"},
   "professora":{"x":860,"facing":"left","view":"q24","emotion":"sad"},
   "maeBanho":{"x":600,"facing":"left","view":"q24","emotion":"angry"}, **kids()},
- "objects":{"nb":{"kind":"notebook","heldBy":"tel","anchor":"hand"},"foam":{"kind":"foam","x":600,"y":1052,"scale":0.95,"z":0.6},
+ "objects":{"nb":{"kind":"notebook","heldBy":"tel","anchor":"hand"},"foam":{"kind":"foam","x":600,"y":1090,"scale":1.0,"z":9},
   "sh":{"kind":"shampoo","heldBy":"maeBanho","anchor":"hand"}, **desks()},
  "beats":[sfx("+0","whoosh_up",0.5), sfx("+0","kids_laugh",0.9), *[B("+0.05","clip",k,clip="laugh",dur=1.6) for k in KIDS],
   B("+0.1","clip","tel",clip="hideBehind",dur=1.4), FX("tel","+0.1","blush"), FX("tel","+0.15","bgBlue",30),
@@ -165,7 +169,7 @@ s06={"id":"s06","start":"s05.end","end":"c9.end+0.7","set":"cafe","setOptions":{
   say("namorado","c8"), B("c8","clip","namorado",clip="shrug",dur=0.8), *lie("lie2","c8.end-0.05","c8.end+0.5"),
   *tele("maeNamorado","c8.end+0.2",props=("bags",)), B("c8.end+0.25","react","namorado",name="susto"),
   say("maeNamorado","c9"), FX("maeNamorado","c9","vein"), B("c9:2","clip","maeNamorado",clip="point",dur=1.0),
-  B("c9:4","emotion","namorado",value="scared"), FX("namorado","c9:4","faceSweat"), FX("namorado","c9:5","sweat",50), B("c9:6","freeze",frames=3),
+  B("c9:4","emotion","namorado",value="scared"), FX("namorado","c9:4","faceSweat"), FX("namorado","c9:5","sweat",50), B("c9:6","freeze",frames=3), B("c9:5","clip","extra49",clip="laugh",dur=1.4), B("c9:5","clip","extra48",clip="laugh",dur=1.4),
   B("c9.end-0.35","release","namorada",prop="cup"), B("c9.end-0.35","obj",object="cup",to=[700,1362],dur=0.5,ease="easeInOut"),
   sfx("c9.end+0.12","cup_set",0.9), sfx("c9.end+0.1","record_scratch",0.7), FX("namorada","c9.end+0.12","bgRed",22)],
  "camera":[cam("+0","cut",{"mix":["namorado.head","namorada.head"]},1.5,offset=[0,160]), cam("c7","snap","namorada.head",2.1),
@@ -191,7 +195,7 @@ s07={"id":"s07","start":"s06.end","end":"c12.end+0.6","set":"escritorio","setOpt
   *lie("lie3","c11.end-0.05","c11.end+0.5"),
   *tele("maeEmp","c11.end+0.25",props=("rocker","knit")), B("c11.end+0.3","react","empresario",name="susto"),
   B("c11.end+0.5","clip","maeEmp",clip="knit",loop=True,until="end"), say("maeEmp","c12"),
-  B("c12:3","look","extra50",target="extra51"), B("c12:3","look","extra51",target="extra50"),
+  B("c12:3","clip","extra50",clip="laugh",dur=1.4), B("c12:3","clip","extra51",clip="laugh",dur=1.4),
   *pop("bubble","c12:8",1.4), show("money","c12:8+0.08",0.1), sfx("c12:8","cash",0.6),
   hide("chartUp","c12.end-0.3",0.05), show("chartDown","c12.end-0.3",0.05), sfx("c12.end-0.3","wahwah",0.8),
   hide("bubble","c12.end-0.3",0.15), hide("money","c12.end-0.3",0.15),
@@ -323,17 +327,23 @@ s14={"id":"s14","start":"s13.end","end":"end","set":"praca","setOptions":{"front
   hold(cam("+0.2","emotional","tel.head",2.3,lag=12)), cam("c31","snap","tel.head",2.4),
   hold(cam("c31.end-0.1","punch","mae.head",2.9)), hold(cam("c31.end+0.25","comic",{"mix":["mae.head","avo.head","tel.head"]},1.6,offset=[0,120]))]}
 
+# someone always in the centre (EP03 note): a camera on {"mix":[a,...]} centres on a, a bit wider
+for sc in [h0,h1,h2,s01,s02,s03,s04,s05,s06,s07,s08,s09,s10,s11,s12,s13,s14]:
+    for c in sc["camera"]:
+        t=c.get("target")
+        if isinstance(t,dict) and "mix" in t and not any(str(x).startswith("prop:") for x in t["mix"]):
+            c["target"]=t["mix"][0]; c["zoom"]=max(1.45,min(c["zoom"],2.0)); c["offset"]=[0,max(60,(c.get("offset") or [0,0])[1])]
 # a clip held "until end" means to the end of ITS scene
-for sc in [h1,h2,h3,s01,s02,s03,s04,s05,s06,s07,s08,s09,s10,s11,s12,s13,s14]:
+for sc in [h0,h1,h2,s01,s02,s03,s04,s05,s06,s07,s08,s09,s10,s11,s12,s13,s14]:
     for b in sc["beats"]:
         if b.get("until") == "end" and b["do"] != "grade": b["until"] = sc["id"] + ".end"
 d={"episode":"ep03-mente-mae","title":"Nessa cidade, toda vez que você mente, sua mãe aparece!","fps":30,
  "narration":"guia.wav" if GUIDE else "narracao.mp3","subtitles":"guia.srt" if GUIDE else "narracao.srt", **({} if GUIDE else {"words":"palavras.json"}),
- "captions":{"enabled":True,"prefer":"low"},"pacing":{"maxShot":0.85,"minShot":0.33},
+ "captions":{"enabled":True,"prefer":"low","zones":[{"from":0,"to":"end","zone":"bottom"}],"style":{"size":84,"minSize":84,"maxWords":3,"pop":1.1,"upper":False}},"pacing":{"maxShot":0.85,"minShot":0.33},
  "music":[mu("comica",0,"c9.end+0.1",0.36,0.05,0.05), mu("comica","c10","c12.end+0.4",0.36,0.1,0.2),
   mu("montagem","c13","c16.end+0.3",0.36), mu("piano","c17:6","c27.end+0.5",0.4,1.2,0.8),
   mu("comica","c28","c29.end+0.4",0.34,0.4,0.05), mu("suspense","c29.end+0.7","c30.end+0.2",0.36,0.05,0.2), mu("comica","c31","end",0.34,0.05,0.05)],
  "ambience":[amb("murmur",0,"c6:3",0.12), amb("murmur","c7-0.6","c9.end+0.6",0.16), amb("rain_amb","c13:3","c16.end+0.5",0.3), amb("murmur","c17","c27.end",0.12)],
- "scenes":[h1,h2,h3,s01,s02,s03,s04,s05,s06,s07,s08,s09,s10,s11,s12,s13,s14]}
+ "scenes":[h0,h1,h2,s01,s02,s03,s04,s05,s06,s07,s08,s09,s10,s11,s12,s13,s14]}
 json.dump(d,open(os.path.join(here,"roteiro.json"),"w"),ensure_ascii=False,indent=1)
 print("roteiro.json:", "GUIDE clock" if GUIDE else "real narration")

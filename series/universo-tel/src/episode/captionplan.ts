@@ -4,7 +4,7 @@
  * at five times across the caption and include the whole face of close-ups).
  */
 import { avoidBoxes, type BuiltScene, type Episode } from "./build";
-import { type PlacedCaption, planCaptions, type Zone } from "./captions";
+import { type PlacedCaption, planCaptions, STYLE_TEL, type Zone } from "./captions";
 import { resolveTime } from "./timing";
 
 export function captionsFor(ep: Episode, built: BuiltScene[]): PlacedCaption[] {
@@ -15,7 +15,7 @@ export function captionsFor(ep: Episode, built: BuiltScene[]): PlacedCaption[] {
     ...(cfg.zones ?? []).map((z) => ({ from: resolveTime(z.from, ep.clock), to: resolveTime(z.to, ep.clock), zone: z.zone })),
     ...built.filter((b) => typeof b.captions === "string").map((b) => ({ from: b.f0 / ep.fps, to: b.f1 / ep.fps, zone: b.captions as Zone })),
   ];
-  const placed = planCaptions(ep.words, (t) => { const b = sceneAt(t); return avoidBoxes(b, Math.max(0, t - b.f0 / ep.fps)); }, { prefer: cfg.prefer, overrides });
+  const placed = planCaptions(ep.words, (t) => { const b = sceneAt(t); return avoidBoxes(b, Math.max(0, t - b.f0 / ep.fps)); }, { prefer: cfg.prefer, overrides, style: cfg.style ? { ...STYLE_TEL, ...cfg.style } : undefined });
   syncToVoice(ep, placed);
   return placed.filter((p) => sceneAt(p.group.start).captions !== false);
 }

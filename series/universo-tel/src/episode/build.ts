@@ -42,7 +42,7 @@ import * as V from "../cine/vfx";
 import * as V3 from "../cine/vfx3";
 import { autoPace } from "../cine/pacing";
 import { type AudioPlan, BUS_GAIN_DEFAULT, type BusClip, monoOf, speechStretches } from "./audio";
-import type { Box } from "./captions";
+import { type Box, FONT_FAMILY as CAPTION_FONT } from "./captions";
 import type { Beat, CamTarget, EpisodeScript, Issue, SceneScript } from "./script";
 import { BEAT_KINDS } from "./script";
 import { type Clock, type Cue, readSrt, readWords, resolveTime, type Word, wordTimes } from "./timing";
@@ -632,7 +632,10 @@ export async function buildScene(ep: Episode, index: number): Promise<BuiltScene
     style: { smear: 0.5 },
     ...(physics ? { world: { gravity: [0, 2600], ground: set.floor } } : {}),
     ...(grade ? { lighting: { grade: { ...V.GRADES[grade.name as keyof typeof V.GRADES], opacity: 0 } } } : {}),
-    layers: setArt.layers,
+    // resvg panics when a depth blur lands on a layer whose box is empty or flat (a lone horizon
+    // line, no front bushes): every layer gets an invisible full-frame rect, so its box is real
+    // (and text with an `opacity` attribute under a blur panics too → fill-opacity; missing fonts fall back to the caption font)
+    layers: (setArt.layers as { art?: string }[]).map((l) => (typeof l.art === "string" ? { ...l, art: `<rect x="0" y="0" width="1080" height="1920" fill="#000" fill-opacity="0"/>${l.art.replace(/font-family="([^"]*)"/g, (_m, f: string) => `font-family="${f}, ${CAPTION_FONT}"`).replace(/<text\b[^>]*>/g, (t) => t.replace(/ opacity="/, ' fill-opacity="'))}` } : l)),
     props,
     actors,
     script: sc,
@@ -658,8 +661,49 @@ export async function buildScene(ep: Episode, index: number): Promise<BuiltScene
     const speech = (s.beats ?? []).filter((b) => b.do === "talk").map((b: any) => ({ actor: b.actor, f0: fr(lt(b.at)), f1: b.until ? fr(lt(b.until)) : fr(lt(b.at)) + 30 }));
     const events = (s.beats ?? []).filter((b: any) => b.actor && ["react", "clip", "appear", "sneeze"].includes(b.do) && s.actors[b.actor]?.cam !== false).map((b: any) => ({ actor: b.actor, f: fr(lt(b.at)) }));
     const maxShot = Math.round((pace.maxShot ?? 1.2) * fps), minShot = Math.round((pace.minShot ?? 0.45) * fps);
-    cams.push(...autoPace(cams, { n, actors: vis, speech, events, maxShot, minShot }) as typeof cams);
+    const focusId = (s as any).focus ?? Object.keys(s.actors).find((k) => !/^extra\d+$/.test(k) && !(s.actors as any)[k].hidden && (s.actors as any)[k].cam !== false);
+    // a mood backdrop (bgRed…) hides everyone but its actor: inside it, the camera stays on that actor
+    const moods = (s.beats ?? []).filter((b: any) => b.do === "fx" && /^bg[A-Z]/.test(b.fx) && b.actor).map((b: any) => ({ a: b.actor as string, f0: fr(lt(b.at)), f1: fr(lt(b.at)) + (b.frames ?? 30) }));
+    const auto = autoPace(cams, { n, actors: vis, speech, events, maxShot, minShot, focus: focusId }).filter((c) => !moods.some((m) => c.f >= m.f0 - 2 && c.f < m.f1 && !String(c.cb.target).startsWith(`${m.a}.`)));
+    for (const m of moods) {
+      const inside = [...cams, ...auto].filter((c) => "move" in c.cb && c.f >= m.f0 - 2 && c.f < m.f1);
+      if (!inside.some((c) => String((c.cb as any).target).startsWith(`${m.a}.`))) auto.push({ f: m.f0, cb: { move: "snap", target: `${m.a}.head`, zoom: 2.3, offset: [0, 110], lag: 2, auto: true } });
+      // a hand-written move onto someone else inside the mood is retargeted too
+      for (const c of inside) if (!String((c.cb as any).target).startsWith(`${m.a}.`) && !String((c.cb as any).target).startsWith("prop:") && typeof (c.cb as any).target === "string") c.cb = { ...c.cb, target: `${m.a}.head` };
+    }
+    cams.push(...(auto as typeof cams));
+    if (process.env.PACE_DEBUG === s.id) for (const c of cams) console.error(s.id, c.f, JSON.stringify(c.cb));
     cams.sort((x, y) => x.f - y.f);
+  }
+  for (let i = cams.length - 2; i >= 0; i--) if (cams[i]!.f > 0 && "move" in cams[i]!.cb && cams.slice(i + 1).some((c) => "move" in c.cb && c.f - cams[i]!.f < 4)) cams.splice(i, 1);
+  // ---- EP03 director's note (Vitinho): nobody half cut by the frame edge. A single-subject shot
+  // zooms in until a foreground neighbour is fully out, or out until it is fully in (the smaller
+  // change); background extras (small, far behind) are scenery. The subject stays centred.
+  {
+    const R = resolver(compiled, fps);
+    const shown = (id: string, f: number) => {
+      const a = s.actors[id]!; if ((a as any).cam === false) return false;
+      const bs = (s.beats ?? []).filter((b: any) => b.actor === id);
+      const ap = bs.find((b) => b.do === "appear"), va = bs.find((b) => b.do === "vanish");
+      return (!a.hidden || (ap && fr(lt(ap.at)) <= f)) && !(va && fr(lt(va.at)) <= f);
+    };
+    for (const c of cams) {
+      const cb = c.cb as any;
+      if (!("move" in cb) || typeof cb.target !== "string" || cb.keepZoom || (s as any).uncut === false) continue;
+      const id = cb.target.split(".")[0]!;
+      if (!s.actors[id] || !cb.zoom) continue;
+      const f = Math.min(n - 1, c.f + 6), sx = R({ actor: id, anchor: "head" } as FocusTarget, f)[0] + (cb.offset?.[0] ?? 0);
+      const ns = Object.keys(s.actors).filter((o) => o !== id && shown(o, f) && ((s.actors[o] as any).scale ?? 1) >= 0.8).map((o) => ({ d: Math.abs(R({ actor: o, anchor: "head" } as FocusTarget, f)[0] - sx), hw: 125 * ((s.actors[o] as any).scale ?? 1) }));
+      let z = cb.zoom as number;
+      for (let k = 0; k < 6; k++) {
+        const hf = 540 / z, bad = ns.find((o) => o.d - o.hw < hf && hf < o.d + o.hw);
+        if (!bad) break;
+        const zin = bad.d - bad.hw - 12 > 0 ? 540 / (bad.d - bad.hw - 12) : 99, zout = 540 / (bad.d + bad.hw + 12);
+        // director: several characters may share the shot, but each one whole (in or out, the smaller change)
+        if (zin <= 3.4 && (zin - z < z - zout || zout < 1.5)) z = zin; else if (zout >= 1.5) z = zout; else break;
+      }
+      cb.zoom = z;
+    }
   }
   for (const { cb, f } of cams) {
     if ("move" in cb) cd.move(f, cb.move as ZoomKind, { target: focus(cb.target, s, cb.offset), zoom: cb.zoom, ...(cb.screen ? { screen: cb.screen } : {}), lag: cb.lag ?? 3, ...(cb.level !== undefined ? { levelY: cb.level } : {}) }, cb.frames ? { frames: cb.frames } : undefined);

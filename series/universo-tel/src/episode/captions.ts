@@ -187,7 +187,7 @@ export function captionSvg(g: CaptionGroup, lay: CaptionLayout, zone: Zone, t: n
 }
 
 /** The captions of an episode, placed: one entry per group with its layout and zone. */
-export interface PlacedCaption { group: CaptionGroup; layout: CaptionLayout; zone: Zone }
+export interface PlacedCaption { group: CaptionGroup; layout: CaptionLayout; zone: Zone; style?: CaptionStyle }
 
 export function planCaptions(words: Word[], avoidAt: (t: number) => Box[], opts: { style?: CaptionStyle; prefer?: Zone; overrides?: { from: number; to: number; zone: Zone }[] } = {}): PlacedCaption[] {
   const st = opts.style ?? STYLE_TEL;
@@ -199,6 +199,6 @@ export function planCaptions(words: Word[], avoidAt: (t: number) => Box[], opts:
     const avoid = [0, 0.25, 0.5, 0.75, 0.99].map((u) => g.start + (g.end - g.start) * u).flatMap((t) => avoidAt(t));
     const zone = forced ?? placeCaption(layout, avoid, prev, opts.prefer ?? "low");
     prev = zone;
-    return { group: g, layout, zone };
+    return { group: g, layout, zone, style: st };
   });
 }

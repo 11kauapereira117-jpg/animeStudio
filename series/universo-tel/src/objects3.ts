@@ -44,9 +44,12 @@ export function objectDef3(kind: ObjectKind3, ink: string, line: number, label =
       return { art: `<rect x="-24" y="-90" width="48" height="100" rx="14" ${s("#7ec8e8")}/><rect x="-12" y="-112" width="24" height="24" rx="4" ${s("#f4f1ea")}/><rect x="-16" y="-62" width="32" height="40" rx="6" fill="#ffffff"/>` + TX(0, -36, 13, "#3d8fe0", "SHAMPOO", 800) };
     case "foam": {
       let g = "";
-      [[-70, -20, 42], [-30, -48, 50], [20, -52, 48], [64, -22, 40], [0, -10, 46], [-50, 6, 30], [48, 6, 30]].forEach(([x, y, r]) => (g += `<circle cx="${x}" cy="${y}" r="${r}" ${s("#ffffff", 3)}/>`));
-      [[-20, -70, 14], [40, -86, 10], [80, -60, 8], [-80, -64, 9]].forEach(([x, y, r]) => (g += `<circle cx="${x}" cy="${y}" r="${r}" fill="#eaf6ff" stroke="${ink}" stroke-width="2"/>`));
-      return { art: g + `<path d="M-30 -40 q10 -10 22 -4" stroke="#bcd6f2" stroke-width="4" fill="none"/>` };
+      // suds piled on the hair (bluish white, each with a shine) + loose bubbles floating off
+      [[-70, -20, 40], [-30, -50, 46], [20, -56, 44], [64, -22, 38], [0, -14, 42], [-50, 8, 26], [48, 8, 26], [-8, -88, 30]].forEach(([x, y, r]) =>
+        (g += `<circle cx="${x}" cy="${y}" r="${r}" ${s("#f4fbff", 3)}/><path d="M${x! - r! * 0.5} ${y! - r! * 0.2} a${r! * 0.55} ${r! * 0.55} 0 0 1 ${r! * 0.45} ${-r! * 0.4}" stroke="#a9d8f5" stroke-width="5" fill="none" stroke-linecap="round"/>`));
+      [[-110, -70, 13], [100, -96, 11], [118, -40, 8], [-120, -10, 9], [60, -130, 10], [-60, -128, 8]].forEach(([x, y, r]) =>
+        (g += `<circle cx="${x}" cy="${y}" r="${r}" fill="#dff1ff" fill-opacity="0.85" stroke="${ink}" stroke-width="2"/><circle cx="${x! - r! * 0.35}" cy="${y! - r! * 0.35}" r="${r! * 0.25}" fill="#ffffff"/>`));
+      return { art: g };
     }
     case "cup":
       return { art: `<ellipse cx="0" cy="0" rx="46" ry="11" ${s("#f4f1ea", 3)}/><path d="M-30 -52 h60 l-6 46 q-24 12 -48 0 Z" ${s("#ffffff", 3)}/><path d="M30 -42 q24 2 20 18 q-4 12 -24 8" stroke="${ink}" stroke-width="5" fill="none"/><ellipse cx="0" cy="-52" rx="30" ry="7" fill="#6b3a22"/>`,
