@@ -3,6 +3,9 @@ import json, os
 here = os.path.dirname(os.path.abspath(__file__))
 src = open(os.path.join(here, "previa15-v2", "gen.py")).read().split('d={"episode"')[0]
 exec(src)  # B, sfx, cam, s01..s04
+# V4.2 QA fixes on the preview scenes: s03's punch 6 frames after the cut became a 10-frame shot
+for c in s03["camera"]:
+    if c.get("at") == "c4:2": c["at"] = "c4:2+0.15"
 M = "../../assets/music/"
 def mu(f,a,b,v=0.5,fi=0.15,fo=0.3): return {"file":M+f+".wav","from":a,"to":b,"volume":v,"fadeIn":fi,"fadeOut":fo,"loop":True}
 def show(o,at,dur=0.05): return B(at,"obj",object=o,opacity=1,dur=dur)
@@ -68,15 +71,15 @@ s07={"id":"s07","start":"s06.end","end":"c14.end+0.4","set":"praca","note":"conh
 RT={"table":{"x":540,"w":640}}
 s08={"id":"s08","start":"s07.end","end":"c18.end+0.2","set":"restaurante","setOptions":RT,
  "note":"primeiro encontro no bistrô; tudo certo; o maior inimigo: o garçom (com o moedor de pimenta)",
- "actors":{"tel":{"x":330,"facing":"right","view":"q24","emotion":"happy"},
-  "bia":{"x":750,"facing":"left","view":"q24","emotion":"happy"},
+ "actors":{"tel":{"x":330,"seated":True,"facing":"right","view":"q24","emotion":"happy"},
+  "bia":{"x":750,"seated":True,"facing":"left","view":"q24","emotion":"happy"},
   "garcom":{"x":1500,"facing":"left","view":"q50","emotion":"smug"}},
- "objects":{"mill":{"kind":"pepperMill","heldBy":"garcom","anchor":"hand"}},
+ "objects":{"mill":{"kind":"pepperMill","heldBy":"garcom","anchor":"hand","scale":0.62}},
  "beats":[B("+0","react","bia",name="alegria"), sfx("+0.1","clink",0.5),
   B("c16","react","tel",name="alegria"), FX("tel","c16","hearts",24), FX("bia","c16+0.3","blush",30),
   B("c17","emotion","tel",value="nervous",dur=0.2), FX("tel","c17:4","gloom",40),
   B("c17","walk","garcom",to=1000,dur=1.6), sfx("c17","step",0.6), sfx("c17+0.5","step",0.6), sfx("c17+1.0","step",0.6),
-  B("c18","clip","garcom",clip="pointUp",dur=0.7), FX("garcom","c18","shine",8)],
+  B("c18","clip","garcom",clip="present",dur=0.8), FX("garcom","c18","shine",8)],
  "camera":[cam("+0","cut",{"mix":["tel.head","bia.head"]},1.55,offset=[0,240],lag=4),
   cam("c16","snap","tel.head",2.6,offset=[120,80]),
   cam("c17","scare","tel.head",3.2,offset=[0,40]),
@@ -84,10 +87,10 @@ s08={"id":"s08","start":"s07.end","end":"c18.end+0.2","set":"restaurante","setOp
   cam("c18","punch","prop:mill",3.2,offset=[0,40])]}
 s09={"id":"s09","start":"s08.end","end":"c24.end+0.25","set":"restaurante","setOptions":RT,
  "note":"Uma pimentinha, chefe? NÃÃÃO! tarde demais: uma partícula voa até o nariz; tenta resistir; ATCHIM e some",
- "actors":{"tel":{"x":330,"facing":"right","view":"q24","emotion":"nervous"},
-  "bia":{"x":750,"facing":"left","view":"q24","emotion":"happy"},
+ "actors":{"tel":{"x":330,"seated":True,"facing":"right","view":"q24","emotion":"nervous"},
+  "bia":{"x":750,"seated":True,"facing":"left","view":"q24","emotion":"happy"},
   "garcom":{"x":540,"y":1560,"facing":"left","view":"q50","emotion":"smug","z":-1}},
- "objects":{"mill":{"kind":"pepperMill","heldBy":"garcom","anchor":"hand"},
+ "objects":{"mill":{"kind":"pepperMill","heldBy":"garcom","anchor":"hand","scale":0.62},
   "dot":{"kind":"pepper","x":560,"y":1120,"scale":0.45,"z":9,"hidden":True}},
  "beats":[say("garcom","c19","c19.end"), B("c19","clip","garcom",clip="present",dur=0.9),
   B("c20","react","tel",name="desespero"), say("tel","c20","c20.end"), FX("tel","c20","scare",14), sfx("c20","wahwah",0.4),
@@ -97,8 +100,7 @@ s09={"id":"s09","start":"s08.end","end":"c24.end+0.25","set":"restaurante","setO
   B("c22:5","look","tel",target="prop:dot") if False else B("c22:5","emotion","tel",value="wince",dur=0.2),
   hide("dot","c23-0.1"),
   B("c23","emotion","tel",value="wince",dur=0.1), FX("tel","c23","sweat",40), sfx("c23","inhale",0.8),
-  B("c23","react","bia",name="confusao"),
-  B("c24","sneeze","tel",vanish=True), sfx("c24","sneeze_f",0.9), sfx("c24+0.12","teleport",0.8),
+    B("c24","sneeze","tel",vanish=True), sfx("c24","sneeze_f",0.9), sfx("c24+0.12","teleport",0.8),
   B("c24+0.1","freeze",frames=3), B("c24+0.4","react","bia",name="susto"), B("c24+0.5","react","garcom",name="reacaoAtrasada")],
  "camera":[cam("+0","cut","garcom.head",2.6,offset=[0,120],lag=3),
   cam("c20","scare","tel.head",3.6,offset=[0,30]), {"at":"c20","shake":8,"frames":8},
@@ -190,7 +192,7 @@ s18={"id":"s18","start":"s17.end","end":"c40.end+0.3","set":"praca","note":"term
   B("c40:3","react","julia",name="raiva"), FX("julia","c40:3","gloom",40), sfx("c40:3","step_heavy",0.7), B("c40:5","walk","tel",to=-200,dur=1.0)],
  "camera":[cam("+0","cut",{"mix":["tel.head","julia.head"]},1.7,offset=[0,230],lag=4), cam("c39:7","snap","julia.head",2.8,offset=[0,40]), cam("c40:3","punch","julia.head",3.6,offset=[0,30])]}
 s19={"id":"s19","start":"s18.end","end":"c43.end+0.4","set":"praca","note":"no dia seguinte, Júlia comprou um gato; Tel alérgico; 'Hoje ele volta!'",
- "actors":{"julia":{"x":640,"facing":"left","view":"q50","emotion":"smug"},"gato":{"x":820,"facing":"left","view":"profile"},
+ "actors":{"julia":{"x":640,"facing":"left","view":"q50","emotion":"smug"},"gato":{"x":640,"facing":"left","view":"profile","scale":0.62,"carriedBy":{"actor":"julia","dy":205,"dx":40}},
   "tel":{"x":160,"facing":"right","view":"q64","emotion":"nervous","hidden":True}},
  "objects":{"mask":{"kind":"mask","heldBy":"tel","anchor":"mouth"}},
  "beats":[sfx("c41:6","meow",0.8), FX("gato","c41:6","shine",8),
@@ -201,7 +203,7 @@ s19={"id":"s19","start":"s18.end","end":"c43.end+0.4","set":"praca","note":"no d
 RT2={"table":{"x":540,"w":640},"sky":"night"}
 s20={"id":"s20","start":"s19.end","end":"c47.end+0.3","set":"restaurante","setOptions":RT2,
  "note":"segundo encontro; a pergunta da Bia; Tel sem resposta",
- "actors":{"tel":{"x":330,"facing":"right","view":"q24","emotion":"flustered"},"bia":{"x":750,"facing":"left","view":"q24","emotion":"calm"}},
+ "actors":{"tel":{"x":330,"seated":True,"facing":"right","view":"q24","emotion":"flustered"},"bia":{"x":750,"seated":True,"facing":"left","view":"q24","emotion":"calm"}},
  "objects":{},
  "beats":[FX("tel","+0.2","blush",30), B("c45","emotion","bia",value="sad",dur=0.3),
   say("bia","c46","c46.end"), B("c46:5","look","tel",target=[540,1300]), FX("tel","c46:8","question",30),
@@ -215,11 +217,11 @@ s20={"id":"s20","start":"s19.end","end":"c47.end+0.3","set":"restaurante","setOp
   cam("c47","return","tel.head",2.2,offset=[60,120],lag=4)]}
 s21={"id":"s21","start":"s20.end","end":"c56-0.1","set":"restaurante","setOptions":RT2,
  "note":"gato na mesa; 'Ah, não... de novo não!'; nariz coça; Bia fecha os olhos; Júlia comemora na janela; nem tenta segurar; ATCHIM (fica)",
- "actors":{"tel":{"x":330,"facing":"right","view":"q24","emotion":"nervous"},"bia":{"x":750,"facing":"left","view":"q24","emotion":"calm"},
-  "gato":{"x":1300,"y":1360,"facing":"left","view":"profile","z":9},
+ "actors":{"tel":{"x":330,"seated":True,"facing":"right","view":"q24","emotion":"nervous"},"bia":{"x":750,"seated":True,"facing":"left","view":"q24","emotion":"calm"},
+  "gato":{"x":940,"y":1352,"scale":0.5,"facing":"left","view":"profile","z":8.5},
   "julia":{"x":420,"y":745,"scale":0.36,"facing":"right","view":"q50","emotion":"smug","z":-3}},
  "objects":{},
- "beats":[B("c48:6","walk","gato",to=540,dur=0.7), sfx("c48:6","flap",0.5), sfx("c48:9","meow",0.8),
+ "beats":[B("c48:6","walk","gato",to=560,dur=0.8), sfx("c48:6","flap",0.5), sfx("c48:9","meow",0.8),
   say("tel","c49","c49.end"), B("c49","react","tel",name="desespero"), FX("tel","c49","scare",12),
   B("c50","emotion","tel",value="wince",dur=0.2), FX("tel","c50","sweat",30), sfx("c50:4","inhale",0.6),
   B("c51","react","bia",name="tristeza"),
@@ -238,13 +240,13 @@ s21={"id":"s21","start":"s20.end","end":"c56-0.1","set":"restaurante","setOption
 # ---------------- B8: resolution (c56-c69)
 s22={"id":"s22","start":"s21.end","end":"c61.end+0.5","set":"restaurante","setOptions":RT2,
  "note":"continuou ali, na mesma cadeira, na frente da Bia; a descoberta; 'Então... vai pedir a sobremesa?'",
- "actors":{"tel":{"x":330,"facing":"right","view":"q24","emotion":"surprised"},"bia":{"x":750,"facing":"left","view":"q24","emotion":"calm"},
-  "gato":{"x":540,"y":1360,"facing":"left","view":"profile","z":9},
+ "actors":{"tel":{"x":330,"seated":True,"facing":"right","view":"q24","emotion":"surprised"},"bia":{"x":750,"seated":True,"facing":"left","view":"q24","emotion":"calm"},
+  "gato":{"x":560,"y":1352,"scale":0.5,"facing":"left","view":"profile","z":8.5},
   "julia":{"x":420,"y":745,"scale":0.36,"facing":"right","view":"q50","emotion":"happy","z":-3}},
  "objects":{"menu":{"kind":"menu","heldBy":"bia","anchor":"hand","hidden":True}},
  "beats":[FX("tel","c56","confusion",24), B("c56:3","look","tel",target="bia"),
   B("c57","emotion","tel",value="surprised",dur=0.2), B("c58","react","bia",name="alivio"),
-  B("c58","react","julia",name="raiva"), sfx("c58","wahwah",0.4),
+  B("c58+0.6","react","julia",name="raiva"), sfx("c58","wahwah",0.4),
   B("c59","react","tel",name="paixao"), FX("tel","c60:5","hearts",40), FX("bia","c60:5","blush",40),
   show("menu","c61"), say("bia","c61","c61.end"), B("c61","clip","bia",clip="present",dur=0.8), B("c61:4","react","tel",name="alegria"), sfx("c61:5","ding",0.6)],
  "camera":[cam("+0","snap","tel.head",3.0,offset=[0,40]),
@@ -255,9 +257,9 @@ s22={"id":"s22","start":"s21.end","end":"c61.end+0.5","set":"restaurante","setOp
   cam("c61","reaction","bia.head",2.8,offset=[-30,60]),
   cam("c61:4","comic","tel.head",3.0,offset=[0,40])]}
 s23={"id":"s23","start":"s22.end","end":"c63.end+0.1","set":"praca","note":"Júlia vai embora furiosa com o gato; o gato espirra e some",
- "actors":{"julia":{"x":900,"facing":"left","view":"q64","emotion":"angry"},"gato":{"x":1080,"facing":"left","view":"profile"}},
+ "actors":{"julia":{"x":900,"facing":"left","view":"q64","emotion":"angry"},"gato":{"x":900,"facing":"left","view":"profile","scale":0.62,"carriedBy":{"actor":"julia","dy":205,"dx":40}}},
  "objects":{},
- "beats":[B("+0","walk","julia",to=200,dur=2.6), B("+0","walk","gato",to=380,dur=2.6), sfx("+0.2","step_heavy",0.6), sfx("+0.8","step_heavy",0.6), FX("julia","+0","gloom",40),
+ "beats":[B("+0","walk","julia",to=200,dur=2.6), sfx("+0.2","step_heavy",0.6), sfx("+0.8","step_heavy",0.6), FX("julia","+0","gloom",40),
   B("c63:4","vanish","gato"), sfx("c63:4-0.1","sneeze_f",0.6), FX("gato","c63:4-0.1","exclaim",8), B("c63:4+0.2","react","julia",name="susto")],
  "camera":[cam("+0","cut",{"mix":["julia.head","gato"]},1.5,offset=[0,200],lag=5), cam("c63:3","snap","gato",2.8,offset=[0,-40])]}
 s24={"id":"s24","start":"s23.end","end":"c64.end+0.4","set":"cozinha","setOptions":{"tile":"#d8e8c8","accent":"#e7a83a"},

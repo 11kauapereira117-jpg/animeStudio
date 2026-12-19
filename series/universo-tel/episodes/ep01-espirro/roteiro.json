@@ -1092,7 +1092,7 @@
      "lag": 4
     },
     {
-     "at": "c4:2",
+     "at": "c4:2+0.15",
      "move": "punch",
      "target": "tel.head",
      "zoom": 2.6,
@@ -2126,12 +2126,14 @@
    "actors": {
     "tel": {
      "x": 330,
+     "seated": true,
      "facing": "right",
      "view": "q24",
      "emotion": "happy"
     },
     "bia": {
      "x": 750,
+     "seated": true,
      "facing": "left",
      "view": "q24",
      "emotion": "happy"
@@ -2147,7 +2149,8 @@
     "mill": {
      "kind": "pepperMill",
      "heldBy": "garcom",
-     "anchor": "hand"
+     "anchor": "hand",
+     "scale": 0.62
     }
    },
    "beats": [
@@ -2226,8 +2229,8 @@
      "at": "c18",
      "do": "clip",
      "actor": "garcom",
-     "clip": "pointUp",
-     "dur": 0.7
+     "clip": "present",
+     "dur": 0.8
     },
     {
      "at": "c18",
@@ -2312,12 +2315,14 @@
    "actors": {
     "tel": {
      "x": 330,
+     "seated": true,
      "facing": "right",
      "view": "q24",
      "emotion": "nervous"
     },
     "bia": {
      "x": 750,
+     "seated": true,
      "facing": "left",
      "view": "q24",
      "emotion": "happy"
@@ -2335,7 +2340,8 @@
     "mill": {
      "kind": "pepperMill",
      "heldBy": "garcom",
-     "anchor": "hand"
+     "anchor": "hand",
+     "scale": 0.62
     },
     "dot": {
      "kind": "pepper",
@@ -2457,12 +2463,6 @@
      "do": "sfx",
      "sound": "inhale",
      "volume": 0.8
-    },
-    {
-     "at": "c23",
-     "do": "react",
-     "actor": "bia",
-     "name": "confusao"
     },
     {
      "at": "c24",
@@ -3619,9 +3619,15 @@
      "emotion": "smug"
     },
     "gato": {
-     "x": 820,
+     "x": 640,
      "facing": "left",
-     "view": "profile"
+     "view": "profile",
+     "scale": 0.62,
+     "carriedBy": {
+      "actor": "julia",
+      "dy": 205,
+      "dx": 40
+     }
     },
     "tel": {
      "x": 160,
@@ -3757,12 +3763,14 @@
    "actors": {
     "tel": {
      "x": 330,
+     "seated": true,
      "facing": "right",
      "view": "q24",
      "emotion": "flustered"
     },
     "bia": {
      "x": 750,
+     "seated": true,
      "facing": "left",
      "view": "q24",
      "emotion": "calm"
@@ -3916,22 +3924,25 @@
    "actors": {
     "tel": {
      "x": 330,
+     "seated": true,
      "facing": "right",
      "view": "q24",
      "emotion": "nervous"
     },
     "bia": {
      "x": 750,
+     "seated": true,
      "facing": "left",
      "view": "q24",
      "emotion": "calm"
     },
     "gato": {
-     "x": 1300,
-     "y": 1360,
+     "x": 940,
+     "y": 1352,
+     "scale": 0.5,
      "facing": "left",
      "view": "profile",
-     "z": 9
+     "z": 8.5
     },
     "julia": {
      "x": 420,
@@ -3949,8 +3960,8 @@
      "at": "c48:6",
      "do": "walk",
      "actor": "gato",
-     "to": 540,
-     "dur": 0.7
+     "to": 560,
+     "dur": 0.8
     },
     {
      "at": "c48:6",
@@ -4177,22 +4188,25 @@
    "actors": {
     "tel": {
      "x": 330,
+     "seated": true,
      "facing": "right",
      "view": "q24",
      "emotion": "surprised"
     },
     "bia": {
      "x": 750,
+     "seated": true,
      "facing": "left",
      "view": "q24",
      "emotion": "calm"
     },
     "gato": {
-     "x": 540,
-     "y": 1360,
+     "x": 560,
+     "y": 1352,
+     "scale": 0.5,
      "facing": "left",
      "view": "profile",
-     "z": 9
+     "z": 8.5
     },
     "julia": {
      "x": 420,
@@ -4240,7 +4254,7 @@
      "name": "alivio"
     },
     {
-     "at": "c58",
+     "at": "c58+0.6",
      "do": "react",
      "actor": "julia",
      "name": "raiva"
@@ -4398,9 +4412,15 @@
      "emotion": "angry"
     },
     "gato": {
-     "x": 1080,
+     "x": 900,
      "facing": "left",
-     "view": "profile"
+     "view": "profile",
+     "scale": 0.62,
+     "carriedBy": {
+      "actor": "julia",
+      "dy": 205,
+      "dx": 40
+     }
     }
    },
    "objects": {},
@@ -4410,13 +4430,6 @@
      "do": "walk",
      "actor": "julia",
      "to": 200,
-     "dur": 2.6
-    },
-    {
-     "at": "+0",
-     "do": "walk",
-     "actor": "gato",
-     "to": 380,
      "dur": 2.6
     },
     {

@@ -29,6 +29,7 @@ import { audioPlan, avoidBoxes, beatSounds, type BuiltScene, buildScene, cast, t
 import { captionSvg, FONT_FILE, type PlacedCaption, planCaptions, type Zone } from "./captions";
 import { drawFrames, encodeSegment, joinSegments, prepareSegment, sha, type SegmentPlan } from "./render";
 import { resolveTime } from "./timing";
+import { captionsFor } from "./captionplan";
 
 const ROOT = resolve(import.meta.dirname, "../..");
 const args = process.argv.slice(2);
@@ -41,17 +42,7 @@ function sceneSounds(ep: Episode): BusClip[] {
   return ep.scenes.flatMap((_, i) => beatSounds(ep, i));
 }
 
-function captionsFor(ep: Episode, built: BuiltScene[]): PlacedCaption[] {
-  const cfg = ep.script.captions ?? {};
-  if (cfg.enabled === false) return [];
-  const sceneAt = (t: number) => built.find((b) => t >= b.f0 / ep.fps && t < b.f1 / ep.fps) ?? built[built.length - 1]!;
-  const overrides = [
-    ...(cfg.zones ?? []).map((z) => ({ from: resolveTime(z.from, ep.clock), to: resolveTime(z.to, ep.clock), zone: z.zone })),
-    ...built.filter((b) => typeof b.captions === "string").map((b) => ({ from: b.f0 / ep.fps, to: b.f1 / ep.fps, zone: b.captions as Zone })),
-  ];
-  const placed = planCaptions(ep.words, (t) => { const b = sceneAt(t); return avoidBoxes(b, Math.max(0, t - b.f0 / ep.fps)); }, { prefer: cfg.prefer, overrides });
-  return placed.filter((p) => sceneAt(p.group.start).captions !== false);
-}
+export { captionsFor };
 
 const capAt = (caps: PlacedCaption[], t: number, fps: number) => {
   const c = caps.find((p) => t >= p.group.start && t < p.group.end);

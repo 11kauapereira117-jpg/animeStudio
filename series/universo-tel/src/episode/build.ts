@@ -10,6 +10,7 @@
 import { bedroom, podium, restaurant, shop } from "../interiors2";
 import { existsSync, readFileSync } from "node:fs";
 import { type CompiledScene, cuesFromText, type SceneDoc, screenPoint, type ToonDoc } from "@anime-studio/core";
+import { actorPlacementState } from "../../engine/core-v41/src/scene/placement";
 import { decodeAudio } from "@anime-studio/cli";
 import { voicedSegments } from "@anime-studio/lipsync";
 import { prepareScene } from "@anime-studio/rigid";
@@ -29,6 +30,7 @@ import { SNEEZE_HIT, sneeze } from "../acting/sneeze";
 import { EMOTIONS, type Reaction } from "../acting/emotions";
 import { COMIC, type ComicReaction, lifeClip } from "../acting/comic";
 import { objectDef, OBJECT_KINDS, type ObjectKind } from "../objects";
+import { CARRY_SPEC, GRIPS, gripGrab, holdClipName, holdSpec } from "../interact/grips";
 import { PROP_SCALE } from "../acting/sheets";
 import { CameraDirector, type CameraOut, cameraTracks, type FocusTarget, type PostOp, PROFILES, resolver, type ZoomKind } from "../cine/camera";
 import * as V from "../cine/vfx";
@@ -165,6 +167,9 @@ function ensureClip(doc: Doc, name: string): boolean {
   if (CLIPS[name]) { doc.clips[name] = authorClip(doc, CLIPS[name]!(doc)); return true; }
   const m = name.match(/^react_(.+)$/);
   if (m && REACTIONS[m[1]!]) { doc.clips[name] = authorClip(doc, REACTIONS[m[1]!]!.act(doc)); return true; }
+  const hc = name.match(/^hold([FB])_(\w+)$/);
+  if (hc && GRIPS[hc[2] as ObjectKind]?.pose) { doc.clips[name] = authorClip(doc, holdSpec(hc[2] as ObjectKind, hc[1] as "F" | "B") as ActSpec); return true; }
+  if (name === "carry") { doc.clips[name] = authorClip(doc, CARRY_SPEC as ActSpec); return true; }
   const l = name.match(/^life_(\d)$/);
   if (l) { doc.clips[name] = authorClip(doc, lifeClip(+l[1]!)); return true; }
   return false;
@@ -202,6 +207,7 @@ export function validate(ep: Episode): Issue[] {
         return t;
       } catch (e) { err(where, (e as Error).message); return undefined; }
     };
+    for (const [id, a] of Object.entries(s.actors)) if (a.carriedBy && !s.actors[a.carriedBy.actor]) err(`${W} actor ${id}`, `carriedBy "${a.carriedBy.actor}" is not an actor of this scene`);
     for (const [id, o] of Object.entries(s.objects ?? {})) {
       if (!OBJECT_KINDS.includes(o.kind)) err(`${W} object ${id}`, `unknown kind "${o.kind}" (known: ${OBJECT_KINDS.join(", ")})`);
       if (o.heldBy && !s.actors[o.heldBy]) err(`${W} object ${id}`, `heldBy "${o.heldBy}" is not an actor of this scene`);
@@ -319,6 +325,21 @@ export interface BuiltScene {
 
 const R = (n: number) => Math.round(n * 10000) / 10000;
 
+/**
+ * V4.2 readability limit on the camera's post blur: the approved moves keep their blur, but never so
+ * strong that a gag or a face can't be read (QA: BLUR_HEAVY). Output px at 1080 wide / zoom fraction.
+ */
+/** Seated at a table: the body is lowered so the table top meets the belly and the cloth hides the legs. */
+export const SEAT_DROP = 50;
+export const BLUR_CAP = { motion: 32, zoom: 0.045 };
+function capBlur(p: PostOp | null): PostOp | null {
+  if (!p) return p;
+  const o: PostOp = {};
+  if (p.motion) o.motion = { ...p.motion, length: Math.min(p.motion.length, BLUR_CAP.motion) };
+  if (p.zoom) o.zoom = { ...p.zoom, amount: Math.min(p.zoom.amount, BLUR_CAP.zoom) };
+  return o;
+}
+
 export async function buildScene(ep: Episode, index: number): Promise<BuiltScene> {
   const { s, start, f0, f1 } = ep.scenes[index]!;
   const fps = ep.fps, n = f1 - f0, dur = n / fps;
@@ -342,8 +363,14 @@ export async function buildScene(ep: Episode, index: number): Promise<BuiltScene
     const c = characterOf(id, s)!;
     usedChars.add(c);
     const scale = S * (a.scale ?? 1) * (isAnimal(c) ? 1.3 : 1);
-    xNow[id] = a.x;
-    actors.push({ id, character: c, x: a.x, y: a.y ?? set.floor, z: a.z ?? actors.length, scale, ...(a.facing === "left" ? { flip: true } : {}) });
+    // V4.2 carrying: the carried actor sits at the carrier's belly, a step in front, drawn over it
+    const cb = a.carriedBy ? s.actors[a.carriedBy.actor] : undefined;
+    const cbS = cb ? cb.scale ?? 1 : 1, cbDir = cb?.facing === "left" ? -1 : 1;
+    const ax = cb ? cb.x + (a.carriedBy!.dx ?? 34) * cbS * cbDir : a.x;
+    const ay = cb ? (cb.y ?? set.floor) - (a.carriedBy!.dy ?? 250) * cbS : a.y ?? (a.seated ? set.floor + SEAT_DROP * (a.scale ?? 1) : set.floor);
+    xNow[id] = ax;
+    actors.push({ id, character: c, x: ax, y: ay, z: a.z ?? (cb ? (cb.z ?? Object.keys(s.actors).indexOf(a.carriedBy!.actor)) + 0.5 : actors.length), scale, ...((cb ? cb.facing : a.facing) === "left" ? { flip: true } : {}) });
+    if (cb) { const cc = characterOf(a.carriedBy!.actor, s)!; ensureClip(characters[cc] as Doc, "carry"); sc.push({ actor: a.carriedBy!.actor, at: 0, action: "play", clip: "carry", loop: true, layer: 1, fadeIn: 0 }); }
     if (a.hidden) sc.push({ actor: id, at: 0, action: "set", channel: "opacity", value: 0, duration: 0 });
     if (isAnimal(c)) {
       if ((characters[c] as Doc).clips.idle) sc.push({ actor: id, at: 0, action: "play", clip: "idle", loop: true, layer: -1 });
@@ -372,12 +399,18 @@ export async function buildScene(ep: Episode, index: number): Promise<BuiltScene
     }
   }
   // ---- scene objects (objects.ts): engine props, physics when they have a body
+  /** When an object is let go (its first drop / release beat), scene-local seconds. */
+  const releaseAt = (oid: string) => {
+    const ts = (s.beats ?? []).filter((b) => (b.do === "drop" && b.object === oid) || (b.do === "release" && b.prop === oid)).map((b) => lt(b.at));
+    return ts.length ? Math.min(...ts) : undefined;
+  };
   const objKeys: Record<string, Record<string, [number, number, string?][]>> = {};
   const objNow: Record<string, { x: number; y: number; rotation: number; scale: number; opacity: number }> = {};
   let physics = false;
   for (const [oid, o] of Object.entries(s.objects ?? {})) {
-    const def = objectDef(o.kind as ObjectKind, p.ink, p.line, o.label);
+    const def0 = objectDef(o.kind as ObjectKind, p.ink, p.line, o.label);
     const holder = o.heldBy ? s.actors[o.heldBy] : undefined;
+    const def = def0;
     const x = o.x ?? holder?.x ?? 540, y = o.y ?? (holder ? (holder.y ?? set.floor) - 250 : set.floor);
     const sc0 = (o.scale ?? 1) * S;
     if (def.body) physics = true;
@@ -385,7 +418,17 @@ export async function buildScene(ep: Episode, index: number): Promise<BuiltScene
     objNow[oid] = { x, y, rotation: o.rotation ?? 0, scale: sc0, opacity: o.hidden ? 0 : 1 };
     objKeys[oid] = {};
     if (o.hidden) objKeys[oid]!.opacity = [[0, 0]];
-    if (o.heldBy) sc.push({ actor: o.heldBy, at: 0, action: "grab", prop: oid, ...(def.grab ?? {}), anchor: o.anchor ?? (def.grab?.anchor as string) ?? "hand" });
+    if (o.heldBy) {
+      const anchor = o.anchor ?? (def.grab?.anchor as string) ?? "hand";
+      sc.push({ actor: o.heldBy, at: 0, action: "grab", prop: oid, ...gripGrab(o.kind as ObjectKind, def.grab, anchor, s.actors[o.heldBy]!.facing === "left") });
+      // V4.2: the holding arm rests in the grip's pose (until the object is let go)
+      const hc = holdClipName(o.kind as ObjectKind, anchor), hc0 = characterOf(o.heldBy, s);
+      if (hc && hc0 && !isAnimal(hc0) && !s.actors[o.heldBy]!.holding) {
+        ensureClip(characters[hc0] as Doc, hc);
+        const rel = releaseAt(oid);
+        sc.push({ actor: o.heldBy, at: 0, action: "play", clip: hc, loop: true, layer: 1, fadeIn: 0, ...(rel !== undefined ? { duration: R(Math.max(0.05, rel)), fadeOut: 0.15 } : {}) });
+      }
+    }
   }
   const holderOf: Record<string, string | undefined> = Object.fromEntries(Object.entries(s.objects ?? {}).map(([oid, o]) => [oid, o.heldBy]));
   // ---- beats, in time order ("^" chains on the previous beat of the script)
@@ -405,6 +448,13 @@ export async function buildScene(ep: Episode, index: number): Promise<BuiltScene
         act({ action: "face", direction: dir });
         act({ action: "walkTo", x: b.to, duration: R(d), plant: true, ...(b.clip ? { clip: b.clip } : {}) });
         xNow[A!] = b.to;
+        // carried actors ride along (no legs: a straight glide with the carrier)
+        for (const [cid, ca] of Object.entries(s.actors)) if (ca.carriedBy?.actor === A) {
+          const k = (ca.carriedBy!.dx ?? 34) * (s.actors[A!]!.scale ?? 1) * (dir === "left" ? -1 : 1);
+          sc.push({ actor: cid, at: R(t), action: "face", direction: dir });
+          sc.push({ actor: cid, at: R(t), action: "set", channel: "x", value: R(b.to + k), duration: R(d), ease: "linear" });
+          xNow[cid] = b.to + k;
+        }
         break;
       }
       case "place":
@@ -447,7 +497,8 @@ export async function buildScene(ep: Episode, index: number): Promise<BuiltScene
       case "grab": {
         const h = Object.values(held).find((x) => x.id === b.prop);
         const od = s.objects?.[b.prop] ? objectDef(s.objects[b.prop]!.kind as ObjectKind, p.ink, p.line).grab : undefined;
-        act({ action: "grab", prop: b.prop, ...(h?.grab ?? od ?? { anchor: "hand" }) });
+        const ok = s.objects?.[b.prop]?.kind as ObjectKind | undefined;
+        act({ action: "grab", prop: b.prop, ...(h?.grab ?? (ok ? gripGrab(ok, od, (od?.anchor as string) ?? "hand", s.actors[A!]?.facing === "left") : { anchor: "hand" })) });
         holderOf[b.prop] = A;
         break;
       }
@@ -468,6 +519,14 @@ export async function buildScene(ep: Episode, index: number): Promise<BuiltScene
           ? cuesFromText(b.text ?? cue?.text ?? "…", { start: 0, duration: g1 - g0 })
           : ws.flatMap((w) => cuesFromText(w.text, { start: Math.max(0, w.start - g0), duration: Math.max(0.08, w.end - w.start) }));
         act({ action: "say", cues });
+        // V4.2 secondary acting: the others in the scene turn their eyes to whoever speaks (a beat
+        // late, like listeners do), unless the script directs their look around that moment
+        for (const L of Object.keys(s.actors)) {
+          const lc = characterOf(L, s);
+          if (L === A || !lc || isAnimal(lc) || s.actors[L]!.carriedBy) continue;
+          const directed = beats.some((x) => x.b.actor === L && x.b.do === "look" && Math.abs(x.t - t) < 1.2);
+          if (!directed) sc.push({ actor: L, at: R(t + 0.15), action: "lookAt", target: A });
+        }
         break;
       }
       case "grade": {
@@ -561,7 +620,7 @@ export async function buildScene(ep: Episode, index: number): Promise<BuiltScene
   for (let f = 0; f < n; f++) {
     const fz = freezes.find(([a, m]) => f >= a && f < a + m);
     times.push(R((fz ? fz[0] : f) / fps));
-    post.push(fz && f > fz[0] ? null : cam.post[f] ?? null);
+    post.push(capBlur(fz && f > fz[0] ? null : cam.post[f] ?? null));
   }
   sounds.push(...beatSounds(ep, index));
   return { id: s.id, doc: finalDoc, times, post, f0, f1, cam, sounds, captions: s.captions, compiled };
@@ -578,9 +637,11 @@ export function avoidBoxes(b: BuiltScene, t: number): Box[] {
   const doc = b.doc as unknown as { actors: { id: string; scale: number }[]; props: { id: string }[] };
   const { height } = cast();
   for (const a of doc.actors) {
+    if (actorPlacementState(b.compiled.actors.find((c) => c.id === a.id)!, t).opacity < 0.05) continue; // vanished
     const [x, y] = screenPoint(b.compiled, a.id, t);
-    const r = 0.13 * a.scale * height * z;
-    out.push({ x0: x - r, x1: x + r, y0: y - r * 1.3, y1: y + r * 1.2 });
+    // the whole face with its hair (V4.2: 0.13 → 0.16 of the height; close-ups no longer clip a chin)
+    const r = 0.16 * a.scale * height * z;
+    out.push({ x0: x - r, x1: x + r, y0: y - r * 1.3, y1: y + r * 1.25 });
   }
   for (const pr of doc.props) {
     const [x, y] = screenPoint(b.compiled, pr.id, t);

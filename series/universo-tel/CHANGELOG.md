@@ -2,6 +2,21 @@
 
 
 
+
+## Turbo V4.2 — professional refinement (no new video; engine + QA)
+
+- Interaction module `src/interact/grips.ts`: contact points and kept direction per object, hand
+  poses while holding (looping hold clips), level grips that keep printing readable, `carry` pose.
+- Positioning: actor `carriedBy` (carry someone in the arms) and `seated` (at a table); bouquet
+  collider tips over.
+- Acting: listeners look at whoever talks.
+- Camera: `BLUR_CAP` readability limit on post blur.
+- Captions: zones `top`/`foot`, bigger face boxes, 5 samples, `syncToVoice` (captionplan.ts).
+- QA: `src/qa/audit.ts` — permanent automatic audit (actions out of frame, held/floating objects,
+  objects on faces, feet, blur, short shots, captions on faces, caption sync) → out/episodes/<id>/qa/.
+- EP01 script fixes (waiter's mill, antialérgico, Júlia carrying the cat, cat on the table, seated
+  diners, reaction timing). Lessons: research/LICOES_EP01.md. Audit 65 → 29 findings.
+
 ## EP01 full episode (c1–c69)
 
 - `episodes/ep01-espirro/gen.py` → `roteiro.json`: 26 scenes over the director's narration (3:13.5).

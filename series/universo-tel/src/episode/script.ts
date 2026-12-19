@@ -48,6 +48,15 @@ export interface ActorSetup {
   hidden?: boolean;
   /** Breathing and sway between beats (default true for people; false = stock still). */
   life?: boolean;
+  /**
+   * Carried in another actor's arms (V4.2: a cat in Júlia's arms): placed at the carrier's belly,
+   * follows every walk/place of the carrier, and the carrier holds both arms under it ("carry").
+   * dx: forward of the carrier (default 34), dy: height above the carrier's feet (default 250), both
+   * in scene px at the carrier's scale 1.
+   */
+  carriedBy?: { actor: string; dx?: number; dy?: number };
+  /** Seated behind a table (V4.2): lowered so the table top meets the belly; legs hidden by the cloth. */
+  seated?: boolean;
 }
 
 /** A scene object (objects.ts): a ring, a bouquet, a box… placed, held, moved, dropped. */

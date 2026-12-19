@@ -32,7 +32,7 @@ export function objectDef(kind: ObjectKind, ink: string, line: number, label = "
       for (const [x, y, c] of fl) f += `<circle cx="${x}" cy="${y}" r="16" ${s(c, line * 1.6)}/><circle cx="${x}" cy="${y}" r="5" fill="#f2c94c"/>`;
       return {
         art: `<path d="M-10 -30 L-6 26 H6 L10 -30 Z" ${s("#5f9e6a")}/><path d="M-14 -6 H14 L10 6 H-10 Z" ${s("#f7f5ef", line * 1.5)}/>${f}`,
-        body: { type: "dynamic", shape: { circle: 34 }, restitution: 0.15, friction: 0.8, angularVelocity: -4 },
+        body: { type: "dynamic", shape: { box: [70, 46] }, restitution: 0.1, friction: 0.9, angularVelocity: -6 }, // V4.2: a box, so it tips over and lies on the floor
       };
     }
     case "hanky":

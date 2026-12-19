@@ -135,9 +135,9 @@ export function layoutCaption(g: CaptionGroup, st: CaptionStyle = STYLE_TEL, W =
   return build(st.minSize, texts.length > 1 ? [Math.ceil(texts.length / 2)] : []);
 }
 
-export type Zone = "low" | "bottom" | "high" | "mid";
+export type Zone = "low" | "bottom" | "high" | "mid" | "top" | "foot";
 /** Caption centre y for each zone (fraction of the frame height), inside the safe area. */
-export const ZONES: Record<Zone, number> = { low: 0.7, bottom: 0.77, high: 0.2, mid: 0.5 };
+export const ZONES: Record<Zone, number> = { low: 0.7, bottom: 0.77, high: 0.2, mid: 0.5, top: 0.11, foot: 0.86 };
 export interface Box { x0: number; y0: number; x1: number; y1: number }
 
 /**
@@ -146,7 +146,7 @@ export interface Box { x0: number; y0: number; x1: number; y1: number }
  * coordinates, 1080×1920), then the next free zone; if none is free, the one with least overlap.
  */
 export function placeCaption(lay: CaptionLayout, avoid: Box[], prev: Zone | undefined, prefer: Zone = "low", W = 1080, H = 1920): Zone {
-  const order: Zone[] = [...new Set<Zone>([prev ?? prefer, prefer, "low", "bottom", "high", "mid"])];
+  const order: Zone[] = [...new Set<Zone>([prev ?? prefer, prefer, "low", "bottom", "high", "mid", "foot", "top"])];
   const pad = lay.size * 0.3;
   const overlap = (z: Zone) => {
     const cy = ZONES[z] * H, b: Box = { x0: (W - lay.width) / 2 - pad, x1: (W + lay.width) / 2 + pad, y0: cy - lay.height / 2 - pad, y1: cy + lay.height / 2 + pad };
@@ -195,8 +195,8 @@ export function planCaptions(words: Word[], avoidAt: (t: number) => Box[], opts:
   return chunkWords(words, st).map((g) => {
     const layout = layoutCaption(g, st);
     const forced = opts.overrides?.find((o) => g.start >= o.from && g.start < o.to)?.zone;
-    // the boxes to keep clear during the whole caption (sampled at its start, middle and end)
-    const avoid = [g.start, (g.start + g.end) / 2, g.end - 0.01].flatMap((t) => avoidAt(t));
+    // the boxes to keep clear during the whole caption (sampled at five times across it)
+    const avoid = [0, 0.25, 0.5, 0.75, 0.99].map((u) => g.start + (g.end - g.start) * u).flatMap((t) => avoidAt(t));
     const zone = forced ?? placeCaption(layout, avoid, prev, opts.prefer ?? "low");
     prev = zone;
     return { group: g, layout, zone };
