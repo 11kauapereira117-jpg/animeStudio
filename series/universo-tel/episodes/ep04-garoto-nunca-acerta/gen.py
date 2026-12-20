@@ -86,57 +86,55 @@ s05={"id":"s05","start":"s04.end","end":"c9.end+0.2","set":"fantasia",
  "camera":[keep(cam("+0","cut","tel",1.6,offset=[0,-60])), keep(cam("c8","emotional","tel.head",2.3,lag=14)), keep(cam("c9","reveal",[540,800],1.0,frames=30))]}
 
 # ================= CENA 6 — o pão: a padaria comum e a voz de cinema (c10-c14)
-s06={"id":"s06","start":"s05.end","end":"c14.end+0.15","set":"padaria","setOptions":{"vitrine":{"x":760,"w":560}},
- "note":"corte seco da música (record scratch): luz chapada; Tel com 3 moedas; a voz de cinema (fundo escuro); o padeiro encara; 'era o narrador!'",
- "actors":{"tel":{"x":120,"facing":"right","view":"q24","emotion":"happy"},"padeiro":{"x":820,"facing":"left","view":"q24","emotion":"calm","z":-1},
-  **crowd({"extra77":1000},y=1470,s=0.78,emo="calm")},
- "objects":{"coins":{"kind":"coins","heldBy":"tel","anchor":"hand","hidden":True},"w3":word("R$ 3,00",360,640,1.0,col="#ffffff")},
- "beats":[sfx("+0","record_scratch",0.9), B("+0.1","walk","tel",to=420,dur=1.4), sfx("c11","ding",0.5),
-  show("coins","c12"), B("c12","clip","tel",clip="present",dur=1.6), FX("tel","c12","bgDark",150), *pop("w3","c12+1.2",1.0,None), hide("w3","c12.end",0.2),
-  B("c13","look","padeiro",target="tel"), B("c13","emotion","padeiro",value="annoyed"), FX("padeiro","c13+0.2","bgRed",50), FX("tel","c13+0.6","faceSweat"),
-  B("c14","react","tel",name="susto"), FX("tel","c14","exclaim",24), sfx("c14","reveal_sting",0.7)],
- "camera":[cam("+0","cut","tel",1.5), keep(cam("c12","emotional","tel.head",2.4,lag=10)), keep(cam("c13","punch","padeiro.head",2.7)), cam("c14","snap","tel.head",2.4)]}
+# ================= CENA 6 (V5) — a padaria comum e a voz de cinema (c10-c14)
+VIT={"kind":"vitrine","label":"520","x":770,"y":1600,"scale":1.0,"z":1}
+def cutk(at,target,zoom,**k): d={"at":at,"move":"cut","target":target,"zoom":zoom,"hold":True,"keepZoom":True}; d.update(k); return d
+s06={"id":"s06","start":"s05.end","end":"c14.end+0.15","set":"padaria","pacing":False,
+ "note":"record scratch: luz chapada; o Tel entra andando com 3 moedas; olha em volta procurando a voz; a voz de cinema (fundo escuro), as moedas em inserto; o padeiro encara (contraplano); 'era o narrador!' apontando pro teto",
+ "actors":{"tel":{"x":-160,"facing":"right","view":"q24","emotion":"happy","z":2},"padeiro":{"x":820,"facing":"left","view":"q24","emotion":"calm","z":-1},
+  "extra83":{"x":130,"y":1440,"scale":0.76,"z":-3,"facing":"right","view":"q24","emotion":"calm"},"extra84":{"x":250,"y":1440,"scale":0.76,"z":-3,"facing":"left","view":"q24","emotion":"happy"}},
+ "objects":{"vit":VIT,"coins":{"kind":"coins","heldBy":"tel","anchor":"hand","hidden":True},"w3":word("R$ 3,00",420,760,1.0,col="#ffffff")},
+ "beats":[sfx("+0","record_scratch",0.9), sfx("+0.3","ding",0.5), B("+0.15","walk","tel",to=460,dur=2.1),
+  B("c11+1.6","clip","tel",clip="lookAround",dur=1.5), B("c11+1.8","look","padeiro",target=[540,700]), FX("padeiro","c11+1.9","question",30),
+  show("coins","c12+0.2"), B("c12+0.2","clip","tel",clip="present",dur=2.4), FX("tel","c12","bgDark",150), *pop("w3","c12+1.3",1.0,None), hide("w3","c12+2.9",0.2),
+  B("c12+3.0","clip","tel",clip="handsHips",dur=2.0), B("c12+3.0","emotion","tel",value="smug"), FX("tel","c12+3.2","shine"),
+  B("c13","look","padeiro",target="tel"), B("c13","emotion","padeiro",value="annoyed"), B("c13+0.1","clip","padeiro",clip="handsHips",dur=1.8), sfx("c13+0.3","plip",0.5),
+  B("c13+0.9","look","tel",target="padeiro"), B("c13+1.0","emotion","tel",value="nervous"), FX("tel","c13+1.1","faceSweat"),
+  B("c14","react","tel",name="susto"), B("c14+0.4","clip","tel",clip="pointUp",dur=1.4), FX("tel","c14+0.3","exclaim",24), sfx("c14+0.3","reveal_sting",0.7)],
+ "camera":[cutk("+0",[540,1180],1.05), cutk("c10+2.3",[640,1150],1.45),
+  cutk("c11",[620,1160],1.3), cutk("c11+1.6","tel.head",2.2,offset=[0,110]),
+  cutk("c12","tel.head",1.75,offset=[0,200]), cutk("c12+1.2","prop:coins",2.8), cutk("c12+2.9","tel.head",1.75,offset=[0,200]),
+  cutk("c13","padeiro.head",1.9,offset=[-170,150]), cutk("c13+0.9","tel.head",2.25,offset=[0,110]), cutk("c14","tel.head",1.65,offset=[0,230])]}
 
-# ================= CENA 7 — Júlia entra (c15-c16)
-s07={"id":"s07","start":"s06.end","end":"c16.end+0.45","set":"padaria","setOptions":{"vitrine":{"x":760,"w":560}},
- "note":"entrada exagerada: fundo rosa, vento no cabelo dela, câmera lenta; corações no Tel; ele se encosta no balcão, sorriso de galã... silêncio",
- "actors":{"julia":{"x":120,"facing":"right","view":"q24","emotion":"calm"},"tel":{"x":480,"facing":"left","view":"q24","emotion":"surprised"},
-  "padeiro":{"x":880,"facing":"left","view":"q24","emotion":"annoyed","z":-1}},
- "beats":[B("+0","walk","julia",to=260,dur=1.6), FX("julia","+0","bgPink",80), sfx("+0","wind",0.6), FX("julia","+0.3","shine"),
-  FX("tel","c15+1.2","hearts",40), B("c15+1.2","react","tel",name="paixao"),
-  B("c16","face","tel",dir="left"), B("c16+0.3","emotion","tel",value="smug"), FX("tel","c16+1.6","shine"), sfx("c16+1.6","ding",0.6)],
- "camera":[keep(cam("+0","emotional","julia.head",2.3,lag=12)), cam("c15+1.2","punch","tel.head",2.6), keep(cam("c16","cut",{"mix":["tel","julia"]},1.4,offset=[0,-40])),
-  keep(cam("c16+1.5","punch","tel.head",2.7))]}
+# ================= CENAS 7-8 (V5) — Júlia, o sorriso de galã, a vitrine (c15-c19): a cena da demo aprovada
+_demo=json.load(open(os.path.join(here,"../demo-v5/roteiro.json")))["scenes"][0]
+DEMO0=47.35
+def _sh(v): return round(v+DEMO0,3) if isinstance(v,(int,float)) and not isinstance(v,bool) else v
+for _b in _demo["beats"]:
+    _b["at"]=_sh(_b["at"])
+    if "until" in _b: _b["until"]=_sh(_b["until"])
+for _c in _demo["camera"]: _c["at"]=_sh(_c["at"])
+s07=dict(_demo, id="s07", start="s06.end", end="c19.end+0.15")
+s07.pop("pacing",None); s07["pacing"]=False
 
-# ================= CENA 8 — a vitrine de vidro (c17-c19)
-s08={"id":"s08","start":"s07.end","end":"c19.end+0.15","set":"padaria","setOptions":{"vitrine":{"x":760,"w":560}},"pacing":False,
- "note":"o cotovelo escorrega (squeak), câmera lenta, a cara no vidro (glass thud), o pão voa da mão do padeiro; a plateia ri; reações individuais",
- "actors":{"tel":{"x":560,"facing":"left","view":"q24","emotion":"smug"},"julia":{"x":220,"facing":"right","view":"q24","emotion":"calm"},
-  "padeiro":{"x":900,"facing":"left","view":"q24","emotion":"annoyed","z":-1}},
- "objects":{"bread":{"kind":"bread","heldBy":"padeiro","anchor":"hand"}},
- "beats":[sfx("c17+0.4","glass_thud",0.25),
-  sfx("c18","squeak",0.9), FX("tel","c18","smear",8), B("c18+0.15","react","tel",name="susto"), B("c18+0.5","freeze",frames=8), B("c18+0.8","emotion","tel",value="dizzy"), FX("tel","c18+0.9","confusion",40),
-  sfx("c18+0.75","glass_thud",1.0), FX("tel","c18+0.75","impact"), FX("tel","c18+0.8","squash",10),
-  B("c18+2.2","drop","padeiro",object="bread",velocity=[-700,-1300]), sfx("c18+2.2","swish",0.8), FX("padeiro","c18+2.2","wideEyes",20),
-  sfx("c19","audience_laugh",1.0), *laughs(["julia","padeiro"],"c19+0.3",2.2), B("c19+0.9","emotion","tel",value="embarrassed"), FX("tel","c19+1.0","blush"), FX("tel","c19+2.4","gloom",30)],
- "camera":[cam("+0","cut","tel",1.35), cam("c17+1.2","snap","tel.head",2.3), keep(cam("c18","punch","tel.head",2.7,lag=2)),
-  {"at":"c18+0.75","shake":14,"frames":10}, keep(cam("c18+2.2","whip","padeiro.head",2.2)), keep(cam("c19+0.3","snap","julia.head",2.3)),
-  keep(cam("c19+1.2","snap","padeiro.head",2.3)), keep(cam("c19+2.0","cut","tel",1.3))]}
+# ================= CENA 9 (V5) — o telão (c20-c22)
+s09={"id":"s09","start":"s07.end","end":"c22.end+0.2","set":"rua","pacing":False,
+ "note":"o Tel corre pra rua (speed lines); o telão à direita, longe dele; pedestres apontam e riem; o título inteiro em quadro; mãos na cabeça",
+ "actors":{"tel":{"x":-140,"facing":"right","view":"q24","emotion":"nervous","z":2},
+  "extra78":{"x":90,"y":1470,"scale":0.8,"z":-3,"facing":"right","view":"q24","emotion":"happy"},
+  "extra79":{"x":230,"y":1470,"scale":0.8,"z":-3,"facing":"right","view":"q24","emotion":"happy"},
+  "extra80":{"x":360,"y":1470,"scale":0.8,"z":-3,"facing":"right","view":"q24","emotion":"happy"}},
+ "objects":{"tv":{"kind":"telao","label":"O GAROTO QUE|NUNCA ACERTA","x":720,"y":1500,"scale":0.6,"z":-2,"hidden":True}},
+ "beats":[run("tel","+0",540,1.1), SFX_("+0","speedLines",24), sfx("+0","whoosh_short",0.8), FX("tel","+0.9","dust"),
+  show("tv","c20+1.5",0.1), sfx("c20+1.5","plip",0.7), B("c20+2.0","look","tel",target=[720,820]), B("c20+2.1","react","tel",name="susto"),
+  B("c20+1.2","clip","extra79",clip="point",dur=2.0), B("c20+2.6","emotion","extra78",value="joy"), B("c20+2.6","clip","extra78",clip="pointLaugh",dur=4.0,loop=True),
+  sfx("c21+2.0","reveal_sting",0.9),
+  B("c22","clip","tel",clip="handsOnHead",dur=2.3), B("c22","emotion","tel",value="crying"), FX("tel","c22+0.1","cry"), sfx("c22","wahwah",0.6),
+  B("c22","emotion","extra79",value="joy"), B("c22","clip","extra79",clip="laughBend",dur=3.0,loop=True), B("c22+0.2","emotion","extra80",value="joy"), B("c22+0.2","clip","extra80",clip="pointLaugh",dur=3.0,loop=True),
+  sfx("c22+0.3","audience_laugh",0.7)],
+ "camera":[cutk("+0",[540,1150],1.05), cutk("c20+1.9","tel.head",2.0,offset=[0,150]), cutk("c20+2.8",[680,920],1.45),
+  cutk("c21+1.9",[720,850],1.7), cutk("c22","tel.head",1.75,offset=[0,200]), cutk("c22+1.3",[540,1150],1.05)]}
 
-# ================= CENA 9 — o telão (c20-c22)
-s09={"id":"s09","start":"s08.end","end":"c22.end+0.2","set":"rua",
- "note":"Tel corre pra rua (speed lines), pedestres apontam e riem; o telão: O GAROTO QUE NUNCA ACERTA; fundo azul de desespero",
- "actors":{"tel":{"x":-120,"facing":"right","view":"q24","emotion":"nervous"},
-  **crowd({"extra78":180,"extra79":860,"extra80":1000},y=1480,s=0.8)},
- "objects":{"tv":{"kind":"telao","label":"O GAROTO QUE|NUNCA ACERTA","x":560,"y":1500,"scale":0.6,"z":-1.5,"hidden":True}},
- "beats":[run("tel","+0",420,0.9), SFX_("+0","speedLines",24), sfx("+0","whoosh_short",0.8), FX("tel","+0.9","dust"), B("+1.0","face","tel",dir="right"),
-  *pop("tv","c20+1.5",0.6,"plip"), B("c20+2.4","look","tel",target=[560,700]), B("c20+2.4","react","tel",name="susto"),
-  B("c20+1.0","clip","extra79",clip="point",dur=2.0), *laughs(["extra78","extra80"],"c20+2.6",2.0),
-  sfx("c21+2.0","reveal_sting",0.9), SFX_("c21+2.0","focusLines",30), B("c22","react","tel",name="desespero"), FX("tel","c22","bgBlue",70), sfx("c22","wahwah",0.6)],
- "camera":[cam("+0","cut","tel",1.6), dict(cam("c20+1.5","reveal",[560,900],1.05,frames=20),keepZoom=True,hold=True), dict(cam("c21+2.0","punch",[560,840],1.6),keepZoom=True,hold=True),
-  keep(cam("c22","punch","tel.head",2.6))]}
-
-# ================= CENA 10 — o cinema e o lanterninha (c23)
 s10={"id":"s10","start":"s09.end","end":"c23.end+0.15","set":"cinema","setOptions":{"lights":"off","seats":True},
  "note":"Tel entra correndo no cinema escuro e se agacha; a lanterna; o lanterninha pede autógrafo com um sorrisão",
  "actors":{"tel":{"x":-100,"facing":"right","view":"q24","emotion":"nervous"},"lanterninha":{"x":820,"facing":"left","view":"q24","emotion":"happy","hidden":True}},
@@ -199,7 +197,7 @@ s15={"id":"s15","start":"s14.end","end":"end","set":"quarto","setOptions":{"morn
  "camera":[cam("+0","cut","tel",1.5), keep(cam("c32+1.0","emotional","tel.head",2.5,lag=10)), dict(cam("c34","reveal",[540,900],1.05,frames=16),keepZoom=True,hold=True),
   keep(cam("c34+3.8","punch","tel.head",2.3,offset=[0,-60]))]}
 
-SC=[s01,s02,s03,s04,s05,s06,s07,s08,s09,s10,s11,s12,s13,s14,s15]
+SC=[s01,s02,s03,s04,s05,s06,s07,s09,s10,s11,s12,s13,s14,s15]
 for sc in SC:
     sc.setdefault("focus","tel" if "tel" in sc["actors"] else next(iter(sc["actors"])))
     for c in sc["camera"]:
@@ -208,9 +206,9 @@ for sc in SC:
             c["target"]=t["mix"][0]; c["zoom"]=max(1.3,min(c["zoom"],2.0)); c["offset"]=[0,max(60,(c.get("offset") or [0,0])[1])]
     for b in sc["beats"]:
         if b.get("until") == "end" and b["do"] != "grade": b["until"] = sc["id"] + ".end"
-d={"episode":"ep04-garoto-nunca-acerta","title":"O Garoto que Nunca Acerta","fps":30,
+d={"episode":"ep04-garoto-nunca-acerta","title":"O Garoto que Nunca Acerta","fps":30,"acting":"v5",
  "narration":"narracao.mp3","subtitles":"narracao.srt","words":"palavras.json",
- "captions":{"enabled":True,"prefer":"low","zones":[{"from":0,"to":"end","zone":"bottom"}],"style":{"size":84,"minSize":84,"maxWords":3,"pop":1.1,"upper":False}},"pacing":{"maxShot":0.85,"minShot":0.33},
+ "captions":{"enabled":True,"prefer":"low","zones":[{"from":0,"to":"end","zone":"bottom"}],"style":{"size":84,"minSize":84,"maxWords":3,"pop":1.1,"upper":False}},"pacing":{"maxShot":2.6,"minShot":1.2,"grammar":"cine"},
  "music":[mu("comica",0,"c4.end+0.2",0.32,0.05,0.1), mu("montagem","c5","c6.end",0.3,0.1,0.1), mu("epica","c6.end","c9.end+0.1",0.5,0.05,0.05),
   mu("comica","c10+0.4","c11.end",0.3,0.2,0.1), mu("epica","c12-0.1","c12.end+0.1",0.32,0.1,0.2), mu("comica","c13","c14.end",0.3,0.05,0.1),
   mu("romance","c15","c16+1.4",0.34,0.1,0.05), mu("comica","c19","c22.end",0.32,0.05,0.1), mu("suspense","c23","c25.end",0.32,0.1,0.1),

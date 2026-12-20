@@ -2,6 +2,7 @@
  "episode": "ep04-garoto-nunca-acerta",
  "title": "O Garoto que Nunca Acerta",
  "fps": 30,
+ "acting": "v5",
  "narration": "narracao.mp3",
  "subtitles": "narracao.srt",
  "words": "palavras.json",
@@ -24,8 +25,9 @@
   }
  },
  "pacing": {
-  "maxShot": 0.85,
-  "minShot": 0.33
+  "maxShot": 2.6,
+  "minShot": 1.2,
+  "grammar": "cine"
  },
  "music": [
   {
@@ -1121,19 +1123,15 @@
    "start": "s05.end",
    "end": "c14.end+0.15",
    "set": "padaria",
-   "setOptions": {
-    "vitrine": {
-     "x": 760,
-     "w": 560
-    }
-   },
-   "note": "corte seco da música (record scratch): luz chapada; Tel com 3 moedas; a voz de cinema (fundo escuro); o padeiro encara; 'era o narrador!'",
+   "pacing": false,
+   "note": "record scratch: luz chapada; o Tel entra andando com 3 moedas; olha em volta procurando a voz; a voz de cinema (fundo escuro), as moedas em inserto; o padeiro encara (contraplano); 'era o narrador!' apontando pro teto",
    "actors": {
     "tel": {
-     "x": 120,
+     "x": -160,
      "facing": "right",
      "view": "q24",
-     "emotion": "happy"
+     "emotion": "happy",
+     "z": 2
     },
     "padeiro": {
      "x": 820,
@@ -1142,17 +1140,34 @@
      "emotion": "calm",
      "z": -1
     },
-    "extra77": {
-     "x": 1000,
-     "y": 1470,
-     "scale": 0.78,
+    "extra83": {
+     "x": 130,
+     "y": 1440,
+     "scale": 0.76,
+     "z": -3,
+     "facing": "right",
+     "view": "q24",
+     "emotion": "calm"
+    },
+    "extra84": {
+     "x": 250,
+     "y": 1440,
+     "scale": 0.76,
      "z": -3,
      "facing": "left",
      "view": "q24",
-     "emotion": "calm"
+     "emotion": "happy"
     }
    },
    "objects": {
+    "vit": {
+     "kind": "vitrine",
+     "label": "520",
+     "x": 770,
+     "y": 1600,
+     "scale": 1.0,
+     "z": 1
+    },
     "coins": {
      "kind": "coins",
      "heldBy": "tel",
@@ -1162,8 +1177,8 @@
     "w3": {
      "kind": "word",
      "label": "R$ 3,00|#ffffff",
-     "x": 360,
-     "y": 640,
+     "x": 420,
+     "y": 760,
      "scale": 1.0,
      "z": 9.4,
      "hidden": true
@@ -1177,31 +1192,54 @@
      "volume": 0.9
     },
     {
-     "at": "+0.1",
-     "do": "walk",
-     "actor": "tel",
-     "to": 420,
-     "dur": 1.4
-    },
-    {
-     "at": "c11",
+     "at": "+0.3",
      "do": "sfx",
      "sound": "ding",
      "volume": 0.5
     },
     {
-     "at": "c12",
+     "at": "+0.15",
+     "do": "walk",
+     "actor": "tel",
+     "to": 460,
+     "dur": 2.1
+    },
+    {
+     "at": "c11+1.6",
+     "do": "clip",
+     "actor": "tel",
+     "clip": "lookAround",
+     "dur": 1.5
+    },
+    {
+     "at": "c11+1.8",
+     "do": "look",
+     "actor": "padeiro",
+     "target": [
+      540,
+      700
+     ]
+    },
+    {
+     "at": "c11+1.9",
+     "do": "fx",
+     "actor": "padeiro",
+     "fx": "question",
+     "frames": 30
+    },
+    {
+     "at": "c12+0.2",
      "do": "obj",
      "object": "coins",
      "opacity": 1,
      "dur": 0.05
     },
     {
-     "at": "c12",
+     "at": "c12+0.2",
      "do": "clip",
      "actor": "tel",
      "clip": "present",
-     "dur": 1.6
+     "dur": 2.4
     },
     {
      "at": "c12",
@@ -1211,14 +1249,14 @@
      "frames": 150
     },
     {
-     "at": "c12+1.2",
+     "at": "c12+1.3",
      "do": "obj",
      "object": "w3",
      "opacity": 1,
      "dur": 0.08
     },
     {
-     "at": "c12+1.2",
+     "at": "c12+1.3",
      "do": "obj",
      "object": "w3",
      "scale": 1.0,
@@ -1226,11 +1264,31 @@
      "ease": "easeOut"
     },
     {
-     "at": "c12.end",
+     "at": "c12+2.9",
      "do": "obj",
      "object": "w3",
      "opacity": 0,
      "dur": 0.2
+    },
+    {
+     "at": "c12+3.0",
+     "do": "clip",
+     "actor": "tel",
+     "clip": "handsHips",
+     "dur": 2.0
+    },
+    {
+     "at": "c12+3.0",
+     "do": "emotion",
+     "actor": "tel",
+     "value": "smug"
+    },
+    {
+     "at": "c12+3.2",
+     "do": "fx",
+     "actor": "tel",
+     "fx": "shine",
+     "frames": 12
     },
     {
      "at": "c13",
@@ -1245,14 +1303,32 @@
      "value": "annoyed"
     },
     {
-     "at": "c13+0.2",
-     "do": "fx",
+     "at": "c13+0.1",
+     "do": "clip",
      "actor": "padeiro",
-     "fx": "bgRed",
-     "frames": 50
+     "clip": "handsHips",
+     "dur": 1.8
     },
     {
-     "at": "c13+0.6",
+     "at": "c13+0.3",
+     "do": "sfx",
+     "sound": "plip",
+     "volume": 0.5
+    },
+    {
+     "at": "c13+0.9",
+     "do": "look",
+     "actor": "tel",
+     "target": "padeiro"
+    },
+    {
+     "at": "c13+1.0",
+     "do": "emotion",
+     "actor": "tel",
+     "value": "nervous"
+    },
+    {
+     "at": "c13+1.1",
      "do": "fx",
      "actor": "tel",
      "fx": "faceSweat",
@@ -1265,14 +1341,21 @@
      "name": "susto"
     },
     {
-     "at": "c14",
+     "at": "c14+0.4",
+     "do": "clip",
+     "actor": "tel",
+     "clip": "pointUp",
+     "dur": 1.4
+    },
+    {
+     "at": "c14+0.3",
      "do": "fx",
      "actor": "tel",
      "fx": "exclaim",
      "frames": 24
     },
     {
-     "at": "c14",
+     "at": "c14+0.3",
      "do": "sfx",
      "sound": "reveal_sting",
      "volume": 0.7
@@ -1282,29 +1365,115 @@
     {
      "at": "+0",
      "move": "cut",
-     "target": "tel",
-     "zoom": 1.5
+     "target": [
+      540,
+      1180
+     ],
+     "zoom": 1.05,
+     "hold": true,
+     "keepZoom": true
+    },
+    {
+     "at": "c10+2.3",
+     "move": "cut",
+     "target": [
+      640,
+      1150
+     ],
+     "zoom": 1.45,
+     "hold": true,
+     "keepZoom": true
+    },
+    {
+     "at": "c11",
+     "move": "cut",
+     "target": [
+      620,
+      1160
+     ],
+     "zoom": 1.3,
+     "hold": true,
+     "keepZoom": true
+    },
+    {
+     "at": "c11+1.6",
+     "move": "cut",
+     "target": "tel.head",
+     "zoom": 2.2,
+     "hold": true,
+     "keepZoom": true,
+     "offset": [
+      0,
+      110
+     ]
     },
     {
      "at": "c12",
-     "move": "emotional",
+     "move": "cut",
      "target": "tel.head",
-     "zoom": 2.4,
-     "lag": 10,
-     "hold": true
+     "zoom": 1.75,
+     "hold": true,
+     "keepZoom": true,
+     "offset": [
+      0,
+      200
+     ]
+    },
+    {
+     "at": "c12+1.2",
+     "move": "cut",
+     "target": "prop:coins",
+     "zoom": 2.8,
+     "hold": true,
+     "keepZoom": true
+    },
+    {
+     "at": "c12+2.9",
+     "move": "cut",
+     "target": "tel.head",
+     "zoom": 1.75,
+     "hold": true,
+     "keepZoom": true,
+     "offset": [
+      0,
+      200
+     ]
     },
     {
      "at": "c13",
-     "move": "punch",
+     "move": "cut",
      "target": "padeiro.head",
-     "zoom": 2.7,
-     "hold": true
+     "zoom": 1.9,
+     "hold": true,
+     "keepZoom": true,
+     "offset": [
+      -170,
+      150
+     ]
+    },
+    {
+     "at": "c13+0.9",
+     "move": "cut",
+     "target": "tel.head",
+     "zoom": 2.25,
+     "hold": true,
+     "keepZoom": true,
+     "offset": [
+      0,
+      110
+     ]
     },
     {
      "at": "c14",
-     "move": "snap",
+     "move": "cut",
      "target": "tel.head",
-     "zoom": 2.4
+     "zoom": 1.65,
+     "hold": true,
+     "keepZoom": true,
+     "offset": [
+      0,
+      230
+     ]
     }
    ],
    "focus": "tel"
@@ -1312,381 +1481,800 @@
   {
    "id": "s07",
    "start": "s06.end",
-   "end": "c16.end+0.45",
+   "end": "c19.end+0.15",
    "set": "padaria",
-   "setOptions": {
-    "vitrine": {
-     "x": 760,
-     "w": 560
-    }
-   },
-   "note": "entrada exagerada: fundo rosa, vento no cabelo dela, câmera lenta; corações no Tel; ele se encosta no balcão, sorriso de galã... silêncio",
+   "focus": "tel",
+   "note": "a Júlia entra; o Tel se encosta na vitrine, 'E aí, Júlia...'; '...Oi?'; o cotovelo escorrega, a cara no vidro, o pão voa na cabeça; todos riem",
    "actors": {
-    "julia": {
-     "x": 120,
+    "tel": {
+     "x": 490,
      "facing": "right",
      "view": "q24",
-     "emotion": "calm"
+     "emotion": "happy",
+     "z": 2
     },
-    "tel": {
-     "x": 480,
-     "facing": "left",
+    "julia": {
+     "x": -160,
+     "facing": "right",
      "view": "q24",
-     "emotion": "surprised"
+     "emotion": "calm",
+     "z": 1.5
     },
     "padeiro": {
-     "x": 880,
+     "x": 820,
      "facing": "left",
      "view": "q24",
-     "emotion": "annoyed",
+     "emotion": "calm",
      "z": -1
+    },
+    "extra81": {
+     "x": -10,
+     "y": 1440,
+     "scale": 0.76,
+     "z": -3,
+     "facing": "right",
+     "view": "q24",
+     "emotion": "happy"
+    },
+    "extra82": {
+     "x": 110,
+     "y": 1440,
+     "scale": 0.76,
+     "z": -3,
+     "facing": "left",
+     "view": "q24",
+     "emotion": "calm"
+    }
+   },
+   "objects": {
+    "vit": {
+     "kind": "vitrine",
+     "label": "520",
+     "x": 770,
+     "y": 1600,
+     "scale": 1.0,
+     "z": 1
+    },
+    "bread": {
+     "kind": "bread",
+     "x": 880,
+     "y": 1300,
+     "scale": 1.1,
+     "z": 1.1
+    },
+    "smudge": {
+     "kind": "smudge",
+     "x": 600,
+     "y": 1340,
+     "scale": 1.0,
+     "z": 1.2,
+     "hidden": true
+    },
+    "b1": {
+     "kind": "speech",
+     "label": "E aí, Júlia...|left",
+     "x": 440,
+     "y": 1030,
+     "scale": 0.2,
+     "z": 9.3,
+     "hidden": true
+    },
+    "b2": {
+     "kind": "speech",
+     "label": "...Oi?|left",
+     "x": 300,
+     "y": 1020,
+     "scale": 0.2,
+     "z": 9.3,
+     "hidden": true
     }
    },
    "beats": [
     {
-     "at": "+0",
-     "do": "walk",
-     "actor": "julia",
-     "to": 260,
-     "dur": 1.6
-    },
-    {
-     "at": "+0",
-     "do": "fx",
-     "actor": "julia",
-     "fx": "bgPink",
-     "frames": 80
-    },
-    {
-     "at": "+0",
+     "at": 47.4,
      "do": "sfx",
-     "sound": "wind",
+     "sound": "ding",
      "volume": 0.6
     },
     {
-     "at": "+0.3",
-     "do": "fx",
+     "at": 47.45,
+     "do": "walk",
      "actor": "julia",
-     "fx": "shine",
-     "frames": 12
+     "to": 250,
+     "dur": 2.0
     },
     {
-     "at": "c15+1.2",
-     "do": "fx",
+     "at": 47.95,
+     "do": "clip",
+     "actor": "padeiro",
+     "clip": "weightShift",
+     "dur": 1.6
+    },
+    {
+     "at": 48.7,
+     "do": "look",
      "actor": "tel",
-     "fx": "hearts",
-     "frames": 40
+     "target": "julia"
     },
     {
-     "at": "c15+1.2",
+     "at": 48.85,
      "do": "react",
      "actor": "tel",
      "name": "paixao"
     },
     {
-     "at": "c16",
-     "do": "face",
+     "at": 48.95,
+     "do": "fx",
      "actor": "tel",
-     "dir": "left"
+     "fx": "hearts",
+     "frames": 50
     },
     {
-     "at": "c16+0.3",
+     "at": 48.85,
+     "do": "sfx",
+     "sound": "inhale",
+     "volume": 0.5
+    },
+    {
+     "at": 49.45,
+     "do": "look",
+     "actor": "julia",
+     "target": "padeiro"
+    },
+    {
+     "at": 50.25,
+     "do": "view",
+     "actor": "tel",
+     "view": "q64"
+    },
+    {
+     "at": 50.3,
+     "do": "clip",
+     "actor": "tel",
+     "clip": "leanCounter",
+     "until": 51.8
+    },
+    {
+     "at": 50.35,
      "do": "emotion",
      "actor": "tel",
      "value": "smug"
     },
     {
-     "at": "c16+1.6",
+     "at": 50.35,
+     "do": "look",
+     "actor": "tel",
+     "target": "julia"
+    },
+    {
+     "at": 51.8,
+     "do": "face",
+     "actor": "tel",
+     "dir": "left"
+    },
+    {
+     "at": 51.8,
+     "do": "view",
+     "actor": "tel",
+     "view": "q24"
+    },
+    {
+     "at": 51.8,
+     "do": "sfx",
+     "sound": "whoosh_short",
+     "volume": 0.5
+    },
+    {
+     "at": 51.85,
+     "do": "clip",
+     "actor": "tel",
+     "clip": "galaLean",
+     "until": 55.2
+    },
+    {
+     "at": 52.2,
+     "do": "emotion",
+     "actor": "tel",
+     "value": "joy"
+    },
+    {
+     "at": 52.6,
      "do": "fx",
      "actor": "tel",
      "fx": "shine",
      "frames": 12
     },
     {
-     "at": "c16+1.6",
+     "at": 52.6,
      "do": "sfx",
      "sound": "ding",
-     "volume": 0.6
-    }
-   ],
-   "camera": [
-    {
-     "at": "+0",
-     "move": "emotional",
-     "target": "julia.head",
-     "zoom": 2.3,
-     "lag": 12,
-     "hold": true
+     "volume": 0.7
     },
     {
-     "at": "c15+1.2",
-     "move": "punch",
-     "target": "tel.head",
-     "zoom": 2.6
+     "at": 55.25,
+     "do": "face",
+     "actor": "tel",
+     "dir": "right"
     },
     {
-     "at": "c16",
-     "move": "cut",
-     "target": "tel",
-     "zoom": 1.4,
-     "offset": [
-      0,
-      60
-     ],
-     "hold": true
+     "at": 55.25,
+     "do": "view",
+     "actor": "tel",
+     "view": "q64"
     },
     {
-     "at": "c16+1.5",
-     "move": "punch",
-     "target": "tel.head",
-     "zoom": 2.7,
-     "hold": true
-    }
-   ],
-   "focus": "tel"
-  },
-  {
-   "id": "s08",
-   "start": "s07.end",
-   "end": "c19.end+0.15",
-   "set": "padaria",
-   "setOptions": {
-    "vitrine": {
-     "x": 760,
-     "w": 560
-    }
-   },
-   "pacing": false,
-   "note": "o cotovelo escorrega (squeak), câmera lenta, a cara no vidro (glass thud), o pão voa da mão do padeiro; a plateia ri; reações individuais",
-   "actors": {
-    "tel": {
-     "x": 560,
-     "facing": "left",
-     "view": "q24",
-     "emotion": "smug"
+     "at": 55.3,
+     "do": "clip",
+     "actor": "tel",
+     "clip": "leanCounter",
+     "until": 60.65
     },
-    "julia": {
-     "x": 220,
-     "facing": "right",
-     "view": "q24",
-     "emotion": "calm"
-    },
-    "padeiro": {
-     "x": 900,
-     "facing": "left",
-     "view": "q24",
-     "emotion": "annoyed",
-     "z": -1
-    }
-   },
-   "objects": {
-    "bread": {
-     "kind": "bread",
-     "heldBy": "padeiro",
-     "anchor": "hand"
-    }
-   },
-   "beats": [
     {
-     "at": "c17+0.4",
+     "at": 55.35,
+     "do": "emotion",
+     "actor": "tel",
+     "value": "smug"
+    },
+    {
+     "at": 52.95,
+     "do": "obj",
+     "object": "b1",
+     "opacity": 1,
+     "dur": 0.08
+    },
+    {
+     "at": 52.95,
+     "do": "obj",
+     "object": "b1",
+     "scale": 0.85,
+     "dur": 0.15,
+     "ease": "backOut"
+    },
+    {
+     "at": 52.95,
+     "do": "talk",
+     "actor": "tel",
+     "until": 54.35,
+     "text": "E aí, Júlia..."
+    },
+    {
+     "at": 52.95,
      "do": "sfx",
-     "sound": "glass_thud",
-     "volume": 0.25
+     "sound": "bubble_pop",
+     "volume": 0.5
     },
     {
-     "at": "c18",
+     "at": 54.35,
+     "do": "obj",
+     "object": "b1",
+     "opacity": 0,
+     "dur": 0.1
+    },
+    {
+     "at": 52.35,
+     "do": "look",
+     "actor": "julia",
+     "target": "tel"
+    },
+    {
+     "at": 54.25,
+     "do": "emotion",
+     "actor": "julia",
+     "value": "annoyed"
+    },
+    {
+     "at": 54.4,
+     "do": "obj",
+     "object": "b2",
+     "opacity": 1,
+     "dur": 0.08
+    },
+    {
+     "at": 54.4,
+     "do": "obj",
+     "object": "b2",
+     "scale": 0.85,
+     "dur": 0.15,
+     "ease": "backOut"
+    },
+    {
+     "at": 54.4,
+     "do": "talk",
+     "actor": "julia",
+     "until": 55.65,
+     "text": "...Oi?"
+    },
+    {
+     "at": 54.4,
+     "do": "sfx",
+     "sound": "bubble_pop",
+     "volume": 0.5
+    },
+    {
+     "at": 55.65,
+     "do": "obj",
+     "object": "b2",
+     "opacity": 0,
+     "dur": 0.1
+    },
+    {
+     "at": 56.95,
+     "do": "sfx",
+     "sound": "squeak",
+     "volume": 0.45
+    },
+    {
+     "at": 57.15,
+     "do": "look",
+     "actor": "tel",
+     "target": [
+      600,
+      1360
+     ]
+    },
+    {
+     "at": 57.65,
+     "do": "emotion",
+     "actor": "tel",
+     "value": "nervous"
+    },
+    {
+     "at": 57.85,
+     "do": "fx",
+     "actor": "tel",
+     "fx": "faceSweat",
+     "frames": 12
+    },
+    {
+     "at": 60.65,
+     "do": "clip",
+     "actor": "tel",
+     "clip": "slipFaceplant",
+     "dur": 6.6
+    },
+    {
+     "at": 60.7,
      "do": "sfx",
      "sound": "squeak",
      "volume": 0.9
     },
     {
-     "at": "c18",
-     "do": "fx",
-     "actor": "tel",
-     "fx": "smear",
-     "frames": 8
-    },
-    {
-     "at": "c18+0.15",
-     "do": "react",
-     "actor": "tel",
-     "name": "susto"
-    },
-    {
-     "at": "c18+0.5",
-     "do": "freeze",
-     "frames": 8
-    },
-    {
-     "at": "c18+0.8",
+     "at": 60.75,
      "do": "emotion",
      "actor": "tel",
-     "value": "dizzy"
+     "value": "surprised"
     },
     {
-     "at": "c18+0.9",
-     "do": "fx",
-     "actor": "tel",
-     "fx": "confusion",
-     "frames": 40
+     "at": 61.02,
+     "do": "freeze",
+     "frames": 7
     },
     {
-     "at": "c18+0.75",
+     "at": 61.02,
      "do": "sfx",
      "sound": "glass_thud",
      "volume": 1.0
     },
     {
-     "at": "c18+0.75",
+     "at": 61.05,
      "do": "fx",
      "actor": "tel",
      "fx": "impact",
      "frames": 12
     },
     {
-     "at": "c18+0.8",
-     "do": "fx",
+     "at": 61.1,
+     "do": "emotion",
      "actor": "tel",
-     "fx": "squash",
-     "frames": 10
+     "value": "dizzy"
     },
     {
-     "at": "c18+2.2",
-     "do": "drop",
-     "actor": "padeiro",
-     "object": "bread",
-     "velocity": [
-      -700,
-      -1300
-     ]
+     "at": 61.1,
+     "do": "obj",
+     "object": "smudge",
+     "opacity": 1,
+     "dur": 0.05
     },
     {
-     "at": "c18+2.2",
-     "do": "sfx",
-     "sound": "swish",
-     "volume": 0.8
-    },
-    {
-     "at": "c18+2.2",
+     "at": 61.1,
      "do": "fx",
      "actor": "padeiro",
      "fx": "wideEyes",
      "frames": 20
     },
     {
-     "at": "c19",
+     "at": 61.1,
+     "do": "fx",
+     "actor": "julia",
+     "fx": "wideEyes",
+     "frames": 20
+    },
+    {
+     "at": 61.15,
+     "do": "emotion",
+     "actor": "julia",
+     "value": "surprised"
+    },
+    {
+     "at": 61.7,
+     "do": "clip",
+     "actor": "padeiro",
+     "clip": "flinch",
+     "dur": 0.8
+    },
+    {
+     "at": 61.8,
+     "do": "sfx",
+     "sound": "swish",
+     "volume": 0.8
+    },
+    {
+     "at": 61.8,
+     "do": "obj",
+     "object": "bread",
+     "to": [
+      730,
+      1020
+     ],
+     "dur": 0.3,
+     "rotation": 300,
+     "ease": "easeOut"
+    },
+    {
+     "at": 62.11,
+     "do": "obj",
+     "object": "bread",
+     "to": [
+      600,
+      1215
+     ],
+     "dur": 0.3,
+     "rotation": 600,
+     "ease": "easeIn"
+    },
+    {
+     "at": 62.41,
+     "do": "sfx",
+     "sound": "pop",
+     "volume": 0.9
+    },
+    {
+     "at": 62.41,
+     "do": "fx",
+     "actor": "tel",
+     "fx": "impact",
+     "frames": 12
+    },
+    {
+     "at": 62.45,
+     "do": "fx",
+     "actor": "tel",
+     "fx": "confusion",
+     "frames": 50
+    },
+    {
+     "at": 62.47,
+     "do": "obj",
+     "object": "bread",
+     "to": [
+      440,
+      1585
+     ],
+     "dur": 0.45,
+     "arc": -120,
+     "rotation": 900,
+     "ease": "easeIn"
+    },
+    {
+     "at": 62.9,
+     "do": "sfx",
+     "sound": "soft_thud",
+     "volume": 0.6
+    },
+    {
+     "at": 63.65,
      "do": "sfx",
      "sound": "audience_laugh",
      "volume": 1.0
     },
     {
-     "at": "c19+0.30",
+     "at": 64.95,
+     "do": "sfx",
+     "sound": "audience_laugh",
+     "volume": 0.6
+    },
+    {
+     "at": 63.75,
+     "do": "emotion",
+     "actor": "julia",
+     "value": "joy"
+    },
+    {
+     "at": 63.8,
      "do": "clip",
      "actor": "julia",
-     "clip": "laugh",
-     "dur": 2.2
+     "clip": "laughBend",
+     "until": 67.25,
+     "loop": true
     },
     {
-     "at": "c19+0.37",
+     "at": 63.95,
+     "do": "emotion",
+     "actor": "padeiro",
+     "value": "joy"
+    },
+    {
+     "at": 63.95,
      "do": "clip",
      "actor": "padeiro",
-     "clip": "laugh",
-     "dur": 2.2
+     "clip": "pointLaugh",
+     "until": 67.25,
+     "loop": true
     },
     {
-     "at": "c19+0.9",
+     "at": 64.15,
+     "do": "emotion",
+     "actor": "extra81",
+     "value": "joy"
+    },
+    {
+     "at": 64.15,
+     "do": "clip",
+     "actor": "extra81",
+     "clip": "laughBend",
+     "until": 67.25,
+     "loop": true
+    },
+    {
+     "at": 64.35,
+     "do": "emotion",
+     "actor": "extra82",
+     "value": "joy"
+    },
+    {
+     "at": 64.35,
+     "do": "clip",
+     "actor": "extra82",
+     "clip": "pointLaugh",
+     "until": 67.25,
+     "loop": true
+    },
+    {
+     "at": 65.65,
      "do": "emotion",
      "actor": "tel",
      "value": "embarrassed"
     },
     {
-     "at": "c19+1.0",
+     "at": 65.7,
      "do": "fx",
      "actor": "tel",
      "fx": "blush",
      "frames": 12
     },
     {
-     "at": "c19+2.4",
+     "at": 65.95,
      "do": "fx",
      "actor": "tel",
      "fx": "gloom",
-     "frames": 30
+     "frames": 40
+    },
+    {
+     "at": 66.25,
+     "do": "sfx",
+     "sound": "wahwah",
+     "volume": 0.6
     }
    ],
    "camera": [
     {
-     "at": "+0",
+     "at": 47.35,
      "move": "cut",
-     "target": "tel",
-     "zoom": 1.35
+     "target": [
+      540,
+      1180
+     ],
+     "zoom": 1.05,
+     "hold": true,
+     "keepZoom": true
     },
     {
-     "at": "c17+1.2",
-     "move": "snap",
+     "at": 48.8,
+     "move": "cut",
      "target": "tel.head",
-     "zoom": 2.3
+     "zoom": 2.1,
+     "hold": true,
+     "keepZoom": true,
+     "offset": [
+      0,
+      130
+     ]
     },
     {
-     "at": "c18",
-     "move": "punch",
+     "at": 50.2,
+     "move": "cut",
+     "target": [
+      380,
+      1170
+     ],
+     "zoom": 1.4,
+     "hold": true,
+     "keepZoom": true
+    },
+    {
+     "at": 51.8,
+     "move": "cut",
+     "target": [
+      360,
+      1150
+     ],
+     "zoom": 1.45,
+     "hold": true,
+     "keepZoom": true
+    },
+    {
+     "at": 52.5,
+     "move": "cut",
      "target": "tel.head",
-     "zoom": 2.7,
-     "lag": 2,
-     "hold": true
+     "zoom": 2.25,
+     "hold": true,
+     "keepZoom": true,
+     "offset": [
+      0,
+      120
+     ]
     },
     {
-     "at": "c18+0.75",
-     "shake": 14,
+     "at": 52.95,
+     "move": "cut",
+     "target": [
+      330,
+      1080
+     ],
+     "zoom": 1.7,
+     "hold": true,
+     "keepZoom": true
+    },
+    {
+     "at": 54.1,
+     "move": "cut",
+     "target": [
+      330,
+      1060
+     ],
+     "zoom": 1.75,
+     "hold": true,
+     "keepZoom": true
+    },
+    {
+     "at": 55.45,
+     "move": "cut",
+     "target": [
+      600,
+      1310
+     ],
+     "zoom": 3.0,
+     "hold": true,
+     "keepZoom": true
+    },
+    {
+     "at": 57.1,
+     "move": "cut",
+     "target": "tel.head",
+     "zoom": 2.3,
+     "hold": true,
+     "keepZoom": true,
+     "offset": [
+      0,
+      120
+     ]
+    },
+    {
+     "at": 59.5,
+     "move": "cut",
+     "target": [
+      600,
+      1240
+     ],
+     "zoom": 1.55,
+     "hold": true,
+     "keepZoom": true
+    },
+    {
+     "at": 61.02,
+     "shake": 16,
      "frames": 10
     },
     {
-     "at": "c18+2.2",
-     "move": "whip",
-     "target": "padeiro.head",
-     "zoom": 2.2,
-     "hold": true
-    },
-    {
-     "at": "c19+0.3",
-     "move": "snap",
-     "target": "julia.head",
-     "zoom": 2.3,
-     "hold": true
-    },
-    {
-     "at": "c19+1.2",
-     "move": "snap",
-     "target": "padeiro.head",
-     "zoom": 2.3,
-     "hold": true
-    },
-    {
-     "at": "c19+2.0",
+     "at": 61.65,
      "move": "cut",
-     "target": "tel",
-     "zoom": 1.3,
-     "hold": true
+     "target": "padeiro.head",
+     "zoom": 1.9,
+     "hold": true,
+     "keepZoom": true,
+     "offset": [
+      0,
+      150
+     ]
+    },
+    {
+     "at": 61.97,
+     "move": "cut",
+     "target": [
+      600,
+      1180
+     ],
+     "zoom": 1.25,
+     "hold": true,
+     "keepZoom": true
+    },
+    {
+     "at": 63.65,
+     "move": "cut",
+     "target": "julia.head",
+     "zoom": 1.75,
+     "hold": true,
+     "keepZoom": true,
+     "offset": [
+      0,
+      200
+     ]
+    },
+    {
+     "at": 64.55,
+     "move": "cut",
+     "target": "padeiro.head",
+     "zoom": 1.75,
+     "hold": true,
+     "keepZoom": true,
+     "offset": [
+      0,
+      200
+     ]
+    },
+    {
+     "at": 65.45,
+     "move": "cut",
+     "target": [
+      520,
+      1180
+     ],
+     "zoom": 1.08,
+     "hold": true,
+     "keepZoom": true
+    },
+    {
+     "at": 66.35,
+     "move": "cut",
+     "target": [
+      640,
+      1150
+     ],
+     "zoom": 1.45,
+     "hold": true,
+     "keepZoom": true
     }
    ],
-   "focus": "tel"
+   "pacing": false
   },
   {
    "id": "s09",
-   "start": "s08.end",
+   "start": "s07.end",
    "end": "c22.end+0.2",
    "set": "rua",
-   "note": "Tel corre pra rua (speed lines), pedestres apontam e riem; o telão: O GAROTO QUE NUNCA ACERTA; fundo azul de desespero",
+   "pacing": false,
+   "note": "o Tel corre pra rua (speed lines); o telão à direita, longe dele; pedestres apontam e riem; o título inteiro em quadro; mãos na cabeça",
    "actors": {
     "tel": {
-     "x": -120,
+     "x": -140,
      "facing": "right",
      "view": "q24",
-     "emotion": "nervous"
+     "emotion": "nervous",
+     "z": 2
     },
     "extra78": {
-     "x": 180,
-     "y": 1480,
+     "x": 90,
+     "y": 1470,
      "scale": 0.8,
      "z": -3,
      "facing": "right",
@@ -1694,20 +2282,20 @@
      "emotion": "happy"
     },
     "extra79": {
-     "x": 860,
-     "y": 1480,
+     "x": 230,
+     "y": 1470,
      "scale": 0.8,
      "z": -3,
-     "facing": "left",
+     "facing": "right",
      "view": "q24",
      "emotion": "happy"
     },
     "extra80": {
-     "x": 1000,
-     "y": 1480,
+     "x": 360,
+     "y": 1470,
      "scale": 0.8,
      "z": -3,
-     "facing": "left",
+     "facing": "right",
      "view": "q24",
      "emotion": "happy"
     }
@@ -1716,10 +2304,10 @@
     "tv": {
      "kind": "telao",
      "label": "O GAROTO QUE|NUNCA ACERTA",
-     "x": 560,
+     "x": 720,
      "y": 1500,
      "scale": 0.6,
-     "z": -1.5,
+     "z": -2,
      "hidden": true
     }
    },
@@ -1728,8 +2316,8 @@
      "at": "+0",
      "do": "walk",
      "actor": "tel",
-     "to": 420,
-     "dur": 0.9,
+     "to": 540,
+     "dur": 1.1,
      "clip": "run"
     },
     {
@@ -1752,67 +2340,53 @@
      "frames": 12
     },
     {
-     "at": "+1.0",
-     "do": "face",
-     "actor": "tel",
-     "dir": "right"
-    },
-    {
      "at": "c20+1.5",
      "do": "obj",
      "object": "tv",
      "opacity": 1,
-     "dur": 0.08
-    },
-    {
-     "at": "c20+1.5",
-     "do": "obj",
-     "object": "tv",
-     "scale": 0.6,
-     "dur": 0.18,
-     "ease": "easeOut"
+     "dur": 0.1
     },
     {
      "at": "c20+1.5",
      "do": "sfx",
      "sound": "plip",
-     "volume": 0.6
+     "volume": 0.7
     },
     {
-     "at": "c20+2.4",
+     "at": "c20+2.0",
      "do": "look",
      "actor": "tel",
      "target": [
-      560,
-      700
+      720,
+      820
      ]
     },
     {
-     "at": "c20+2.4",
+     "at": "c20+2.1",
      "do": "react",
      "actor": "tel",
      "name": "susto"
     },
     {
-     "at": "c20+1.0",
+     "at": "c20+1.2",
      "do": "clip",
      "actor": "extra79",
      "clip": "point",
      "dur": 2.0
     },
     {
-     "at": "c20+2.60",
-     "do": "clip",
+     "at": "c20+2.6",
+     "do": "emotion",
      "actor": "extra78",
-     "clip": "laugh",
-     "dur": 2.0
+     "value": "joy"
     },
     {
-     "at": "c20+2.67",
+     "at": "c20+2.6",
      "do": "clip",
-     "actor": "extra80",
-     "clip": "laugh",
-     "dur": 2.0
+     "actor": "extra78",
+     "clip": "pointLaugh",
+     "dur": 4.0,
+     "loop": true
     },
     {
      "at": "c21+2.0",
@@ -1821,67 +2395,134 @@
      "volume": 0.9
     },
     {
-     "at": "c21+2.0",
-     "do": "fx",
-     "fx": "focusLines",
-     "frames": 30
+     "at": "c22",
+     "do": "clip",
+     "actor": "tel",
+     "clip": "handsOnHead",
+     "dur": 2.3
     },
     {
      "at": "c22",
-     "do": "react",
+     "do": "emotion",
      "actor": "tel",
-     "name": "desespero"
+     "value": "crying"
     },
     {
-     "at": "c22",
+     "at": "c22+0.1",
      "do": "fx",
      "actor": "tel",
-     "fx": "bgBlue",
-     "frames": 70
+     "fx": "cry",
+     "frames": 12
     },
     {
      "at": "c22",
      "do": "sfx",
      "sound": "wahwah",
      "volume": 0.6
+    },
+    {
+     "at": "c22",
+     "do": "emotion",
+     "actor": "extra79",
+     "value": "joy"
+    },
+    {
+     "at": "c22",
+     "do": "clip",
+     "actor": "extra79",
+     "clip": "laughBend",
+     "dur": 3.0,
+     "loop": true
+    },
+    {
+     "at": "c22+0.2",
+     "do": "emotion",
+     "actor": "extra80",
+     "value": "joy"
+    },
+    {
+     "at": "c22+0.2",
+     "do": "clip",
+     "actor": "extra80",
+     "clip": "pointLaugh",
+     "dur": 3.0,
+     "loop": true
+    },
+    {
+     "at": "c22+0.3",
+     "do": "sfx",
+     "sound": "audience_laugh",
+     "volume": 0.7
     }
    ],
    "camera": [
     {
      "at": "+0",
      "move": "cut",
-     "target": "tel",
-     "zoom": 1.6
-    },
-    {
-     "at": "c20+1.5",
-     "move": "reveal",
      "target": [
-      560,
-      900
+      540,
+      1150
      ],
      "zoom": 1.05,
-     "frames": 20,
-     "keepZoom": true,
-     "hold": true
+     "hold": true,
+     "keepZoom": true
     },
     {
-     "at": "c21+2.0",
-     "move": "punch",
-     "target": [
-      560,
-      840
-     ],
-     "zoom": 1.6,
+     "at": "c20+1.9",
+     "move": "cut",
+     "target": "tel.head",
+     "zoom": 2.0,
+     "hold": true,
      "keepZoom": true,
-     "hold": true
+     "offset": [
+      0,
+      150
+     ]
+    },
+    {
+     "at": "c20+2.8",
+     "move": "cut",
+     "target": [
+      680,
+      920
+     ],
+     "zoom": 1.45,
+     "hold": true,
+     "keepZoom": true
+    },
+    {
+     "at": "c21+1.9",
+     "move": "cut",
+     "target": [
+      720,
+      850
+     ],
+     "zoom": 1.7,
+     "hold": true,
+     "keepZoom": true
     },
     {
      "at": "c22",
-     "move": "punch",
+     "move": "cut",
      "target": "tel.head",
-     "zoom": 2.6,
-     "hold": true
+     "zoom": 1.75,
+     "hold": true,
+     "keepZoom": true,
+     "offset": [
+      0,
+      200
+     ]
+    },
+    {
+     "at": "c22+1.3",
+     "move": "cut",
+     "target": [
+      540,
+      1150
+     ],
+     "zoom": 1.05,
+     "hold": true,
+     "keepZoom": true
     }
    ],
    "focus": "tel"

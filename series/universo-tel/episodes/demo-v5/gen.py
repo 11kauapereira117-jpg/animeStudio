@@ -28,7 +28,7 @@ sc={"id":"d1","start":"start","end":"end","set":"padaria","pacing":{"grammar":"c
   "vit":{"kind":"vitrine","label":"520","x":770,"y":1600,"scale":1.0,"z":1},
   "bread":{"kind":"bread","x":880,"y":1300,"scale":1.1,"z":1.1},
   "smudge":{"kind":"smudge","x":600,"y":1340,"scale":1.0,"z":1.2,"hidden":True},
-  "b1":{"kind":"speech","label":"E aí, Júlia...|left","x":530,"y":1030,"scale":0.2,"z":9.3,"hidden":True},
+  "b1":{"kind":"speech","label":"E aí, Júlia...|left","x":440,"y":1030,"scale":0.2,"z":9.3,"hidden":True},
   "b2":{"kind":"speech","label":"...Oi?|left","x":300,"y":1020,"scale":0.2,"z":9.3,"hidden":True}},
  "beats":[
   # 0-2.8 a Júlia entra (caminhada), sino da porta; o Tel vira o rosto, corações
@@ -36,11 +36,16 @@ sc={"id":"d1","start":"start","end":"end","set":"padaria","pacing":{"grammar":"c
   B(1.35,"look","tel",target="julia"), B(1.5,"react","tel",name="paixao"), FX("tel",1.6,"hearts",50), sfx(1.5,"inhale",0.5),
   B(2.1,"look","julia",target="padeiro"),
   # 2.9-7.9 a pose de galã: apoia o antebraço na vitrine, olha pra ela, sorriso, diálogo, pausa
-  B(2.9,"view","tel",view="q64"), B(2.95,"clip","tel",clip="leanCounter",until=13.3), B(3.0,"emotion","tel",value="smug"), B(3.0,"look","tel",target="julia"),
-  FX("tel",5.4,"shine"), sfx(5.4,"ding",0.5),
-  *bubble("b1","tel",4.7,6.6,"E aí, Júlia..."),
-  B(6.7,"look","julia",target="tel"), B(6.9,"emotion","julia",value="annoyed"),
-  *bubble("b2","julia",7.0,8.4,"...Oi?"),
+  B(2.9,"view","tel",view="q64"), B(2.95,"clip","tel",clip="leanCounter",until=4.45), B(3.0,"emotion","tel",value="smug"), B(3.0,"look","tel",target="julia"),
+  # "dei aquele sorriso de galã": ele VIRA pra ela, encosta as costas no balcão, mão no cabelo, sorrisão + dedinho
+  B(4.45,"face","tel",dir="left"), B(4.45,"view","tel",view="q24"), sfx(4.45,"whoosh_short",0.5),
+  B(4.5,"clip","tel",clip="galaLean",until=7.85), B(4.85,"emotion","tel",value="joy"), FX("tel",5.25,"shine"), sfx(5.25,"ding",0.7),
+  # depois do "...Oi?" ele se vira de volta pro balcão, todo pose
+  B(7.9,"face","tel",dir="right"), B(7.9,"view","tel",view="q64"), B(7.95,"clip","tel",clip="leanCounter",until=13.3), B(8.0,"emotion","tel",value="smug"),
+
+  *bubble("b1","tel",5.6,7.0,"E aí, Júlia..."),
+  B(5.0,"look","julia",target="tel"), B(6.9,"emotion","julia",value="annoyed"),
+  *bubble("b2","julia",7.05,8.3,"...Oi?"),
   # 8.1-11.9 a vitrine: o vidro range, ele percebe
   sfx(9.6,"squeak",0.45), B(9.8,"look","tel",target=[600,1360]), B(10.3,"emotion","tel",value="nervous"), FX("tel",10.5,"faceSweat"),
   # 12.2-15.8 o escorregão, a cara no vidro (câmera lenta = congela), o pão voa na cabeça
@@ -61,7 +66,7 @@ sc={"id":"d1","start":"start","end":"end","set":"padaria","pacing":{"grammar":"c
   cut(0,[540,1180],1.05),                                   # plano aberto: a padaria, a Júlia entrando
   cut(1.45,"tel.head",2.1,offset=[0,130]),                  # reação do Tel (corações)
   cut(2.85,[380,1170],1.4),                                 # médio a dois: ele se apoia no balcão
-  cut(4.6,[500,1060],1.75),                   # close: o sorriso de galã + balão
+  cut(4.45,[360,1150],1.45), cut(5.15,"tel.head",2.25,offset=[0,120]), cut(5.6,[330,1080],1.7),
   cut(6.75,[330,1060],1.75),              # contraplano sobre o ombro do Tel: "...Oi?"
   cut(8.1,[600,1310],3.0),                                  # inserto: o cotovelo na vitrine de vidro
   cut(9.75,"tel.head",2.3,offset=[0,120]),                  # close: ele percebe (suor)

@@ -193,3 +193,24 @@ export function life2(variant: number): ActSpec {
     keys: { "bones.head.rotation": sine(4.5, 120, F, ph) as never, "bones.body.rotation": sine(2.4, 120, F, ph + 40) as never, "bones.hips.y": sine(3.2, 60, F, ph) as never },
   };
 }
+
+/**
+ * The galã turn: back to the counter (the far hand resting on its top behind him), a run of the near
+ * hand through the hair, then the finger-gun at her — anticipation (a dip), turn (overshoot), hold.
+ * Play it facing the person being charmed, with the counter behind.
+ */
+export function galaLean(doc: Doc): ActSpec {
+  const { sx, shy, T, reach } = bodyMeasures(doc) as any;
+  const behind: [number, number, number] = [sx * 0.5, shy + T * 0.4, -reach * 0.5];
+  return {
+    frames: 36,
+    keys: {
+      "bones.body.rotation": [[0, 0], [5, 5, "easeIn"], [12, -9, "backOut"], [36, -8]],
+      "bones.head.rotation": [[0, 0], [5, 7, "easeIn"], [12, -11, "backOut"], [24, -9], [28, -13, "backOut"], [36, -11]],
+      "bones.hips.y": [[0, 0], [5, T * 0.05], [12, T * 0.02], [36, T * 0.02]],
+    },
+    B: [{ f: 0, pose: "relaxed" }, { f: 11, at: behind, on: "body", hand: "open", pole: [0.6, 1, -0.4], ease: "easeOut" }, { f: 36, at: behind, on: "body", hand: "open", pole: [0.6, 1, -0.4] }],
+    F: [{ f: 0, pose: "relaxed" }, { f: 9, pose: "head", dx: [0, -6, 14], ease: "easeOut" }, { f: 17, pose: "head", dx: [0, -14, -12], ease: "easeInOut" },
+      { f: 24, pose: "point", dx: [0, T * 0.12, -T * 0.1], ease: "backOut" }, { f: 36, pose: "point", dx: [0, T * 0.12, -T * 0.1] }],
+  };
+}
