@@ -16,6 +16,7 @@ def B(at,do,actor=None,**k):
     d.update(k); return d
 def sfx(at,s,v=0.8): return B(at,"sfx",sound=s,volume=v)
 def cam(at,move,target,zoom,**k): d={"at":at,"move":move,"target":target,"zoom":zoom}; d.update(k); return d
+def cutk(at,target,zoom,**k): d={"at":at,"move":"cut","target":target,"zoom":zoom,"hold":True,"keepZoom":True}; d.update(k); return d
 def keep(c): c["hold"]=True; return c
 def show(o,at,dur=0.05): return B(at,"obj",object=o,opacity=1,dur=dur)
 def hide(o,at,dur=0.05): return B(at,"obj",object=o,opacity=0,dur=dur)
@@ -32,55 +33,67 @@ def laughs(ids, at, dur=1.6):
     return [B("%s+%.2f"%(c,float(o)+0.07*i),"clip",a,clip="laugh",dur=dur) for i,a in enumerate(ids)]
 
 # ================= CENA 1 — o desejo: a praça, o portal mágico, a fila dos 18 anos (c1)
-s01={"id":"s01","start":"start","end":"c1.end+0.1","set":"praca","setOptions":{"frontBushes":[]},"dof":True,"pacing":False,
- "note":"começa já na magia: o portal acende, uma garota de 18 entra na luz; a praça cheia; 'Nessa cidade' puxa a câmera pra trás",
+s01={"id":"s01","start":"start","end":"c1.end+0.1","set":"praca","setOptions":{"frontBushes":[]},"pacing":False,
+ "note":"V5 hook: o 1º quadro já é loucura — dragão de um desejo cruza o céu, garota brilha no portal, praça cheia vibrando; ela some e o próximo já corre pra dentro",
  "actors":{"extra70":{"x":540,"facing":"right","view":"q24","emotion":"happy"},
-  **crowd({"extra71":150,"extra72":330,"extra73":760,"extra74":940})},
- "objects":{"portal":{"kind":"portal","x":560,"y":1600,"scale":0.9,"z":-0.5},"w18":word("18 ANOS",540,520,1.2)},
- "beats":[sfx("+0","magic",0.9), FX("extra70","+0","goldAura",60), FX("extra70","+0.1","shine"), B("+0.2","react","extra70",name="alegria"),
-  *[B("+0.3","clip",a,clip="cheer",dur=1.4) for a in ("extra71","extra74")], B("+0.5","clip","extra72",clip="point",dur=1.2),
-  *pop("w18","c1+2.4",1.2,"whoosh_up"), hide("w18","c1+4.4",0.2), B("c1+3.0","vanish","extra70"), sfx("c1+3.0","teleport",0.7)],
- "camera":[dict(cam("+0","cut","extra70.head",2.6,offset=[0,80]),keepZoom=True), dict(cam("+0.1","reveal",[540,1000],1.0,lag=2,frames=36),keepZoom=True),
-  dict(cam("c1+3.0","punch","prop:portal",1.4,offset=[0,-200]),keepZoom=True)]}
+  "extra72":{"x":-140,"facing":"right","view":"q24","emotion":"happy"},
+  **crowd({"extra71":130,"extra73":300,"extra74":800,"extra76":960},y=1500,s=0.82,z=-1)},
+ "objects":{"portal":{"kind":"portal","x":560,"y":1600,"scale":0.9,"z":-0.5},"dragon":{"kind":"dragon","x":-250,"y":420,"scale":0.7,"z":-1},"w18":word("18 ANOS",540,520,1.2)},
+ "beats":[sfx("+0","magic",0.9), sfx("+0","whoosh_up",0.6), B("+0","obj",object="dragon",to=[1500,300],dur=2.8,ease="linear"), FX("extra70","+0","goldAura",80), FX("extra70","+0","confetti",50),
+  B("+0","react","extra70",name="alegria"),
+  *[B("+0.05","clip",a,clip="cheer",dur=1.6) for a in ("extra71","extra76")], B("+0.1","clip","extra73",clip="point",dur=1.4), B("+0.15","clip","extra74",clip="cheer",dur=1.4),
+  *pop("w18","c1+2.0",1.2,"whoosh_up"), hide("w18","c1+3.6",0.2), B("c1+2.9","vanish","extra70"), sfx("c1+2.9","teleport",0.7),
+  B("c1+3.0","react","extra74",name="susto"), run("extra72","c1+3.1",540,0.7), FX("extra72","c1+3.8","goldAura",50), FX("extra72","c1+3.9","shine"), sfx("c1+3.8","magic",0.7),
+  B("c1+3.9","react","extra72",name="alegria"), B("c1+4.0","clip","extra71",clip="cheer",dur=1.4)],
+ "camera":[cutk("+0",[540,1080],1.0), cutk("c1+1.1","extra70.head",1.9,offset=[0,170]), cutk("c1+2.0",[540,1000],1.15),
+  cutk("c1+2.9","extra74.head",1.8,offset=[0,150]), cutk("c1+3.6",[540,1150],1.25)]}
 
 # ================= CENA 2 — Douglas: a pizza infinita (c2-c3)
 P=[(330,1080,-20),(730,1060,25),(250,860,40),(820,840,-35),(420,720,10),(660,700,-15)]
-s02={"id":"s02","start":"s01.end","end":"c3.end+0.1","set":"praca","setOptions":{"frontBushes":[]},
- "note":"Douglas na luz do portal; a pizza aparece nas mãos; cada fatia que ele pega vira duas — as fatias pipocam em volta",
- "actors":{"douglas":{"x":540,"facing":"right","view":"q24","emotion":"happy"}, **crowd({"extra71":140,"extra74":950},emo="surprised")},
- "objects":{"portal":{"kind":"portal","x":560,"y":1600,"scale":0.9,"z":-0.5},"pz":{"kind":"pizzaWhole","heldBy":"douglas","anchor":"hand","hidden":True},
+s02={"id":"s02","start":"s01.end","end":"c3.end+0.1","set":"praca","setOptions":{"frontBushes":[]},"pacing":False,
+ "note":"V5: Douglas no portal; a pizza surge FLUTUANDO na frente dele (nada preso na mão); ele pega uma fatia e duas pulam pra fora — chuva de fatias",
+ "actors":{"douglas":{"x":540,"facing":"right","view":"q24","emotion":"happy"}, **crowd({"extra71":130,"extra74":950},y=1500,s=0.82,z=-1,emo="surprised")},
+ "objects":{"portal":{"kind":"portal","x":560,"y":1600,"scale":0.9,"z":-0.5},"pz":{"kind":"pizzaWhole","x":540,"y":1330,"scale":0.62,"z":3,"hidden":True},
   **{"p%d"%i:{"kind":"pizza","x":x,"y":y,"scale":0.9,"rotation":r,"z":5,"hidden":True} for i,(x,y,r) in enumerate(P)}},
- "beats":[FX("douglas","+0","goldAura",40), sfx("c2+1.6","magic",0.7), *pop("pz","c2+1.8",1.0,None), B("c2+1.9","react","douglas",name="alegria"), FX("douglas","c2+2.0","shine"),
-  *sum([pop("p%d"%i,"c3+%.2f"%(1.3+0.22*i),0.9,"pop") for i in range(6)],[]), FX("douglas","c3+1.4","wideEyes",20), sfx("c3+2.6","ding",0.6),
+ "beats":[FX("douglas","+0","goldAura",40), B("+0.1","clip","douglas",clip="cheer",dur=1.2), sfx("c2+1.5","magic",0.7), *pop("pz","c2+1.6",0.62,None), B("c2+1.7","react","douglas",name="alegria"), FX("douglas","c2+1.8","shine"),
+  B("c2+1.6","obj",object="pz",to=[540,1300],dur=1.4,ease="easeInOut"), B("c3+0.2","clip","douglas",clip="offerItem",dur=1.3), sfx("c3+0.9","pop",0.6),
+  *sum([pop("p%d"%i,"c3+%.2f"%(1.1+0.2*i),0.9,"pop") for i in range(6)],[]), FX("douglas","c3+1.3","wideEyes",20), sfx("c3+2.5","ding",0.6),
   B("c3+1.0","clip","extra71",clip="point",dur=1.2), B("c3+1.2","react","extra74",name="susto")],
- "camera":[cam("+0","cut","douglas.head",2.2,offset=[0,120]), keep(cam("c2+1.8","punch","prop:pz",2.4)), keep(cam("c3+1.2","reveal","douglas",1.25,offset=[0,-60],frames=24))]}
+ "camera":[cutk("+0","douglas.head",1.9,offset=[0,160]), cutk("c2+1.6",[540,1200],1.7), cutk("c3+0.2","douglas.head",1.8,offset=[0,200]), cutk("c3+1.1",[540,1050],1.05)]}
 
 # ================= CENA 3 — a pizzaria em dez minutos (c4)
-s03={"id":"s03","start":"s02.end","end":"c4.end+0.15","set":"pizzaria",
- "note":"corte seco: Douglas dono da pizzaria, avental, clientes na fila, montanha de pizza; 'cash!'",
- "actors":{"douglas":{"x":420,"facing":"right","view":"q24","emotion":"smug"}, **crowd({"extra75":760,"extra76":930},y=1480,s=0.8,emo="happy")},
- "objects":{"pile":{"kind":"pizzaPile","x":540,"y":1960,"scale":0.8,"z":8.5},"w10":word("10 MIN",780,560,1.1)},
- "beats":[sfx("+0","whoosh_short",0.6), sfx("+0.1","cash",0.8), B("+0.1","clip","douglas",clip="present",dur=1.2), *pop("w10","+0.15",1.1,None), hide("w10","c4.end",0.15),
-  B("+0.4","clip","extra75",clip="cheer",dur=1.2), FX("douglas","c4+1.4","shine")],
- "camera":[cam("+0","cut","douglas",1.5,offset=[0,-40]), cam("c4+1.2","snap","douglas.head",2.2)]}
+s03={"id":"s03","start":"s02.end","end":"c4.end+0.15","set":"pizzaria","pacing":False,
+ "note":"V5: close no Douglas de avental girando a massa; a câmera ABRE pra trás e revela 'PIZZARIA DO DOUGLAS', fila de clientes, fatias voando, caixa tilintando",
+ "actors":{"douglas":{"x":540,"facing":"right","view":"q24","emotion":"smug"},
+  **crowd({"extra75":780,"extra76":900,"extra77":1010},y=1560,s=0.86,z=0.5,face="left",emo="happy"), **crowd({"extra78":120,"extra79":250},y=1560,s=0.86,z=0.5,face="right",emo="happy")},
+ "objects":{"pile":{"kind":"pizzaPile","x":540,"y":1990,"scale":0.8,"z":8.5},"w10":word("10 MIN",820,480,1.1),
+  **{"f%d"%i:{"kind":"pizza","x":540,"y":1200,"scale":0.7,"z":6,"hidden":True} for i in range(4)}},
+ "beats":[sfx("+0","whoosh_short",0.6), sfx("+0.1","cash",0.8), B("+0.05","clip","douglas",clip="present",dur=1.0), FX("douglas","+0.1","shine"),
+  *sum([[show("f%d"%i,"c4+%.2f"%(0.9+0.25*i)), B("c4+%.2f"%(0.9+0.25*i),"obj",object="f%d"%i,to=[[870,1000],[180,1020],[990,1100],[90,1080]][i],dur=0.5,ease="easeOut"), sfx("c4+%.2f"%(0.9+0.25*i),"whoosh_short",0.4)] for i in range(4)],[]),
+  *[B("c4+%.2f"%(1.0+0.1*i),"clip",a,clip="cheer",dur=1.2) for i,a in enumerate(("extra75","extra78","extra77"))], B("c4+1.1","clip","extra76",clip="point",dur=1.2),
+  B("c4+1.0","clip","douglas",clip="offerItem",dur=1.2), sfx("c4+1.6","cash",0.7), *pop("w10","c4+1.2",1.1,None), hide("w10","c4.end",0.15), FX("douglas","c4+2.0","shine")],
+ "camera":[cutk("+0","douglas.head",2.3,offset=[0,120]), dict(cam("c4+0.7","reveal",[540,720],0.9,frames=22),keepZoom=True,hold=True)]}
 
 # ================= CENA 4 — a minha vez (c5-c6)
-s04={"id":"s04","start":"s03.end","end":"c6.end+0.2","set":"praca","setOptions":{"frontBushes":[]},"dof":True,
- "note":"Tel na frente do portal, confiante; grita o desejo de braço pra cima; linhas de foco e aura dourada",
- "actors":{"tel":{"x":540,"facing":"right","view":"q24","emotion":"smug"}, "douglas":{"x":200,"y":1480,"scale":0.8,"z":-2,"facing":"right","view":"q24","emotion":"happy"},
-  **crowd({"extra71":900},emo="calm")},
+s04={"id":"s04","start":"s03.end","end":"c6.end+0.2","set":"praca","setOptions":{"frontBushes":[]},"pacing":False,
+ "note":"V5: Tel entra CORRENDO e fura a fila, Douglas gira; estala os dedos, ajeita o cabelo; grita o desejo de braço pra cima; cortes, nada parado",
+ "actors":{"tel":{"x":-160,"facing":"right","view":"q24","emotion":"smug"}, "douglas":{"x":250,"facing":"right","view":"q24","emotion":"happy","z":-0.5},
+  **crowd({"extra71":900,"extra74":110},y=1500,s=0.82,z=-1,emo="calm")},
  "objects":{"portal":{"kind":"portal","x":560,"y":1600,"scale":0.9,"z":-0.5}},
- "beats":[B("+0","walk","tel",to=560,dur=0.6), FX("tel","c5+1.5","shine"), B("c5+1.6","emotion","tel",value="smug"),
+ "beats":[run("tel","+0",540,0.8), sfx("+0","whoosh_short",0.7), B("+0.35","clip","douglas",clip="flinch",dur=0.8), FX("douglas","+0.4","confusion",30), sfx("+0.4","squeak",0.6),
+  B("+0.9","emotion","tel",value="smug"), B("+1.0","clip","tel",clip="handsHips",dur=1.3), FX("tel","c5+1.3","shine"), B("c5+1.2","look","extra71",target="tel"),
+  B("c5+2.4","clip","tel",clip="scratchHead",dur=0.6),
   say("tel","c6"), B("c6","clip","tel",clip="pointUp",dur=2.6), SFX_("c6","focusLines",50), FX("tel","c6","goldAura",80), sfx("c6","whoosh_up",0.7),
-  B("c6+0.8","clip","douglas",clip="cheer",dur=1.6), sfx("c6.end","magic",0.9)],
- "camera":[cam("+0","cut","tel",1.5,offset=[0,-40]), keep(cam("c6","punch","tel.head",2.5,offset=[0,60])), keep(cam("c6.end-0.4","reveal","tel",1.3,frames=18))]}
+  B("c6+0.6","clip","douglas",clip="cheer",dur=1.6), B("c6+0.8","clip","extra71",clip="cheer",dur=1.4), sfx("c6.end","magic",0.9)],
+ "camera":[cutk("+0",[540,1120],1.1), cutk("+1.0","tel.head",1.8,offset=[0,170]), cutk("c5+1.9","douglas.head",1.9,offset=[170,150]), cutk("c5+2.4","tel.head",2.2,offset=[0,110]),
+  cutk("c6","tel.head",2.4,offset=[0,80]), cutk("c6+1.4",[540,1080],1.2), cutk("c6.end-0.4","tel",1.35)]}
 
 # ================= CENA 5 — o épico: música, vento, dragões (c7-c9)
 s05={"id":"s05","start":"s04.end","end":"c9.end+0.2","set":"fantasia",
  "note":"mundo do filme: luz dourada, vento no cabelo, partículas; o dragão cruza o céu cuspindo fogo; Tel herói",
- "actors":{"tel":{"x":540,"facing":"right","view":"q24","emotion":"smug"}},
+ "actors":{"tel":{"x":380,"facing":"right","view":"q24","emotion":"smug"}},
  "objects":{"dragon":{"kind":"dragon","x":-500,"y":520,"scale":0.9,"z":-1}},
- "beats":[FX("tel","+0","goldAura",200), FX("tel","+0","confetti",60), sfx("c8","wind",0.8), FX("tel","c8","trail",30), B("c8+0.3","clip","tel",clip="telLookUp",dur=1.2),
+ "beats":[FX("tel","+0","goldAura",200), FX("tel","+0","confetti",60), sfx("c8","wind",0.8), run("tel","c8",760,1.1), FX("tel","c8","trail",30), B("c8+1.2","clip","tel",clip="telLookUp",dur=1.0),
   B("c9","obj",object="dragon",to=[1500,420],dur=3.2,ease="linear"), sfx("c9","whoosh_up",0.7), B("c9+0.8","react","tel",name="alegria"),
   B("c9+1.6","clip","tel",clip="pointUp",dur=1.6), SFX_("c9+1.6","speedLines",30)],
  "camera":[keep(cam("+0","cut","tel",1.6,offset=[0,-60])), keep(cam("c8","emotional","tel.head",2.3,lag=14)), keep(cam("c9","reveal",[540,800],1.0,frames=30))]}
@@ -88,7 +101,6 @@ s05={"id":"s05","start":"s04.end","end":"c9.end+0.2","set":"fantasia",
 # ================= CENA 6 — o pão: a padaria comum e a voz de cinema (c10-c14)
 # ================= CENA 6 (V5) — a padaria comum e a voz de cinema (c10-c14)
 VIT={"kind":"vitrine","label":"520","x":770,"y":1600,"scale":1.0,"z":1}
-def cutk(at,target,zoom,**k): d={"at":at,"move":"cut","target":target,"zoom":zoom,"hold":True,"keepZoom":True}; d.update(k); return d
 s06={"id":"s06","start":"s05.end","end":"c14.end+0.15","set":"padaria","pacing":False,
  "note":"record scratch: luz chapada; o Tel entra andando com 3 moedas; olha em volta procurando a voz; a voz de cinema (fundo escuro), as moedas em inserto; o padeiro encara (contraplano); 'era o narrador!' apontando pro teto",
  "actors":{"tel":{"x":-160,"facing":"right","view":"q24","emotion":"happy","z":2},"padeiro":{"x":820,"facing":"left","view":"q24","emotion":"calm","z":-1},
@@ -156,13 +168,14 @@ s11={"id":"s11","start":"s10.end","end":"c25.end+0.15","set":"cinema","setOption
 # ================= CENA 12 — o palco e a caixa (c26-c27)
 s12={"id":"s12","start":"s11.end","end":"c27.end+0.4","set":"cinema","setOptions":{"lights":"on","seats":True,"screen":"O GAROTO QUE|NUNCA ACERTA"},
  "note":"no palco: Tel apresenta a pizza infinita; Douglas segura a caixa; a caixa escorrega e cai ABERTA — silêncio",
- "actors":{"tel":{"x":360,"facing":"right","view":"q24","emotion":"smug"},"douglas":{"x":700,"facing":"left","view":"q24","emotion":"happy"}},
- "objects":{"box":{"kind":"pizzaBox","label":"open","heldBy":"douglas","anchor":"hand"}},
- "beats":[sfx("+0","cheer",0.5), B("c26+1.6","clip","tel",clip="present",dur=1.8), FX("tel","c26+1.6","shine"),
+ "actors":{"tel":{"x":280,"facing":"right","view":"q24","emotion":"smug"},"douglas":{"x":700,"facing":"left","view":"q24","emotion":"happy"}},
+ "objects":{"box":{"kind":"pizzaBox","label":"open","heldBy":"douglas","anchor":"hand","scale":0.6}},
+ "beats":[sfx("+0","cheer",0.5), B("+0.1","walk","tel",to=360,dur=0.8), B("c26+0.4","clip","douglas",clip="cheer",dur=1.0), B("c26+1.6","clip","tel",clip="present",dur=1.8), FX("tel","c26+1.6","shine"),
+  B("c27","look","tel",target="douglas"), B("c27+0.2","clip","douglas",clip="offerItem",dur=1.2), say("douglas","c27+0.2","c27+1.4"),
   B("c27+1.6","drop","douglas",object="box",velocity=[120,-300]), sfx("c27+1.6","whoosh_down",0.7), sfx("c27+2.2","box_thud",0.9),
   B("c27+2.0","react","douglas",name="susto"), FX("douglas","c27+2.1","wideEyes",20), sfx("c27.end+0.1","record_scratch",0.8)],
- "camera":[cam("+0","cut",{"mix":["tel","douglas"]},1.3,offset=[0,-60]), keep(cam("c26+1.6","punch","tel.head",2.4)),
-  keep(cam("c27+1.6","punch","prop:box",2.2)), keep(cam("c27+2.4","snap","douglas.head",2.6))]}
+ "camera":[cutk("+0",[540,1100],1.1), cutk("c26+0.4","douglas.head",1.9,offset=[-170,150]), cutk("c26+1.6","tel.head",1.8,offset=[0,200]), cutk("c26+3.0",[530,1150],1.4),
+  cutk("c27","douglas.head",1.7,offset=[0,200]), cutk("c27+1.6","prop:box",2.0), cutk("c27+2.4","douglas.head",2.5,offset=[0,100]), cutk("c27+3.0","tel.head",2.3,offset=[0,100])]}
 
 # ================= CENA 13 — o soterramento (c28-c29)
 s13={"id":"s13","start":"s12.end","end":"c29.end+0.1","set":"cinema","setOptions":{"lights":"on","seats":True,"screen":"O GAROTO QUE|NUNCA ACERTA"},
@@ -189,7 +202,7 @@ s14={"id":"s14","start":"s13.end","end":"c30.end+0.2","set":"cinema","setOptions
 s15={"id":"s15","start":"s14.end","end":"end","set":"quarto","setOptions":{"morning":True},
  "note":"o quarto de manhã: Tel acorda feliz, se espreguiça; a MESMA música; congela; 'O Garoto que Nunca Acerta 2. Agora em três D.' — o 3D pipoca; desespero; FIM imediato",
  "actors":{"tel":{"x":540,"facing":"right","view":"q24","emotion":"happy"}},
- "objects":{"tv2":{"kind":"telao","label":"O GAROTO QUE|NUNCA ACERTA 2","x":540,"y":1520,"scale":0.62,"z":-1.5,"hidden":True},"g3d":{"kind":"sign3d","x":540,"y":860,"scale":0.8,"z":9.4,"hidden":True}},
+ "objects":{"tv2":{"kind":"telao","label":"O GAROTO QUE|NUNCA ACERTA 2","x":540,"y":1520,"scale":0.62,"z":-1.5,"hidden":True},"g3d":{"kind":"sign3d","x":540,"y":470,"scale":0.8,"z":9.4,"hidden":True}},
  "beats":[sfx("+0","ding",0.4), B("+0.2","clip","tel",clip="cheer",dur=1.4), FX("tel","c31+2.4","shine"),
   B("c32+1.0","emotion","tel",value="surprised"), FX("tel","c32+1.0","wideEyes",20), FX("tel","c32+1.4","bgDark",120),
   *pop("tv2","c34",0.62,"reveal_sting"), *pop("g3d","c34+3.6",0.8,"stamp"),
