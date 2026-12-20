@@ -73,7 +73,7 @@ export const CLIPS: Record<string, (d: Doc) => ActSpec> = {
   // V5 body acting (acting/clips6)
   leanCounter: (d) => C6.leanCounter(d), slipFaceplant: (d) => C6.slipFaceplant(d), laughBend: (d) => C6.laughBend(d), pointLaugh: (d) => C6.pointLaugh(d),
   talkA: (d) => C6.talkA(d), talkB: (d) => C6.talkB(d), handsHips: (d) => C6.handsHips(d), scratchHead: (d) => C6.scratchHead(d), handsOnHead: (d) => C6.handsOnHead(d),
-  galaLean: (d) => C6.galaLean(d), weightShift: (d) => C6.weightShift(d), lookAround: (d) => C6.lookAround(d), chatGesture: (d) => C6.chatGesture(d), offerItem: (d) => C6.offerItem(d), flinch: (d) => C6.flinch(d),
+  galaLean: (d) => C6.galaLean(d), weightShift: (d) => C6.weightShift(d), lookAround: (d) => C6.lookAround(d), chatGesture: (d) => C6.chatGesture(d), offerItem: (d) => C6.offerItem(d), flinch: (d) => C6.flinch(d), bikeRide: (d) => C6.ride(d),
 };
 
 /** Sets by name. Options override the defaults (curbX, horizon, frontBushes…). */

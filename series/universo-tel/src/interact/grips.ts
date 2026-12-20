@@ -70,6 +70,11 @@ export const GRIPS: Partial<Record<ObjectKind, Grip>> = {
   coins: { level: [[-40, 4], [40, 4]], pose: "cup", hand: "grip" },
   bread: { level: [[-50, 6], [50, 6]], pose: "cup", hand: "grip" },
   autograph: { fit: upright([0, 60], [0, -80]), pose: "paper", hand: "grip" },
+  // EP05
+  bottle: { fit: upright([0, 20], [0, -100]), pose: "cup", hand: "grip" },
+  ledger: { fit: upright([0, 150], [0, -150]), pose: "paper", hand: "grip" },
+  test: { fit: upright([0, 180], [0, -180]), pose: "paper", hand: "grip" },
+  heart: { pose: "cup", hand: "grip" },
 };
 
 /** The `grab` options for a kind (engine action fields), merged over the object's own. */

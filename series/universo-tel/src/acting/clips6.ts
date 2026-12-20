@@ -214,3 +214,22 @@ export function galaLean(doc: Doc): ActSpec {
       { f: 24, pose: "point", dx: [0, T * 0.12, -T * 0.1], ease: "backOut" }, { f: 36, pose: "point", dx: [0, T * 0.12, -T * 0.1] }],
   };
 }
+
+/** EP05 bike ride: seated low (knees bent behind the bike frame), torso leaning into the speed, both
+ *  hands forward on the handlebar, a pedalling bob of the hips and shoulders (hold it with `until`). */
+export function ride(doc: Doc): ActSpec {
+  const { sx, shy, T, reach } = bodyMeasures(doc) as any;
+  const barF: [number, number, number] = [-sx * 0.2, shy + T * 0.32, reach * 0.95];
+  const barB: [number, number, number] = [sx * 0.2, shy + T * 0.32, reach * 0.92];
+  const bob = (amp: number) => Array.from({ length: 9 }, (_, i) => [i * 3, Math.round((T * 0.32 + amp * Math.sin(i * Math.PI / 2)) * 100) / 100, "sineInOut"] as [number, number, string]);
+  return {
+    frames: 24,
+    keys: {
+      "bones.hips.y": [[0, 0], ...bob(T * 0.025).slice(1)] as any,
+      "bones.body.rotation": [[0, 0], [6, 16, "easeOut"], ...sine(2, 12, 24).slice(2).map(([f, v]) => [f, 16 + (v as number), "sineInOut"])] as any,
+      "bones.head.rotation": [[0, 0], [6, -12, "easeOut"], [24, -12]],
+    },
+    F: [{ f: 0, pose: "relaxed" }, { f: 6, at: barF, on: "body", hand: "fist", pole: [0.3, 1, -0.2], ease: "easeOut" }, { f: 24, at: barF, on: "body", hand: "fist", pole: [0.3, 1, -0.2] }],
+    B: [{ f: 0, pose: "relaxed" }, { f: 6, at: barB, on: "body", hand: "fist", pole: [0.3, 1, -0.2], ease: "easeOut" }, { f: 24, at: barB, on: "body", hand: "fist", pole: [0.3, 1, -0.2] }],
+  };
+}

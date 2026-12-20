@@ -414,7 +414,7 @@ const GUESTS: Record<GuestCastId, CastMember> = {
   // ---- EP05 "O Último Caçador de Vampiros"
   lucas: {
     id: "lucas", role: "The 12-year-old vampire hunter — Tel's identity (tuft + one blue lock) with brown hair, oversized dark jacket over a white tee, jeans, a garlic necklace",
-    look: { name: "Lucas", build: "teen", skin: "#e8b28a", hair: "tuft", hairColor: "#6b4226",
+    look: { name: "Lucas", build: "teen", skin: "#e8b28a", hair: "tuft", hairColor: "#3e2414",
       top: "jacket", topColor: "#b5413a", top2: "#2f3448", bottom: "pants", bottomColor: "#3c5a86",
       shoes: "sneakers", shoeColor: "#d9493c", socks: "#f4f1ea", limbs: "normal" },
     detail: {}, streak: { color: "#3d8fe0", dark: "#2a66a8" }, prop: "phone",

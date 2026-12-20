@@ -5,7 +5,8 @@
  *   bike     a kid's bike seen from the side WITHOUT wheels (bottom centre between the wheel hubs);
  *            place two `wheel` objects at x ±170, y -95 (scaled with it) and spin them with rot keys
  *   wheel    a spoked wheel (origin = hub)
- *   garlic   a garlic necklace (origin = the back of the neck; hang it on the "head" anchor + offset)
+ *   garlic   a garlic necklace (origin = the back of the neck); worn on the "top" anchor with label = the
+ *            drop from the head top to the neck in art px (~185 / scale)
  *   crown    the vampire king's crown (origin = bottom centre, sits on the "top" anchor)
  *   bottle   a water bottle (held by the body)
  *   splash   a burst of water drops (origin = centre)
@@ -69,7 +70,8 @@ export function objectDef5(kind: ObjectKind5, ink: string, line: number, label =
         `<g transform="translate(${x} ${y}) scale(${k})"><path d="M0 -26 Q-4 -18 -6 -14 Q-30 -8 -28 14 Q-24 32 0 32 Q24 32 28 14 Q30 -8 6 -14 Q4 -18 0 -26 Z" ${s("#fbf5e6")}/>` +
         `<path d="M-6 -12 Q-14 10 -8 30 M6 -12 Q14 10 8 30" stroke="#d9cdb0" stroke-width="3" fill="none"/><path d="M-2 -26 q2 -10 6 -12" stroke="#a89060" stroke-width="4" fill="none" stroke-linecap="round"/></g>`;
       [[-62, 50, 0.8], [-40, 104, 0.9], [0, 140, 1.05], [40, 104, 0.9], [62, 50, 0.8]].forEach(([x, y, k]) => (g += bulb(x!, y!, k!)));
-      return { art: g };
+      // label = a drop in art px: worn from the "top" anchor (the head anchor hides the hair cap)
+      return { art: label ? `<g transform="translate(0 ${Number(label)})">${g}</g>` : g };
     }
     case "crown": {
       let g = `<path d="M-90 0 L-100 -90 L-55 -45 L-25 -110 L0 -50 L25 -110 L55 -45 L100 -90 L90 0 Z" ${s("#f2c94c")}/>`;
@@ -138,11 +140,14 @@ export function objectDef5(kind: ObjectKind5, ink: string, line: number, label =
       return { art: g };
     }
     case "wanted": {
-      const reward = label || "R$ 50.000";
+      const [reward = "R$ 50.000", who = "lucas"] = (label || "R$ 50.000").split("|");
+      const girl = who === "julia";
       let g = `<path d="M-220 -300 L220 -300 L230 290 L-230 300 Z" ${s("#eed9a8")}/><path d="M-220 -300 L-180 -260 M230 290 L190 250" stroke="#c9ad74" stroke-width="6"/>`;
       g += TX(0, -225, 60, "#5a2a1a", "PROCURA-SE", 900);
       g += `<rect x="-130" y="-190" width="260" height="230" ${s("#d9c08c")}/>`;
-      g += `<path d="M-60 40 Q-60 -60 0 -70 Q60 -60 60 40 Z" fill="#5a3a2a"/><circle cx="0" cy="-90" r="56" fill="#f1c9a5"/><path d="M-56 -100 Q-50 -160 0 -156 Q50 -160 56 -100 Q30 -130 -10 -120 Q-30 -116 -56 -100 Z" fill="#6b4226"/><path d="M-30 -140 q8 -20 20 -10" stroke="#3d8fe0" stroke-width="10" stroke-linecap="round"/>`;
+      g += `<path d="M-60 40 Q-60 -60 0 -70 Q60 -60 60 40 Z" fill="#5a3a2a"/><circle cx="0" cy="-90" r="56" fill="#f1c9a5"/>${girl ? "" : `<path d="M-56 -100 Q-50 -160 0 -156 Q50 -160 56 -100 Q30 -130 -10 -120 Q-30 -116 -56 -100 Z" fill="#6b4226"/><path d="M-30 -140 q8 -20 20 -10" stroke="#3d8fe0" stroke-width="10" stroke-linecap="round"/>`}`;
+      if (girl) g = g.replace('<path d="M-60 40 Q-60 -60 0 -70 Q60 -60 60 40 Z" fill="#5a3a2a"/>', '<path d="M-74 40 Q-84 -120 0 -152 Q84 -120 74 40 Z" fill="#1a1218"/><path d="M-60 40 Q-60 -60 0 -70 Q60 -60 60 40 Z" fill="#c8324a"/>') +
+        `<path d="M-58 -96 Q-40 -158 0 -152 Q40 -158 58 -96 Q20 -128 -58 -96 Z" fill="#1a1218"/><path d="M-12 -58 l3 8 l3 -8 M6 -58 l3 8 l3 -8" stroke="#ffffff" stroke-width="3" fill="none"/>`;
       g += `<circle cx="-20" cy="-88" r="6" fill="${ink}"/><circle cx="20" cy="-88" r="6" fill="${ink}"/><path d="M-14 -60 Q0 -52 14 -60" stroke="${ink}" stroke-width="4" fill="none"/>`;
       g += TX(0, 110, 38, "#5a2a1a", "VIVO OU VIVO", 900) + TX(0, 205, 72, "#c8324a", reward, 900, `stroke="#5a2a1a" stroke-width="4" paint-order="stroke"`);
       g += `<circle cx="-190" cy="-270" r="10" ${s("#c8324a", 3)}/><circle cx="190" cy="-270" r="10" ${s("#c8324a", 3)}/>`;
@@ -159,8 +164,10 @@ export function objectDef5(kind: ObjectKind5, ink: string, line: number, label =
     case "photo": {
       const cap = label || "1924";
       let g = `<rect x="-130" y="-150" width="260" height="300" ${s("#f7f1e2")}/><rect x="-110" y="-130" width="220" height="210" fill="#a88a5e"/>`;
-      g += `<rect x="-110" y="-10" width="220" height="90" fill="#8a6e48"/><circle cx="-30" cy="-50" r="26" fill="#5e4a32"/><path d="M-62 40 Q-30 -30 2 40 Z" fill="#5e4a32"/>`;
-      g += `<circle cx="40" cy="-56" r="24" fill="#5e4a32"/><path d="M10 40 Q40 -30 70 40 Z" fill="#5e4a32"/><path d="M-60 -86 h60 l-6 -14 h-48 Z" fill="#3e3022"/>`;
+      // the same woman in every era: a bun, a round face, the blouse; the year in the caption
+      g += `<rect x="-110" y="-10" width="220" height="90" fill="#8a6e48"/><path d="M-58 80 Q-58 0 0 -6 Q58 0 58 80 Z" fill="#6a5238"/><circle cx="0" cy="-48" r="36" fill="#d9c3a0"/>`;
+      g += `<path d="M-38 -56 Q-36 -92 0 -92 Q36 -92 38 -56 Q20 -76 -38 -56 Z" fill="#4a3624"/><circle cx="0" cy="-100" r="16" fill="#4a3624"/>`;
+      g += `<circle cx="-13" cy="-48" r="4" fill="#3a2a1a"/><circle cx="13" cy="-48" r="4" fill="#3a2a1a"/><path d="M-10 -30 Q0 -24 10 -30" stroke="#3a2a1a" stroke-width="3" fill="none"/>`;
       g += TX(0, 125, 30, "#6a5232", cap, 700, `font-style="italic"`);
       return { art: g };
     }
