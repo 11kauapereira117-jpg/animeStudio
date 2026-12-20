@@ -20,6 +20,7 @@ import sfx2  # noqa: E402
 import sfx3  # noqa: E402
 import sfx4  # noqa: E402
 import sfx5  # noqa: E402
+import sfx6  # noqa: E402
 
 OUT = os.path.join(os.path.dirname(__file__), "..", "assets", "sfx")
 
@@ -61,6 +62,7 @@ def main():
     LIBRARY.update(sfx3.LIBRARY)
     LIBRARY.update(sfx4.LIBRARY)
     LIBRARY.update(sfx5.LIBRARY)
+    LIBRARY.update(sfx6.LIBRARY)
     only = sys.argv[1:]  # `python3 tools/sfxlib.py name …` writes only those sounds
     for name, fn in LIBRARY.items():
         if only and name not in only:
