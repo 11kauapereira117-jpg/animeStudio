@@ -7,7 +7,7 @@ import type { AnimalLook, CartoonLook } from "@anime-studio/kit";
 
 export type MainCastId = "tel" | "nina" | "otavio";
 /** Episode 1 cast ("Cada espirro te faz voltar pro ex"): original characters in style D. */
-export type GuestCastId = "julia" | "bia" | "mae" | "pai" | "sogra" | "garcom" | "noiva" | "noivo" | "exNoiva" | "senhora" | "senhor" | "carente" | "prefeito" | "padre" | "fotografo" | "maeNoiva" | "roberto" | "marido" | "esposa" | "fiscal" | "multado" | "professora" | "colegaA" | "colegaB" | "colegaC" | "colegaD" | "empresario" | "maeEmp" | "namorado" | "namorada" | "maeNamorado" | "menino" | "maeMenino" | "avo" | "liaKid" | "maeBanho";
+export type GuestCastId = "julia" | "bia" | "mae" | "pai" | "sogra" | "garcom" | "noiva" | "noivo" | "exNoiva" | "senhora" | "senhor" | "carente" | "prefeito" | "padre" | "fotografo" | "maeNoiva" | "roberto" | "marido" | "esposa" | "fiscal" | "multado" | "professora" | "colegaA" | "colegaB" | "colegaC" | "colegaD" | "empresario" | "maeEmp" | "namorado" | "namorada" | "maeNamorado" | "menino" | "maeMenino" | "avo" | "liaKid" | "maeBanho" | "douglas" | "padeiro" | "lanterninha";
 export type CastId = MainCastId | GuestCastId;
 
 export interface CastMember {
@@ -392,6 +392,24 @@ const GUESTS: Record<GuestCastId, CastMember> = {
     look: { name: "Mãe (banho)", build: "woman", female: true, heavy: 0.25, skin: "#e8b28a", limbs: "normal", hair: "bun", hairColor: "#3a2a24",
       top: "tank", topColor: "#8fd0ee", top2: "#8fd0ee", pattern: "stripes", stripe: "#ffffff", bottom: "skirt", bottomColor: "#8fd0ee", shoes: "flipflops", shoeColor: "#f26d7d", earrings: true },
     detail: { stripe: "#ffffff" }, prop: "mug",
+  },
+  douglas: {
+    id: "douglas", role: "Tel's best friend — chubby, curly black hair, orange tee with a pizza slice print, green bermuda (the infinite pizza)",
+    look: { name: "Douglas", build: "teen", heavy: 0.45, skin: "#b9805a", limbs: "normal", hair: "afro", hairColor: "#1e1614", jaw: "chubby", nose: "round",
+      top: "tee", topColor: "#f08a2c", top2: "#f2c94c", bottom: "bermuda", bottomColor: "#4f8a5a", shoes: "sneakers", shoeColor: "#f4f1ea" },
+    detail: {}, prop: "mug",
+  },
+  padeiro: {
+    id: "padeiro", role: "The baker — big moustache, flour-white shirt and apron, flat cap (stares at Tel)",
+    look: { name: "Padeiro", build: "man", heavy: 0.4, skin: "#e2a982", limbs: "normal", hair: "receding", hairColor: "#4a3a30", moustache: true, nose: "round",
+      top: "shirt", topColor: "#f7f5ef", top2: "#f7f5ef", apron: "#f4f1ea", hat: "flatCap", hatColor: "#f4f1ea", bottom: "pants", bottomColor: "#6b5a4a", shoes: "dress", shoeColor: "#3a2a24" } as any,
+    detail: {}, prop: "mug",
+  },
+  lanterninha: {
+    id: "lanterninha", role: "The cinema usher — red waistcoat with gold buttons, bow tie, side part (asks for the autograph)",
+    look: { name: "Lanterninha", build: "man", tall: 0.98, skin: "#f0c3a0", limbs: "normal", hair: "sidePart", hairColor: "#2a2630",
+      top: "blazer", topColor: "#f7f5ef", top2: "#c8324a", bottom: "pants", bottomColor: "#1f1b26", shoes: "dress", shoeColor: "#141218", tie: "#1f1b26" },
+    detail: {}, prop: "mug",
   },
 };
 Object.assign(CAST, GUESTS);

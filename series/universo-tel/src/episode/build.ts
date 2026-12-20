@@ -25,6 +25,7 @@ import { kitchen, wedding } from "../interiors";
 import { aisle, bank, gym, livingRoom } from "../interiors3";
 import { park, street } from "../exteriors";
 import { cafe, classroom, market, office, oldRoom } from "../interiors4";
+import { bakery, cinema, fantasy, pizzeria } from "../interiors5";
 import { plantSteps } from "../acting/walk";
 import { authorClip, type ActSpec } from "../acting/author";
 import { ninaGasp, ninaLaugh, ninaWave, telLookUp, telNotice, telPhone, telWave } from "../acting/clips";
@@ -88,6 +89,10 @@ export const SETS: Record<string, { floor: number; build: (o: Record<string, any
   escritorio: { floor: FLOOR, build: (o) => office(o) },
   feira: { floor: FLOOR, build: (o) => market(o) },
   casaAvo: { floor: FLOOR, build: (o) => oldRoom(o) },
+  padaria: { floor: FLOOR, build: (o) => bakery(o) },
+  pizzaria: { floor: FLOOR, build: (o) => pizzeria(o) },
+  cinema: { floor: FLOOR, build: (o) => cinema(o) },
+  fantasia: { floor: FLOOR, build: (o) => fantasy(o) },
   praca_d: { floor: FLOOR, build: (o) => panoramaD({ curbX: 1100, floor: FLOOR, curbH: 40, horizon: 1010, vx: 540, x0: -700, x1: 2400, frontBushes: [140, 1790], ...o }) },
 };
 

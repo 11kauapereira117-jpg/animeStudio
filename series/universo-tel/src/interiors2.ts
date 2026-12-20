@@ -145,20 +145,20 @@ export function shop(o: ShopOpts = {}): Panorama {
 }
 
 // ---------------------------------------------------------------------------------------------- bedroom
-export function bedroom(o: InteriorOpts & { bed?: { x: number; w: number }; tone?: string } = {}): Panorama {
+export function bedroom(o: InteriorOpts & { bed?: { x: number; w: number }; tone?: string; morning?: boolean } = {}): Panorama {
   const O = base(o), WB = O.wallBase, x0 = O.x0, x1 = O.x1, W = x1 - x0;
-  const wallC = o.tone ?? "#3a3f6e";
+  const wallC = o.tone ?? (o.morning ? "#f2d8a8" : "#3a3f6e");
   let wall = `<rect x="${x0 - 400}" y="-700" width="${W + 800}" height="${WB + 700}" fill="${wallC}"/>`;
   for (let i = 0; i < 40; i++) wall += `<circle cx="${x0 - 300 + ((i * 263) % (W + 600))}" cy="${-500 + ((i * 151) % (WB + 300))}" r="5" fill="${tone(wallC, 1.25)}"/>`;
   // window with the moon
-  wall += `<rect x="560" y="120" width="420" height="440" rx="10" ${s("#2a2f55", 6)}/><rect x="580" y="140" width="380" height="400" fill="#141a38"/><circle cx="860" cy="240" r="60" fill="#f7f0de"/><circle cx="884" cy="226" r="56" fill="#141a38"/>`;
+  wall += `<rect x="560" y="120" width="420" height="440" rx="10" ${s("#2a2f55", 6)}/><rect x="580" y="140" width="380" height="400" fill="${o.morning ? "#9fd4f5" : "#141a38"}"/><circle cx="860" cy="240" r="60" fill="${o.morning ? "#fff2a8" : "#f7f0de"}"/>${o.morning ? "" : `<circle cx="884" cy="226" r="56" fill="#141a38"/>`}`;
   wall += Array.from({ length: 8 }, (_, i) => `<circle cx="${600 + ((i * 97) % 340)}" cy="${170 + ((i * 61) % 330)}" r="3" fill="#ffffff"/>`).join("") + `<path d="M770 140 V540 M580 340 H960" stroke="#2a2f55" stroke-width="12"/>`;
   wall += `<path d="M540 100 h120 v500 q-60 10 -90 -20 Z M1000 100 h-120 v500 q60 10 90 -20 Z" ${s("#5a4a8a")}/>`;
   // a poster, a clock reading 3:00, a lamp with warm glow
   wall += `<rect x="-300" y="200" width="240" height="320" ${s("#e8665a")}/><circle cx="-180" cy="330" r="60" fill="#f2c94c"/>` + T(-180, 470, 40, "#23212f", "♥", 700);
-  wall += `<circle cx="160" cy="260" r="70" ${s("#f4f1ea", 5)}/><path d="M160 260 v-46 M160 260 h40" stroke="${INK}" stroke-width="7" stroke-linecap="round"/>` + T(160, 380, 40, "#f2c94c", "03:00");
+  wall += `<circle cx="160" cy="260" r="70" ${s("#f4f1ea", 5)}/><path d="M160 260 v-46 M160 260 h40" stroke="${INK}" stroke-width="7" stroke-linecap="round"/>` + T(160, 380, 40, o.morning ? "#c8643a" : "#f2c94c", o.morning ? "07:00" : "03:00");
   wall += `<rect x="1200" y="${WB - 300}" width="200" height="300" ${s("#6b5a4a")}/><path d="M1240 ${WB - 300} v-140 M1360 ${WB - 300} v-140" stroke="${INK}" stroke-width="0"/><rect x="1288" y="${WB - 420}" width="24" height="120" ${s("#c9a24a", 2)}/><path d="M1230 ${WB - 420} l40 -110 h60 l40 110 Z" ${s("#f2c94c")}/><circle cx="1300" cy="${WB - 440}" r="240" fill="#ffd98a" opacity="0.16"/>`;
-  const ground = perspectiveFloor(O, "boards", "#4a4270", "#2e2a50");
+  const ground = o.morning ? perspectiveFloor(O, "boards", "#c9935e", "#b07a48") : perspectiveFloor(O, "boards", "#4a4270", "#2e2a50");
   let front = "";
   if (o.bed) {
     const { x, w } = o.bed, top = O.floor - 210, bot = O.floor + 120;
@@ -172,7 +172,7 @@ export function bedroom(o: InteriorOpts & { bed?: { x: number; w: number }; tone
       { id: "wall", z: -4, parallax: 0.85, art: wall },
       { id: "ground", z: -2, parallax: 1, art: ground },
       ...(front ? [{ id: "front", z: 8, parallax: 1, art: front }] : []),
-      { id: "screen", z: 9, parallax: 0, art: screenLayer("#8fa0ff", 0.5) },
+      { id: "screen", z: 9, parallax: 0, art: o.morning ? screenLayer("#fff2c8", 0.25) : screenLayer("#8fa0ff", 0.5) },
     ],
   };
 }

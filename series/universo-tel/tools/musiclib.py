@@ -292,7 +292,24 @@ def write(name, x):
         w.writeframes((x * 32767).astype("<i2").tobytes())
 
 
-BEDS = {"casamento": casamento, "desafina": desafina, "drama": drama, "almoco": almoco, "comica": comica, "festa": festa, "romance": romance, "suspense": suspense, "valsa": valsa, "montagem": montagem, "noite": noite, "piano": piano}
+def epica(d=8.0):
+    # the "blockbuster" cue: timpani roll into brass chords (i - VI - III - VII) at 84 bpm, strings drone
+    out = np.zeros(int(d * SR))
+    beat = 60 / 84
+    chords = [[50, 57, 62, 65], [46, 53, 58, 62], [53, 57, 60, 65], [48, 55, 60, 64]]
+    place(out, timp(1.2, True) * 0.5, 0)
+    for bar in range(int(d / (beat * 4)) + 1):
+        at = 1.0 + bar * beat * 4
+        if at >= d: break
+        for n in chords[bar % 4]:
+            place(out, brass(n, beat * 3.6) * 0.14, at)
+            place(out, organ(n - 12, beat * 4) * 0.06, at)
+        place(out, timp(0.8) * 0.5, at)
+        place(out, timp(0.6) * 0.3, at + beat * 2.5)
+    return lp(out, 5000)
+
+
+BEDS = {"casamento": casamento, "desafina": desafina, "drama": drama, "almoco": almoco, "comica": comica, "festa": festa, "romance": romance, "suspense": suspense, "valsa": valsa, "montagem": montagem, "noite": noite, "piano": piano, "epica": epica}
 
 if __name__ == "__main__":
     os.makedirs(OUT, exist_ok=True)
