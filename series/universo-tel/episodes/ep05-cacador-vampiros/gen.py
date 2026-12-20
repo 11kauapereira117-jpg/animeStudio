@@ -143,7 +143,7 @@ s05={"id":"s05","start":"s04.end","end":"c18.end+0.3","set":"sala","setOptions":
   B("c17.end","react","lucas",name="susto"), FX("lucas","c17.end","wideEyes",20), sfx("c17.end","gasp_crowd",0.4),
   B("c18","face","lucas",dir="right"), run("lucas","c18+0.1",1400,0.9), FX("lucas","c18+0.1","dust"), FX("lucas","c18+0.15","speedLines",12), sfx("c18+0.1","whoosh_short",0.8)],
  "camera":[cutk("+0",[300,1050],1.6), cutk("c14",[290,1100],1.35), cutk("c15","lucas.head",1.6,offset=[0,200]), cutk("c15+1.8",[540,1000],1.05),
-  cutk("c17","mae5.head",1.8,offset=[0,170]), keep(cam("c17.end","punch","lucas.head",2.8,offset=[0,-30])), cutk("c18",[700,1050],1.1)]}
+  cutk("c17",[600,1080],1.12), keep(cam("c17.end","punch","lucas.head",2.8,offset=[0,-30])), cutk("c18",[700,1050],1.1)]}
 
 # ================= CENA 06 — PROFESSORA (c19-c21)
 s06a={"id":"s06a","start":"s05.end","end":"c20.end+0.2","set":"escola","pacing":False,
