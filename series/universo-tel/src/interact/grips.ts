@@ -64,6 +64,12 @@ export const GRIPS: Partial<Record<ObjectKind, Grip>> = {
   teddy: { fit: upright([-40, 40], [0, -10]), pose: "cup", hand: "grip" },
   match: { fit: upright([0, 0], [0, -80]), pose: "cup", hand: "grip" },
   gamepad: { level: [[-90, 0], [90, 0]], pose: "phone", hand: "grip" },
+  // EP04 (V6 audit: these had no grip, so they turned with the forearm — the "buggy pizza")
+  pizzaWhole: { level: [[-120, 40], [120, 40]], pose: "paper", hand: "grip" },
+  pizzaBox: { level: [[-140, 30], [140, 30]], pose: "paper", hand: "grip" },
+  coins: { level: [[-40, 4], [40, 4]], pose: "cup", hand: "grip" },
+  bread: { level: [[-50, 6], [50, 6]], pose: "cup", hand: "grip" },
+  autograph: { fit: upright([0, 60], [0, -80]), pose: "paper", hand: "grip" },
 };
 
 /** The `grab` options for a kind (engine action fields), merged over the object's own. */

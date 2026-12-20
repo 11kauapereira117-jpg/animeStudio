@@ -13,7 +13,7 @@
  * re-encoded only when one of its frames or captions changed. Captions are composited over the
  * frame at encode time (never blurred, and editing them never redraws the animation).
  */
-import { execFileSync, spawn } from "node:child_process";
+import { execFileSync, spawn, spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { appendFileSync, existsSync, linkSync, mkdirSync, readdirSync, readFileSync, renameSync, rmSync, writeFileSync } from "node:fs";
 import { evaluateScene, frameToSVG, type SceneDoc } from "@anime-studio/core";
@@ -130,10 +130,22 @@ export function encodeSegment(dir: string, plan: SegmentPlan, crf = 17): boolean
 }
 
 /** Joins the segments (no re-encode) and lays the mixed audio under them. */
+/**
+ * V6: two-pass EBU R128 loudness normalisation to the shorts target (-14 LUFS, true peak -1.5 dB).
+ * The V5 mixes measured about -18 LUFS: played quieter than everything around them on the platforms.
+ */
+export function loudnormFilter(audio: string, I = -14, TP = -1.5, LRA = 11): string {
+  const r = spawnSync("ffmpeg", ["-hide_banner", "-nostats", "-i", audio, "-af", `loudnorm=I=${I}:TP=${TP}:LRA=${LRA}:print_format=json`, "-f", "null", "-"], { encoding: "utf8", maxBuffer: 64 << 20 });
+  try {
+    const m = JSON.parse(r.stderr.slice(r.stderr.lastIndexOf("{"), r.stderr.lastIndexOf("}") + 1));
+    return `loudnorm=I=${I}:TP=${TP}:LRA=${LRA}:measured_I=${m.input_i}:measured_TP=${m.input_tp}:measured_LRA=${m.input_lra}:measured_thresh=${m.input_thresh}:offset=${m.target_offset}:linear=true`;
+  } catch { return `loudnorm=I=${I}:TP=${TP}:LRA=${LRA}`; }
+}
+
 export function joinSegments(dirs: string[], audio: string | undefined, out: string) {
   const list = `${out}.txt`;
   writeFileSync(list, dirs.map((d) => `file '${d}/seg.mp4'`).join("\n") + "\n");
-  const a = audio && existsSync(audio) ? ["-i", audio, "-map", "0:v", "-map", "1:a", "-c:a", "aac", "-b:a", "192k", "-shortest"] : [];
+  const a = audio && existsSync(audio) ? ["-i", audio, "-map", "0:v", "-map", "1:a", "-af", loudnormFilter(audio), "-ar", "48000", "-c:a", "aac", "-b:a", "192k", "-shortest"] : [];
   execFileSync("ffmpeg", ["-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", list, ...a, "-c:v", "copy", "-movflags", "+faststart", out]);
   rmSync(list);
 }

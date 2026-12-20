@@ -1,0 +1,1476 @@
+{
+ "episode": "demo-v6",
+ "title": "Demo V6",
+ "fps": 30,
+ "acting": "v5",
+ "narration": "narracao.mp3",
+ "subtitles": "narracao.srt",
+ "words": "palavras.json",
+ "captions": {
+  "enabled": true,
+  "prefer": "low",
+  "zones": [
+   {
+    "from": 0,
+    "to": "end",
+    "zone": "bottom"
+   }
+  ],
+  "style": {
+   "size": 84,
+   "minSize": 84,
+   "maxWords": 3,
+   "pop": 1.1,
+   "upper": false
+  }
+ },
+ "pacing": {
+  "maxShot": 2.6,
+  "minShot": 1.2,
+  "grammar": "cine"
+ },
+ "music": [
+  {
+   "file": "../../assets/music/comica.wav",
+   "from": 0,
+   "to": "c4.end+0.2",
+   "volume": 0.32,
+   "fadeIn": 0.05,
+   "fadeOut": 0.1,
+   "loop": true
+  },
+  {
+   "file": "../../assets/music/montagem.wav",
+   "from": "c5",
+   "to": "c6.end",
+   "volume": 0.3,
+   "fadeIn": 0.1,
+   "fadeOut": 0.1,
+   "loop": true
+  },
+  {
+   "file": "../../assets/music/epica.wav",
+   "from": "c6.end",
+   "to": "c9.end+0.1",
+   "volume": 0.5,
+   "fadeIn": 0.05,
+   "fadeOut": 0.05,
+   "loop": true
+  }
+ ],
+ "ambience": [
+  {
+   "file": "../../assets/sfx/amb_praca.wav",
+   "from": 0,
+   "to": "c6.end",
+   "volume": 0.14,
+   "fadeIn": 0.3,
+   "fadeOut": 0.4,
+   "loop": true
+  }
+ ],
+ "scenes": [
+  {
+   "id": "s01",
+   "start": "start",
+   "end": "c1.end+0.1",
+   "set": "praca",
+   "setOptions": {
+    "frontBushes": []
+   },
+   "pacing": false,
+   "note": "V5 hook: o 1º quadro já é loucura — dragão de um desejo cruza o céu, garota brilha no portal, praça cheia vibrando; ela some e o próximo já corre pra dentro",
+   "actors": {
+    "extra70": {
+     "x": 540,
+     "facing": "right",
+     "view": "q24",
+     "emotion": "happy"
+    },
+    "extra72": {
+     "x": -140,
+     "facing": "right",
+     "view": "q24",
+     "emotion": "happy"
+    },
+    "extra71": {
+     "x": 130,
+     "y": 1500,
+     "scale": 0.82,
+     "z": -1,
+     "facing": "right",
+     "view": "q24",
+     "emotion": "happy"
+    },
+    "extra73": {
+     "x": 300,
+     "y": 1500,
+     "scale": 0.82,
+     "z": -1,
+     "facing": "right",
+     "view": "q24",
+     "emotion": "happy"
+    },
+    "extra74": {
+     "x": 800,
+     "y": 1500,
+     "scale": 0.82,
+     "z": -1,
+     "facing": "left",
+     "view": "q24",
+     "emotion": "happy"
+    },
+    "extra76": {
+     "x": 960,
+     "y": 1500,
+     "scale": 0.82,
+     "z": -1,
+     "facing": "left",
+     "view": "q24",
+     "emotion": "happy"
+    }
+   },
+   "objects": {
+    "portal": {
+     "kind": "portal",
+     "x": 560,
+     "y": 1600,
+     "scale": 0.9,
+     "z": -0.5
+    },
+    "dragon": {
+     "kind": "dragon",
+     "x": -250,
+     "y": 420,
+     "scale": 0.7,
+     "z": -1
+    },
+    "w18": {
+     "kind": "word",
+     "label": "18 ANOS|#f2c94c",
+     "x": 540,
+     "y": 520,
+     "scale": 1.2,
+     "z": 9.4,
+     "hidden": true
+    }
+   },
+   "beats": [
+    {
+     "at": "+0",
+     "do": "sfx",
+     "sound": "magic",
+     "volume": 0.9
+    },
+    {
+     "at": "+0",
+     "do": "sfx",
+     "sound": "whoosh_up",
+     "volume": 0.6
+    },
+    {
+     "at": "+0",
+     "do": "obj",
+     "object": "dragon",
+     "to": [
+      1500,
+      300
+     ],
+     "dur": 2.8,
+     "ease": "linear"
+    },
+    {
+     "at": "+0",
+     "do": "fx",
+     "actor": "extra70",
+     "fx": "goldAura",
+     "frames": 80
+    },
+    {
+     "at": "+0",
+     "do": "fx",
+     "actor": "extra70",
+     "fx": "confetti",
+     "frames": 50
+    },
+    {
+     "at": "+0",
+     "do": "react",
+     "actor": "extra70",
+     "name": "alegria"
+    },
+    {
+     "at": "+0.05",
+     "do": "clip",
+     "actor": "extra71",
+     "clip": "cheer",
+     "dur": 1.6
+    },
+    {
+     "at": "+0.05",
+     "do": "clip",
+     "actor": "extra76",
+     "clip": "cheer",
+     "dur": 1.6
+    },
+    {
+     "at": "+0.1",
+     "do": "clip",
+     "actor": "extra73",
+     "clip": "point",
+     "dur": 1.4
+    },
+    {
+     "at": "+0.15",
+     "do": "clip",
+     "actor": "extra74",
+     "clip": "cheer",
+     "dur": 1.4
+    },
+    {
+     "at": "c1+2.0",
+     "do": "obj",
+     "object": "w18",
+     "opacity": 1,
+     "dur": 0.08
+    },
+    {
+     "at": "c1+2.0",
+     "do": "obj",
+     "object": "w18",
+     "scale": 1.2,
+     "dur": 0.18,
+     "ease": "easeOut"
+    },
+    {
+     "at": "c1+2.0",
+     "do": "sfx",
+     "sound": "whoosh_up",
+     "volume": 0.6
+    },
+    {
+     "at": "c1+3.6",
+     "do": "obj",
+     "object": "w18",
+     "opacity": 0,
+     "dur": 0.2
+    },
+    {
+     "at": "c1+2.9",
+     "do": "vanish",
+     "actor": "extra70"
+    },
+    {
+     "at": "c1+2.9",
+     "do": "sfx",
+     "sound": "teleport",
+     "volume": 0.7
+    },
+    {
+     "at": "c1+3.0",
+     "do": "react",
+     "actor": "extra74",
+     "name": "susto"
+    },
+    {
+     "at": "c1+3.1",
+     "do": "walk",
+     "actor": "extra72",
+     "to": 540,
+     "dur": 0.7,
+     "clip": "run"
+    },
+    {
+     "at": "c1+3.8",
+     "do": "fx",
+     "actor": "extra72",
+     "fx": "goldAura",
+     "frames": 50
+    },
+    {
+     "at": "c1+3.9",
+     "do": "fx",
+     "actor": "extra72",
+     "fx": "shine",
+     "frames": 12
+    },
+    {
+     "at": "c1+3.8",
+     "do": "sfx",
+     "sound": "magic",
+     "volume": 0.7
+    },
+    {
+     "at": "c1+3.9",
+     "do": "react",
+     "actor": "extra72",
+     "name": "alegria"
+    },
+    {
+     "at": "c1+4.0",
+     "do": "clip",
+     "actor": "extra71",
+     "clip": "cheer",
+     "dur": 1.4
+    }
+   ],
+   "camera": [
+    {
+     "at": "+0",
+     "move": "cut",
+     "target": [
+      540,
+      1080
+     ],
+     "zoom": 1.0,
+     "hold": true,
+     "keepZoom": true
+    },
+    {
+     "at": "c1+1.1",
+     "move": "cut",
+     "target": "extra70.head",
+     "zoom": 1.9,
+     "hold": true,
+     "keepZoom": true,
+     "offset": [
+      0,
+      170
+     ]
+    },
+    {
+     "at": "c1+2.0",
+     "move": "cut",
+     "target": [
+      540,
+      1000
+     ],
+     "zoom": 1.15,
+     "hold": true,
+     "keepZoom": true
+    },
+    {
+     "at": "c1+2.9",
+     "move": "cut",
+     "target": "extra74.head",
+     "zoom": 1.8,
+     "hold": true,
+     "keepZoom": true,
+     "offset": [
+      0,
+      150
+     ]
+    },
+    {
+     "at": "c1+3.6",
+     "move": "cut",
+     "target": [
+      540,
+      1150
+     ],
+     "zoom": 1.25,
+     "hold": true,
+     "keepZoom": true
+    }
+   ],
+   "focus": "extra70"
+  },
+  {
+   "id": "s02",
+   "start": "s01.end",
+   "end": "c3.end+0.1",
+   "set": "praca",
+   "setOptions": {
+    "frontBushes": []
+   },
+   "pacing": false,
+   "note": "V5: Douglas no portal; a pizza surge FLUTUANDO na frente dele (nada preso na mão); ele pega uma fatia e duas pulam pra fora — chuva de fatias",
+   "actors": {
+    "douglas": {
+     "x": 540,
+     "facing": "right",
+     "view": "q24",
+     "emotion": "happy"
+    },
+    "extra71": {
+     "x": 130,
+     "y": 1500,
+     "scale": 0.82,
+     "z": -1,
+     "facing": "right",
+     "view": "q24",
+     "emotion": "surprised"
+    },
+    "extra74": {
+     "x": 950,
+     "y": 1500,
+     "scale": 0.82,
+     "z": -1,
+     "facing": "left",
+     "view": "q24",
+     "emotion": "surprised"
+    },
+    "extra77": {
+     "x": 820,
+     "y": 1500,
+     "scale": 0.82,
+     "z": -1,
+     "facing": "left",
+     "view": "q24",
+     "emotion": "surprised"
+    }
+   },
+   "objects": {
+    "portal": {
+     "kind": "portal",
+     "x": 560,
+     "y": 1600,
+     "scale": 0.9,
+     "z": -0.5
+    },
+    "pz": {
+     "kind": "pizzaWhole",
+     "heldBy": "douglas",
+     "anchor": "hand",
+     "scale": 0.55,
+     "hidden": true
+    },
+    "p0": {
+     "kind": "pizza",
+     "x": 330,
+     "y": 1080,
+     "scale": 0.9,
+     "rotation": -20,
+     "z": 5,
+     "hidden": true
+    },
+    "p1": {
+     "kind": "pizza",
+     "x": 730,
+     "y": 1060,
+     "scale": 0.9,
+     "rotation": 25,
+     "z": 5,
+     "hidden": true
+    },
+    "p2": {
+     "kind": "pizza",
+     "x": 250,
+     "y": 860,
+     "scale": 0.9,
+     "rotation": 40,
+     "z": 5,
+     "hidden": true
+    },
+    "p3": {
+     "kind": "pizza",
+     "x": 820,
+     "y": 840,
+     "scale": 0.9,
+     "rotation": -35,
+     "z": 5,
+     "hidden": true
+    },
+    "p4": {
+     "kind": "pizza",
+     "x": 420,
+     "y": 720,
+     "scale": 0.9,
+     "rotation": 10,
+     "z": 5,
+     "hidden": true
+    },
+    "p5": {
+     "kind": "pizza",
+     "x": 660,
+     "y": 700,
+     "scale": 0.9,
+     "rotation": -15,
+     "z": 5,
+     "hidden": true
+    }
+   },
+   "beats": [
+    {
+     "at": "+0",
+     "do": "fx",
+     "actor": "douglas",
+     "fx": "goldAura",
+     "frames": 40
+    },
+    {
+     "at": "+0.1",
+     "do": "clip",
+     "actor": "douglas",
+     "clip": "cheer",
+     "dur": 1.2
+    },
+    {
+     "at": "c2+1.5",
+     "do": "sfx",
+     "sound": "magic",
+     "volume": 0.7
+    },
+    {
+     "at": "c2+1.6",
+     "do": "obj",
+     "object": "pz",
+     "opacity": 1,
+     "dur": 0.08
+    },
+    {
+     "at": "c2+1.6",
+     "do": "obj",
+     "object": "pz",
+     "scale": 0.62,
+     "dur": 0.18,
+     "ease": "easeOut"
+    },
+    {
+     "at": "c2+1.8",
+     "do": "fx",
+     "actor": "douglas",
+     "fx": "shine",
+     "frames": 12
+    },
+    {
+     "at": "c3+0.9",
+     "do": "sfx",
+     "sound": "pop",
+     "volume": 0.6
+    },
+    {
+     "at": "c3+1.10",
+     "do": "obj",
+     "object": "p0",
+     "opacity": 1,
+     "dur": 0.08
+    },
+    {
+     "at": "c3+1.10",
+     "do": "obj",
+     "object": "p0",
+     "scale": 0.9,
+     "dur": 0.18,
+     "ease": "easeOut"
+    },
+    {
+     "at": "c3+1.10",
+     "do": "sfx",
+     "sound": "pop",
+     "volume": 0.6
+    },
+    {
+     "at": "c3+1.30",
+     "do": "obj",
+     "object": "p1",
+     "opacity": 1,
+     "dur": 0.08
+    },
+    {
+     "at": "c3+1.30",
+     "do": "obj",
+     "object": "p1",
+     "scale": 0.9,
+     "dur": 0.18,
+     "ease": "easeOut"
+    },
+    {
+     "at": "c3+1.30",
+     "do": "sfx",
+     "sound": "pop",
+     "volume": 0.6
+    },
+    {
+     "at": "c3+1.50",
+     "do": "obj",
+     "object": "p2",
+     "opacity": 1,
+     "dur": 0.08
+    },
+    {
+     "at": "c3+1.50",
+     "do": "obj",
+     "object": "p2",
+     "scale": 0.9,
+     "dur": 0.18,
+     "ease": "easeOut"
+    },
+    {
+     "at": "c3+1.50",
+     "do": "sfx",
+     "sound": "pop",
+     "volume": 0.6
+    },
+    {
+     "at": "c3+1.70",
+     "do": "obj",
+     "object": "p3",
+     "opacity": 1,
+     "dur": 0.08
+    },
+    {
+     "at": "c3+1.70",
+     "do": "obj",
+     "object": "p3",
+     "scale": 0.9,
+     "dur": 0.18,
+     "ease": "easeOut"
+    },
+    {
+     "at": "c3+1.70",
+     "do": "sfx",
+     "sound": "pop",
+     "volume": 0.6
+    },
+    {
+     "at": "c3+1.90",
+     "do": "obj",
+     "object": "p4",
+     "opacity": 1,
+     "dur": 0.08
+    },
+    {
+     "at": "c3+1.90",
+     "do": "obj",
+     "object": "p4",
+     "scale": 0.9,
+     "dur": 0.18,
+     "ease": "easeOut"
+    },
+    {
+     "at": "c3+1.90",
+     "do": "sfx",
+     "sound": "pop",
+     "volume": 0.6
+    },
+    {
+     "at": "c3+2.10",
+     "do": "obj",
+     "object": "p5",
+     "opacity": 1,
+     "dur": 0.08
+    },
+    {
+     "at": "c3+2.10",
+     "do": "obj",
+     "object": "p5",
+     "scale": 0.9,
+     "dur": 0.18,
+     "ease": "easeOut"
+    },
+    {
+     "at": "c3+2.10",
+     "do": "sfx",
+     "sound": "pop",
+     "volume": 0.6
+    },
+    {
+     "at": "c3+1.3",
+     "do": "fx",
+     "actor": "douglas",
+     "fx": "wideEyes",
+     "frames": 20
+    },
+    {
+     "at": "c3+2.5",
+     "do": "sfx",
+     "sound": "ding",
+     "volume": 0.6
+    },
+    {
+     "at": "c3+1.0",
+     "do": "clip",
+     "actor": "extra71",
+     "clip": "point",
+     "dur": 1.2
+    },
+    {
+     "at": "c3+1.2",
+     "do": "react",
+     "actor": "extra74",
+     "name": "susto"
+    },
+    {
+     "at": "c3+1.3",
+     "do": "clip",
+     "actor": "extra77",
+     "clip": "cheer",
+     "dur": 1.2
+    }
+   ],
+   "camera": [
+    {
+     "at": "+0",
+     "move": "cut",
+     "target": "douglas.head",
+     "zoom": 1.9,
+     "hold": true,
+     "keepZoom": true,
+     "offset": [
+      0,
+      160
+     ]
+    },
+    {
+     "at": "c2+1.6",
+     "move": "cut",
+     "target": [
+      540,
+      1200
+     ],
+     "zoom": 1.7,
+     "hold": true,
+     "keepZoom": true
+    },
+    {
+     "at": "c3+0.2",
+     "move": "cut",
+     "target": "douglas.head",
+     "zoom": 1.8,
+     "hold": true,
+     "keepZoom": true,
+     "offset": [
+      0,
+      200
+     ]
+    },
+    {
+     "at": "c3+1.1",
+     "move": "cut",
+     "target": [
+      540,
+      1050
+     ],
+     "zoom": 1.05,
+     "hold": true,
+     "keepZoom": true
+    }
+   ],
+   "focus": "douglas"
+  },
+  {
+   "id": "s03",
+   "start": "s02.end",
+   "end": "c4.end+0.15",
+   "set": "pizzaria",
+   "pacing": false,
+   "note": "V5: close no Douglas de avental girando a massa; a câmera ABRE pra trás e revela 'PIZZARIA DO DOUGLAS', fila de clientes, fatias voando, caixa tilintando",
+   "actors": {
+    "douglas": {
+     "x": 540,
+     "facing": "right",
+     "view": "q24",
+     "emotion": "smug"
+    },
+    "extra75": {
+     "x": 780,
+     "y": 1560,
+     "scale": 0.86,
+     "z": 0.5,
+     "facing": "left",
+     "view": "q24",
+     "emotion": "happy"
+    },
+    "extra76": {
+     "x": 900,
+     "y": 1560,
+     "scale": 0.86,
+     "z": 0.5,
+     "facing": "left",
+     "view": "q24",
+     "emotion": "happy"
+    },
+    "extra77": {
+     "x": 1010,
+     "y": 1560,
+     "scale": 0.86,
+     "z": 0.5,
+     "facing": "left",
+     "view": "q24",
+     "emotion": "happy"
+    },
+    "extra78": {
+     "x": 120,
+     "y": 1560,
+     "scale": 0.86,
+     "z": 0.5,
+     "facing": "right",
+     "view": "q24",
+     "emotion": "happy"
+    },
+    "extra79": {
+     "x": 250,
+     "y": 1560,
+     "scale": 0.86,
+     "z": 0.5,
+     "facing": "right",
+     "view": "q24",
+     "emotion": "happy"
+    }
+   },
+   "objects": {
+    "pile": {
+     "kind": "pizzaPile",
+     "x": 540,
+     "y": 1990,
+     "scale": 0.8,
+     "z": 8.5
+    },
+    "w10": {
+     "kind": "word",
+     "label": "10 MIN|#f2c94c",
+     "x": 820,
+     "y": 480,
+     "scale": 1.1,
+     "z": 9.4,
+     "hidden": true
+    },
+    "f0": {
+     "kind": "pizza",
+     "x": 540,
+     "y": 1200,
+     "scale": 0.7,
+     "z": 6,
+     "hidden": true
+    },
+    "f1": {
+     "kind": "pizza",
+     "x": 540,
+     "y": 1200,
+     "scale": 0.7,
+     "z": 6,
+     "hidden": true
+    },
+    "f2": {
+     "kind": "pizza",
+     "x": 540,
+     "y": 1200,
+     "scale": 0.7,
+     "z": 6,
+     "hidden": true
+    },
+    "f3": {
+     "kind": "pizza",
+     "x": 540,
+     "y": 1200,
+     "scale": 0.7,
+     "z": 6,
+     "hidden": true
+    }
+   },
+   "beats": [
+    {
+     "at": "+0",
+     "do": "sfx",
+     "sound": "whoosh_short",
+     "volume": 0.6
+    },
+    {
+     "at": "+0.1",
+     "do": "sfx",
+     "sound": "cash",
+     "volume": 0.8
+    },
+    {
+     "at": "+0.05",
+     "do": "clip",
+     "actor": "douglas",
+     "clip": "present",
+     "dur": 1.0
+    },
+    {
+     "at": "+0.1",
+     "do": "fx",
+     "actor": "douglas",
+     "fx": "shine",
+     "frames": 12
+    },
+    {
+     "at": "c4+0.90",
+     "do": "obj",
+     "object": "f0",
+     "opacity": 1,
+     "dur": 0.05
+    },
+    {
+     "at": "c4+0.90",
+     "do": "obj",
+     "object": "f0",
+     "to": [
+      870,
+      1000
+     ],
+     "dur": 0.5,
+     "ease": "easeOut"
+    },
+    {
+     "at": "c4+0.90",
+     "do": "sfx",
+     "sound": "whoosh_short",
+     "volume": 0.4
+    },
+    {
+     "at": "c4+1.15",
+     "do": "obj",
+     "object": "f1",
+     "opacity": 1,
+     "dur": 0.05
+    },
+    {
+     "at": "c4+1.15",
+     "do": "obj",
+     "object": "f1",
+     "to": [
+      180,
+      1020
+     ],
+     "dur": 0.5,
+     "ease": "easeOut"
+    },
+    {
+     "at": "c4+1.15",
+     "do": "sfx",
+     "sound": "whoosh_short",
+     "volume": 0.4
+    },
+    {
+     "at": "c4+1.40",
+     "do": "obj",
+     "object": "f2",
+     "opacity": 1,
+     "dur": 0.05
+    },
+    {
+     "at": "c4+1.40",
+     "do": "obj",
+     "object": "f2",
+     "to": [
+      990,
+      1100
+     ],
+     "dur": 0.5,
+     "ease": "easeOut"
+    },
+    {
+     "at": "c4+1.40",
+     "do": "sfx",
+     "sound": "whoosh_short",
+     "volume": 0.4
+    },
+    {
+     "at": "c4+1.65",
+     "do": "obj",
+     "object": "f3",
+     "opacity": 1,
+     "dur": 0.05
+    },
+    {
+     "at": "c4+1.65",
+     "do": "obj",
+     "object": "f3",
+     "to": [
+      90,
+      1080
+     ],
+     "dur": 0.5,
+     "ease": "easeOut"
+    },
+    {
+     "at": "c4+1.65",
+     "do": "sfx",
+     "sound": "whoosh_short",
+     "volume": 0.4
+    },
+    {
+     "at": "c4+1.00",
+     "do": "clip",
+     "actor": "extra75",
+     "clip": "cheer",
+     "dur": 1.2
+    },
+    {
+     "at": "c4+1.10",
+     "do": "clip",
+     "actor": "extra78",
+     "clip": "cheer",
+     "dur": 1.2
+    },
+    {
+     "at": "c4+1.20",
+     "do": "clip",
+     "actor": "extra77",
+     "clip": "cheer",
+     "dur": 1.2
+    },
+    {
+     "at": "c4+1.1",
+     "do": "clip",
+     "actor": "extra76",
+     "clip": "point",
+     "dur": 1.2
+    },
+    {
+     "at": "c4+1.0",
+     "do": "clip",
+     "actor": "douglas",
+     "clip": "offerItem",
+     "dur": 1.2
+    },
+    {
+     "at": "c4+1.6",
+     "do": "sfx",
+     "sound": "cash",
+     "volume": 0.7
+    },
+    {
+     "at": "c4+1.2",
+     "do": "obj",
+     "object": "w10",
+     "opacity": 1,
+     "dur": 0.08
+    },
+    {
+     "at": "c4+1.2",
+     "do": "obj",
+     "object": "w10",
+     "scale": 1.1,
+     "dur": 0.18,
+     "ease": "easeOut"
+    },
+    {
+     "at": "c4.end",
+     "do": "obj",
+     "object": "w10",
+     "opacity": 0,
+     "dur": 0.15
+    },
+    {
+     "at": "c4+2.0",
+     "do": "fx",
+     "actor": "douglas",
+     "fx": "shine",
+     "frames": 12
+    }
+   ],
+   "camera": [
+    {
+     "at": "+0",
+     "move": "cut",
+     "target": "douglas.head",
+     "zoom": 2.3,
+     "hold": true,
+     "keepZoom": true,
+     "offset": [
+      0,
+      120
+     ]
+    },
+    {
+     "at": "c4+0.7",
+     "move": "reveal",
+     "target": [
+      540,
+      720
+     ],
+     "zoom": 0.9,
+     "frames": 22,
+     "keepZoom": true,
+     "hold": true
+    }
+   ],
+   "focus": "douglas"
+  },
+  {
+   "id": "s04",
+   "start": "s03.end",
+   "end": "c6.end+0.2",
+   "set": "praca",
+   "setOptions": {
+    "frontBushes": []
+   },
+   "pacing": false,
+   "note": "V5: Tel entra CORRENDO e fura a fila, Douglas gira; estala os dedos, ajeita o cabelo; grita o desejo de braço pra cima; cortes, nada parado",
+   "actors": {
+    "tel": {
+     "x": -160,
+     "facing": "right",
+     "view": "q24",
+     "emotion": "smug"
+    },
+    "douglas": {
+     "x": 250,
+     "facing": "right",
+     "view": "q24",
+     "emotion": "happy",
+     "z": -0.5
+    },
+    "extra71": {
+     "x": 900,
+     "y": 1500,
+     "scale": 0.82,
+     "z": -1,
+     "facing": "left",
+     "view": "q24",
+     "emotion": "calm"
+    },
+    "extra74": {
+     "x": 110,
+     "y": 1500,
+     "scale": 0.82,
+     "z": -1,
+     "facing": "right",
+     "view": "q24",
+     "emotion": "calm"
+    }
+   },
+   "objects": {
+    "portal": {
+     "kind": "portal",
+     "x": 560,
+     "y": 1600,
+     "scale": 0.9,
+     "z": -0.5
+    }
+   },
+   "beats": [
+    {
+     "at": "+0",
+     "do": "walk",
+     "actor": "tel",
+     "to": 540,
+     "dur": 0.8,
+     "clip": "run"
+    },
+    {
+     "at": "+0",
+     "do": "sfx",
+     "sound": "whoosh_short",
+     "volume": 0.7
+    },
+    {
+     "at": "+0.35",
+     "do": "clip",
+     "actor": "douglas",
+     "clip": "flinch",
+     "dur": 0.8
+    },
+    {
+     "at": "+0.4",
+     "do": "fx",
+     "actor": "douglas",
+     "fx": "confusion",
+     "frames": 30
+    },
+    {
+     "at": "+0.4",
+     "do": "sfx",
+     "sound": "squeak",
+     "volume": 0.6
+    },
+    {
+     "at": "+0.9",
+     "do": "emotion",
+     "actor": "tel",
+     "value": "smug"
+    },
+    {
+     "at": "+1.0",
+     "do": "clip",
+     "actor": "tel",
+     "clip": "handsHips",
+     "dur": 1.3
+    },
+    {
+     "at": "c5+1.3",
+     "do": "fx",
+     "actor": "tel",
+     "fx": "shine",
+     "frames": 12
+    },
+    {
+     "at": "c5+1.2",
+     "do": "look",
+     "actor": "extra71",
+     "target": "tel"
+    },
+    {
+     "at": "c5+2.4",
+     "do": "clip",
+     "actor": "tel",
+     "clip": "scratchHead",
+     "dur": 0.6
+    },
+    {
+     "at": "c6",
+     "do": "talk",
+     "actor": "tel"
+    },
+    {
+     "at": "c6",
+     "do": "clip",
+     "actor": "tel",
+     "clip": "pointUp",
+     "dur": 2.6
+    },
+    {
+     "at": "c6",
+     "do": "fx",
+     "fx": "focusLines",
+     "frames": 50
+    },
+    {
+     "at": "c6",
+     "do": "fx",
+     "actor": "tel",
+     "fx": "goldAura",
+     "frames": 80
+    },
+    {
+     "at": "c6",
+     "do": "sfx",
+     "sound": "whoosh_up",
+     "volume": 0.7
+    },
+    {
+     "at": "c6+0.6",
+     "do": "clip",
+     "actor": "douglas",
+     "clip": "cheer",
+     "dur": 1.6
+    },
+    {
+     "at": "c6+0.8",
+     "do": "clip",
+     "actor": "extra71",
+     "clip": "cheer",
+     "dur": 1.4
+    },
+    {
+     "at": "c6.end",
+     "do": "sfx",
+     "sound": "magic",
+     "volume": 0.9
+    }
+   ],
+   "camera": [
+    {
+     "at": "+0",
+     "move": "cut",
+     "target": [
+      540,
+      1120
+     ],
+     "zoom": 1.1,
+     "hold": true,
+     "keepZoom": true
+    },
+    {
+     "at": "+1.0",
+     "move": "cut",
+     "target": "tel.head",
+     "zoom": 1.8,
+     "hold": true,
+     "keepZoom": true,
+     "offset": [
+      0,
+      170
+     ]
+    },
+    {
+     "at": "c5+1.9",
+     "move": "cut",
+     "target": "douglas.head",
+     "zoom": 1.9,
+     "hold": true,
+     "keepZoom": true,
+     "offset": [
+      170,
+      150
+     ]
+    },
+    {
+     "at": "c5+2.4",
+     "move": "cut",
+     "target": "tel.head",
+     "zoom": 2.2,
+     "hold": true,
+     "keepZoom": true,
+     "offset": [
+      0,
+      110
+     ]
+    },
+    {
+     "at": "c6",
+     "move": "cut",
+     "target": "tel.head",
+     "zoom": 2.4,
+     "hold": true,
+     "keepZoom": true,
+     "offset": [
+      0,
+      80
+     ]
+    },
+    {
+     "at": "c6+1.4",
+     "move": "cut",
+     "target": [
+      540,
+      1080
+     ],
+     "zoom": 1.2,
+     "hold": true,
+     "keepZoom": true
+    },
+    {
+     "at": "c6.end-0.4",
+     "move": "cut",
+     "target": "tel",
+     "zoom": 1.35,
+     "hold": true,
+     "keepZoom": true
+    }
+   ],
+   "focus": "tel"
+  },
+  {
+   "id": "s05",
+   "start": "s04.end",
+   "end": "end",
+   "set": "fantasia",
+   "note": "mundo do filme: luz dourada, vento no cabelo, partículas; o dragão cruza o céu cuspindo fogo; Tel herói",
+   "actors": {
+    "tel": {
+     "x": 380,
+     "facing": "right",
+     "view": "q24",
+     "emotion": "smug"
+    }
+   },
+   "objects": {
+    "dragon": {
+     "kind": "dragon",
+     "x": -500,
+     "y": 520,
+     "scale": 0.9,
+     "z": -1
+    }
+   },
+   "beats": [
+    {
+     "at": "+0",
+     "do": "fx",
+     "actor": "tel",
+     "fx": "goldAura",
+     "frames": 200
+    },
+    {
+     "at": "+0",
+     "do": "fx",
+     "actor": "tel",
+     "fx": "confetti",
+     "frames": 60
+    },
+    {
+     "at": "c8",
+     "do": "sfx",
+     "sound": "wind",
+     "volume": 0.8
+    },
+    {
+     "at": "c8",
+     "do": "walk",
+     "actor": "tel",
+     "to": 760,
+     "dur": 1.1,
+     "clip": "run"
+    },
+    {
+     "at": "c8",
+     "do": "fx",
+     "actor": "tel",
+     "fx": "trail",
+     "frames": 30
+    },
+    {
+     "at": "c8+1.2",
+     "do": "clip",
+     "actor": "tel",
+     "clip": "telLookUp",
+     "dur": 1.0
+    },
+    {
+     "at": "c9",
+     "do": "obj",
+     "object": "dragon",
+     "to": [
+      1500,
+      420
+     ],
+     "dur": 3.2,
+     "ease": "linear"
+    },
+    {
+     "at": "c9",
+     "do": "sfx",
+     "sound": "whoosh_up",
+     "volume": 0.7
+    },
+    {
+     "at": "c9+0.8",
+     "do": "react",
+     "actor": "tel",
+     "name": "alegria"
+    },
+    {
+     "at": "c9+1.6",
+     "do": "clip",
+     "actor": "tel",
+     "clip": "pointUp",
+     "dur": 1.6
+    },
+    {
+     "at": "c9+1.6",
+     "do": "fx",
+     "fx": "speedLines",
+     "frames": 30
+    }
+   ],
+   "camera": [
+    {
+     "at": "+0",
+     "move": "cut",
+     "target": "tel",
+     "zoom": 1.6,
+     "offset": [
+      0,
+      -60
+     ],
+     "hold": true
+    },
+    {
+     "at": "c8",
+     "move": "emotional",
+     "target": "tel.head",
+     "zoom": 2.3,
+     "lag": 14,
+     "hold": true
+    },
+    {
+     "at": "c9",
+     "move": "reveal",
+     "target": [
+      540,
+      800
+     ],
+     "zoom": 1.0,
+     "frames": 30,
+     "hold": true
+    }
+   ],
+   "focus": "tel"
+  }
+ ]
+}

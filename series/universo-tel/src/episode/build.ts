@@ -403,6 +403,7 @@ export async function buildScene(ep: Episode, index: number): Promise<BuiltScene
   const S = STAND / height;
   const set = SETS[s.set]!;
   const setArt = set.build(s.setOptions ?? {});
+  const groundZ = ((setArt.layers as { id: string; z: number }[]).find((l) => l.id === "ground")?.z ?? -Infinity);
   const lt = (ref: string | number) => Math.max(0, Math.min(dur, localTime(ref, ep, start)));
   const fr = (t: number) => Math.round(t * fps);
   const sc: Record<string, unknown>[] = [];
@@ -425,7 +426,11 @@ export async function buildScene(ep: Episode, index: number): Promise<BuiltScene
     const ax = cb ? cb.x + (a.carriedBy!.dx ?? 34) * cbS * cbDir : a.x;
     const ay = cb ? (cb.y ?? set.floor) - (a.carriedBy!.dy ?? 250) * cbS : a.y ?? (a.seated ? set.floor + SEAT_DROP * (a.scale ?? 1) : set.floor);
     xNow[id] = ax;
-    actors.push({ id, character: c, x: ax, y: ay, z: a.z ?? (cb ? (cb.z ?? Object.keys(s.actors).indexOf(a.carriedBy!.actor)) + 0.5 : actors.length), scale, ...((cb ? cb.facing : a.facing) === "left" ? { flip: true } : {}) });
+    // V6: a standing actor is never drawn behind the set's ground plane (z <= ground z hid every body
+    // below the head: the V5 "cut-off crowd"). Depth order among such actors is kept, just above the ground.
+    let az = a.z ?? (cb ? (cb.z ?? Object.keys(s.actors).indexOf(a.carriedBy!.actor)) + 0.5 : actors.length);
+    if (!(a as any).behindGround && az <= groundZ) az = groundZ + 0.05 + (az + 10) * 0.004;
+    actors.push({ id, character: c, x: ax, y: ay, z: az, scale, ...((cb ? cb.facing : a.facing) === "left" ? { flip: true } : {}) });
     if (cb) { const cc = characterOf(a.carriedBy!.actor, s)!; ensureClip(characters[cc] as Doc, "carry"); sc.push({ actor: a.carriedBy!.actor, at: 0, action: "play", clip: "carry", loop: true, layer: 1, fadeIn: 0 }); }
     if (a.hidden) sc.push({ actor: id, at: 0, action: "set", channel: "opacity", value: 0, duration: 0 });
     if (isAnimal(c)) {

@@ -16,6 +16,12 @@
  *   CAPTION_FACE    a caption covers a face or a held prop
  *   CAPTION_SYNC    a caption starts well before or after the voice
  *   OFFSCREEN_PROP  a held prop the camera was told to look at is out of frame
+ *   ACTOR_TINY      (V6) a visible actor is drawn under 9% of the frame height for over a second
+ *                   (too far back: the V5 crowd sank behind the curb and read as cut-off heads)
+ *   ACTOR_BEHIND_GROUND (V6) the script puts an actor at z <= the ground plane (build lifts it; info)
+ *   EMPTY_SHOT      (V6) no actor's head is in frame for 0.8 s or more
+ *   STATIC_SHOT     (V6) one shot holds over 4 s with fewer than 2 events in it
+ *   CAPTION_SAFE    (V6) a caption leaves the 9:16 safe area (platform UI: top 8%, bottom 16%, sides 5%)
  * Writes out/episodes/<id>/qa/report.json + report.md; `--stills` renders the flagged moments.
  */
 import { mkdirSync, writeFileSync } from "node:fs";
@@ -85,6 +91,11 @@ export async function auditScene(ep: Episode, i: number, b?: BuiltScene): Promis
     if (!cp) continue;
     const rel = released.get(oid);
     let drift = 0, onFace = 0, floatRun = 0, lastY = NaN, flagged = { d: false, f: false, fl: false };
+    // V6: a physics body rests with its CENTRE half its size above the floor (the V5 check flagged
+    // every pizza slice lying on the stage as "floating")
+    const dp = ((b.doc as any).props ?? []).find((p: any) => p.id === oid);
+    const box = dp?.body?.shape?.box as [number, number] | undefined;
+    const restLift = box ? (Math.max(box[0], box[1]) / 2) * (dp.scale ?? 1) : 0;
     for (let f = 0; f < n; f += 2) {
       const t = f / fps, pl = propPlacement(c, cp as never, t) as any;
       if (pl.opacity < 0.2) { floatRun = 0; continue; }
@@ -108,7 +119,7 @@ export async function auditScene(ep: Episode, i: number, b?: BuiltScene): Promis
       } else if (rel !== undefined && t > rel + LIMITS.floatFor) {
         const still = Math.abs(pl.y - lastY) < 0.5;
         // a hidden prop (faded out after it fell behind a table, say) cannot be seen floating
-        if (still && pl.y < floor - 40 && propOpa(oid, t) > 0.05) floatRun++; else floatRun = 0;
+        if (still && pl.y < floor - 40 - restLift && propOpa(oid, t) > 0.05) floatRun++; else floatRun = 0;
         if (floatRun >= 6 && !flagged.fl) { add(f, "PROP_FLOATING", "error", `${oid} (${o.kind}) rests in the air at y ${Math.round(pl.y)} (floor ${floor})`); flagged.fl = true; }
       }
       lastY = pl.y;
@@ -138,6 +149,41 @@ export async function auditScene(ep: Episode, i: number, b?: BuiltScene): Promis
     }
   }
 
+  // ---- V6: actors drawn too small, empty shots
+  {
+    const gz = ((b.doc as any).layers ?? []).find((l: any) => l.id === "ground")?.z;
+    for (const [id, a] of Object.entries(s.actors)) if (gz !== undefined && (a as any).z !== undefined && (a as any).z <= gz && !(a as any).behindGround)
+      add(0, "ACTOR_BEHIND_GROUND", "info", `${id} scripted at z ${(a as any).z} (ground ${gz}): would be cut off at the waist; build lifts it above the ground`);
+    const heads = Object.keys(s.actors);
+    let empty = 0, emptyFlag = false;
+    const tiny = new Map<string, number>(), tinyFlag = new Set<string>();
+    for (let f = 0; f < n; f += 3) {
+      const t = f / fps;
+      let anyIn = false;
+      for (const id of heads) {
+        const ca = (b.compiled as any).actors.find((x: any) => x.id === id);
+        if (!ca) continue;
+        const st = actorPlacementState(ca, t) as any;
+        if (st.opacity < 0.2) continue;
+        let hp: Vec, fp: Vec;
+        try { hp = head(id, t); fp = screenPoint(c, [st.x, st.y] as Vec, t) as Vec; } catch { continue; }
+        if (inFrame(hp, 0)) anyIn = true;
+        const hgt = fp[1] - hp[1];
+        if (inFrame(hp, 0) && hgt > 0 && hgt < 0.09 * H) tiny.set(id, (tiny.get(id) ?? 0) + 1); else tiny.set(id, 0);
+        if ((tiny.get(id) ?? 0) >= 10 && !tinyFlag.has(id)) { add(f, "ACTOR_TINY", "warn", `${id} is only ${Math.round((hgt / H) * 100)}% of the frame tall (too far back: reads as a cut-off figure)`); tinyFlag.add(id); }
+      }
+      empty = anyIn ? 0 : empty + 3;
+      if (empty >= Math.round(0.8 * fps) && !emptyFlag && heads.length) { add(f, "EMPTY_SHOT", "warn", `no character in frame for 0.8 s+`); emptyFlag = true; }
+    }
+    const cs = [0, ...[...b.cam.cuts].filter((x) => x > 0 && x < n).sort((x, y) => x - y), n];
+    const evs: number[] = [];
+    for (const bt of s.beats ?? []) { try { evs.push(lt(bt.at) * fps); } catch { /* */ } }
+    for (let k = 1; k < cs.length; k++) {
+      const a = cs[k - 1]!, z = cs[k]!;
+      if (z - a > 4 * fps && evs.filter((e) => e >= a && e < z).length < 2) add(a, "STATIC_SHOT", "warn", `a ${((z - a) / fps).toFixed(1)} s shot with fewer than 2 events`);
+    }
+  }
+
   // ---- camera: blur and shot length
   let blurRun = 0;
   for (let f = 0; f < n; f++) {
@@ -164,6 +210,8 @@ export function auditCaptions(ep: Episode, built: BuiltScene[]): Finding[] {
     const box = { x0: (W - p.layout.width) / 2 - pad, x1: (W + p.layout.width) / 2 + pad, y0: cy - p.layout.height / 2 - pad, y1: cy + p.layout.height / 2 + pad };
     const hits = [0.1, 0.5, 0.9].some((u) => avoidBoxes(b, g.start + (g.end - g.start) * u - b.f0 / ep.fps).some((o) => Math.min(box.x1, o.x1) > Math.max(box.x0, o.x0) && Math.min(box.y1, o.y1) > Math.max(box.y0, o.y0)));
     const text = g.words.map((w) => w.text).join(" ");
+    if (box.x0 < 0.05 * W || box.x1 > 0.95 * W || box.y0 < 0.08 * H || box.y1 > 0.84 * H)
+      out.push({ scene: b.id, t: Math.round(g.start * 100) / 100, code: "CAPTION_SAFE", level: "warn", msg: `"${text}" leaves the safe area (box y ${Math.round(box.y0)}–${Math.round(box.y1)}, x ${Math.round(box.x0)}–${Math.round(box.x1)})` });
     if (hits) out.push({ scene: b.id, t: Math.round(g.start * 100) / 100, code: "CAPTION_FACE", level: "warn", msg: `"${text}" (${p.zone}) touches a face or a held prop` });
     if (rms(g.start, g.start + 0.25) < thr && rms(g.start - 0.3, g.start) < thr && rms(g.start + 0.25, g.start + 0.55) >= thr)
       out.push({ scene: b.id, t: Math.round(g.start * 100) / 100, code: "CAPTION_SYNC", level: "warn", msg: `"${text}" appears ~0.25 s before the voice` });

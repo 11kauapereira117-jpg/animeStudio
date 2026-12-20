@@ -81,7 +81,23 @@ async function main() {
   const built: BuiltScene[] = [];
   for (let i = 0; i < ep.scenes.length; i++) built.push(await buildScene(ep, i));
   writeFileSync(`${OUT}/characters.json`, JSON.stringify(characters));
-  const charsKey = sha(JSON.stringify(characters));
+  // V6: a scene's frames depend only on the characters IT uses — adding an extra to one scene must not
+  // invalidate every other scene's frame cache (the V5 cause of full re-renders after any edit).
+  // V6: a scene's frames depend only on the characters IT uses, and of each character only on the clips
+  // that scene names: the shared character docs accumulate every scene's clips (ensureClip), so a clip
+  // added or dropped in one scene used to invalidate every other scene with that actor (V5 full re-renders).
+  const BASE_CLIPS = new Set(["turn", "idle", "walk", "run", "sneak"]);
+  const charsKeyFor = (doc: any) => {
+    const used = JSON.stringify(doc);
+    const ids = [...new Set<string>((doc.actors ?? []).map((a: any) => a.character ?? a.id))].sort();
+    return sha(JSON.stringify(ids.map((k) => {
+      const ch = (characters as any)[k];
+      if (!ch) return [k, null];
+      const { clips, ...rest } = ch;
+      const cl = Object.keys(clips ?? {}).sort().filter((n) => BASE_CLIPS.has(n) || used.includes(`"${n}"`)).map((n) => [n, clips[n]]);
+      return [k, rest, cl];
+    })));
+  };
   const caps = captionsFor(ep, built);
   writeFileSync(`${OUT}/captions.json`, JSON.stringify(caps.map((c) => ({ start: c.group.start, end: c.group.end, text: c.group.words.map((w) => w.text).join(" "), zone: c.zone, size: c.layout.size, lines: c.layout.lines.length }))));
   // production modes (Performance Engine V4): draft = 360 px, no camera post blur; preview = 720; final = 1080
@@ -123,7 +139,7 @@ async function main() {
       const plan: SegmentPlan = {
         id: b.id, fps: ep.fps, width, f0: b.f0, frames: b.times.length, times: b.times, post: b.post,
         captions: b.times.map((_, f) => capAt(caps, (b.f0 + f) / ep.fps, ep.fps)),
-        sceneKey: sha(JSON.stringify(b.doc)), charsKey,
+        sceneKey: sha(JSON.stringify(b.doc)), charsKey: charsKeyFor(b.doc),
       };
       if (pool) {
         // V4.1: one persistent worker pool for the whole episode (src/perf/pool.ts)
