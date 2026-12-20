@@ -8,8 +8,9 @@
 import { objectDef2, OBJECT_KINDS2, type ObjectKind2 } from "./objects2";
 import { objectDef3, OBJECT_KINDS3, type ObjectKind3 } from "./objects3";
 import { objectDef4, OBJECT_KINDS4, type ObjectKind4 } from "./objects4";
+import { objectDef5, OBJECT_KINDS5, type ObjectKind5 } from "./objects5";
 
-export type ObjectKind = "ring" | "bouquet" | "hanky" | "giftBox" | "charger" | "fork" | "camera" | "calendar" | "mask" | "pepper" | "crumb" | "counter" | "phone" | "pepperMill" | "broom" | "menu" | "pills" | "status" | ObjectKind2 | ObjectKind3 | ObjectKind4;
+export type ObjectKind = "ring" | "bouquet" | "hanky" | "giftBox" | "charger" | "fork" | "camera" | "calendar" | "mask" | "pepper" | "crumb" | "counter" | "phone" | "pepperMill" | "broom" | "menu" | "pills" | "status" | ObjectKind2 | ObjectKind3 | ObjectKind4 | ObjectKind5;
 
 export interface ObjectDef {
   art: string;
@@ -19,12 +20,21 @@ export interface ObjectDef {
   grab?: Record<string, unknown>;
 }
 
-export const OBJECT_KINDS: ObjectKind[] = ["ring", "bouquet", "hanky", "giftBox", "charger", "fork", "camera", "calendar", "mask", "pepper", "crumb", "counter", "phone", "pepperMill", "broom", "menu", "pills", "status", ...OBJECT_KINDS2, ...OBJECT_KINDS3, ...OBJECT_KINDS4];
+export const OBJECT_KINDS: ObjectKind[] = ["ring", "bouquet", "hanky", "giftBox", "charger", "fork", "camera", "calendar", "mask", "pepper", "crumb", "counter", "phone", "pepperMill", "broom", "menu", "pills", "status", ...OBJECT_KINDS2, ...OBJECT_KINDS3, ...OBJECT_KINDS4, ...OBJECT_KINDS5];
 
 export function objectDef(kind: ObjectKind, ink: string, line: number, label = ""): ObjectDef {
   if ((OBJECT_KINDS2 as string[]).includes(kind)) return objectDef2(kind as ObjectKind2, ink, line, label);
   if ((OBJECT_KINDS3 as string[]).includes(kind)) return objectDef3(kind as ObjectKind3, ink, line, label);
   if ((OBJECT_KINDS4 as string[]).includes(kind)) return objectDef4(kind as ObjectKind4, ink, line, label);
+  if ((OBJECT_KINDS5 as string[]).includes(kind)) {
+    const d = objectDef5(kind as ObjectKind5, ink, line, label);
+    const icon = kind === "card" ? label.split("|")[2] : undefined;
+    if (icon && (OBJECT_KINDS as string[]).includes(icon.split(":")[0]!)) {
+      const [k, l = "", sc = "0.5", dy = "0"] = icon.split(":");
+      d.art += `<g transform="translate(0 ${-36 + Number(dy)}) scale(${sc})">${objectDef(k as ObjectKind, ink, line, l).art}</g>`;
+    }
+    return d;
+  }
   const s = (fill: string, w = line * 2) => `fill="${fill}" stroke="${ink}" stroke-width="${w}" stroke-linejoin="round"`;
   switch (kind) {
     case "ring":
