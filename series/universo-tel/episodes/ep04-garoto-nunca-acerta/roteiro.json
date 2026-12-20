@@ -1456,6 +1456,7 @@
      "w": 560
     }
    },
+   "pacing": false,
    "note": "o cotovelo escorrega (squeak), câmera lenta, a cara no vidro (glass thud), o pão voa da mão do padeiro; a plateia ri; reações individuais",
    "actors": {
     "tel": {
@@ -1509,12 +1510,25 @@
      "at": "c18+0.15",
      "do": "react",
      "actor": "tel",
-     "name": "desmaio"
+     "name": "susto"
     },
     {
      "at": "c18+0.5",
      "do": "freeze",
      "frames": 8
+    },
+    {
+     "at": "c18+0.8",
+     "do": "emotion",
+     "actor": "tel",
+     "value": "dizzy"
+    },
+    {
+     "at": "c18+0.9",
+     "do": "fx",
+     "actor": "tel",
+     "fx": "confusion",
+     "frames": 40
     },
     {
      "at": "c18+0.75",
@@ -1580,10 +1594,23 @@
      "dur": 2.2
     },
     {
-     "at": "c19+0.3",
+     "at": "c19+0.9",
+     "do": "emotion",
+     "actor": "tel",
+     "value": "embarrassed"
+    },
+    {
+     "at": "c19+1.0",
      "do": "fx",
-     "actor": "julia",
-     "fx": "bgPink",
+     "actor": "tel",
+     "fx": "blush",
+     "frames": 12
+    },
+    {
+     "at": "c19+2.4",
+     "do": "fx",
+     "actor": "tel",
+     "fx": "gloom",
      "frames": 30
     }
    ],
@@ -1592,14 +1619,19 @@
      "at": "+0",
      "move": "cut",
      "target": "tel",
-     "zoom": 1.35,
-     "hold": true
+     "zoom": 1.35
+    },
+    {
+     "at": "c17+1.2",
+     "move": "snap",
+     "target": "tel.head",
+     "zoom": 2.3
     },
     {
      "at": "c18",
      "move": "punch",
      "target": "tel.head",
-     "zoom": 2.6,
+     "zoom": 2.7,
      "lag": 2,
      "hold": true
     },
@@ -1619,14 +1651,22 @@
      "at": "c19+0.3",
      "move": "snap",
      "target": "julia.head",
-     "zoom": 2.4,
+     "zoom": 2.3,
      "hold": true
     },
     {
-     "at": "c19+1.6",
+     "at": "c19+1.2",
      "move": "snap",
      "target": "padeiro.head",
-     "zoom": 2.4
+     "zoom": 2.3,
+     "hold": true
+    },
+    {
+     "at": "c19+2.0",
+     "move": "cut",
+     "target": "tel",
+     "zoom": 1.3,
+     "hold": true
     }
    ],
    "focus": "tel"

@@ -109,18 +109,19 @@ s07={"id":"s07","start":"s06.end","end":"c16.end+0.45","set":"padaria","setOptio
   keep(cam("c16+1.5","punch","tel.head",2.7))]}
 
 # ================= CENA 8 — a vitrine de vidro (c17-c19)
-s08={"id":"s08","start":"s07.end","end":"c19.end+0.15","set":"padaria","setOptions":{"vitrine":{"x":760,"w":560}},
+s08={"id":"s08","start":"s07.end","end":"c19.end+0.15","set":"padaria","setOptions":{"vitrine":{"x":760,"w":560}},"pacing":False,
  "note":"o cotovelo escorrega (squeak), câmera lenta, a cara no vidro (glass thud), o pão voa da mão do padeiro; a plateia ri; reações individuais",
  "actors":{"tel":{"x":560,"facing":"left","view":"q24","emotion":"smug"},"julia":{"x":220,"facing":"right","view":"q24","emotion":"calm"},
   "padeiro":{"x":900,"facing":"left","view":"q24","emotion":"annoyed","z":-1}},
  "objects":{"bread":{"kind":"bread","heldBy":"padeiro","anchor":"hand"}},
  "beats":[sfx("c17+0.4","glass_thud",0.25),
-  sfx("c18","squeak",0.9), FX("tel","c18","smear",8), B("c18+0.15","react","tel",name="desmaio"), B("c18+0.5","freeze",frames=8),
+  sfx("c18","squeak",0.9), FX("tel","c18","smear",8), B("c18+0.15","react","tel",name="susto"), B("c18+0.5","freeze",frames=8), B("c18+0.8","emotion","tel",value="dizzy"), FX("tel","c18+0.9","confusion",40),
   sfx("c18+0.75","glass_thud",1.0), FX("tel","c18+0.75","impact"), FX("tel","c18+0.8","squash",10),
   B("c18+2.2","drop","padeiro",object="bread",velocity=[-700,-1300]), sfx("c18+2.2","swish",0.8), FX("padeiro","c18+2.2","wideEyes",20),
-  sfx("c19","audience_laugh",1.0), *laughs(["julia","padeiro"],"c19+0.3",2.2), FX("julia","c19+0.3","bgPink",30)],
- "camera":[keep(cam("+0","cut","tel",1.35)), keep(cam("c18","punch","tel.head",2.6,lag=2)),
-  {"at":"c18+0.75","shake":14,"frames":10}, keep(cam("c18+2.2","whip","padeiro.head",2.2)), keep(cam("c19+0.3","snap","julia.head",2.4)), cam("c19+1.6","snap","padeiro.head",2.4)]}
+  sfx("c19","audience_laugh",1.0), *laughs(["julia","padeiro"],"c19+0.3",2.2), B("c19+0.9","emotion","tel",value="embarrassed"), FX("tel","c19+1.0","blush"), FX("tel","c19+2.4","gloom",30)],
+ "camera":[cam("+0","cut","tel",1.35), cam("c17+1.2","snap","tel.head",2.3), keep(cam("c18","punch","tel.head",2.7,lag=2)),
+  {"at":"c18+0.75","shake":14,"frames":10}, keep(cam("c18+2.2","whip","padeiro.head",2.2)), keep(cam("c19+0.3","snap","julia.head",2.3)),
+  keep(cam("c19+1.2","snap","padeiro.head",2.3)), keep(cam("c19+2.0","cut","tel",1.3))]}
 
 # ================= CENA 9 — o telão (c20-c22)
 s09={"id":"s09","start":"s08.end","end":"c22.end+0.2","set":"rua",
