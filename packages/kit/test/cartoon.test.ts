@@ -97,6 +97,17 @@ describe("sitcom characters", () => {
   });
 });
 
+describe("vampire fangs", () => {
+  it("draws two white fangs under the upper lip in the faces that show the mouth, and none without", () => {
+    const base: CartoonLook = { name: "v", build: "teen", skin: "#e8d0c4", hair: "long", hairColor: "#1a1218", top: "tee", topColor: "#c8324a", bottom: "pants", bottomColor: "#24202c", shoes: "canvas" };
+    const count = (l: CartoonLook) => (JSON.stringify(cartoonCharacter(l, { style: "painted" })).match(/#ffffff/g) ?? []).length;
+    const without = count(base), withF = count({ ...base, fangs: true });
+    // two fangs in each face view that shows the mouth
+    expect(withF - without).toBeGreaterThanOrEqual(8);
+    expect(validateToon(cartoonCharacter({ ...base, fangs: true }, { style: "painted" })).ok).toBe(true);
+  }, 60000);
+});
+
 describe("anatomy", () => {
   it("every build, nose and jaw makes an anatomy that keeps the rules", () => {
     for (const build of ["child", "kid", "teen", "woman", "man", "big", "elder"] as const)

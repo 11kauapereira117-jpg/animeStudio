@@ -7,7 +7,7 @@ import type { AnimalLook, CartoonLook } from "@anime-studio/kit";
 
 export type MainCastId = "tel" | "nina" | "otavio";
 /** Episode 1 cast ("Cada espirro te faz voltar pro ex"): original characters in style D. */
-export type GuestCastId = "julia" | "bia" | "mae" | "pai" | "sogra" | "garcom" | "noiva" | "noivo" | "exNoiva" | "senhora" | "senhor" | "carente" | "prefeito" | "padre" | "fotografo" | "maeNoiva" | "roberto" | "marido" | "esposa" | "fiscal" | "multado" | "professora" | "colegaA" | "colegaB" | "colegaC" | "colegaD" | "empresario" | "maeEmp" | "namorado" | "namorada" | "maeNamorado" | "menino" | "maeMenino" | "avo" | "liaKid" | "maeBanho" | "douglas" | "padeiro" | "lanterninha";
+export type GuestCastId = "julia" | "bia" | "mae" | "pai" | "sogra" | "garcom" | "noiva" | "noivo" | "exNoiva" | "senhora" | "senhor" | "carente" | "prefeito" | "padre" | "fotografo" | "maeNoiva" | "roberto" | "marido" | "esposa" | "fiscal" | "multado" | "professora" | "colegaA" | "colegaB" | "colegaC" | "colegaD" | "empresario" | "maeEmp" | "namorado" | "namorada" | "maeNamorado" | "menino" | "maeMenino" | "avo" | "liaKid" | "maeBanho" | "douglas" | "padeiro" | "lanterninha" | "lucas" | "julia5" | "mae5" | "maeVamp" | "padeiro5" | "professora5" | "rei" | "antonio";
 export type CastId = MainCastId | GuestCastId;
 
 export interface CastMember {
@@ -411,6 +411,58 @@ const GUESTS: Record<GuestCastId, CastMember> = {
       top: "blazer", topColor: "#f7f5ef", top2: "#c8324a", bottom: "pants", bottomColor: "#1f1b26", shoes: "dress", shoeColor: "#141218", tie: "#1f1b26" },
     detail: {}, prop: "mug",
   },
+  // ---- EP05 "O Último Caçador de Vampiros"
+  lucas: {
+    id: "lucas", role: "The 12-year-old vampire hunter — Tel's identity (tuft + one blue lock) with brown hair, oversized dark jacket over a white tee, jeans, a garlic necklace",
+    look: { name: "Lucas", build: "teen", skin: "#e8b28a", hair: "tuft", hairColor: "#6b4226",
+      top: "jacket", topColor: "#b5413a", top2: "#2f3448", bottom: "pants", bottomColor: "#3c5a86",
+      shoes: "sneakers", shoeColor: "#d9493c", socks: "#f4f1ea", limbs: "normal" },
+    detail: {}, streak: { color: "#3d8fe0", dark: "#2a66a8" }, prop: "phone",
+  },
+  julia5: {
+    id: "julia5", role: "Júlia (EP05) — a vampire girl, the vampire king's daughter: long black hair, casual dark jacket with red, small fangs",
+    look: { name: "Júlia", build: "teen", female: true, skin: "#f3d6c4", hair: "long", hairColor: "#1a1218", accent: "#c8324a",
+      top: "jacket", topColor: "#c8324a", top2: "#24202c", bottom: "pants", bottomColor: "#24202c", shoes: "canvas", shoeColor: "#c8324a",
+      earrings: true, jaw: "pointy", limbs: "normal", fangs: true },
+    detail: {}, prop: "phone",
+  },
+  mae5: {
+    id: "mae5", role: "Lucas's mother — the series' mother (bun, lilac blouse) in purple trousers; a 230-year-old vampire",
+    look: { name: "Mãe", build: "woman", female: true, heavy: 0.25, skin: "#e8b28a", hair: "bun", hairColor: "#5a3a2a",
+      top: "blouse", topColor: "#b9a2d6", bottom: "pants", bottomColor: "#6b4a8a", shoes: "sandals", shoeColor: "#8a5a3c", earrings: true, limbs: "normal" },
+    detail: {}, prop: "mug",
+  },
+  maeVamp: {
+    id: "maeVamp", role: "The same mother, revealed: identical face and clothes, fangs (red eyes are an FX)",
+    look: { name: "Mãe", build: "woman", female: true, heavy: 0.25, skin: "#e8b28a", hair: "bun", hairColor: "#5a3a2a",
+      top: "blouse", topColor: "#b9a2d6", bottom: "pants", bottomColor: "#6b4a8a", shoes: "sandals", shoeColor: "#8a5a3c", earrings: true, limbs: "normal", fangs: true },
+    detail: {}, prop: "mug",
+  },
+  padeiro5: {
+    id: "padeiro5", role: "The vampire baker — the series' baker with fangs, permanently tired",
+    look: { name: "Padeiro", build: "man", heavy: 0.4, skin: "#e6c4ae", limbs: "normal", hair: "receding", hairColor: "#4a3a30", moustache: true, nose: "round",
+      top: "shirt", topColor: "#f7f5ef", top2: "#f7f5ef", apron: "#f4f1ea", hat: "flatCap", hatColor: "#f4f1ea", bottom: "pants", bottomColor: "#6b5a4a", shoes: "dress", shoeColor: "#3a2a24", fangs: true } as any,
+    detail: {}, prop: "mug",
+  },
+  professora5: {
+    id: "professora5", role: "The vampire teacher — hair up in a bun, glasses, formal blazer, discreet fangs, strict",
+    look: { name: "Professora", build: "woman", female: true, tall: 1.05, skin: "#ecd2c4", limbs: "normal", hair: "bun", hairColor: "#2a1c24", glasses: true, jaw: "pointy",
+      top: "blazer", topColor: "#2a2630", top2: "#8a1f2b", bottom: "longSkirt", bottomColor: "#2a2630", shoes: "heels", shoeColor: "#141218", lipstick: "#8a1f2b", fangs: true },
+    detail: {}, prop: "book",
+  },
+  rei: {
+    id: "rei", role: "The vampire king — tall, grey hair, black cape, gold crown, pale, fangs (red eyes as FX)",
+    look: { name: "Rei", build: "man", tall: 1.14, skin: "#e3d3cb", limbs: "normal", hair: "sidePart", hairColor: "#b9b4ad", jaw: "pointy",
+      top: "blazer", topColor: "#1a161e", top2: "#8a1424", bottom: "pants", bottomColor: "#1a161e", shoes: "dress", shoeColor: "#0e0c10",
+      cape: "#14101a", fangs: true } as any,
+    detail: {}, prop: "mug",
+  },
+  antonio: {
+    id: "antonio", role: "Seu Antônio, the neighbour vampire — balding, grey moustache, wine cardigan, polite",
+    look: { name: "Seu Antônio", build: "man", heavy: 0.3, skin: "#e6d0c4", limbs: "normal", hair: "receding", hairColor: "#8b8780", moustache: true, nose: "round",
+      top: "cardigan", topColor: "#7a2436", top2: "#e8e2d8", bottom: "pants", bottomColor: "#4a4250", shoes: "dress", shoeColor: "#2a2028", fangs: true } as any,
+    detail: {}, prop: "mug",
+  },
 };
 Object.assign(CAST, GUESTS);
 export const GUEST_IDS = Object.keys(GUESTS) as GuestCastId[];
@@ -438,5 +490,8 @@ export function extraLook(seed: number): CartoonLook {
     bottom: pick(female ? ["skirt", "pants", "longSkirt"] as const : ["pants", "bermuda"] as const, 8), bottomColor: pick(["#5a6478", "#6b5a4a", "#4a5a6a", "#7a6a5a"], 9),
     shoes: pick(["sneakers", "dress", "sandals"] as const, 10), shoeColor: "#4a4250", limbs: "normal",
     glasses: seed % 5 === 0,
-  };
+    // EP05: seeds 200+ are vampire townsfolk — pale, fangs, dark clothes with a red accent, some caped
+    ...(seed >= 200 ? { skin: pick(["#efdcd2", "#e6d0c4", "#dcc4ba", "#cfb6ae"], 11), fangs: true, topColor: pick(["#2a2630", "#3a2a3a", "#4a1f2b", "#2a3040", "#5a2a3a"], 12),
+      bottomColor: pick(["#1f1b26", "#2a2630", "#3a3440"], 13), ...(seed % 3 === 0 ? { cape: pick(["#14101a", "#3a0f18"], 14) } : {}) } : {}),
+  } as CartoonLook;
 }

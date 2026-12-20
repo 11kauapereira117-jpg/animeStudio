@@ -99,6 +99,8 @@ export interface CartoonLook {
   cape?: string;
   /** The iris colour (anime eyes: `style: "anime"`; default a warm brown). */
   eyeColor?: string;
+  /** Two small vampire fangs under the upper lip, at the mouth's corners of the closed mouth. */
+  fangs?: boolean;
 }
 
 /**

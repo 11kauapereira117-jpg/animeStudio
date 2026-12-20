@@ -586,6 +586,15 @@ export function faceView(m: Model, look: CartoonLook, vw: View) {
       const shape: P2[] = [[-0.46, -0.02], [-0.38, -0.14], [-0.2, -0.22], [0, -0.24], [0.2, -0.22], [0.38, -0.14], [0.46, -0.02], [0.3, -0.08], [0.12, -0.08], [0, -0.1], [-0.12, -0.08], [-0.3, -0.08]];
       over += `<path d="M${pts(shape.map(([x, yy]) => se.point(x * u, my + yy * u, u * 0.05)))} Z" fill="palette(hairDark)" ${st(2.6)}/>`;
     }
+    if (look.fangs) {
+      // Two small white fangs hanging from the upper lip (on the mouth as placed for this view).
+      for (const sx of [-1, 1]) {
+        const x = sx * Math.min(u * 0.15, m.mouthW * 0.55);
+        if (!se.visible(x, my + u * 0.06, m.mouthMargin)) continue;
+        const a = se.point(x - u * 0.045, my - u * 0.005, u * 0.05), b2 = se.point(x + u * 0.045, my - u * 0.005, u * 0.05), c = se.point(x + sx * u * 0.005, my + u * 0.13, u * 0.05);
+        over += `<path d="M${pts([a, b2, c])} Z" fill="#ffffff" ${st(1.6)}/>`;
+      }
+    }
     if (look.goatee) {
       const cy = m.y.mouth + u * 0.24;
       over += `<path d="M${pts(ring(0, cy, u * 0.14, u * 0.11, u * 0.03, 16))} Z" fill="palette(hairDark)" ${st(2.4)}/>`;
