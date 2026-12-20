@@ -27,6 +27,7 @@ import { park, street } from "../exteriors";
 import { cafe, classroom, market, office, oldRoom } from "../interiors4";
 import { bakery, cinema, fantasy, pizzeria } from "../interiors5";
 import { plantSteps } from "../acting/walk";
+import { nightTint } from "../night";
 import { authorClip, type ActSpec } from "../acting/author";
 import { ninaGasp, ninaLaugh, ninaWave, telLookUp, telNotice, telPhone, telWave } from "../acting/clips";
 import { telShame, telWaveHigh } from "../acting/clips3";
@@ -402,7 +403,7 @@ export async function buildScene(ep: Episode, index: number): Promise<BuiltScene
   const { characters, height } = cast();
   const S = STAND / height;
   const set = SETS[s.set]!;
-  const setArt = set.build(s.setOptions ?? {});
+  const setArt = nightTint(s.setOptions ?? {}, set.build(s.setOptions ?? {}));
   const groundZ = ((setArt.layers as { id: string; z: number }[]).find((l) => l.id === "ground")?.z ?? -Infinity);
   const lt = (ref: string | number) => Math.max(0, Math.min(dur, localTime(ref, ep, start)));
   const fr = (t: number) => Math.round(t * fps);
