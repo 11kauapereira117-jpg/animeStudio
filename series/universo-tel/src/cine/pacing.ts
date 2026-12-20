@@ -25,7 +25,17 @@ export interface PaceCtx {
   minShot: number;
   /** The scene's protagonist (the liar, Tel): reaction shots and wides centre on them (EP03 note). */
   focus?: string;
+  /**
+   * V5 "cine" grammar (EP04 review: "não utilizar zoom artificial como substituto da animação"):
+   * only CUTS between real shot sizes — wide (the whole set and everyone in it), medium (waist up),
+   * over-the-shoulder reverse (contraplano: the listener's shoulder in the foreground) and close —
+   * held 1.2-2.6 s so the acting reads; reactions get a medium-close cut, never a zoom ramp.
+   */
+  grammar?: "cine";
+  /** Actor x in the scene (for the wide's centre and the over-the-shoulder side). */
+  xOf?: (id: string) => number;
 }
+const CINE = ["wide", "medium", "ots", "close", "medium"] as const;
 
 const ROT = ["close", "listener", "wide", "punch"] as const;
 /**
@@ -59,7 +69,28 @@ export function autoPace(cams: PaceCam[], ctx: PaceCtx): PaceCam[] {
       const here = who(f);
       if (!here.length) break;
       let cb: Record<string, any>;
-      if (ev) {
+      if (ev && ctx.grammar === "cine") {
+        const extra = /^extra\d+$/.test(ev.actor);
+        cb = { move: "cut", target: `${ev.actor}.head`, zoom: extra ? 1.6 : 1.95, offset: [0, extra ? 200 : 140], lag: 3 };
+        lastActor = ev.actor;
+      } else if (ctx.grammar === "cine") {
+        const kind = CINE[rot++ % CINE.length]!;
+        const leads = lead(here), sp = speakerAt(f);
+        const F = ctx.focus && visible(ctx.focus, f) ? ctx.focus : leads[0]!;
+        const A = sp && here.includes(sp) ? sp : F;
+        const other = leads.find((x) => x !== A);
+        const X = ctx.xOf ?? (() => 540);
+        if (kind === "wide") {
+          const xs = here.map((x) => X(x)), mid = (Math.min(...xs) + Math.max(...xs)) / 2;
+          cb = { move: "cut", target: [Math.round(Math.max(360, Math.min(720, mid))), 1180], zoom: 1.1 };
+        } else if (kind === "ots" && other) {
+          // the camera behind A's shoulder, looking at the other: A's edge in the foreground
+          const side = X(A) < X(other) ? -1 : 1;
+          cb = { move: "cut", target: `${other}.head`, zoom: 1.9, offset: [side * 170, 150], lag: 3 };
+          lastActor = other;
+        } else if (kind === "close") { cb = { move: "cut", target: `${A}.head`, zoom: 2.3, offset: [0, 80], lag: 3 }; lastActor = A; }
+        else { const who2 = kind === "medium" && lastActor === A && other && rot % 2 ? other : A; cb = { move: "cut", target: `${who2}.head`, zoom: 1.7, offset: [0, 200], lag: 3 }; lastActor = who2; }
+      } else if (ev) {
         const extra = /^extra\d+$/.test(ev.actor);
         cb = { move: lastMove === "reaction" ? "snap" : "reaction", target: `${ev.actor}.head`, zoom: extra ? 1.9 : 2.6, offset: [0, extra ? 140 : 50], lag: 3 };
         lastActor = ev.actor;

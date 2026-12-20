@@ -13,9 +13,14 @@
  *   dragon     a cartoon dragon for the epic daydream (origin = its centre)
  *   autograph  a notepad with a pen (held up)
  *   sign3d     a "3D" glasses icon with sparkles (the final twist)
+ *   speech     a dialogue balloon; label = "text" or "text|left" (the tail points down-left/right;
+ *              origin = the tail tip, so place it just above the speaker's mouth)
+ *   vitrine    the bakery's glass display counter as a PROP (bottom centre on the floor): a character
+ *              in front of it (higher z) can lean on its top; label = width in px (default 520)
+ *   smudge     a face print on glass (appears where the face hit)
  */
-export type ObjectKind4 = "pizza" | "pizzaWhole" | "pizzaBox" | "pizzaPile" | "coins" | "bread" | "telao" | "portal" | "dragon" | "autograph" | "sign3d";
-export const OBJECT_KINDS4: ObjectKind4[] = ["pizza", "pizzaWhole", "pizzaBox", "pizzaPile", "coins", "bread", "telao", "portal", "dragon", "autograph", "sign3d"];
+export type ObjectKind4 = "pizza" | "pizzaWhole" | "pizzaBox" | "pizzaPile" | "coins" | "bread" | "telao" | "portal" | "dragon" | "autograph" | "sign3d" | "speech" | "vitrine" | "smudge";
+export const OBJECT_KINDS4: ObjectKind4[] = ["pizza", "pizzaWhole", "pizzaBox", "pizzaPile", "coins", "bread", "telao", "portal", "dragon", "autograph", "sign3d", "speech", "vitrine", "smudge"];
 
 const TX = (x: number, y: number, size: number, fill: string, text: string, w = 900, extra = "") =>
   `<text x="${x}" y="${y}" font-family="Inter, DejaVu Sans, sans-serif" font-weight="${w}" font-size="${size}" text-anchor="middle" fill="${fill}" ${extra}>${text}</text>`;
@@ -94,6 +99,30 @@ export function objectDef4(kind: ObjectKind4, ink: string, line: number, label =
     case "autograph":
       return { art: `<rect x="-60" y="-80" width="120" height="150" rx="8" ${s("#fff8d8")}/><rect x="-60" y="-90" width="120" height="20" rx="4" ${s("#c8324a")}/>` +
         `<path d="M-40 -20 q20 -30 30 0 q10 30 30 -10 q10 -20 22 6" stroke="#3d8fe0" stroke-width="4" fill="none"/>` + `<g transform="translate(70 -40) rotate(30)"><rect x="-6" y="-60" width="12" height="80" rx="3" ${s("#23212f", 2.4)}/></g>` };
+    case "speech": {
+      const [text, side] = (label || "Oi!").split("|");
+      const lines = text!.match(/.{1,16}(\s|$)/g)!.map((l) => l.trim()).filter(Boolean);
+      const w = Math.max(200, 60 + Math.max(...lines.map((l) => l.length)) * 27), h = lines.length * 58 + 46;
+      const dir = side === "left" ? -1 : 1, x0 = dir > 0 ? -60 : 60 - w, y0 = -h - 70;
+      let g = `<rect x="${x0}" y="${y0}" width="${w}" height="${h}" rx="40" fill="#ffffff" stroke="${ink}" stroke-width="${L * 1.6}"/>`;
+      g += `<path d="M${dir * -10} ${y0 + h - 4} L0 0 L${dir * 46} ${y0 + h - 4}" fill="#ffffff" stroke="${ink}" stroke-width="${L * 1.6}" stroke-linejoin="round"/><rect x="${dir > 0 ? -14 : -40}" y="${y0 + h - 12}" width="56" height="16" fill="#ffffff"/>`;
+      lines.forEach((l, i) => (g += TX(x0 + w / 2, y0 + 62 + i * 58, 46, "#23212f", l, 900)));
+      return { art: g };
+    }
+    case "vitrine": {
+      const w = +label || 520, top = -270;
+      let g = `<rect x="${-w / 2}" y="${top + 150}" width="${w}" height="${-top - 150}" ${s("#c8643a")}/><rect x="${-w / 2}" y="-36" width="${w}" height="36" fill="#9a4a2a"/>`;
+      g += `<rect x="${-w / 2 + 10}" y="${top}" width="${w - 20}" height="160" fill="#dff1fb" fill-opacity="0.35" stroke="#9cc9df" stroke-width="6"/>`;
+      for (let i = 0, cx = -w / 2 + 70; cx < w / 2 - 50; cx += 120, i++) {
+        const c = ["#f28fb0", "#f2c94c", "#8a5a3c", "#f4f1ea"][i % 4]!;
+        g += `<ellipse cx="${cx}" cy="${top + 136}" rx="44" ry="11" fill="#ffffff" stroke="${ink}" stroke-width="2.4"/><path d="M${cx - 34} ${top + 132} v-38 q34 -20 68 0 v38 Z" ${s(c, 2.6)}/><circle cx="${cx}" cy="${top + 86}" r="8" fill="#d8332a"/>`;
+      }
+      g += `<path d="M${-w / 2 + 40} ${top + 146} L${-w / 2 + 110} ${top + 18}" stroke="#ffffff" stroke-width="12" opacity="0.6" stroke-linecap="round"/>`;
+      g += `<rect x="${-w / 2 - 8}" y="${top - 16}" width="${w + 16}" height="20" rx="6" fill="#e9f6fc" stroke="#9cc9df" stroke-width="5"/>`;
+      return { art: g };
+    }
+    case "smudge":
+      return { art: `<ellipse cx="0" cy="0" rx="46" ry="20" fill="#d8b8a0" fill-opacity="0.45"/><ellipse cx="-14" cy="-4" rx="10" ry="5" fill="#ffffff" fill-opacity="0.5"/><path d="M-30 6 q30 10 60 0" stroke="#c89a80" stroke-opacity="0.5" stroke-width="4" fill="none"/>` };
     case "sign3d":
       return { art: `<path d="M-150 -40 H150 L140 40 Q90 60 40 40 L10 10 H-10 L-40 40 Q-90 60 -140 40 Z" ${s("#f4f1ea", 6)}/><path d="M-130 -26 H-20 L-40 30 Q-90 44 -126 28 Z" fill="#e8463a"/><path d="M20 -26 H130 L126 28 Q90 44 40 30 Z" fill="#3dc0e8"/>` +
         TX(0, -70, 120, "#f2c94c", "3D", 900, `stroke="${ink}" stroke-width="7" paint-order="stroke"`) };

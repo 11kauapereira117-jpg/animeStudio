@@ -129,7 +129,7 @@ export interface SceneScript {
   /** Captions in this scene: zone preference, or false to hide them. */
   captions?: Zone | false;
   /** Automatic pacing (cine/pacing.ts) for this scene: false = off; overrides the episode's. */
-  pacing?: false | { maxShot?: number; minShot?: number };
+  pacing?: false | { maxShot?: number; minShot?: number; grammar?: "cine" };
   /** Free notes for the director (ignored by the build). */
   note?: string;
 }
@@ -149,7 +149,9 @@ export interface EpisodeScript {
   ambience?: TrackSpec[];
   captions?: { enabled?: boolean; prefer?: Zone; zones?: { from: TimeRef; to: TimeRef; zone: Zone }[]; /** Overrides of the caption style (size, minSize, maxWords, pop…), e.g. one fixed size. */ style?: Partial<CaptionStyle> };
   /** Automatic pacing (cine/pacing.ts): fill camera holds longer than maxShot s (EP02: 1.2). */
-  pacing?: { maxShot?: number; minShot?: number };
+  pacing?: { maxShot?: number; minShot?: number; grammar?: "cine" };
+  /** V5 body acting: stronger idle life and automatic gestures for everyone (episode/autoact.ts). */
+  acting?: "v5";
   /** Bus gains override (narration, music, ambience, sfx, edit). */
   mix?: Partial<Record<Bus, number>>;
   scenes: SceneScript[];

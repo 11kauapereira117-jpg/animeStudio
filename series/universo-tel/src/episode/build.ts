@@ -33,6 +33,8 @@ import { telShame, telWaveHigh } from "../acting/clips3";
 import { SNEEZE_HIT, sneeze } from "../acting/sneeze";
 import { coverMouth, headDown, touchMouth } from "../acting/clips4";
 import { crossArms, crouchDown, handOnShoulder, hideBehind, hug, knit, shiver, wipeTears } from "../acting/clips5";
+import * as C6 from "../acting/clips6";
+import { autoActing } from "./autoact";
 import { EMOTIONS, type Reaction } from "../acting/emotions";
 import { COMIC, type ComicReaction, lifeClip } from "../acting/comic";
 import { objectDef, OBJECT_KINDS, type ObjectKind } from "../objects";
@@ -67,6 +69,10 @@ export const CLIPS: Record<string, (d: Doc) => ActSpec> = {
   coverMouth: (d) => coverMouth(d), touchMouth: (d) => touchMouth(d), headDown: (d) => headDown(d),
   crossArms: (d) => crossArms(d), hug: (d) => hug(d), crouchDown: (d) => crouchDown(d), handOnShoulder: (d) => handOnShoulder(d),
   wipeTears: (d) => wipeTears(d), hideBehind: (d) => hideBehind(d), knit: (d) => knit(d), shiver: (d) => shiver(d),
+  // V5 body acting (acting/clips6)
+  leanCounter: (d) => C6.leanCounter(d), slipFaceplant: (d) => C6.slipFaceplant(d), laughBend: (d) => C6.laughBend(d), pointLaugh: (d) => C6.pointLaugh(d),
+  talkA: (d) => C6.talkA(d), talkB: (d) => C6.talkB(d), handsHips: (d) => C6.handsHips(d), scratchHead: (d) => C6.scratchHead(d), handsOnHead: (d) => C6.handsOnHead(d),
+  weightShift: (d) => C6.weightShift(d), lookAround: (d) => C6.lookAround(d), chatGesture: (d) => C6.chatGesture(d), offerItem: (d) => C6.offerItem(d), flinch: (d) => C6.flinch(d),
 };
 
 /** Sets by name. Options override the defaults (curbX, horizon, frontBushes…). */
@@ -218,6 +224,8 @@ function ensureClip(doc: Doc, name: string): boolean {
   if (name === "carry") { doc.clips[name] = authorClip(doc, CARRY_SPEC as ActSpec); return true; }
   const l = name.match(/^life_(\d)$/);
   if (l) { doc.clips[name] = authorClip(doc, lifeClip(+l[1]!)); return true; }
+  const l2 = name.match(/^life2_(\d)$/);
+  if (l2) { doc.clips[name] = authorClip(doc, C6.life2(+l2[1]!)); return true; }
   return false;
 }
 
@@ -389,6 +397,8 @@ function capBlur(p: PostOp | null): PostOp | null {
 export async function buildScene(ep: Episode, index: number): Promise<BuiltScene> {
   const { s, start, f0, f1 } = ep.scenes[index]!;
   const fps = ep.fps, n = f1 - f0, dur = n / fps;
+  /** V5 acting (episode or scene `acting: "v5"`): stronger idle life + automatic gestures (episode/autoact.ts). */
+  const v5 = ((s as any).acting ?? (ep.script as any).acting) === "v5";
   const { characters, height } = cast();
   const S = STAND / height;
   const set = SETS[s.set]!;
@@ -427,8 +437,9 @@ export async function buildScene(ep: Episode, index: number): Promise<BuiltScene
     sc.push({ actor: id, at: 0, action: "play", clip: "idle", loop: true, layer: -1 });
     if (a.life !== false) {
       const v = [...id].reduce((h, ch) => h + ch.charCodeAt(0), 0) % 4;
-      ensureClip(characters[c] as Doc, `life_${v}`);
-      sc.push({ actor: id, at: 0, action: "play", clip: `life_${v}`, loop: true, layer: 0 });
+      const ln = v5 ? `life2_${v}` : `life_${v}`;
+      ensureClip(characters[c] as Doc, ln);
+      sc.push({ actor: id, at: 0, action: "play", clip: ln, loop: true, layer: 0 });
     }
     if (a.holding) {
       const h = heldProp(a.holding, p.ink, p.line, scale * PROP_SCALE);
@@ -456,7 +467,11 @@ export async function buildScene(ep: Episode, index: number): Promise<BuiltScene
   for (const [oid, o] of Object.entries(s.objects ?? {})) {
     const def0 = objectDef(o.kind as ObjectKind, p.ink, p.line, o.label);
     const holder = o.heldBy ? s.actors[o.heldBy] : undefined;
-    const def = def0;
+    // V5: an object the script moves by keyed tracks (obj beats with `to`) and never drops follows the
+    // script — no physics body, or gravity would take it before its moves (the bread that never flew)
+    const keyed = (s.beats ?? []).some((b: any) => b.do === "obj" && b.object === oid && b.to);
+    const dropped = (s.beats ?? []).some((b: any) => (b.do === "drop" && b.object === oid) || (b.do === "release" && b.prop === oid));
+    const def = keyed && !dropped && !o.heldBy ? { ...def0, body: undefined } : def0;
     const x = o.x ?? holder?.x ?? 540, y = o.y ?? (holder ? (holder.y ?? set.floor) - 250 : set.floor);
     const sc0 = (o.scale ?? 1) * S;
     if (def.body) physics = true;
@@ -479,7 +494,10 @@ export async function buildScene(ep: Episode, index: number): Promise<BuiltScene
   const holderOf: Record<string, string | undefined> = Object.fromEntries(Object.entries(s.objects ?? {}).map(([oid, o]) => [oid, o.heldBy]));
   // ---- beats, in time order ("^" chains on the previous beat of the script)
   const bt = chainTimes(s.beats ?? [], lt);
-  const beats = [...(s.beats ?? [])].map((b, i) => ({ b, t: Math.max(0, Math.min(dur, bt[i]!)) })).sort((x, y) => x.t - y.t);
+  const beats = [...(s.beats ?? [])].map((b, i) => ({ b, t: Math.max(0, Math.min(dur, bt[i]!)) }));
+  // V5: nobody stands still while the story goes on (episode/autoact.ts)
+  if (v5) for (const x of autoActing(s, beats as any, dur, (id) => !!characterOf(id, s) && !isAnimal(characterOf(id, s)!), lt)) beats.push(x as any);
+  beats.sort((x, y) => x.t - y.t);
   let layer = 2;
   let grade: { name: string; keys: unknown[] } | undefined;
   const freezes: [number, number][] = [];
@@ -669,7 +687,7 @@ export async function buildScene(ep: Episode, index: number): Promise<BuiltScene
     const focusId = (s as any).focus ?? Object.keys(s.actors).find((k) => !/^extra\d+$/.test(k) && !(s.actors as any)[k].hidden && (s.actors as any)[k].cam !== false);
     // a mood backdrop (bgRed…) hides everyone but its actor: inside it, the camera stays on that actor
     const moods = (s.beats ?? []).filter((b: any) => b.do === "fx" && /^bg[A-Z]/.test(b.fx) && b.actor).map((b: any) => ({ a: b.actor as string, f0: fr(lt(b.at)), f1: fr(lt(b.at)) + (b.frames ?? 30) }));
-    const auto = autoPace(cams, { n, actors: vis, speech, events, maxShot, minShot, focus: focusId }).filter((c) => !moods.some((m) => c.f >= m.f0 - 2 && c.f < m.f1 && !String(c.cb.target).startsWith(`${m.a}.`)));
+    const auto = autoPace(cams, { n, actors: vis, speech, events, maxShot, minShot, focus: focusId, ...((pace as any).grammar === "cine" ? { grammar: "cine" as const, xOf: (id: string) => xNow[id] ?? (s.actors[id] as any)?.x ?? 540 } : {}) }).filter((c) => !moods.some((m) => c.f >= m.f0 - 2 && c.f < m.f1 && !String(c.cb.target).startsWith(`${m.a}.`)));
     for (const m of moods) {
       const inside = [...cams, ...auto].filter((c) => "move" in c.cb && c.f >= m.f0 - 2 && c.f < m.f1);
       if (!inside.some((c) => String((c.cb as any).target).startsWith(`${m.a}.`))) auto.push({ f: m.f0, cb: { move: "snap", target: `${m.a}.head`, zoom: 2.3, offset: [0, 110], lag: 2, auto: true } });
