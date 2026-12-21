@@ -38,14 +38,14 @@
      "view": "front",
      "emotion": "scared",
      "scale": 1.0,
-     "life": false
+     "life": true
     }
    },
    "objects": {
     "nose": {
      "kind": "nariz",
      "x": 540,
-     "y": 1190,
+     "y": 1212,
      "scale": 0.3,
      "z": 8,
      "label": "110"
@@ -53,7 +53,7 @@
     "toc": {
      "kind": "onoma",
      "x": 600,
-     "y": 1100,
+     "y": 1122,
      "scale": 0.4,
      "z": 9.5,
      "label": "TOC!",
@@ -62,7 +62,7 @@
     "lin": {
      "kind": "linhas",
      "x": 580,
-     "y": 1190,
+     "y": 1212,
      "scale": 0.35,
      "z": 9.2,
      "hidden": true
@@ -70,7 +70,7 @@
     "est": {
      "kind": "estrelas",
      "x": 580,
-     "y": 1190,
+     "y": 1212,
      "scale": 0.35,
      "z": 9.3,
      "hidden": false
@@ -78,7 +78,7 @@
     "pó": {
      "kind": "serragemToc",
      "x": 570,
-     "y": 1190,
+     "y": 1212,
      "scale": 0.4,
      "z": 9.1,
      "hidden": false
@@ -86,7 +86,7 @@
     "reg": {
      "kind": "regua",
      "x": 640,
-     "y": 1370,
+     "y": 1392,
      "scale": 0.27,
      "z": 9,
      "label": "3 cm",
@@ -113,6 +113,11 @@
      "do": "sfx",
      "sound": "syn_whoosh",
      "volume": 0.1
+    },
+    {
+     "at": "+0",
+     "do": "talk",
+     "actor": "namorado"
     },
     {
      "at": "+0.05",
@@ -195,11 +200,20 @@
      "at": "+0",
      "move": "cut",
      "target": [
-      560,
+      980,
       1195
      ],
      "zoom": 4.4,
      "lag": 0
+    },
+    {
+     "at": "+0",
+     "move": "whip",
+     "target": [
+      560,
+      1195
+     ],
+     "zoom": 4.4
     },
     {
      "at": "+0.05",
@@ -231,14 +245,14 @@
      "view": "q64",
      "emotion": "scared",
      "scale": 1.0,
-     "life": false
+     "life": true
     }
    },
    "objects": {
     "nose": {
      "kind": "nariz",
      "x": 545,
-     "y": 1190,
+     "y": 1212,
      "scale": 1,
      "z": 8,
      "label": "110"
@@ -266,6 +280,11 @@
      "volume": 0.1
     },
     {
+     "at": "+0",
+     "do": "talk",
+     "actor": "namorado"
+    },
+    {
      "at": "+0.05",
      "do": "clip",
      "clip": "flinch",
@@ -285,11 +304,20 @@
      "at": "+0",
      "move": "cut",
      "target": [
-      545,
+      965,
       1185
      ],
      "zoom": 4.4,
      "lag": 0
+    },
+    {
+     "at": "+0",
+     "move": "whip",
+     "target": [
+      545,
+      1185
+     ],
+     "zoom": 4.4
     },
     {
      "at": "+0.05",
@@ -307,118 +335,41 @@
    "id": "m03",
    "start": "c2",
    "end": "c3",
-   "set": "restaurante",
+   "set": "rua",
    "pacing": false,
    "actors": {
     "namorado": {
-     "x": 330,
+     "x": 150,
      "facing": "right",
      "view": "q64",
      "emotion": "happy",
      "scale": 1.0,
-     "life": true
-    },
-    "namorada": {
-     "x": 760,
-     "facing": "left",
-     "view": "q64",
-     "emotion": "happy",
-     "scale": 1.0,
-     "life": true
-    },
-    "ex1": {
-     "x": 90,
-     "y": 1330,
-     "z": -0.5,
-     "scale": 0.58,
-     "character": "extra05",
-     "facing": "right",
-     "view": "q64",
-     "emotion": "surprised",
-     "cam": false,
-     "life": true
-    },
-    "ex2": {
-     "x": 250,
-     "y": 1330,
-     "z": -0.5,
-     "scale": 0.58,
-     "character": "extra12",
-     "facing": "left",
-     "view": "q64",
-     "emotion": "surprised",
-     "cam": false,
-     "life": true
-    },
-    "ex3": {
-     "x": 830,
-     "y": 1330,
-     "z": -0.5,
-     "scale": 0.58,
-     "character": "extra21",
-     "facing": "right",
-     "view": "q64",
-     "emotion": "surprised",
-     "cam": false,
-     "life": true
-    },
-    "ex4": {
-     "x": 990,
-     "y": 1330,
-     "z": -0.5,
-     "scale": 0.58,
-     "character": "extra33",
-     "facing": "left",
-     "view": "q64",
-     "emotion": "surprised",
-     "cam": false,
      "life": true
     }
    },
    "objects": {
-    "mesa": {
-     "kind": "mesaDois",
-     "x": 545,
-     "y": 1560,
-     "scale": 1,
-     "z": 7
-    },
-    "vela": {
-     "kind": "vela",
-     "x": 545,
-     "y": 1520,
+    "rest": {
+     "kind": "portaRest",
+     "x": 900,
+     "y": 1330,
      "scale": 0.8,
-     "z": 8
+     "z": -0.6
     },
-    "fg": {
-     "kind": "tacaFg",
-     "x": 180,
-     "y": 1980,
-     "scale": 1.0,
-     "z": 12
-    },
-    "fg2": {
-     "kind": "velaFg",
-     "x": 930,
-     "y": 1960,
-     "scale": 0.9,
-     "z": 12
-    },
-    "cart": {
-     "kind": "cartazM",
-     "x": 760,
-     "y": 1000,
+    "car": {
+     "kind": "carroApp",
+     "x": 1250,
+     "y": 1380,
      "scale": 0.5,
-     "z": -0.7
+     "z": -0.4
     }
    },
    "beats": [
     {
      "at": "+0",
      "do": "grade",
-     "grade": "vela",
+     "grade": "frio",
      "until": "end",
-     "opacity": 0.2
+     "opacity": 0.55
     },
     {
      "at": "+0",
@@ -427,46 +378,16 @@
      "volume": 0.1
     },
     {
-     "at": "+0.05",
-     "do": "clip",
-     "clip": "talkA",
-     "until": "+6",
+     "at": "+0",
+     "do": "talk",
      "actor": "namorado"
     },
     {
-     "at": "+0.05",
-     "do": "clip",
-     "clip": "talkB",
-     "until": "+6",
-     "actor": "namorada"
-    },
-    {
-     "at": "+0.3",
-     "do": "clip",
-     "clip": "talkA",
-     "until": "+6",
-     "actor": "ex1"
-    },
-    {
-     "at": "+0.3",
-     "do": "clip",
-     "clip": "chatGesture",
-     "until": "+6",
-     "actor": "ex2"
-    },
-    {
-     "at": "+0.3",
-     "do": "clip",
-     "clip": "talkB",
-     "until": "+6",
-     "actor": "ex3"
-    },
-    {
-     "at": "+0.3",
-     "do": "clip",
-     "clip": "talkA",
-     "until": "+6",
-     "actor": "ex4"
+     "at": "+0",
+     "do": "walk",
+     "to": 540,
+     "dur": 1.6,
+     "actor": "namorado"
     }
    ],
    "camera": [
@@ -474,20 +395,29 @@
      "at": "+0",
      "move": "cut",
      "target": [
-      545,
-      1220
+      670,
+      1150
      ],
-     "zoom": 1.4,
+     "zoom": 1.5,
      "lag": 0
+    },
+    {
+     "at": "+0",
+     "move": "whip",
+     "target": [
+      250,
+      1150
+     ],
+     "zoom": 1.5
     },
     {
      "at": "+0.05",
      "move": "track",
      "target": [
-      545,
-      1220
+      560,
+      1180
      ],
-     "zoom": 1.55
+     "zoom": 1.65
     }
    ],
    "captions": "low"
@@ -563,6 +493,11 @@
      "volume": 0.1
     },
     {
+     "at": "+0",
+     "do": "talk",
+     "actor": "namorada"
+    },
+    {
      "at": "+0.05",
      "do": "clip",
      "clip": "touchMouth",
@@ -589,11 +524,20 @@
      "at": "+0",
      "move": "cut",
      "target": [
-      540,
+      960,
       1200
      ],
      "zoom": 3.6,
      "lag": 0
+    },
+    {
+     "at": "+0",
+     "move": "whip",
+     "target": [
+      540,
+      1200
+     ],
+     "zoom": 3.6
     },
     {
      "at": "+0.05",
@@ -620,7 +564,7 @@
      "view": "q64",
      "emotion": "happy",
      "scale": 1.0,
-     "life": false
+     "life": true
     },
     "garcom": {
      "x": 980,
@@ -638,7 +582,7 @@
     "nose": {
      "kind": "nariz",
      "x": 540,
-     "y": 1190,
+     "y": 1212,
      "scale": 0.02,
      "z": 8,
      "label": "40"
@@ -646,7 +590,7 @@
     "toc": {
      "kind": "onoma",
      "x": 600,
-     "y": 1100,
+     "y": 1122,
      "scale": 0.4,
      "z": 9.5,
      "label": "TOC!",
@@ -655,7 +599,7 @@
     "lin": {
      "kind": "linhas",
      "x": 580,
-     "y": 1190,
+     "y": 1212,
      "scale": 0.35,
      "z": 9.2,
      "hidden": true
@@ -663,7 +607,7 @@
     "est": {
      "kind": "estrelas",
      "x": 580,
-     "y": 1190,
+     "y": 1212,
      "scale": 0.35,
      "z": 9.3,
      "hidden": true
@@ -671,7 +615,7 @@
     "pó": {
      "kind": "serragemToc",
      "x": 570,
-     "y": 1190,
+     "y": 1212,
      "scale": 0.4,
      "z": 9.1,
      "hidden": true
@@ -679,7 +623,7 @@
     "reg": {
      "kind": "regua",
      "x": 640,
-     "y": 1370,
+     "y": 1392,
      "scale": 0.27,
      "z": 9,
      "label": "2 cm",
@@ -721,6 +665,11 @@
      "do": "sfx",
      "sound": "syn_whoosh",
      "volume": 0.1
+    },
+    {
+     "at": "+0",
+     "do": "talk",
+     "actor": "namorado"
     },
     {
      "at": "+0.05",
@@ -820,11 +769,20 @@
      "at": "+0",
      "move": "cut",
      "target": [
-      560,
+      980,
       1250
      ],
      "zoom": 3.0,
      "lag": 0
+    },
+    {
+     "at": "+0",
+     "move": "whip",
+     "target": [
+      560,
+      1250
+     ],
+     "zoom": 3.0
     },
     {
      "at": "+0",
@@ -921,6 +879,11 @@
      "volume": 0.1
     },
     {
+     "at": "+0",
+     "do": "talk",
+     "actor": "namorada"
+    },
+    {
      "at": "+0.05",
      "do": "clip",
      "clip": "galaLean",
@@ -947,11 +910,20 @@
      "at": "+0",
      "move": "cut",
      "target": [
-      520,
+      940,
       1210
      ],
      "zoom": 3.2,
      "lag": 0
+    },
+    {
+     "at": "+0",
+     "move": "whip",
+     "target": [
+      520,
+      1210
+     ],
+     "zoom": 3.2
     },
     {
      "at": "+0.05",
@@ -978,7 +950,7 @@
      "view": "front",
      "emotion": "scared",
      "scale": 1.0,
-     "life": false
+     "life": true
     },
     "ex1": {
      "x": 120,
@@ -1009,7 +981,7 @@
     "nose": {
      "kind": "nariz",
      "x": 520,
-     "y": 1190,
+     "y": 1212,
      "scale": 0.02,
      "z": 8,
      "label": "110"
@@ -1017,7 +989,7 @@
     "toc": {
      "kind": "onoma",
      "x": 580,
-     "y": 1100,
+     "y": 1122,
      "scale": 0.4,
      "z": 9.5,
      "label": "TOC!",
@@ -1026,7 +998,7 @@
     "lin": {
      "kind": "linhas",
      "x": 560,
-     "y": 1190,
+     "y": 1212,
      "scale": 0.35,
      "z": 9.2,
      "hidden": true
@@ -1034,7 +1006,7 @@
     "est": {
      "kind": "estrelas",
      "x": 560,
-     "y": 1190,
+     "y": 1212,
      "scale": 0.35,
      "z": 9.3,
      "hidden": true
@@ -1042,7 +1014,7 @@
     "pó": {
      "kind": "serragemToc",
      "x": 550,
-     "y": 1190,
+     "y": 1212,
      "scale": 0.4,
      "z": 9.1,
      "hidden": true
@@ -1050,7 +1022,7 @@
     "reg": {
      "kind": "regua",
      "x": 620,
-     "y": 1370,
+     "y": 1392,
      "scale": 0.27,
      "z": 9,
      "label": "10 cm",
@@ -1084,6 +1056,11 @@
      "do": "sfx",
      "sound": "syn_whoosh",
      "volume": 0.1
+    },
+    {
+     "at": "+0",
+     "do": "talk",
+     "actor": "namorado"
     },
     {
      "at": "+0.05",
@@ -1199,11 +1176,20 @@
      "at": "+0",
      "move": "cut",
      "target": [
-      560,
+      980,
       1220
      ],
      "zoom": 3.2,
      "lag": 0
+    },
+    {
+     "at": "+0",
+     "move": "whip",
+     "target": [
+      560,
+      1220
+     ],
+     "zoom": 3.2
     },
     {
      "at": "+0.05",
@@ -1267,15 +1253,20 @@
     {
      "at": "+0",
      "do": "grade",
-     "grade": "vela",
+     "grade": "frio",
      "until": "end",
-     "opacity": 0.2
+     "opacity": 0.55
     },
     {
      "at": "+0",
      "do": "sfx",
      "sound": "syn_whoosh",
      "volume": 0.1
+    },
+    {
+     "at": "+0",
+     "do": "talk",
+     "actor": "namorada"
     },
     {
      "at": "+0.05",
@@ -1290,11 +1281,20 @@
      "at": "+0",
      "move": "cut",
      "target": [
-      560,
+      980,
       1220
      ],
      "zoom": 2.3,
      "lag": 0
+    },
+    {
+     "at": "+0",
+     "move": "whip",
+     "target": [
+      560,
+      1220
+     ],
+     "zoom": 2.3
     },
     {
      "at": "+0.05",
@@ -1321,7 +1321,7 @@
      "view": "front",
      "emotion": "calm",
      "scale": 1.0,
-     "life": false
+     "life": true
     },
     "ex1": {
      "x": 860,
@@ -1364,7 +1364,7 @@
     "nose": {
      "kind": "nariz",
      "x": 440,
-     "y": 1190,
+     "y": 1212,
      "scale": 0.02,
      "z": 8,
      "label": "420"
@@ -1372,7 +1372,7 @@
     "toc": {
      "kind": "onoma",
      "x": 610,
-     "y": 1040,
+     "y": 1062,
      "scale": 0.55,
      "z": 9.5,
      "label": "TOC! GIGANTE",
@@ -1381,7 +1381,7 @@
     "lin": {
      "kind": "linhas",
      "x": 480,
-     "y": 1190,
+     "y": 1212,
      "scale": 0.6,
      "z": 9.2,
      "hidden": true
@@ -1389,7 +1389,7 @@
     "est": {
      "kind": "estrelas",
      "x": 480,
-     "y": 1190,
+     "y": 1212,
      "scale": 0.55,
      "z": 9.3,
      "hidden": true
@@ -1397,7 +1397,7 @@
     "pó": {
      "kind": "serragemToc",
      "x": 470,
-     "y": 1190,
+     "y": 1212,
      "scale": 0.7,
      "z": 9.1,
      "hidden": true
@@ -1441,6 +1441,11 @@
      "do": "sfx",
      "sound": "syn_whoosh",
      "volume": 0.1
+    },
+    {
+     "at": "+0",
+     "do": "talk",
+     "actor": "namorado"
     },
     {
      "at": "+0.05",
@@ -1561,11 +1566,20 @@
      "at": "+0",
      "move": "cut",
      "target": [
-      600,
+      1020,
       1230
      ],
      "zoom": 2.1,
      "lag": 0
+    },
+    {
+     "at": "+0",
+     "move": "whip",
+     "target": [
+      600,
+      1230
+     ],
+     "zoom": 2.1
     },
     {
      "at": "+0",
@@ -1611,7 +1625,7 @@
      "view": "q64",
      "emotion": "scared",
      "scale": 1.0,
-     "life": false
+     "life": true
     },
     "ex1": {
      "x": 1000,
@@ -1630,7 +1644,7 @@
     "nose": {
      "kind": "nariz",
      "x": 542,
-     "y": 1190,
+     "y": 1212,
      "scale": 1,
      "z": 8,
      "label": "420"
@@ -1676,15 +1690,20 @@
     {
      "at": "+0",
      "do": "grade",
-     "grade": "vela",
+     "grade": "desastre",
      "until": "end",
-     "opacity": 0.2
+     "opacity": 0.3
     },
     {
      "at": "+0",
      "do": "sfx",
      "sound": "syn_whoosh",
      "volume": 0.1
+    },
+    {
+     "at": "+0",
+     "do": "talk",
+     "actor": "namorado"
     },
     {
      "at": "+0.05",
@@ -1756,11 +1775,20 @@
      "at": "+0",
      "move": "cut",
      "target": [
-      580,
+      1000,
       1230
      ],
      "zoom": 1.9,
      "lag": 0
+    },
+    {
+     "at": "+0",
+     "move": "whip",
+     "target": [
+      580,
+      1230
+     ],
+     "zoom": 1.9
     },
     {
      "at": "+0.05",
@@ -1783,7 +1811,7 @@
    "id": "m11",
    "start": 19.9,
    "end": "c10",
-   "set": "restaurante",
+   "set": "cozinha",
    "pacing": false,
    "actors": {
     "garcom": {
@@ -1838,15 +1866,20 @@
     {
      "at": "+0",
      "do": "grade",
-     "grade": "vela",
+     "grade": "desastre",
      "until": "end",
-     "opacity": 0.2
+     "opacity": 0.3
     },
     {
      "at": "+0",
      "do": "sfx",
      "sound": "syn_whoosh",
      "volume": 0.1
+    },
+    {
+     "at": "+0",
+     "do": "talk",
+     "actor": "garcom"
     },
     {
      "at": "+0.05",
@@ -1882,11 +1915,20 @@
      "at": "+0",
      "move": "cut",
      "target": [
-      760,
+      1180,
       1220
      ],
      "zoom": 2.0,
      "lag": 0
+    },
+    {
+     "at": "+0",
+     "move": "whip",
+     "target": [
+      760,
+      1220
+     ],
+     "zoom": 2.0
     },
     {
      "at": "+0.05",
@@ -1913,7 +1955,7 @@
      "view": "q64",
      "emotion": "sad",
      "scale": 1.0,
-     "life": false
+     "life": true
     },
     "ex1": {
      "x": 880,
@@ -1944,7 +1986,7 @@
     "nose": {
      "kind": "nariz",
      "x": 545,
-     "y": 1190,
+     "y": 1212,
      "scale": 1,
      "z": 8,
      "label": "420"
@@ -1970,6 +2012,11 @@
      "do": "sfx",
      "sound": "syn_whoosh",
      "volume": 0.1
+    },
+    {
+     "at": "+0",
+     "do": "talk",
+     "actor": "namorado"
     },
     {
      "at": "+0.05",
@@ -2005,11 +2052,20 @@
      "at": "+0",
      "move": "cut",
      "target": [
-      560,
+      980,
       1220
      ],
      "zoom": 3.0,
      "lag": 0
+    },
+    {
+     "at": "+0",
+     "move": "whip",
+     "target": [
+      560,
+      1220
+     ],
+     "zoom": 3.0
     },
     {
      "at": "+0.05",
@@ -2036,7 +2092,7 @@
      "view": "front",
      "emotion": "nervous",
      "scale": 1.0,
-     "life": false
+     "life": true
     },
     "ex1": {
      "x": 120,
@@ -2101,6 +2157,11 @@
      "volume": 0.1
     },
     {
+     "at": "+0",
+     "do": "talk",
+     "actor": "namorada"
+    },
+    {
      "at": "+0.05",
      "do": "clip",
      "clip": "touchMouth",
@@ -2124,11 +2185,20 @@
      "at": "+0",
      "move": "cut",
      "target": [
-      540,
+      960,
       1210
      ],
      "zoom": 3.4,
      "lag": 0
+    },
+    {
+     "at": "+0",
+     "move": "whip",
+     "target": [
+      540,
+      1210
+     ],
+     "zoom": 3.4
     },
     {
      "at": "+0.05",
@@ -2155,7 +2225,7 @@
      "view": "q64",
      "emotion": "happy",
      "scale": 1.0,
-     "life": false
+     "life": true
     },
     "namorado": {
      "x": 1180,
@@ -2163,7 +2233,7 @@
      "view": "q64",
      "emotion": "surprised",
      "scale": 1.0,
-     "life": false
+     "life": true
     },
     "ex1": {
      "x": 640,
@@ -2194,7 +2264,7 @@
     "nose": {
      "kind": "nariz",
      "x": 540,
-     "y": 1182,
+     "y": 1200,
      "scale": 0.02,
      "z": 8,
      "label": "520"
@@ -2202,7 +2272,7 @@
     "toc": {
      "kind": "onoma",
      "x": 710,
-     "y": 1032,
+     "y": 1050,
      "scale": 0.55,
      "z": 9.5,
      "label": "TOC! GIGANTE",
@@ -2211,7 +2281,7 @@
     "lin": {
      "kind": "linhas",
      "x": 580,
-     "y": 1182,
+     "y": 1200,
      "scale": 0.6,
      "z": 9.2,
      "hidden": true
@@ -2219,7 +2289,7 @@
     "est": {
      "kind": "estrelas",
      "x": 580,
-     "y": 1182,
+     "y": 1200,
      "scale": 0.55,
      "z": 9.3,
      "hidden": true
@@ -2227,7 +2297,7 @@
     "pó": {
      "kind": "serragemToc",
      "x": 570,
-     "y": 1182,
+     "y": 1200,
      "scale": 0.7,
      "z": 9.1,
      "hidden": true
@@ -2244,7 +2314,7 @@
     "nf": {
      "kind": "nariz",
      "x": 1182,
-     "y": 1190,
+     "y": 1212,
      "scale": 1,
      "z": 8,
      "label": "30"
@@ -2263,6 +2333,11 @@
      "do": "sfx",
      "sound": "syn_whoosh",
      "volume": 0.1
+    },
+    {
+     "at": "+0",
+     "do": "talk",
+     "actor": "namorada"
     },
     {
      "at": "+0.05",
@@ -2365,11 +2440,20 @@
      "at": "+0",
      "move": "cut",
      "target": [
-      560,
+      980,
       1230
      ],
      "zoom": 1.9,
      "lag": 0
+    },
+    {
+     "at": "+0",
+     "move": "whip",
+     "target": [
+      560,
+      1230
+     ],
+     "zoom": 1.9
     },
     {
      "at": "+0.05",
@@ -2419,7 +2503,7 @@
      "view": "q64",
      "emotion": "happy",
      "scale": 1.0,
-     "life": false
+     "life": true
     },
     "namorada": {
      "x": 760,
@@ -2427,7 +2511,7 @@
      "view": "q64",
      "emotion": "annoyed",
      "scale": 1.0,
-     "life": false
+     "life": true
     },
     "ex1": {
      "x": 100,
@@ -2458,7 +2542,7 @@
     "n1": {
      "kind": "nariz",
      "x": 332,
-     "y": 1190,
+     "y": 1212,
      "scale": 1,
      "z": 8,
      "label": "120"
@@ -2466,7 +2550,7 @@
     "n2": {
      "kind": "nariz",
      "x": 758,
-     "y": 1182,
+     "y": 1200,
      "scale": 1,
      "z": 8,
      "label": "200"
@@ -2506,6 +2590,11 @@
      "do": "sfx",
      "sound": "syn_whoosh",
      "volume": 0.1
+    },
+    {
+     "at": "+0",
+     "do": "talk",
+     "actor": "namorado"
     },
     {
      "at": "+0.05",
@@ -2552,11 +2641,20 @@
      "at": "+0",
      "move": "cut",
      "target": [
-      545,
+      965,
       1210
      ],
      "zoom": 2.0,
      "lag": 0
+    },
+    {
+     "at": "+0",
+     "move": "whip",
+     "target": [
+      545,
+      1210
+     ],
+     "zoom": 2.0
     },
     {
      "at": "+0.05",

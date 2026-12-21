@@ -93,4 +93,5 @@ export const grades = {
   frio: { color: "#7a9ac8", blend: "multiply" },
   suave: { color: "#ffd8a0", blend: "multiply" },
   vela: { color: "#ff9a50", blend: "multiply" },
+  desastre: { color: "#e0403a", blend: "multiply" },
 };
