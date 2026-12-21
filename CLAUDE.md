@@ -1,37 +1,40 @@
 # CLAUDE.md — read first
 
-This repository is the **animeStudio** 2D animation engine (pnpm monorepo, TypeScript, MIT) and the
-production workspace of the series **Universo TEL** (vertical story shorts).
+animeStudio 2D engine (pnpm monorepo, TypeScript) + series **Universo TEL** (vertical 9:16 shorts).
+Read `series/universo-tel/PROJECT.md`, `STYLE_GUIDE.md` (proposal D approved), `CHARACTER_GUIDE.md`.
+Answer the director in pt-BR; code and docs in English. Original characters only, free tools only,
+no paid API/credits. Narration only from the director's Lovable project "Narrações de Animação" (free credits).
+Series code in `series/universo-tel/`; touch `packages/*` only for real engine fixes, with tests.
+LOOK at every rendered PNG/frame before reporting. Never render a full episode unless asked.
 
-Before any work, read in this order:
+## 1. Render (fast mode, 720×1280 @ 24 fps, 2 cores)
+    cd series/universo-tel
+    npx tsx src/episode/cli.ts episodes/<id> check
+    npx tsx src/episode/cli.ts episodes/<id> render --mode fast --workers 2   # add --only s01,s02 for parts
+Stills: `EP_FPS=24 npx tsx src/episode/cli.ts episodes/<id> stills 1.5,7`. QA: `npx tsx src/qa/audit.ts episodes/<id>`.
 
-1. `series/universo-tel/PROJECT.md` — what exists, where, commands, current stage.
-2. `series/universo-tel/STYLE_GUIDE.md` — the visual identity: **proposal D is APPROVED** (Stage 3); A/B/C are backup.
-3. `series/universo-tel/CHARACTER_GUIDE.md` — Tel, Nina, Seu Otávio: proportions and components.
-4. `series/universo-tel/ANIMATION_GUIDE.md` — what the references teach about motion and editing.
-5. `series/universo-tel/ROADMAP.md` and `series/universo-tel/CHANGELOG.md`.
-6. `series/universo-tel/research/EDITING.md` — the measured editing grammar behind `src/cine/`.
-   Episodes: `PROJECT.md` → "Episode input" and `src/episode/script.ts` (the roteiro.json format).
-7. The engine skills in `skills/` (animestudio, -characters, -animation, -sets, -script) for the area you touch.
+## 2. Input — `series/universo-tel/episodes/<id>/`
+`roteiro.json` (format: `src/episode/script.ts`; usually written by a `gen.py` there), `narracao.mp3`,
+`narracao.srt`, `palavras.json` (word times). The narration is the clock.
 
-Rules:
+## 3. Output
+`series/universo-tel/out/episodes/<id>/<id>.mp4` (+ `mix.wav`, `shots/`, `qa/`). Previews: `out/previews/`.
 
-- Work one stage at a time; the director (user) approves each stage. **Approved and official base**:
-  proposal D (identity: characters, proportions, clothes, hair, expressions), and since the Stage 3
-  approval also the camera system (`src/cine/camera.ts`), the VFX library (`src/cine/vfx.ts`) and
-  the Stage 3 animation direction (backup tag `universo-tel-etapa3`). Preserve them; improve on
-  top. Do not mark anything else approved until the director says so.
-- Episodes come from the director's `episodes/<id>/` folder (script + external narration + SRT):
-  the narration is the clock. Narration is requested from the director's Lovable project
-  "Narrações de Animação" (free credits only, never buy or top up; director's decision, EP01); never use
-  any other voice service, never pay.
-- Preserve the engine: series code lives in `series/universo-tel/`; change `packages/*` only for a
-  real engine improvement, with tests, never for series content.
-- Original characters only — study the references' principles (proportion, timing, editing), never
-  copy their characters, scenes, marks or identity.
-- Free and safe tools only: no paid APIs. Check licences before adding a dependency (Remotion needs
-  a company licence above 3 employees — see STYLE_GUIDE/PROJECT notes).
-- LOOK at every PNG you render before reporting it (Read the image); fix what is wrong first.
-- Run from `series/universo-tel/` with `npx tsx src/<file>.ts`; raster with `Rasterizer` from
-  `@anime-studio/cli` (no `rsvg-convert` in the container).
-- Answer the director in Portuguese (pt-BR). Code, comments and engine docs stay in English.
+## 4. Fixed rules
+- Camera: perspective worlds (`src/cine/persp.ts`, scene field `persp`): camera [t,x,z,h,horizon], dolly/crane,
+  scale 1/distance, vanishing point; the 2D camera stays at [540,960] zoom 1. Big foreground object in every wide shot.
+- Shots 1.5–2.5 s; never the same type+angle twice; ≤35% frontal; back views/silhouettes only on wide shots, rim-lit.
+- Hook: first frame already has action (extreme close), cut to the hero moving within 1.0–1.5 s; narration from 0 s.
+- Caras e bocas (`src/acting/takes.ts`): each joke/turn gets an exaggerated close within 0.3 s, 6–8% push-in,
+  `react` take + `fx flash2` (2 impact frames) + `syn_pop`.
+- Sound: library `assets/sfx/syn_*` (`npx tsx src/audio/synth.ts`). Voice always on top; music low and ducked
+  (`duck` 0.25); ambience per place; at most one effect every 2–3 s.
+- Git: commit/push only to the session branch; no PRs; no model ids in commits.
+
+## 5. Available
+Sets: praca praca_d igreja cozinha restaurante loja quarto prefeitura academia banco sala mercado rua casa
+parque escola cafe escritorio feira casaAvo padaria pizzaria cinema fantasia; perspective: ruaP padariaP.
+Characters: tel nina otavio lucas julia julia5 mae mae5 maeVamp padeiro padeiro5 professora professora5 rei
+antonio avo bia douglas roberto empresario esposa marido noiva noivo exNoiva sogra pai menino liaKid namorada
+namorado prefeito padre fiscal fotografo garcom lanterninha senhor senhora multado carente colegaA–D
+maeBanho maeEmp maeMenino maeNamorado maeNoiva cachorro gato + 72 extras (extraNN).
