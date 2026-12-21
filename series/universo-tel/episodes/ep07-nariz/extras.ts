@@ -14,7 +14,7 @@ function nariz(l: string) {
   g += `<path d="M6 ${-R * 0.55} L${L * 0.95} ${-tip * 0.5}" stroke="#f2cf98" stroke-width="${Math.max(3, R * 0.22)}" stroke-linecap="round" opacity="0.8"/>`;
   for (const k of [0.35, 0.7]) g += `<path d="M${R} ${R * (k - 0.5) * 1.2} Q${L * 0.5} ${R * (k - 0.5) * 0.9} ${L * 0.9} ${tip * (k - 0.5)}" stroke="#a8763e" stroke-width="3" fill="none"/>`;
   if (L > 250) g += `<ellipse cx="${L * 0.45}" cy="${R * 0.15}" rx="${R * 0.35}" ry="${R * 0.2}" fill="#8a5a2e"/><ellipse cx="${L * 0.75}" cy="${-tip * 0.2}" rx="${tip * 0.8}" ry="${tip * 0.5}" fill="#8a5a2e"/>`;
-  return g + `<circle cx="0" cy="0" r="${R * 0.85}" ${st("#d9a86a", 5)}/><path d="M${-R * 0.5} ${-R * 0.45} q${R * 0.4} ${-R * 0.25} ${R * 0.8} 0" stroke="#f2cf98" stroke-width="4" fill="none"/>`;
+  return g + `<circle cx="0" cy="0" r="${R * 0.85}" fill="#d9a86a"/><path d="M${-R * 0.5} ${-R * 0.45} q${R * 0.4} ${-R * 0.25} ${R * 0.8} 0" stroke="#f2cf98" stroke-width="4" fill="none"/>`;
 }
 const motosserra = () => `<g transform="rotate(-15)">${rect(-120, -60, 170, 110, "#ff8a1e", 7, 20)}${rect(40, -30, 300, 60, "#c9ced8", 7, 30)}<circle cx="-60" cy="-5" r="22" ${st("#2a2a2a", 5)}/></g>` + [0, 1, 2].map((i) => `<circle cx="${-60 + i * 60}" cy="${-150 - i * 70}" r="${50 + i * 15}" ${st("#b8b8c8", 5)}/>`).join("");
 const trofeu = () => `<path d="M-120 -420 h240 q0 160 -120 190 q-120 -30 -120 -190 Z" ${st("#ffd400")}/>` + rect(-40, -230, 80, 120, "#e0a800") + rect(-90, -110, 180, 110, "#8a4a1e") + TX(0, -50, 34, "#ffd400", "CAMPEÃO");

@@ -11,13 +11,17 @@ def O(kind, x, y=1600, scale=1.0, z=-1, label=None):
     if label is not None: o["label"] = str(label)
     return o
 NOSE_DY = 0  # set by calibration: nose y relative to the head centre
-HEADY = {"padeiro": 1135, "prefeito": 1160, "liaKid": 1290}
-def NOSE(who, l, x=548, s=1.0): return {"nose": O("nariz", x + 8, HEADY.get(who, 1140) + NOSE_DY, s, z=8, label=l)}
+HEADY = {"padeiro": 1125, "prefeito": 1125, "pai": 1122, "maeMenino": 1140, "multado": 1125, "douglas": 1174, "senhor": 1192, "senhora": 1192}
+import os
+CAL = os.environ.get("CAL")
+def NOSE(who, l, x=548, s=1.0):
+    if CAL: return {"nose": O("nariz", x, 1100, 0.01, z=8, label=1)}
+    return {"nose": O("nariz", x + (1 if who != "douglas" else 0), HEADY.get(who, 1140) + NOSE_DY, s, z=8, label=l)}
 BODY = ([540, 1270], 1.85); HALF = ([540, 1150], 2.4); WIDE = ([540, 1150], 1.5)
 def HEAD(who, z=3.6): return (f"{who}.head", z)
 S = []
 def shot(start, set_, who, emo, objs=None, beats=(), frame=BODY, push=None, view="front", grade=None, gop=0.25, react=False, x=540):
-    actors = {} if not who else {who: {"x": x, "facing": "right", "view": view, "emotion": emo, "scale": 1.0, "life": True}}
+    actors = {} if not who else {who: {"x": x, "facing": "right", "view": view, "emotion": emo, "scale": 1.0, "life": not (objs and "nose" in objs)}}
     tgt, z = frame
     if x != 540 and isinstance(tgt, list): tgt = [x + 230, tgt[1]]
     cam = [{"at": "+0", "move": "cut", "target": tgt, "zoom": z, "lag": 0}]

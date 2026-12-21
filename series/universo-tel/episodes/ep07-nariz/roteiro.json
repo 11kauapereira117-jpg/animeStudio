@@ -37,14 +37,14 @@
      "view": "front",
      "emotion": "scared",
      "scale": 1.0,
-     "life": true
+     "life": false
     }
    },
    "objects": {
     "nose": {
      "kind": "nariz",
-     "x": 556,
-     "y": 1160,
+     "x": 549,
+     "y": 1125,
      "scale": 1.0,
      "z": 8,
      "label": "520"
@@ -164,14 +164,14 @@
      "view": "front",
      "emotion": "surprised",
      "scale": 1.0,
-     "life": true
+     "life": false
     }
    },
    "objects": {
     "nose": {
      "kind": "nariz",
-     "x": 556,
-     "y": 1140,
+     "x": 549,
+     "y": 1122,
      "scale": 1.0,
      "z": 8,
      "label": "300"
@@ -282,14 +282,14 @@
      "view": "front",
      "emotion": "nervous",
      "scale": 1.0,
-     "life": true
+     "life": false
     }
    },
    "objects": {
     "nose": {
      "kind": "nariz",
-     "x": 556,
-     "y": 1140,
+     "x": 549,
+     "y": 1192,
      "scale": 1.0,
      "z": 8,
      "label": "110"
@@ -389,14 +389,14 @@
      "view": "front",
      "emotion": "surprised",
      "scale": 1.0,
-     "life": true
+     "life": false
     }
    },
    "objects": {
     "nose": {
      "kind": "nariz",
-     "x": 556,
-     "y": 1135,
+     "x": 549,
+     "y": 1125,
      "scale": 1.0,
      "z": 8,
      "label": "160"
@@ -450,14 +450,14 @@
      "view": "front",
      "emotion": "nervous",
      "scale": 1.0,
-     "life": true
+     "life": false
     }
    },
    "objects": {
     "nose": {
      "kind": "nariz",
-     "x": 556,
-     "y": 1140,
+     "x": 549,
+     "y": 1122,
      "scale": 1.0,
      "z": 8,
      "label": "40"
@@ -516,13 +516,13 @@
      "view": "front",
      "emotion": "nervous",
      "scale": 1.0,
-     "life": true
+     "life": false
     }
    },
    "objects": {
     "nose": {
      "kind": "nariz",
-     "x": 556,
+     "x": 549,
      "y": 1140,
      "scale": 1.0,
      "z": 8,
@@ -582,14 +582,14 @@
      "view": "front",
      "emotion": "happy",
      "scale": 1.0,
-     "life": true
+     "life": false
     }
    },
    "objects": {
     "nose": {
      "kind": "nariz",
-     "x": 556,
-     "y": 1140,
+     "x": 549,
+     "y": 1125,
      "scale": 1.0,
      "z": 8,
      "label": "200"
@@ -647,14 +647,14 @@
      "view": "front",
      "emotion": "nervous",
      "scale": 1.0,
-     "life": true
+     "life": false
     }
    },
    "objects": {
     "nose": {
      "kind": "nariz",
-     "x": 308,
-     "y": 1140,
+     "x": 300,
+     "y": 1174,
      "scale": 1.0,
      "z": 8,
      "label": "420"
@@ -705,14 +705,14 @@
      "view": "front",
      "emotion": "sad",
      "scale": 1.0,
-     "life": true
+     "life": false
     }
    },
    "objects": {
     "nose": {
      "kind": "nariz",
-     "x": 556,
-     "y": 1140,
+     "x": 549,
+     "y": 1192,
      "scale": 1.0,
      "z": 8,
      "label": "120"
@@ -760,14 +760,14 @@
      "view": "front",
      "emotion": "calm",
      "scale": 1.0,
-     "life": true
+     "life": false
     }
    },
    "objects": {
     "nose": {
      "kind": "nariz",
-     "x": 556,
-     "y": 1140,
+     "x": 549,
+     "y": 1125,
      "scale": 1.0,
      "z": 8,
      "label": "180"
@@ -964,14 +964,14 @@
      "view": "front",
      "emotion": "happy",
      "scale": 1.0,
-     "life": true
+     "life": false
     }
    },
    "objects": {
     "nose": {
      "kind": "nariz",
-     "x": 308,
-     "y": 1160,
+     "x": 301,
+     "y": 1125,
      "scale": 1.0,
      "z": 8,
      "label": "700"
@@ -1029,14 +1029,14 @@
      "view": "front",
      "emotion": "joy",
      "scale": 1.0,
-     "life": true
+     "life": false
     }
    },
    "objects": {
     "nose": {
      "kind": "nariz",
-     "x": 258,
-     "y": 1160,
+     "x": 251,
+     "y": 1125,
      "scale": 1.0,
      "z": 8,
      "label": "760"
@@ -1094,14 +1094,14 @@
      "view": "front",
      "emotion": "scared",
      "scale": 1.0,
-     "life": true
+     "life": false
     }
    },
    "objects": {
     "nose": {
      "kind": "nariz",
-     "x": 338,
-     "y": 1160,
+     "x": 331,
+     "y": 1125,
      "scale": 1.0,
      "z": 8,
      "label": "620"
@@ -1208,14 +1208,14 @@
      "view": "front",
      "emotion": "scared",
      "scale": 1.0,
-     "life": true
+     "life": false
     }
    },
    "objects": {
     "nose": {
      "kind": "nariz",
-     "x": 338,
-     "y": 1160,
+     "x": 331,
+     "y": 1125,
      "scale": 1.0,
      "z": 8,
      "label": "600"
@@ -1255,14 +1255,14 @@
      "view": "front",
      "emotion": "nervous",
      "scale": 1.0,
-     "life": true
+     "life": false
     }
    },
    "objects": {
     "nose": {
      "kind": "nariz",
-     "x": 338,
-     "y": 1160,
+     "x": 331,
+     "y": 1125,
      "scale": 1.0,
      "z": 8,
      "label": "600"
@@ -2138,14 +2138,14 @@
      "view": "front",
      "emotion": "surprised",
      "scale": 1.0,
-     "life": true
+     "life": false
     }
    },
    "objects": {
     "nose": {
      "kind": "nariz",
-     "x": 556,
-     "y": 1135,
+     "x": 549,
+     "y": 1125,
      "scale": 1.0,
      "z": 8,
      "label": "40"
@@ -2212,14 +2212,14 @@
      "view": "front",
      "emotion": "embarrassed",
      "scale": 1.0,
-     "life": true
+     "life": false
     }
    },
    "objects": {
     "nose": {
      "kind": "nariz",
-     "x": 556,
-     "y": 1135,
+     "x": 549,
+     "y": 1125,
      "scale": 1.0,
      "z": 8,
      "label": "90"
@@ -2364,14 +2364,14 @@
      "view": "front",
      "emotion": "surprised",
      "scale": 1.0,
-     "life": true
+     "life": false
     }
    },
    "objects": {
     "nose": {
      "kind": "nariz",
-     "x": 556,
-     "y": 1135,
+     "x": 549,
+     "y": 1125,
      "scale": 1.0,
      "z": 8,
      "label": "90"
@@ -2418,14 +2418,14 @@
      "view": "front",
      "emotion": "calm",
      "scale": 1.0,
-     "life": true
+     "life": false
     }
    },
    "objects": {
     "nose": {
      "kind": "nariz",
-     "x": 556,
-     "y": 1135,
+     "x": 549,
+     "y": 1125,
      "scale": 1.0,
      "z": 8,
      "label": "90"
@@ -2597,14 +2597,14 @@
      "view": "front",
      "emotion": "sad",
      "scale": 1.0,
-     "life": true
+     "life": false
     }
    },
    "objects": {
     "nose": {
      "kind": "nariz",
-     "x": 556,
-     "y": 1160,
+     "x": 549,
+     "y": 1125,
      "scale": 1.0,
      "z": 8,
      "label": "400"
@@ -2786,14 +2786,14 @@
      "view": "front",
      "emotion": "joy",
      "scale": 1.0,
-     "life": true
+     "life": false
     }
    },
    "objects": {
     "nose": {
      "kind": "nariz",
-     "x": 556,
-     "y": 1135,
+     "x": 549,
+     "y": 1125,
      "scale": 1.0,
      "z": 8,
      "label": "20"
