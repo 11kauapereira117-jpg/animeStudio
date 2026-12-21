@@ -20,6 +20,9 @@ function person(x: number, y: number, h: number, shirt: string, skin: string, ha
 <circle cx="${x}" cy="${by - head * 0.85}" r="${head}" fill="${skin}" ${st(5)}/>
 <path d="M${x - head} ${by - head * 0.9} a${head} ${head} 0 0 1 ${head * 2} 0 q${-head} ${-head * 0.4} ${-head * 2} 0z" fill="${hair}" ${st(4)}/>
 <circle cx="${x - head * 0.35}" cy="${by - head * 0.8}" r="${head * 0.12}" fill="${INK}"/><circle cx="${x + head * 0.35}" cy="${by - head * 0.8}" r="${head * 0.12}" fill="${INK}"/>
+<path d="M${x - head * 0.3} ${by - head * 0.45} q${head * 0.3} ${head * 0.25} ${head * 0.6} 0" fill="none" stroke="${INK}" stroke-width="3" stroke-linecap="round"/>
+<path d="M${x - w * 0.25} ${by + 2} l${w * 0.25} ${h * 0.07} l${w * 0.25} ${-h * 0.07}" fill="none" stroke="#ffffff" stroke-width="4" stroke-linejoin="round"/>
+<rect x="${x - w / 2 + 2}" y="${by + h * 0.33}" width="${w - 4}" height="${h * 0.045}" fill="#5a4636"/>
 </g>`;
 }
 const SHIRTS = ["#b8c7d9", "#d9b8b8", "#c9d6b4", "#d8c9a8", "#c4b8d9", "#a8c9c4"];
@@ -33,7 +36,7 @@ function crowd(n: number, y: number, h: number, x0: number, x1: number, seed: nu
     out += person(x, y + (r(2) - 0.5) * 30, h * (0.9 + r(3) * 0.2), SHIRTS[(i + seed) % SHIRTS.length]!, SKINS[(i * 2 + seed) % SKINS.length]!, HAIRS[(i * 3 + seed) % HAIRS.length]!, i);
   }
   // atmospheric depth: a haze over the far people
-  return `<g>${out}<rect x="${x0 - 200}" y="${y - h * 1.3}" width="${x1 - x0 + 400}" height="${h * 1.4}" fill="#f4ecdf" fill-opacity="0.28"/></g>`;
+  return `<g>${out}<rect x="${x0 - 200}" y="${y - h * 1.3}" width="${x1 - x0 + 400}" height="${h * 1.4}" fill="#f4ecdf" fill-opacity="0.12"/></g>`;
 }
 
 // ---- foreground props (bottom corners)
@@ -81,8 +84,8 @@ const DRESS: Record<string, Dress> = {
 };
 
 const lightArt = (l: Dress["light"], key: string) => `<defs>
-<radialGradient id="dl-${key}" cx="${l.side === "left" ? 0 : 1}" cy="0.2" r="0.9"><stop offset="0" stop-color="${l.color}" stop-opacity="0.32"/><stop offset="1" stop-color="${l.color}" stop-opacity="0"/></radialGradient>
-<radialGradient id="dv-${key}" cx="0.5" cy="0.48" r="0.75"><stop offset="0.62" stop-color="#140c1a" stop-opacity="0"/><stop offset="1" stop-color="#140c1a" stop-opacity="${l.vig}"/></radialGradient></defs>
+<radialGradient id="dl-${key}" cx="${l.side === "left" ? 0 : 1}" cy="0.2" r="0.9"><stop offset="0" stop-color="${l.color}" stop-opacity="0.15"/><stop offset="1" stop-color="${l.color}" stop-opacity="0"/></radialGradient>
+<radialGradient id="dv-${key}" cx="0.5" cy="0.48" r="0.75"><stop offset="0.7" stop-color="#140c1a" stop-opacity="0"/><stop offset="1" stop-color="#140c1a" stop-opacity="${Math.min(0.15, l.vig * 0.4)}"/></radialGradient></defs>
 <rect x="0" y="0" width="1080" height="1920" fill="url(#dl-${key})"/><rect x="0" y="0" width="1080" height="1920" fill="url(#dv-${key})"/>`;
 
 /** Extra layers for a set (empty for sets without a dressing). */
@@ -99,6 +102,6 @@ export function dressLayers(set: string): { id: string; z: number; parallax: num
 /** Pacote 1 item 5/C: mood light layers (opacity animated by the build): warm altar gold, cold blue sadness. */
 export function moodLayers(mood: "warm" | "cold"): { id: string; z: number; parallax: number; opacity: number; art: string }[] {
   const l = mood === "warm" ? { color: "#ffa640", side: "left" as const, vig: 0.22 } : { color: "#6f9cff", side: "right" as const, vig: 0.55 };
-  const tint = mood === "warm" ? `<rect width="1080" height="1920" fill="#ff9a3c" opacity="0.12"/>` : `<rect width="1080" height="1920" fill="#2f4fa8" opacity="0.24"/>`;
+  const tint = mood === "warm" ? `<rect width="1080" height="1920" fill="#ff9a3c" opacity="0.06"/>` : `<rect width="1080" height="1920" fill="#2f4fa8" opacity="0.08"/>`;
   return [{ id: `mood_${mood}`, z: 9.25, parallax: 0, opacity: 0, art: tint + lightArt(l, `m${mood}`) }];
 }

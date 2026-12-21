@@ -776,10 +776,13 @@ export async function buildScene(ep: Episode, index: number): Promise<BuiltScene
     const kx: [number, number, string][] = [], ky: [number, number, string][] = [];
     for (let f = 0; f < c.x.length; f += 2) {
       const z = c.zoom[f] ?? 1;
-      kx.push([R(f / fps), Math.round(-(c.x[f]! - 540) * z * 0.35), "linear"]);
-      ky.push([R(f / fps), Math.round(Math.max(-40, -(c.y[f]! - 960) * z * 0.2)), "linear"]);
+      kx.push([R(f / fps), Math.round(Math.max(-50, Math.min(50, -(c.x[f]! - 540) * z * 0.35))), "linear"]); // item 3: never off-frame
+      ky.push([R(f / fps), Math.round(Math.max(-30, Math.min(20, -(c.y[f]! - 960) * z * 0.2))), "linear"]);
     }
-    return { "layers.dressFront.x": kx, "layers.dressFront.y": ky };
+    // item 2: the background people never grow past a normal far extra: they fade out in closes
+    const ko: [number, number, string][] = [];
+    for (let f = 0; f < c.zoom.length; f += 2) ko.push([R(f / fps), (c.zoom[f] ?? 1) > 1.9 ? 0 : (c.zoom[f] ?? 1) > 1.6 ? 0.5 : 1, "linear"]);
+    return { "layers.dressFront.x": kx, "layers.dressFront.y": ky, ...((setArt.layers as { id: string }[]).some((l) => l.id === "dressBack") ? { "layers.dressBack.opacity": ko } : {}) };
   };
   // ---- camera, resolved on the compiled scene
   const chars = Object.fromEntries([...usedChars].map((c) => [c, characters[c]!]));

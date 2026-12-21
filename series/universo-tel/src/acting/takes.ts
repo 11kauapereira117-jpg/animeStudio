@@ -76,10 +76,11 @@ const finger = (x0: number, x1: number, top: number, base: number, skin: string,
 const hand = (x: number, y: number, s: number, skin = "#e8b98f") => {
   const shade = "#c98f69";
   return `<g transform="translate(${x} ${y}) scale(${s})">`
+    + `<g transform="translate(-92 20) rotate(-38)"><path d="M-36 120 L-36 -150 Q-36 -190 0 -190 Q36 -190 36 -150 L36 120Z" fill="${skin}" ${S(9)}/><path d="M-20 -150 Q-20 -176 0 -176 Q20 -176 20 -150 L20 -128 L-20 -128Z" fill="#fbe3e6" stroke="${INK}" stroke-width="5"/></g>`
     + `<path d="M-130 270 L-112 -40 Q-100 -150 20 -150 L190 -150 Q215 -40 200 60 Q190 170 120 270Z" fill="${skin}" ${S(10)}/>`
     + `<path d="M120 270 Q190 170 200 60 Q206 -20 196 -110 Q170 20 150 120 Q120 210 60 270Z" fill="${shade}" opacity="0.6"/>`
     + finger(-62, 8, -370, -110, skin, shade) + finger(10, 80, -400, -110, skin, shade) + finger(82, 146, -365, -110, skin, shade) + finger(148, 204, -285, -100, skin, shade)
-    + `<g transform="translate(-112 -40) rotate(-38)"><path d="M-36 60 L-36 -150 Q-36 -190 0 -190 Q36 -190 36 -150 L36 60Z" fill="${skin}" ${S(9)}/><path d="M-20 -150 Q-20 -176 0 -176 Q20 -176 20 -150 L20 -128 L-20 -128Z" fill="#fbe3e6" stroke="${INK}" stroke-width="5"/></g>`
+    + `<path d="M-118 -30 Q-70 40 -40 150" fill="none" stroke="${INK}" stroke-width="6" stroke-linecap="round" opacity="0.55"/><path d="M-112 -20 Q-80 30 -60 110" fill="none" stroke="${shade}" stroke-width="16" stroke-linecap="round" opacity="0.5"/>`
     + `<path d="M-60 40 Q40 90 150 30" fill="none" stroke="${INK}" stroke-width="6" stroke-linecap="round" opacity="0.5"/>`
     + `<path d="M-130 270 L-112 120" stroke="#ffffff" stroke-width="14" stroke-linecap="round" opacity="0.35"/></g>`;
 };
@@ -98,4 +99,12 @@ export function gagTimes(total: number, every = 8, first = 7.4): number[] {
   const out: number[] = [];
   for (let t = first; t < total - 1; t += every) out.push(Math.round(t * 100) / 100);
   return out;
+}
+
+/** Pacote 1 fix 5: each gag kind has its own saturated tone, laid over its burst and under the object. */
+const GAG_TONE: Record<string, string> = { anel: "#ff2f86", prato: "#ff8a00", oculos: "#00a8ff", celular: "#8a3dff" };
+for (const [k, c] of Object.entries(GAG_TONE)) if (OBJECT_GAGS[k]) {
+  const tone = `<rect x="-540" y="-960" width="1080" height="1920" fill="${c}" opacity="0.38"/><rect x="-540" y="-960" width="1080" height="1920" fill="url(#gt-${k})"/><defs><radialGradient id="gt-${k}"><stop offset="0.35" stop-color="#ffffff" stop-opacity="0.35"/><stop offset="1" stop-color="${c}" stop-opacity="0"/></radialGradient></defs>`;
+  const a = OBJECT_GAGS[k]!, i = a.indexOf("<g transform=\"translate(");
+  OBJECT_GAGS[k] = i > 0 ? a.slice(0, i) + tone + a.slice(i) : tone + a;
 }
