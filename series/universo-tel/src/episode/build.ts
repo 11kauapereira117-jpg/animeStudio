@@ -44,12 +44,14 @@ import { gagForSet, gagTimes, OBJECT_GAGS, TAKES } from "../acting/takes";
 import { objectDef, OBJECT_KINDS, EXTRA_OBJECTS, type ObjectKind } from "../objects";
 import { CARRY_SPEC, GRIPS, gripGrab, holdClipName, holdSpec } from "../interact/grips";
 import { PROP_SCALE } from "../acting/sheets";
-import { dressLayers } from "../cine/dressing";
+import { dressLayers, moodLayers } from "../cine/dressing";
+import { moodOf, varyShots } from "../cine/variety";
 import { CameraDirector, type CameraOut, cameraTracks, dofSpec, type FocusTarget, type PostOp, PROFILES, resolver, type ZoomKind } from "../cine/camera";
 /** Pacote 1: depth of field is on by default (scene/episode `dof: false` turns it off; EP_DOF=0 for a quick draft). */
 const DRESS_ON: unknown = process.env.EP_DRESS === "0" ? false : true;
 const GAGS_ON: unknown = process.env.EP_GAGS === "0" ? false : true;
 const FACES_ON = process.env.EP_FACES !== "0";
+const VARIETY_ON = process.env.EP_VARIETY !== "0";
 const DOF_ON: unknown = process.env.EP_DOF === "0" ? false : true;
 import * as V from "../cine/vfx";
 import * as V3 from "../cine/vfx3";
@@ -548,7 +550,11 @@ export async function buildScene(ep: Episode, index: number): Promise<BuiltScene
   const beats = [...(s.beats ?? [])].map((b, i) => ({ b, t: Math.max(0, Math.min(dur, bt[i]!)) }));
   // V5: nobody stands still while the story goes on (episode/autoact.ts)
   if (v5) for (const x of autoActing(s, beats as any, dur, (id) => !!characterOf(id, s) && !isAnimal(characterOf(id, s)!), lt)) beats.push(x as any);
-  if (faces) for (const x of phraseFaces(s, beats as any, ep.words.filter((w) => w.start >= start && w.start < start + dur).map((w) => ({ word: w.text, t: w.start - start })), dur, person)) beats.push(x as any);
+  if (faces) for (const x of phraseFaces(s, beats as any, ep.words.filter((w) => w.start >= start && w.start < start + dur).map((w) => ({ word: w.text, t: w.start - start })), dur, person, (t) => {
+    const talk = beats.filter((x) => x.b.do === "talk" && x.b.actor && x.t <= t && t < ((x.b as any).until !== undefined ? lt((x.b as any).until) : x.t + 1.5)).pop();
+    if (talk) return talk.b.actor as string;
+    return beats.filter((x) => x.b.actor && person(x.b.actor as string) && !/^extra/.test(x.b.actor as string) && ["react", "emotion", "clip", "sneeze"].includes(x.b.do) && x.t <= t && t - x.t < 2.5).pop()?.b.actor as string | undefined;
+  })) beats.push(x as any);
   beats.sort((x, y) => x.t - y.t);
   let layer = 2;
   let grade: { name: string; keys: unknown[] } | undefined;
@@ -728,6 +734,18 @@ export async function buildScene(ep: Episode, index: number): Promise<BuiltScene
       tracks[`layers.${id}.scale`] = [[0, 1], [tt(t0), 1, "linear"], [tt(t0 + 0.7), 1.07, "easeOut"]];
     }
   }
+  // Pacote 1 item 5/C: a palette per moment, warm on joy and cold on sadness, as light + vignette layers
+  if (dress) {
+    const ems = beats.filter((x) => (x.b.do === "emotion" || x.b.do === "react") && !/^extra/.test(String(x.b.actor))).map((x) => ({ t: x.t, m: moodOf(String((x.b as any).value ?? (x.b as any).name ?? "")) }));
+    const base = moodOf(String(Object.values(s.actors).map((a: any) => a.emotion).find((e) => typeof e === "string") ?? ""));
+    for (const mood of ["warm", "cold"] as const) {
+      const id = `mood_${mood}`, keys: [number, number, string?][] = [[0, base === mood ? 1 : 0]];
+      let on = base === mood;
+      for (const e of ems) { if (e.m === null) continue; const want = e.m === mood; if (want !== on) { keys.push([R(e.t), on ? 1 : 0, "linear"], [R(Math.min(dur, e.t + 0.3)), want ? 1 : 0, "easeInOut"]); on = want; } }
+      (setArt as any).layers = [...setArt.layers, ...moodLayers(mood)];
+      tracks[`layers.${id}.opacity`] = keys as any;
+    }
+  }
   if (gagLayers.length) (setArt as any).layers = [...setArt.layers, ...gagLayers];
   if ((setArt.layers as { id: string }[]).some((l) => l.id === "clouds")) tracks["layers.clouds.x"] = [[0, 0], [R(dur), 46 * (dur / 10), "linear"]];
   // the object-gag insert is a sharp close: no depth blur while it is on screen
@@ -786,6 +804,8 @@ export async function buildScene(ep: Episode, index: number): Promise<BuiltScene
     if (process.env.PACE_DEBUG === s.id) for (const c of cams) console.error(s.id, c.f, JSON.stringify(c.cb));
     cams.sort((x, y) => x.f - y.f);
   }
+  // Pacote 1 item 5: never the same type+angle twice in a row (cine/variety.ts); `variety: false` turns it off
+  if (((s as any).variety ?? (ep.script as any).variety ?? VARIETY_ON) !== false) varyShots(cams);
   // ---- V4 shot director (cine/director.ts): variety rules + shot sheet, before rendering
   if ((s as any).director ?? (ep.script as any).director) {
     const STRONG = new Set(["susto", "desespero", "raiva", "indignado", "paixao", "alegria", "vergonha", "scared", "angry", "gape", "crying", "fuming", "shock", "wideEyes", "anger"]);

@@ -76,7 +76,7 @@ export function autoActing(s: SceneScript, beats: B[], dur: number, isPerson: (i
  * (excited/surprised), "..." a sideways glance (nervous) — then returns to its own emotion; the
  * listeners glance at the lead. Skipped near directed emotions/reactions (±1 s).
  */
-export function phraseFaces(s: SceneScript, beats: B[], words: { word: string; t: number }[], dur: number, isPerson: (id: string) => boolean): B[] {
+export function phraseFaces(s: SceneScript, beats: B[], words: { word: string; t: number }[], dur: number, isPerson: (id: string) => boolean, speakerAt?: (t: number) => string | undefined): B[] {
   const out: B[] = [];
   const people = Object.entries(s.actors).filter(([id, a]) => isPerson(id) && !(a as any).hidden && !(a as any).carriedBy);
   if (!people.length) return out;
@@ -90,9 +90,12 @@ export function phraseFaces(s: SceneScript, beats: B[], words: { word: string; t
     if (!m || directed(lead, w.t)) continue;
     const kind = m[1] === "?" ? "surprised" : m[1] === "!" ? (base === "happy" || base === "excited" ? "excited" : "surprised") : "nervous";
     if (kind === base) continue;
+    if (process.env.FACES_DEBUG) console.error("faces", w.t.toFixed(2), w.word, "speaker:", speakerAt?.(w.t) ?? lead);
     out.push({ b: { at: w.t, do: "emotion", actor: lead, value: kind, dur: 0.1, auto: true }, t: w.t });
     out.push({ b: { at: w.t + 0.65, do: "emotion", actor: lead, value: base, dur: 0.2, auto: true }, t: w.t + 0.65 });
-    for (const [id] of people.slice(1, 4)) if (!directed(id, w.t)) out.push({ b: { at: w.t + 0.12, do: "look", actor: id, target: lead, auto: true }, t: w.t + 0.12 });
+    // item A: listeners look at whoever speaks this stretch (talk beat, else the last one acting), not the lead
+    const who = speakerAt?.(w.t) ?? lead;
+    for (const [id] of people.filter(([i]) => i !== who).slice(0, 3)) if (!directed(id, w.t)) out.push({ b: { at: w.t + 0.12, do: "look", actor: id, target: who, auto: true }, t: w.t + 0.12 });
     last = w.t;
   }
   return out;

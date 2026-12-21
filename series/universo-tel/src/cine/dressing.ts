@@ -93,3 +93,10 @@ export function dressLayers(set: string): { id: string; z: number; parallax: num
   L.push({ id: "dressLight", z: 9.2, parallax: 0, art: lightArt(d.light, set) });
   return L;
 }
+
+/** Pacote 1 item 5/C: mood light layers (opacity animated by the build): warm altar gold, cold blue sadness. */
+export function moodLayers(mood: "warm" | "cold"): { id: string; z: number; parallax: number; opacity: number; art: string }[] {
+  const l = mood === "warm" ? { color: "#ffa640", side: "left" as const, vig: 0.22 } : { color: "#6f9cff", side: "right" as const, vig: 0.55 };
+  const tint = mood === "warm" ? `<rect width="1080" height="1920" fill="#ff9a3c" opacity="0.12"/>` : `<rect width="1080" height="1920" fill="#2f4fa8" opacity="0.24"/>`;
+  return [{ id: `mood_${mood}`, z: 9.25, parallax: 0, opacity: 0, art: tint + lightArt(l, `m${mood}`) }];
+}
