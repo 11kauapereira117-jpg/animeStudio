@@ -1,0 +1,2325 @@
+{
+ "episode": "ep06-a-senha",
+ "title": "A Senha",
+ "fps": 30,
+ "narration": "narracao.mp3",
+ "subtitles": "narracao.srt",
+ "words": "palavras.json",
+ "music": [
+  {
+   "file": "musica.wav",
+   "from": 0,
+   "to": "end",
+   "volume": 0.13,
+   "duck": 0.6,
+   "fadeIn": 0,
+   "fadeOut": 0.05
+  }
+ ],
+ "ambience": [
+  {
+   "file": "../../assets/sfx/amb_noite.wav",
+   "from": 0,
+   "to": "end",
+   "volume": 0.05,
+   "loop": true
+  }
+ ],
+ "captions": {
+  "enabled": true,
+  "style": {
+   "maxWords": 4
+  }
+ },
+ "acting": "v5",
+ "scenes": [
+  {
+   "id": "s01",
+   "start": "start",
+   "end": "c2",
+   "set": "corredor",
+   "pacing": false,
+   "actors": {
+    "lucas": {
+     "x": 300,
+     "facing": "right",
+     "view": "back",
+     "emotion": "scared",
+     "scale": 1.15
+    }
+   },
+   "objects": {
+    "door": {
+     "kind": "porta",
+     "x": 540,
+     "y": 1462,
+     "scale": 0.82,
+     "z": -1,
+     "label": "pes"
+    },
+    "rel": {
+     "kind": "relogio",
+     "x": 2000,
+     "y": 1500,
+     "scale": 1.0,
+     "z": 3,
+     "label": "20:58!"
+    },
+    "vig": {
+     "kind": "vinheta",
+     "x": 540,
+     "y": 1960,
+     "scale": 1.0,
+     "z": 9
+    }
+   },
+   "beats": [
+    {
+     "at": "+0",
+     "do": "grade",
+     "grade": "petroleo",
+     "until": "end",
+     "opacity": 0.35
+    },
+    {
+     "at": "+0",
+     "do": "sfx",
+     "sound": "syn_whoosh",
+     "volume": 0.18
+    },
+    {
+     "at": 0.15,
+     "do": "sfx",
+     "sound": "senha_batidas",
+     "volume": 0.95
+    },
+    {
+     "at": 0.15,
+     "do": "sfx",
+     "sound": "senha_stinger",
+     "volume": 0.35
+    },
+    {
+     "at": 0.15,
+     "do": "fx",
+     "fx": "flash2"
+    },
+    {
+     "at": 0.47,
+     "do": "fx",
+     "fx": "flash2"
+    },
+    {
+     "at": 0.79,
+     "do": "fx",
+     "fx": "flash2"
+    },
+    {
+     "at": "+1.8",
+     "do": "clip",
+     "clip": "flinch",
+     "dur": 0.8,
+     "actor": "lucas"
+    },
+    {
+     "at": "+3.4",
+     "do": "sfx",
+     "sound": "ep06_respira",
+     "volume": 0.5
+    }
+   ],
+   "camera": [
+    {
+     "at": "+0",
+     "move": "cut",
+     "target": [
+      540,
+      1300
+     ],
+     "zoom": 2.0
+    },
+    {
+     "at": 0.15,
+     "shake": 0.35,
+     "frames": 6
+    },
+    {
+     "at": 0.47,
+     "shake": 0.35,
+     "frames": 6
+    },
+    {
+     "at": 0.79,
+     "shake": 0.35,
+     "frames": 6
+    },
+    {
+     "at": "+0.8",
+     "move": "cut",
+     "target": [
+      2000,
+      1330
+     ],
+     "zoom": 2.6
+    },
+    {
+     "at": "+0.8",
+     "shake": 0.3,
+     "frames": 8
+    },
+    {
+     "at": "+1.7",
+     "move": "cut",
+     "target": [
+      420,
+      1200
+     ],
+     "zoom": 1.0
+    },
+    {
+     "at": "+1.8",
+     "move": "discovery",
+     "target": [
+      420,
+      1200
+     ],
+     "zoom": 1.15
+    },
+    {
+     "at": "+3.6",
+     "move": "cut",
+     "target": [
+      540,
+      1440
+     ],
+     "zoom": 3.2
+    },
+    {
+     "at": "+3.7",
+     "move": "discovery",
+     "target": [
+      540,
+      1440
+     ],
+     "zoom": 3.45
+    }
+   ]
+  },
+  {
+   "id": "s02",
+   "start": "c2",
+   "end": "c3",
+   "set": "salaEscura",
+   "pacing": false,
+   "actors": {
+    "lucas": {
+     "x": 470,
+     "facing": "right",
+     "view": "q64",
+     "emotion": "scared",
+     "scale": 1.0
+    }
+   },
+   "objects": {
+    "lamp": {
+     "kind": "abajur",
+     "x": 120,
+     "y": 1600,
+     "scale": 1.1,
+     "z": -0.5
+    },
+    "glow": {
+     "kind": "luzQuente",
+     "x": 300,
+     "y": 1600,
+     "scale": 1.4,
+     "z": 5
+    },
+    "vig": {
+     "kind": "vinheta",
+     "x": 540,
+     "y": 1960,
+     "scale": 1.0,
+     "z": 9
+    }
+   },
+   "beats": [
+    {
+     "at": "+0",
+     "do": "grade",
+     "grade": "petroleo",
+     "until": "end",
+     "opacity": 0.35
+    },
+    {
+     "at": "+0",
+     "do": "sfx",
+     "sound": "syn_whoosh",
+     "volume": 0.18
+    },
+    {
+     "at": "+0.3",
+     "do": "fx",
+     "actor": "lucas",
+     "fx": "sweat",
+     "frames": 40
+    }
+   ],
+   "camera": [
+    {
+     "at": "+0",
+     "move": "cut",
+     "target": "lucas.head",
+     "zoom": 4.6,
+     "offset": [
+      0,
+      30
+     ]
+    },
+    {
+     "at": "+0.1",
+     "move": "discovery",
+     "target": "lucas.head",
+     "zoom": 4.9
+    }
+   ]
+  },
+  {
+   "id": "s03",
+   "start": "c3",
+   "end": "c4",
+   "set": "salaEscura",
+   "pacing": false,
+   "actors": {
+    "lucas": {
+     "x": 540,
+     "facing": "right",
+     "view": "front",
+     "emotion": "calm",
+     "scale": 1.0
+    }
+   },
+   "objects": {
+    "lamp": {
+     "kind": "abajur",
+     "x": 120,
+     "y": 1600,
+     "scale": 1.1,
+     "z": -0.5
+    },
+    "glow": {
+     "kind": "luzQuente",
+     "x": 300,
+     "y": 1600,
+     "scale": 1.4,
+     "z": 5
+    },
+    "arm1": {
+     "kind": "braco",
+     "x": 540,
+     "y": 1300,
+     "scale": 1.1,
+     "z": 6,
+     "label": "MÃ|pen"
+    },
+    "arm2": {
+     "kind": "braco",
+     "x": 540,
+     "y": 1300,
+     "scale": 1.1,
+     "z": 6.1,
+     "label": "MÃE|pen",
+     "hidden": true
+    },
+    "vig": {
+     "kind": "vinheta",
+     "x": 540,
+     "y": 1960,
+     "scale": 1.0,
+     "z": 9
+    }
+   },
+   "beats": [
+    {
+     "at": "+0",
+     "do": "grade",
+     "grade": "petroleo",
+     "until": "end",
+     "opacity": 0.35
+    },
+    {
+     "at": "+0",
+     "do": "sfx",
+     "sound": "syn_whoosh",
+     "volume": 0.18
+    },
+    {
+     "at": "+0.9",
+     "do": "obj",
+     "object": "arm1",
+     "opacity": 0,
+     "dur": 0.02
+    },
+    {
+     "at": "+0.9",
+     "do": "obj",
+     "object": "arm2",
+     "opacity": 1,
+     "dur": 0.02
+    },
+    {
+     "at": "c3:3-0.2",
+     "do": "obj",
+     "object": "arm2",
+     "opacity": 0,
+     "dur": 0.02
+    },
+    {
+     "at": "c3:13",
+     "do": "emotion",
+     "value": "sad",
+     "actor": "lucas"
+    }
+   ],
+   "camera": [
+    {
+     "at": "+0",
+     "move": "cut",
+     "target": [
+      540,
+      1290
+     ],
+     "zoom": 2.6
+    },
+    {
+     "at": "+0.1",
+     "move": "discovery",
+     "target": [
+      540,
+      1290
+     ],
+     "zoom": 2.75
+    },
+    {
+     "at": "c3:3-0.2",
+     "move": "cut",
+     "target": "lucas",
+     "zoom": 2.2
+    },
+    {
+     "at": "c3:13-0.1",
+     "move": "cut",
+     "target": "lucas.head",
+     "zoom": 4.2
+    }
+   ]
+  },
+  {
+   "id": "s04",
+   "start": "c4",
+   "end": "c5",
+   "set": "salaEscura",
+   "pacing": false,
+   "actors": {
+    "lucas": {
+     "x": 300,
+     "facing": "right",
+     "view": "back",
+     "emotion": "nervous",
+     "scale": 1.1
+    }
+   },
+   "objects": {
+    "lamp": {
+     "kind": "abajur",
+     "x": 120,
+     "y": 1600,
+     "scale": 1.1,
+     "z": -0.5
+    },
+    "glow": {
+     "kind": "luzQuente",
+     "x": 300,
+     "y": 1600,
+     "scale": 1.4,
+     "z": 5
+    },
+    "quadro": {
+     "kind": "quadro",
+     "x": 760,
+     "y": 1120,
+     "scale": 0.9,
+     "z": -1
+    },
+    "ret": {
+     "kind": "retrato",
+     "x": 1180,
+     "y": 1120,
+     "scale": 0.8,
+     "z": -1
+    },
+    "vig": {
+     "kind": "vinheta",
+     "x": 540,
+     "y": 1960,
+     "scale": 1.0,
+     "z": 9
+    }
+   },
+   "beats": [
+    {
+     "at": "+0",
+     "do": "grade",
+     "grade": "petroleo",
+     "until": "end",
+     "opacity": 0.35
+    },
+    {
+     "at": "+0",
+     "do": "sfx",
+     "sound": "syn_whoosh",
+     "volume": 0.18
+    },
+    {
+     "at": "c4:7",
+     "do": "look",
+     "target": [
+      960,
+      1050
+     ],
+     "actor": "lucas"
+    }
+   ],
+   "camera": [
+    {
+     "at": "+0",
+     "move": "cut",
+     "target": [
+      640,
+      1150
+     ],
+     "zoom": 1.7
+    },
+    {
+     "at": "+0.1",
+     "move": "discovery",
+     "target": [
+      700,
+      1050
+     ],
+     "zoom": 2.0
+    },
+    {
+     "at": "c4:7-0.1",
+     "move": "cut",
+     "target": [
+      940,
+      950
+     ],
+     "zoom": 3.4
+    },
+    {
+     "at": "c4:7",
+     "move": "discovery",
+     "target": [
+      940,
+      950
+     ],
+     "zoom": 3.6
+    }
+   ]
+  },
+  {
+   "id": "s05",
+   "start": "c5",
+   "end": "c6",
+   "set": "salaEscura",
+   "pacing": false,
+   "actors": {
+    "lucas": {
+     "x": 480,
+     "facing": "right",
+     "view": "q64",
+     "emotion": "nervous",
+     "scale": 1.0
+    },
+    "mae": {
+     "x": 700,
+     "facing": "left",
+     "view": "q64",
+     "emotion": "calm",
+     "scale": 1.0
+    }
+   },
+   "objects": {
+    "lamp": {
+     "kind": "abajur",
+     "x": 120,
+     "y": 1600,
+     "scale": 1.1,
+     "z": -0.5
+    },
+    "glow": {
+     "kind": "luzQuente",
+     "x": 300,
+     "y": 1600,
+     "scale": 1.4,
+     "z": 5
+    },
+    "esp": {
+     "kind": "espelho",
+     "x": 900,
+     "y": 1250,
+     "scale": 0.9,
+     "z": -1
+    },
+    "vig": {
+     "kind": "vinheta",
+     "x": 540,
+     "y": 1960,
+     "scale": 1.0,
+     "z": 9
+    }
+   },
+   "beats": [
+    {
+     "at": "+0",
+     "do": "grade",
+     "grade": "petroleo",
+     "until": "end",
+     "opacity": 0.35
+    },
+    {
+     "at": "+0",
+     "do": "sfx",
+     "sound": "syn_whoosh",
+     "volume": 0.18
+    },
+    {
+     "at": "c5:7",
+     "do": "clip",
+     "clip": "talkA",
+     "dur": 1.5,
+     "actor": "mae"
+    }
+   ],
+   "camera": [
+    {
+     "at": "+0",
+     "move": "cut",
+     "target": [
+      900,
+      1000
+     ],
+     "zoom": 2.4
+    },
+    {
+     "at": "c5:5-0.1",
+     "move": "cut",
+     "target": [
+      590,
+      1120
+     ],
+     "zoom": 2.6
+    },
+    {
+     "at": "c5:9",
+     "move": "discovery",
+     "target": [
+      590,
+      1120
+     ],
+     "zoom": 2.8
+    }
+   ]
+  },
+  {
+   "id": "s06",
+   "start": "c6",
+   "end": "c7",
+   "set": "ruaP",
+   "setOptions": {
+    "night": true
+   },
+   "pacing": false,
+   "actors": {
+    "mae": {
+     "x": 540,
+     "facing": "left",
+     "view": "back",
+     "emotion": "calm",
+     "scale": 1.3
+    }
+   },
+   "objects": {
+    "placa": {
+     "kind": "sign",
+     "x": 0,
+     "y": 1600,
+     "label": "R. SEIS SETE|67",
+     "z": 1
+    },
+    "cart": {
+     "kind": "cartaz",
+     "x": 0,
+     "y": 1600,
+     "z": 1
+    }
+   },
+   "persp": {
+    "world": "street",
+    "fov": 60,
+    "cam": [
+     [
+      0,
+      0,
+      700,
+      600,
+      860
+     ],
+     [
+      2.0,
+      0,
+      900,
+      600,
+      860
+     ],
+     [
+      2.001,
+      150,
+      300,
+      300,
+      760
+     ],
+     [
+      4.1,
+      150,
+      420,
+      300,
+      760
+     ]
+    ],
+    "actors": {
+     "mae": {
+      "scale": 1.3,
+      "path": [
+       [
+        0,
+        60,
+        1500
+       ],
+       [
+        4.1,
+        60,
+        2900
+       ]
+      ]
+     }
+    },
+    "objects": {
+     "placa": {
+      "X": -700,
+      "Y": 0,
+      "Z": 2300,
+      "scale": 1.0
+     },
+     "cart": {
+      "X": 760,
+      "Y": 300,
+      "Z": 2600,
+      "scale": 1.1
+     }
+    }
+   },
+   "beats": [
+    {
+     "at": "+0",
+     "do": "grade",
+     "grade": "petroleo",
+     "until": "end",
+     "opacity": 0.3
+    },
+    {
+     "at": "+0",
+     "do": "sfx",
+     "sound": "syn_whoosh",
+     "volume": 0.2
+    },
+    {
+     "at": "+0",
+     "do": "clip",
+     "clip": "walk",
+     "until": "c7",
+     "actor": "mae"
+    }
+   ],
+   "camera": [
+    {
+     "at": "+0",
+     "move": "cut",
+     "target": [
+      540,
+      960
+     ],
+     "zoom": 1.0,
+     "hold": true
+    }
+   ]
+  },
+  {
+   "id": "s07",
+   "start": "c7",
+   "end": "c8",
+   "set": "salaEscura",
+   "pacing": false,
+   "actors": {
+    "lucas": {
+     "x": 860,
+     "facing": "left",
+     "view": "q64",
+     "emotion": "nervous",
+     "scale": 0.9
+    }
+   },
+   "objects": {
+    "lamp": {
+     "kind": "abajur",
+     "x": 120,
+     "y": 1600,
+     "scale": 1.1,
+     "z": -0.5
+    },
+    "glow": {
+     "kind": "luzQuente",
+     "x": 300,
+     "y": 1600,
+     "scale": 1.4,
+     "z": 5
+    },
+    "rel": {
+     "kind": "relogio",
+     "x": 2000,
+     "y": 1500,
+     "scale": 1.0,
+     "z": 3,
+     "label": "20:50"
+    },
+    "cad": {
+     "kind": "cadeira",
+     "x": 520,
+     "y": 1610,
+     "scale": 1.0,
+     "z": 4
+    },
+    "vig": {
+     "kind": "vinheta",
+     "x": 540,
+     "y": 1960,
+     "scale": 1.0,
+     "z": 9
+    }
+   },
+   "beats": [
+    {
+     "at": "+0",
+     "do": "grade",
+     "grade": "petroleo",
+     "until": "end",
+     "opacity": 0.35
+    },
+    {
+     "at": "+0",
+     "do": "sfx",
+     "sound": "syn_whoosh",
+     "volume": 0.18
+    }
+   ],
+   "camera": [
+    {
+     "at": "+0",
+     "move": "cut",
+     "target": [
+      2000,
+      1330
+     ],
+     "zoom": 2.6
+    },
+    {
+     "at": "+0.9",
+     "move": "cut",
+     "target": [
+      680,
+      1250
+     ],
+     "zoom": 1.7
+    },
+    {
+     "at": "+1.0",
+     "move": "discovery",
+     "target": [
+      680,
+      1250
+     ],
+     "zoom": 1.85
+    }
+   ]
+  },
+  {
+   "id": "s08",
+   "start": "c8",
+   "end": "c8.end-1.0",
+   "set": "salaEscura",
+   "pacing": false,
+   "actors": {
+    "lucas": {
+     "x": 520,
+     "facing": "right",
+     "view": "q64",
+     "emotion": "nervous",
+     "scale": 1.0
+    }
+   },
+   "objects": {
+    "lamp": {
+     "kind": "abajur",
+     "x": 120,
+     "y": 1600,
+     "scale": 1.1,
+     "z": -0.5
+    },
+    "glow": {
+     "kind": "luzQuente",
+     "x": 300,
+     "y": 1600,
+     "scale": 1.4,
+     "z": 5
+    },
+    "vig": {
+     "kind": "vinheta",
+     "x": 540,
+     "y": 1960,
+     "scale": 1.0,
+     "z": 9
+    }
+   },
+   "beats": [
+    {
+     "at": "+0",
+     "do": "grade",
+     "grade": "petroleo",
+     "until": "end",
+     "opacity": 0.35
+    },
+    {
+     "at": "+0",
+     "do": "sfx",
+     "sound": "syn_whoosh",
+     "volume": 0.18
+    },
+    {
+     "at": "+0",
+     "do": "talk",
+     "until": "c8.end-1.0",
+     "actor": "lucas"
+    }
+   ],
+   "camera": [
+    {
+     "at": "+0",
+     "move": "cut",
+     "target": "lucas.head",
+     "zoom": 5.6,
+     "offset": [
+      0,
+      70
+     ]
+    },
+    {
+     "at": "+0.1",
+     "move": "discovery",
+     "target": "lucas.head",
+     "zoom": 5.9
+    }
+   ]
+  },
+  {
+   "id": "s08b",
+   "start": "c8.end-1.0",
+   "end": "c9",
+   "set": "corredor",
+   "pacing": false,
+   "actors": {
+    "lucas": {
+     "x": 240,
+     "facing": "right",
+     "view": "back",
+     "emotion": "nervous",
+     "scale": 1.15
+    }
+   },
+   "objects": {
+    "door": {
+     "kind": "porta",
+     "x": 540,
+     "y": 1462,
+     "scale": 0.82,
+     "z": -1,
+     "label": "pes"
+    },
+    "vig": {
+     "kind": "vinheta",
+     "x": 540,
+     "y": 1960,
+     "scale": 1.0,
+     "z": 9
+    }
+   },
+   "beats": [
+    {
+     "at": "+0",
+     "do": "grade",
+     "grade": "petroleo",
+     "until": "end",
+     "opacity": 0.35
+    },
+    {
+     "at": "+0",
+     "do": "sfx",
+     "sound": "syn_whoosh",
+     "volume": 0.18
+    }
+   ],
+   "camera": [
+    {
+     "at": "+0",
+     "move": "cut",
+     "target": [
+      470,
+      1420
+     ],
+     "zoom": 2.4
+    }
+   ]
+  },
+  {
+   "id": "s09",
+   "start": "c9",
+   "end": "c10",
+   "set": "corredor",
+   "pacing": false,
+   "actors": {
+    "lucas": {
+     "x": 260,
+     "facing": "right",
+     "view": "back",
+     "emotion": "scared",
+     "scale": 1.15
+    }
+   },
+   "objects": {
+    "door": {
+     "kind": "porta",
+     "x": 540,
+     "y": 1462,
+     "scale": 0.82,
+     "z": -1,
+     "label": "pes"
+    },
+    "rel": {
+     "kind": "relogio",
+     "x": 2000,
+     "y": 1500,
+     "scale": 1.0,
+     "z": 3,
+     "label": "20:58!"
+    },
+    "vig": {
+     "kind": "vinheta",
+     "x": 540,
+     "y": 1960,
+     "scale": 1.0,
+     "z": 9
+    }
+   },
+   "beats": [
+    {
+     "at": "+0",
+     "do": "grade",
+     "grade": "petroleo",
+     "until": "end",
+     "opacity": 0.35
+    },
+    {
+     "at": "+0",
+     "do": "sfx",
+     "sound": "syn_whoosh",
+     "volume": 0.18
+    },
+    {
+     "at": "c9:7",
+     "do": "sfx",
+     "sound": "senha_batidas",
+     "volume": 0.95
+    },
+    {
+     "at": "c9:7",
+     "do": "sfx",
+     "sound": "senha_stinger",
+     "volume": 0.35
+    },
+    {
+     "at": "c9:7+0.0",
+     "do": "fx",
+     "fx": "flash2"
+    },
+    {
+     "at": "c9:7+0.32",
+     "do": "fx",
+     "fx": "flash2"
+    },
+    {
+     "at": "c9:7+0.64",
+     "do": "fx",
+     "fx": "flash2"
+    },
+    {
+     "at": "c9:7+0.1",
+     "do": "clip",
+     "clip": "flinch",
+     "dur": 0.6,
+     "actor": "lucas"
+    }
+   ],
+   "camera": [
+    {
+     "at": "+0",
+     "move": "cut",
+     "target": [
+      2000,
+      1330
+     ],
+     "zoom": 2.6
+    },
+    {
+     "at": "+0.9",
+     "move": "cut",
+     "target": [
+      430,
+      1250
+     ],
+     "zoom": 1.3
+    },
+    {
+     "at": "c9:7+0.0",
+     "shake": 0.35,
+     "frames": 6
+    },
+    {
+     "at": "c9:7+0.32",
+     "shake": 0.35,
+     "frames": 6
+    },
+    {
+     "at": "c9:7+0.64",
+     "shake": 0.35,
+     "frames": 6
+    }
+   ]
+  },
+  {
+   "id": "s10",
+   "start": "c10",
+   "end": "c11",
+   "set": "corredor",
+   "pacing": false,
+   "actors": {
+    "lucas": {
+     "x": 420,
+     "facing": "right",
+     "view": "profile",
+     "emotion": "scared",
+     "scale": 1.0
+    }
+   },
+   "objects": {
+    "door": {
+     "kind": "porta",
+     "x": 640,
+     "y": 1462,
+     "scale": 0.82,
+     "z": -1,
+     "label": "pes"
+    },
+    "vig": {
+     "kind": "vinheta",
+     "x": 540,
+     "y": 1960,
+     "scale": 1.0,
+     "z": 9
+    }
+   },
+   "beats": [
+    {
+     "at": "+0",
+     "do": "grade",
+     "grade": "petroleo",
+     "until": "end",
+     "opacity": 0.35
+    },
+    {
+     "at": "+0",
+     "do": "sfx",
+     "sound": "syn_whoosh",
+     "volume": 0.18
+    },
+    {
+     "at": "+0.4",
+     "do": "fx",
+     "actor": "lucas",
+     "fx": "sweat",
+     "frames": 30
+    }
+   ],
+   "camera": [
+    {
+     "at": "+0",
+     "move": "cut",
+     "target": "lucas.head",
+     "zoom": 4.4,
+     "offset": [
+      40,
+      20
+     ]
+    },
+    {
+     "at": "+0.1",
+     "move": "discovery",
+     "target": "lucas.head",
+     "zoom": 4.7
+    }
+   ]
+  },
+  {
+   "id": "s11",
+   "start": "c11",
+   "end": "c12",
+   "set": "corredor",
+   "pacing": false,
+   "actors": {
+    "lucas": {
+     "x": 420,
+     "facing": "right",
+     "view": "q64",
+     "emotion": "scared",
+     "scale": 1.0
+    }
+   },
+   "objects": {
+    "door": {
+     "kind": "porta",
+     "x": 640,
+     "y": 1462,
+     "scale": 0.82,
+     "z": -1,
+     "label": "pes"
+    },
+    "knob": {
+     "kind": "macaneta",
+     "x": 540,
+     "y": 1500,
+     "scale": 1.0,
+     "z": 6,
+     "label": "mao"
+    },
+    "vig": {
+     "kind": "vinheta",
+     "x": 540,
+     "y": 1960,
+     "scale": 1.0,
+     "z": 9
+    }
+   },
+   "beats": [
+    {
+     "at": "+0",
+     "do": "grade",
+     "grade": "petroleo",
+     "until": "end",
+     "opacity": 0.35
+    },
+    {
+     "at": "+0",
+     "do": "sfx",
+     "sound": "syn_whoosh",
+     "volume": 0.18
+    },
+    {
+     "at": "c11:3-0.1",
+     "do": "obj",
+     "object": "knob",
+     "opacity": 0,
+     "dur": 0.02
+    },
+    {
+     "at": "c11:3",
+     "do": "talk",
+     "until": "c11.end",
+     "actor": "lucas"
+    }
+   ],
+   "camera": [
+    {
+     "at": "+0",
+     "move": "cut",
+     "target": [
+      540,
+      1260
+     ],
+     "zoom": 2.2
+    },
+    {
+     "at": "+0.1",
+     "shake": 0.15,
+     "frames": 20
+    },
+    {
+     "at": "c11:3-0.1",
+     "move": "cut",
+     "target": "lucas.head",
+     "zoom": 5.4,
+     "offset": [
+      0,
+      70
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s12",
+   "start": "c12",
+   "end": "c13",
+   "set": "corredor",
+   "pacing": false,
+   "actors": {
+    "lucas": {
+     "x": 240,
+     "facing": "right",
+     "view": "back",
+     "emotion": "scared",
+     "scale": 1.15
+    }
+   },
+   "objects": {
+    "door": {
+     "kind": "porta",
+     "x": 540,
+     "y": 1462,
+     "scale": 0.82,
+     "z": -1,
+     "label": "pes"
+    },
+    "vig": {
+     "kind": "vinheta",
+     "x": 540,
+     "y": 1960,
+     "scale": 1.0,
+     "z": 9
+    }
+   },
+   "beats": [
+    {
+     "at": "+0",
+     "do": "grade",
+     "grade": "petroleo",
+     "until": "end",
+     "opacity": 0.35
+    },
+    {
+     "at": "+0",
+     "do": "sfx",
+     "sound": "syn_whoosh",
+     "volume": 0.18
+    }
+   ],
+   "camera": [
+    {
+     "at": "+0",
+     "move": "cut",
+     "target": [
+      470,
+      1420
+     ],
+     "zoom": 2.6
+    },
+    {
+     "at": "+0.2",
+     "move": "discovery",
+     "target": [
+      470,
+      1420
+     ],
+     "zoom": 2.9
+    },
+    {
+     "at": "c12:5-0.1",
+     "move": "cut",
+     "target": "lucas",
+     "zoom": 1.9
+    }
+   ]
+  },
+  {
+   "id": "s13",
+   "start": "c13",
+   "end": "c14",
+   "set": "salaEscura",
+   "pacing": false,
+   "actors": {
+    "lucas": {
+     "x": 380,
+     "facing": "right",
+     "view": "q64",
+     "emotion": "scared",
+     "scale": 1.0
+    }
+   },
+   "objects": {
+    "lamp": {
+     "kind": "abajur",
+     "x": 120,
+     "y": 1600,
+     "scale": 1.1,
+     "z": -0.5
+    },
+    "glow": {
+     "kind": "luzQuente",
+     "x": 300,
+     "y": 1600,
+     "scale": 1.4,
+     "z": 5
+    },
+    "mesa": {
+     "kind": "mesinha",
+     "x": 760,
+     "y": 1610,
+     "scale": 1.0,
+     "z": 2
+    },
+    "chave": {
+     "kind": "chave",
+     "x": 760,
+     "y": 1352,
+     "scale": 0.9,
+     "z": 2.5
+    },
+    "vig": {
+     "kind": "vinheta",
+     "x": 540,
+     "y": 1960,
+     "scale": 1.0,
+     "z": 9
+    }
+   },
+   "beats": [
+    {
+     "at": "+0",
+     "do": "grade",
+     "grade": "petroleo",
+     "until": "end",
+     "opacity": 0.35
+    },
+    {
+     "at": "+0",
+     "do": "sfx",
+     "sound": "syn_whoosh",
+     "volume": 0.18
+    },
+    {
+     "at": "c13:8",
+     "do": "look",
+     "target": [
+      760,
+      1340
+     ],
+     "actor": "lucas"
+    },
+    {
+     "at": "c13:8",
+     "do": "fx",
+     "actor": "lucas",
+     "fx": "wideEyes",
+     "frames": 20
+    },
+    {
+     "at": "c13:8",
+     "do": "sfx",
+     "sound": "senha_stinger",
+     "volume": 0.3
+    }
+   ],
+   "camera": [
+    {
+     "at": "+0",
+     "move": "cut",
+     "target": "lucas",
+     "zoom": 2.0
+    },
+    {
+     "at": "c13:8-0.1",
+     "move": "cut",
+     "target": [
+      700,
+      1330
+     ],
+     "zoom": 3.4
+    },
+    {
+     "at": "c13:11",
+     "move": "cut",
+     "target": "lucas.head",
+     "zoom": 4.8
+    }
+   ]
+  },
+  {
+   "id": "s14",
+   "start": "c14",
+   "end": "c15",
+   "set": "corredor",
+   "pacing": false,
+   "actors": {
+    "lucas": {
+     "x": 460,
+     "facing": "left",
+     "view": "q64",
+     "emotion": "scared",
+     "scale": 1.15
+    }
+   },
+   "objects": {
+    "door": {
+     "kind": "porta",
+     "x": 540,
+     "y": 1462,
+     "scale": 0.82,
+     "z": -1,
+     "label": "pes"
+    },
+    "vig": {
+     "kind": "vinheta",
+     "x": 540,
+     "y": 1960,
+     "scale": 1.0,
+     "z": 9
+    }
+   },
+   "beats": [
+    {
+     "at": "+0",
+     "do": "grade",
+     "grade": "petroleo",
+     "until": "end",
+     "opacity": 0.35
+    },
+    {
+     "at": "+0",
+     "do": "sfx",
+     "sound": "syn_whoosh",
+     "volume": 0.18
+    },
+    {
+     "at": "+0",
+     "do": "clip",
+     "clip": "recoil",
+     "dur": 0.9,
+     "actor": "lucas"
+    }
+   ],
+   "camera": [
+    {
+     "at": "+0",
+     "move": "cut",
+     "target": "lucas",
+     "zoom": 1.9
+    }
+   ]
+  },
+  {
+   "id": "s15",
+   "start": "c15",
+   "end": "c15:5",
+   "set": "torreNoite",
+   "pacing": false,
+   "actors": {},
+   "objects": {
+    "sir": {
+     "kind": "sirene",
+     "x": 540,
+     "y": 1700,
+     "scale": 1.0,
+     "z": -1
+    },
+    "vig": {
+     "kind": "vinheta",
+     "x": 540,
+     "y": 1960,
+     "scale": 1.0,
+     "z": 9
+    }
+   },
+   "beats": [
+    {
+     "at": "+0",
+     "do": "grade",
+     "grade": "petroleo",
+     "until": "end",
+     "opacity": 0.35
+    },
+    {
+     "at": "+0",
+     "do": "sfx",
+     "sound": "syn_whoosh",
+     "volume": 0.18
+    },
+    {
+     "at": "+0",
+     "do": "sfx",
+     "sound": "syn_siren",
+     "volume": 0.7
+    },
+    {
+     "at": "+0",
+     "do": "sfx",
+     "sound": "senha_stinger",
+     "volume": 0.35
+    },
+    {
+     "at": "+0.05",
+     "do": "fx",
+     "fx": "flash2"
+    },
+    {
+     "at": "+0",
+     "do": "grade",
+     "grade": "sirene",
+     "until": "c15:5",
+     "opacity": 0.6
+    }
+   ],
+   "camera": [
+    {
+     "at": "+0",
+     "move": "cut",
+     "target": [
+      540,
+      500
+     ],
+     "zoom": 1.4
+    },
+    {
+     "at": "+0.05",
+     "shake": 0.3,
+     "frames": 12
+    }
+   ]
+  },
+  {
+   "id": "s15b",
+   "start": "c15:5",
+   "end": "c16",
+   "set": "corredor",
+   "pacing": false,
+   "actors": {
+    "lucas": {
+     "x": 260,
+     "facing": "right",
+     "view": "back",
+     "emotion": "scared",
+     "scale": 1.15
+    }
+   },
+   "objects": {
+    "door": {
+     "kind": "porta",
+     "x": 540,
+     "y": 1462,
+     "scale": 0.82,
+     "z": -1,
+     "label": ""
+    },
+    "vig": {
+     "kind": "vinheta",
+     "x": 540,
+     "y": 1960,
+     "scale": 1.0,
+     "z": 9
+    }
+   },
+   "beats": [
+    {
+     "at": "+0",
+     "do": "grade",
+     "grade": "petroleo",
+     "until": "end",
+     "opacity": 0.35
+    },
+    {
+     "at": "+0",
+     "do": "sfx",
+     "sound": "syn_whoosh",
+     "volume": 0.18
+    }
+   ],
+   "camera": [
+    {
+     "at": "+0",
+     "move": "cut",
+     "target": [
+      430,
+      1250
+     ],
+     "zoom": 1.3
+    },
+    {
+     "at": "+0.1",
+     "move": "discovery",
+     "target": [
+      430,
+      1250
+     ],
+     "zoom": 1.45
+    }
+   ]
+  },
+  {
+   "id": "s16",
+   "start": "c16",
+   "end": "c17",
+   "set": "corredor",
+   "pacing": false,
+   "actors": {
+    "lucas": {
+     "x": 240,
+     "facing": "right",
+     "view": "back",
+     "emotion": "scared",
+     "scale": 1.15
+    }
+   },
+   "objects": {
+    "door": {
+     "kind": "porta",
+     "x": 540,
+     "y": 1462,
+     "scale": 0.82,
+     "z": -1,
+     "label": ""
+    },
+    "ab": {
+     "kind": "porta",
+     "x": 540,
+     "y": 1462,
+     "scale": 0.82,
+     "z": -0.9,
+     "label": "aberta",
+     "hidden": true
+    },
+    "vig": {
+     "kind": "vinheta",
+     "x": 540,
+     "y": 1960,
+     "scale": 1.0,
+     "z": 9
+    }
+   },
+   "beats": [
+    {
+     "at": "+0",
+     "do": "grade",
+     "grade": "petroleo",
+     "until": "end",
+     "opacity": 0.35
+    },
+    {
+     "at": "+0",
+     "do": "sfx",
+     "sound": "syn_whoosh",
+     "volume": 0.18
+    },
+    {
+     "at": "c16:6",
+     "do": "sfx",
+     "sound": "senha_chave",
+     "volume": 0.9
+    },
+    {
+     "at": "c16:8",
+     "do": "obj",
+     "object": "ab",
+     "opacity": 1,
+     "dur": 0.3
+    }
+   ],
+   "camera": [
+    {
+     "at": "+0",
+     "move": "cut",
+     "target": [
+      540,
+      1150
+     ],
+     "zoom": 1.6
+    },
+    {
+     "at": "c16:6-0.1",
+     "move": "cut",
+     "target": [
+      580,
+      1180
+     ],
+     "zoom": 2.6
+    },
+    {
+     "at": "c16:8",
+     "move": "discovery",
+     "target": [
+      520,
+      1150
+     ],
+     "zoom": 2.0
+    }
+   ]
+  },
+  {
+   "id": "s17",
+   "start": "c17",
+   "end": "c18",
+   "set": "salaEscura",
+   "pacing": false,
+   "actors": {
+    "lucas": {
+     "x": 470,
+     "facing": "right",
+     "view": "q64",
+     "emotion": "nervous",
+     "scale": 1.0
+    },
+    "mae": {
+     "x": 640,
+     "facing": "left",
+     "view": "q64",
+     "emotion": "happy",
+     "scale": 1.0
+    }
+   },
+   "objects": {
+    "lamp": {
+     "kind": "abajur",
+     "x": 120,
+     "y": 1600,
+     "scale": 1.1,
+     "z": -0.5
+    },
+    "glow": {
+     "kind": "luzQuente",
+     "x": 300,
+     "y": 1600,
+     "scale": 1.4,
+     "z": 5
+    },
+    "mao": {
+     "kind": "maoGelada",
+     "x": 560,
+     "y": 1200,
+     "scale": 1.0,
+     "z": 7,
+     "hidden": true
+    },
+    "vig": {
+     "kind": "vinheta",
+     "x": 540,
+     "y": 1960,
+     "scale": 1.0,
+     "z": 9
+    }
+   },
+   "beats": [
+    {
+     "at": "+0",
+     "do": "grade",
+     "grade": "petroleo",
+     "until": "end",
+     "opacity": 0.35
+    },
+    {
+     "at": "+0",
+     "do": "sfx",
+     "sound": "syn_whoosh",
+     "volume": 0.18
+    },
+    {
+     "at": "c17:5",
+     "do": "walk",
+     "to": 560,
+     "dur": 0.5,
+     "actor": "mae"
+    },
+    {
+     "at": "c17:5",
+     "do": "walk",
+     "to": 500,
+     "dur": 0.5,
+     "actor": "lucas"
+    },
+    {
+     "at": "c17:7",
+     "do": "obj",
+     "object": "mao",
+     "opacity": 1,
+     "dur": 0.05
+    },
+    {
+     "at": "c17:7",
+     "do": "sfx",
+     "sound": "senha_stinger",
+     "volume": 0.25
+    }
+   ],
+   "camera": [
+    {
+     "at": "+0",
+     "move": "cut",
+     "target": [
+      560,
+      1150
+     ],
+     "zoom": 1.9
+    },
+    {
+     "at": "c17:5-0.1",
+     "move": "cut",
+     "target": [
+      540,
+      1100
+     ],
+     "zoom": 2.6
+    },
+    {
+     "at": "c17:7",
+     "move": "cut",
+     "target": [
+      560,
+      1220
+     ],
+     "zoom": 2.8
+    }
+   ]
+  },
+  {
+   "id": "s18",
+   "start": "c18",
+   "end": "c19",
+   "set": "salaEscura",
+   "pacing": false,
+   "actors": {
+    "mae": {
+     "x": 760,
+     "facing": "right",
+     "view": "back",
+     "emotion": "calm",
+     "scale": 1.0
+    },
+    "lucas": {
+     "x": 120,
+     "facing": "right",
+     "view": "q64",
+     "emotion": "scared",
+     "scale": 0.9
+    }
+   },
+   "objects": {
+    "lamp": {
+     "kind": "abajur",
+     "x": 120,
+     "y": 1600,
+     "scale": 1.1,
+     "z": -0.5
+    },
+    "glow": {
+     "kind": "luzQuente",
+     "x": 300,
+     "y": 1600,
+     "scale": 1.4,
+     "z": 5
+    },
+    "quadro": {
+     "kind": "quadro",
+     "x": 760,
+     "y": 1120,
+     "scale": 0.9,
+     "z": -1
+    },
+    "ret": {
+     "kind": "retrato",
+     "x": 1180,
+     "y": 1120,
+     "scale": 0.8,
+     "z": -1
+    },
+    "eyes": {
+     "kind": "olhosVermelhos",
+     "x": 760,
+     "y": 1120,
+     "scale": 1.0,
+     "z": 6,
+     "hidden": true
+    },
+    "vig": {
+     "kind": "vinheta",
+     "x": 540,
+     "y": 1960,
+     "scale": 1.0,
+     "z": 9
+    }
+   },
+   "beats": [
+    {
+     "at": "+0",
+     "do": "grade",
+     "grade": "petroleo",
+     "until": "end",
+     "opacity": 0.35
+    },
+    {
+     "at": "+0",
+     "do": "sfx",
+     "sound": "syn_whoosh",
+     "volume": 0.18
+    },
+    {
+     "at": "c18:9",
+     "do": "obj",
+     "object": "eyes",
+     "opacity": 1,
+     "dur": 0.02
+    },
+    {
+     "at": "c18:9+0.3",
+     "do": "obj",
+     "object": "eyes",
+     "opacity": 0,
+     "dur": 0.02
+    },
+    {
+     "at": "c18:9",
+     "do": "sfx",
+     "sound": "senha_stinger",
+     "volume": 0.4
+    }
+   ],
+   "camera": [
+    {
+     "at": "+0",
+     "move": "cut",
+     "target": [
+      700,
+      1150
+     ],
+     "zoom": 1.9
+    },
+    {
+     "at": "c18:8-0.1",
+     "move": "cut",
+     "target": [
+      760,
+      1110
+     ],
+     "zoom": 3.6
+    }
+   ]
+  },
+  {
+   "id": "s19",
+   "start": "c19",
+   "end": "c20",
+   "set": "salaEscura",
+   "pacing": false,
+   "actors": {
+    "lucas": {
+     "x": 160,
+     "facing": "right",
+     "view": "q64",
+     "emotion": "scared",
+     "scale": 0.95
+    },
+    "mae": {
+     "x": 900,
+     "facing": "left",
+     "view": "back",
+     "emotion": "calm",
+     "scale": 1.0
+    }
+   },
+   "objects": {
+    "lamp": {
+     "kind": "abajur",
+     "x": 120,
+     "y": 1600,
+     "scale": 1.1,
+     "z": -0.5
+    },
+    "glow": {
+     "kind": "luzQuente",
+     "x": 300,
+     "y": 1600,
+     "scale": 1.4,
+     "z": 5
+    },
+    "quadro": {
+     "kind": "quadro",
+     "x": 760,
+     "y": 1120,
+     "scale": 0.9,
+     "z": -1
+    },
+    "ret": {
+     "kind": "retrato",
+     "x": 1180,
+     "y": 1120,
+     "scale": 0.8,
+     "z": -1
+    },
+    "vig": {
+     "kind": "vinheta",
+     "x": 540,
+     "y": 1960,
+     "scale": 1.0,
+     "z": 9
+    }
+   },
+   "beats": [
+    {
+     "at": "+0",
+     "do": "grade",
+     "grade": "petroleo",
+     "until": "end",
+     "opacity": 0.35
+    },
+    {
+     "at": "+0",
+     "do": "sfx",
+     "sound": "syn_whoosh",
+     "volume": 0.18
+    }
+   ],
+   "camera": [
+    {
+     "at": "+0",
+     "move": "cut",
+     "target": [
+      420,
+      1250
+     ],
+     "zoom": 1.3
+    },
+    {
+     "at": "+0.1",
+     "move": "discovery",
+     "target": [
+      300,
+      1150
+     ],
+     "zoom": 2.0
+    },
+    {
+     "at": "c19:6",
+     "move": "cut",
+     "target": "lucas.head",
+     "zoom": 4.2
+    },
+    {
+     "at": "c19:6+0.1",
+     "move": "discovery",
+     "target": "lucas.head",
+     "zoom": 4.5
+    }
+   ]
+  },
+  {
+   "id": "s20",
+   "start": "c20",
+   "end": "c21",
+   "set": "salaEscura",
+   "pacing": false,
+   "actors": {
+    "lucas": {
+     "x": 540,
+     "facing": "right",
+     "view": "q64",
+     "emotion": "teary",
+     "scale": 1.0
+    }
+   },
+   "objects": {
+    "lamp": {
+     "kind": "abajur",
+     "x": 120,
+     "y": 1600,
+     "scale": 1.1,
+     "z": -0.5
+    },
+    "glow": {
+     "kind": "luzQuente",
+     "x": 300,
+     "y": 1600,
+     "scale": 1.4,
+     "z": 5
+    },
+    "arm": {
+     "kind": "braco",
+     "x": 540,
+     "y": 1300,
+     "scale": 1.1,
+     "z": 6,
+     "label": "MÃE|tear"
+    },
+    "vig": {
+     "kind": "vinheta",
+     "x": 540,
+     "y": 1960,
+     "scale": 1.0,
+     "z": 9
+    }
+   },
+   "beats": [
+    {
+     "at": "+0",
+     "do": "grade",
+     "grade": "petroleo",
+     "until": "end",
+     "opacity": 0.35
+    },
+    {
+     "at": "+0",
+     "do": "sfx",
+     "sound": "syn_whoosh",
+     "volume": 0.18
+    },
+    {
+     "at": "c20:7",
+     "do": "obj",
+     "object": "arm",
+     "opacity": 0,
+     "dur": 0.02
+    },
+    {
+     "at": "c20:7",
+     "do": "fx",
+     "actor": "lucas",
+     "fx": "tears"
+    }
+   ],
+   "camera": [
+    {
+     "at": "+0",
+     "move": "cut",
+     "target": [
+      540,
+      1290
+     ],
+     "zoom": 2.6
+    },
+    {
+     "at": "+0.1",
+     "move": "discovery",
+     "target": [
+      540,
+      1290
+     ],
+     "zoom": 2.8
+    },
+    {
+     "at": "c20:7-0.1",
+     "move": "cut",
+     "target": "lucas.head",
+     "zoom": 4.4
+    }
+   ]
+  },
+  {
+   "id": "s21",
+   "start": "c21",
+   "end": "end",
+   "set": "corredor",
+   "pacing": false,
+   "actors": {
+    "lucas": {
+     "x": 540,
+     "facing": "right",
+     "view": "front",
+     "emotion": "scared",
+     "scale": 1.25,
+     "y": 1750
+    }
+   },
+   "objects": {
+    "door": {
+     "kind": "porta",
+     "x": 540,
+     "y": 1462,
+     "scale": 0.82,
+     "z": -1,
+     "label": "pes"
+    },
+    "vig": {
+     "kind": "vinheta",
+     "x": 540,
+     "y": 1960,
+     "scale": 1.0,
+     "z": 9
+    }
+   },
+   "beats": [
+    {
+     "at": "+0",
+     "do": "grade",
+     "grade": "petroleo",
+     "until": "end",
+     "opacity": 0.35
+    },
+    {
+     "at": "+0",
+     "do": "sfx",
+     "sound": "syn_whoosh",
+     "volume": 0.18
+    },
+    {
+     "at": "c21.end+0.05",
+     "do": "sfx",
+     "sound": "senha_batidas",
+     "volume": 0.95
+    },
+    {
+     "at": "c21.end+0.05",
+     "do": "sfx",
+     "sound": "senha_stinger",
+     "volume": 0.35
+    }
+   ],
+   "camera": [
+    {
+     "at": "+0",
+     "move": "cut",
+     "target": "lucas.head",
+     "zoom": 3.8
+    },
+    {
+     "at": "+0.1",
+     "move": "discovery",
+     "target": "lucas.head",
+     "zoom": 4.1
+    }
+   ]
+  }
+ ]
+}
