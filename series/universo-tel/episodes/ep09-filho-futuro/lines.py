@@ -20,3 +20,6 @@ L = [("T","PAI! SE TU FIZER ESSE GOL, EU VOU DEIXAR DE EXISTIR!",0.5),("L","PAI?
 ("J","Minha filha também veio do futuro me dar um conselho.",0.7),("L","Deixa eu adivinhar... casar comigo?",0.3),
 ("J","Não. Cobrar o carrinho de pipoca adiantado.",0.6),("M","Porque daqui a quinze anos ele ainda tá falando que vai pagar!",0.4)]
 TAIL = 1.8
+# Play order (1-based ids into L): opens on "Nessa cidade" (line 3); the "PAI!" hook (1,2) lands after Theo's arrival (11).
+ORDER = [3,4,5,6,7,8,9,10,11,1,2] + list(range(12, len(L) + 1))
+GAP0 = 0.1
