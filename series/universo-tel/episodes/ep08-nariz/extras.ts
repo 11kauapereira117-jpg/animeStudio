@@ -34,6 +34,9 @@ const placa = (l: string) => rect(-360, -140, 720, 140, "#8a4a1e", 8, 16) + TX(0
 const balao = (l: string) => l.split("|").map((t, i) => rect(-150, -330 + i * 110, 300, 90, "#3a8ae8", 6, 40) + TX(0, -270 + i * 110, 38, "#fff", t)).join("");
 const serragem = () => Array.from({ length: 30 }, (_, i) => `<ellipse cx="${-450 + (i * 211) % 900}" cy="${-1300 + (i * 137) % 1250}" rx="${8 + (i % 3) * 4}" ry="5" fill="#ffd400" stroke="${OL}" stroke-width="2"/>`).join("");
 const onoma = (l: string) => `<text x="0" y="0" font-family="Inter" font-weight="900" font-size="120" text-anchor="middle" fill="#ffd400" stroke="${OL}" stroke-width="12" paint-order="stroke" transform="rotate(-8)">${l}</text>`;
+const BL = (art: string, s = 7) => `<defs><filter id="fb${s}" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="${s}"/></filter></defs><g filter="url(#fb${s})">${art}</g>`;
+const lines = () => Array.from({ length: 14 }, (_, i) => { const a = (i / 14) * Math.PI * 2; return `<path d="M${Math.cos(a) * 260} ${Math.sin(a) * 260} L${Math.cos(a) * 560} ${Math.sin(a) * 560}" stroke="#fff" stroke-width="${10 + (i % 3) * 6}" stroke-linecap="round" opacity="0.85"/>`; }).join("");
+const stars = () => [[-220, -160], [200, -220], [260, 120], [-260, 140], [0, -300]].map(([x, y]) => `<path d="M${x} ${y! - 34} l10 24 24 10 -24 10 -10 24 -10 -24 -24 -10 24 -10 Z" fill="#ffd400" stroke="${OL}" stroke-width="4"/>`).join("");
 export const objects = {
   nariz: (_i: string, _l: number, l: string) => wrap(nariz(l)),
   serraMao: () => wrap(handSaw(-120, -40, 1.3)),
@@ -60,6 +63,19 @@ export const objects = {
   extintor: () => wrap(rect(-60, -420, 120, 400, "#e8323a", 7, 40) + rect(-40, -470, 80, 60, "#2a2a2a", 6, 6) + `<path d="M40 -450 q90 0 100 80" stroke="${OL}" stroke-width="14" fill="none"/>` + TX(0, -220, 30, "#fff", "FOGO")),
   guardanapo: () => wrap(`<path d="M-160 -320 L160 -320 L140 0 L-140 0 Z" ${st("#ffffff", 6)}/><path d="M-120 -260 h240 M-110 -200 h220" stroke="#d8d0c8" stroke-width="6"/>`),
   portaRest: () => wrap(rect(-260, -1000, 520, 1000, "#5a2a1a", 10, 10) + rect(-200, -940, 400, 420, "#ffd86a", 6, 200) + TX(0, -1060, 70, "#ffd400", "RESTAURANTE")),
+  // foreground pieces: big and slightly out of focus
+  linhas: () => wrap(lines()), estrelas: () => wrap(stars()),
+  serragemToc: () => wrap(Array.from({ length: 22 }, (_, i) => `<ellipse cx="${Math.cos(i * 2.4) * (60 + (i * 37) % 200)}" cy="${Math.sin(i * 2.4) * (60 + (i * 53) % 180)}" rx="${7 + (i % 3) * 3}" ry="4" fill="#e8c080" stroke="${OL}" stroke-width="2" transform="rotate(${i * 33})"/>`).join("")),
+  tacaFg: () => wrap(BL(`<g transform="scale(2.6)"><path d="M-50 -260 Q-50 -150 0 -140 Q50 -150 50 -260 Z" fill="#e8f4ff" stroke="${OL}" stroke-width="5"/><path d="M-40 -220 Q-35 -160 0 -152 Q35 -160 40 -220 Z" fill="#a8203a"/><path d="M0 -140 V-20 M-50 0 h100" stroke="${OL}" stroke-width="9"/></g>`)),
+  velaFg: () => wrap(BL(`<g transform="scale(2.4)">${rect(-18, -140, 36, 140, "#fff4d8", 5, 6)}<path d="M0 -140 q-22 -40 0 -80 q22 40 0 80 Z" fill="#ffb43a"/><circle cx="0" cy="-170" r="80" fill="#ffd86a" opacity="0.35"/></g>`)),
+  cardapioFg: () => wrap(BL(`<g transform="scale(2.4)">${rect(-110, -300, 220, 300, "#5a2a1a", 7, 10)}${rect(-90, -280, 180, 260, "#f4e8c8", 4, 6)}</g>`)),
+  florFg: () => wrap(BL(`<g transform="scale(2.6)"><path d="M0 0 V-300 M0 -150 L-60 -220" stroke="#2a8a3a" stroke-width="10"/><circle cx="0" cy="-320" r="45" fill="#e83a5a"/><circle cx="-70" cy="-235" r="38" fill="#ff7a9a"/><circle cx="0" cy="-320" r="15" fill="#ffd400"/></g>`)),
+  guardanapoFg: () => wrap(BL(`<path d="M-420 -700 L420 -700 L380 0 L-380 0 Z" fill="#ffffff" stroke="#d8d0c8" stroke-width="8"/>`, 5)),
+  janelaFg: () => wrap(BL(`<path d="M-700 -1500 H700 V300 H-700 Z M-430 -1150 V-30 H430 V-1150 Z" fill="#5a2a1a" fill-rule="evenodd"/>`, 6)),
+  narizFg: (_i: string, _l: number, l: string) => wrap(BL(woodNose(0, 0, Number(l || 600), 70), 6)),
+  carroApp: () => wrap(`<g transform="scale(1)">` + `<path d="M-300 -60 L-260 -170 Q-200 -230 -80 -230 L80 -230 Q180 -230 240 -150 L300 -140 Q330 -120 320 -60 Z" ${st("#c9c0b0", 7)}/>` + rect(-60, -290, 120, 60, "#2a2a2a", 5, 10) + TX(0, -248, 36, "#ffd400", "APP") + `<circle cx="-170" cy="-50" r="50" ${st("#2a2a2a")}/><circle cx="190" cy="-50" r="50" ${st("#2a2a2a")}/></g>`),
+  bandeja: () => wrap(`<ellipse cx="0" cy="0" rx="110" ry="22" ${st("#c9ced8", 5)}/>` + `<path d="M-50 -10 Q-50 -80 -30 -90 M30 -90 Q50 -80 50 -10" stroke="${OL}" stroke-width="5" fill="#e8f4ff"/>`),
+  vasoCaco: () => wrap([[-60, 0, 20], [20, -10, -30], [70, 4, 50]].map(([x, y, r]) => `<path d="M${x} ${y} l40 -10 l-10 30 Z" ${st("#3a8ae8", 4)} transform="rotate(${r} ${x} ${y})"/>`).join("") + pz(10, -6, 0.45)),
   paozin: () => wrap(pz(0, 0, 1.6)),
   cartazM: () => wrap(rect(-200, -300, 400, 300, "#ff5a7a", 7, 12) + TX(0, -190, 40, "#fff", "MORANGO") + TX(0, -140, 40, "#fff", "CRAVEJADO") + TX(0, -60, 64, "#ffd400", "R$ 6,70")),
 };
