@@ -3,6 +3,8 @@
  "title": "O Último Caçador de Vampiros",
  "fps": 30,
  "acting": "v5",
+ "look": "v4",
+ "director": true,
  "narration": "narracao.mp3",
  "subtitles": "narracao.srt",
  "words": "palavras.json",

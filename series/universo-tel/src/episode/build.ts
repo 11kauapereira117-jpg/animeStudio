@@ -46,6 +46,9 @@ import { CameraDirector, type CameraOut, cameraTracks, type FocusTarget, type Po
 import * as V from "../cine/vfx";
 import * as V3 from "../cine/vfx3";
 import { autoPace } from "../cine/pacing";
+import { direct, sheetMarkdown } from "../cine/director";
+import { gradeSet, lookLighting, pickLook } from "../cine/look";
+import { mkdirSync as mkdirV4, writeFileSync as writeV4 } from "node:fs";
 import { type AudioPlan, BUS_GAIN_DEFAULT, type BusClip, monoOf, speechStretches } from "./audio";
 import { type Box, FONT_FAMILY as CAPTION_FONT } from "./captions";
 import type { Beat, CamTarget, EpisodeScript, Issue, SceneScript } from "./script";
@@ -405,7 +408,11 @@ export async function buildScene(ep: Episode, index: number): Promise<BuiltScene
   const { characters, height } = cast();
   const S = STAND / height;
   const set = SETS[s.set]!;
-  const setArt = nightTint(s.setOptions ?? {}, set.build(s.setOptions ?? {}));
+  const lookOpt: string | undefined = (s as any).look ?? (ep.script as any).look;
+  const look = lookOpt ? pickLook(s.set, s.setOptions ?? {}, lookOpt === "v4" ? undefined : lookOpt) : undefined;
+  const setArt0 = nightTint(s.setOptions ?? {}, set.build(s.setOptions ?? {}));
+  // night look on a set without its own night re-grade: a light blue night first (cine/look.ts)
+  const setArt = look ? gradeSet(look.night && !(s.setOptions as any)?.dark ? nightTint({ dark: 0.35 }, setArt0) : setArt0, look) : setArt0;
   const groundZ = ((setArt.layers as { id: string; z: number }[]).find((l) => l.id === "ground")?.z ?? -Infinity);
   const lt = (ref: string | number) => Math.max(0, Math.min(dur, localTime(ref, ep, start)));
   const fr = (t: number) => Math.round(t * fps);
@@ -662,7 +669,7 @@ export async function buildScene(ep: Episode, index: number): Promise<BuiltScene
     camera: { x: 540, y: 960, zoom: 1 },
     style: { smear: 0.5 },
     ...(physics ? { world: { gravity: [0, 2600], ground: set.floor } } : {}),
-    ...(grade ? { lighting: { grade: { ...V.GRADES[grade.name as keyof typeof V.GRADES], opacity: 0 } } } : {}),
+    ...(grade || look ? { lighting: { ...(look ? lookLighting(look) : {}), ...(grade ? { grade: { ...V.GRADES[grade.name as keyof typeof V.GRADES], opacity: 0 } } : {}) } } : {}),
     // resvg panics when a depth blur lands on a layer whose box is empty or flat (a lone horizon
     // line, no front bushes): every layer gets an invisible full-frame rect, so its box is real
     // (and text with an `opacity` attribute under a blur panics too → fill-opacity; missing fonts fall back to the caption font)
@@ -705,6 +712,24 @@ export async function buildScene(ep: Episode, index: number): Promise<BuiltScene
     cams.push(...(auto as typeof cams));
     if (process.env.PACE_DEBUG === s.id) for (const c of cams) console.error(s.id, c.f, JSON.stringify(c.cb));
     cams.sort((x, y) => x.f - y.f);
+  }
+  // ---- V4 shot director (cine/director.ts): variety rules + shot sheet, before rendering
+  if ((s as any).director ?? (ep.script as any).director) {
+    const STRONG = new Set(["susto", "desespero", "raiva", "indignado", "paixao", "alegria", "vergonha", "scared", "angry", "gape", "crying", "fuming", "shock", "wideEyes", "anger"]);
+    const vis = Object.entries(s.actors).filter(([, a]) => a.cam !== false && ((a as any).scale ?? 1) >= 0.8).map(([id, a]) => {
+      const bs = (s.beats ?? []).filter((b) => "actor" in b && b.actor === id);
+      const ap = bs.find((b) => b.do === "appear"), va = bs.find((b) => b.do === "vanish");
+      return { id, from: a.hidden ? (ap ? fr(lt(ap.at)) + 4 : n) : 0, to: va ? fr(lt(va.at)) : n };
+    });
+    const emotions = (s.beats ?? []).filter((b: any) => b.actor && ((b.do === "react" && STRONG.has(b.name)) || (b.do === "emotion" && STRONG.has(b.value)) || (b.do === "fx" && STRONG.has(b.fx)))).filter((b: any) => !/^extra\d+$/.test(b.actor)).map((b: any) => ({ actor: b.actor as string, f: fr(lt(b.at)) }))
+      .filter((e, i, arr) => !arr.slice(0, i).some((x) => Math.abs(x.f - e.f) < fps));
+    const views = (s.beats ?? []).filter((b: any) => b.do === "view").map((b: any) => ({ a: b.actor, f: fr(lt(b.at)), v: b.view }));
+    const viewOf = (id: string, f: number) => views.filter((v) => v.a === id && v.f <= f).pop()?.v ?? (s.actors[id] as any)?.view ?? "front";
+    const focusId = (s as any).focus ?? Object.keys(s.actors).find((k) => !/^extra\d+$/.test(k));
+    const rows = direct(cams, { n, fps, t0: start, actors: vis, focus: focusId, emotions, viewOf, locked: (cb) => cb.lock === true });
+    const dir = `out/episodes/${(ep.script as any).episode ?? "ep"}/shots`;
+    mkdirV4(dir, { recursive: true });
+    writeV4(`${dir}/${s.id}.md`, sheetMarkdown(s.id, rows, fps, start));
   }
   for (let i = cams.length - 2; i >= 0; i--) if (cams[i]!.f > 0 && "move" in cams[i]!.cb && cams.slice(i + 1).some((c) => "move" in c.cb && c.f - cams[i]!.f < 4)) cams.splice(i, 1);
   // ---- EP03 director's note (Vitinho): nobody half cut by the frame edge. A single-subject shot

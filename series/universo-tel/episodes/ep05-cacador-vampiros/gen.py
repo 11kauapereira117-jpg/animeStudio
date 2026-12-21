@@ -229,7 +229,7 @@ for sc in SC:
     for a in sc["actors"].values(): a["scale"] = round(a.get("scale", 1) * K, 3)
     for o in sc.get("objects", {}).values():
         if "heldBy" in o: o["scale"] = round(o.get("scale", 1) * K, 3)
-d={"episode":"ep05-cacador-vampiros","title":"O Último Caçador de Vampiros","fps":30,"acting":"v5",
+d={"episode":"ep05-cacador-vampiros","title":"O Último Caçador de Vampiros","fps":30,"acting":"v5","look":"v4","director":True,
  "narration":"narracao.mp3","subtitles":"narracao.srt","words":"palavras.json",
  "captions":{"enabled":True,"prefer":"low","zones":[{"from":0,"to":"end","zone":"bottom"}],"style":{"size":84,"minSize":84,"maxWords":3,"pop":1.1,"upper":False}},
  "pacing":{"maxShot":2.6,"minShot":1.2,"grammar":"cine"},
