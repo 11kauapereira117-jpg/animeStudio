@@ -1,162 +1,217 @@
 [
 {
-"word": "Nessa",
-"start": 0.0,
-"end": 0.28
+"word": "PAI!",
+"start": 0.1,
+"end": 0.38
 },
 {
-"word": "cidade,",
-"start": 0.31,
-"end": 0.67
+"word": "NÃO",
+"start": 0.41,
+"end": 0.64
 },
 {
-"word": "quando",
-"start": 0.71,
-"end": 1.04
+"word": "CHUTA",
+"start": 0.67,
+"end": 0.99
 },
 {
-"word": "você",
-"start": 1.07,
+"word": "ESSA",
+"start": 1.03,
 "end": 1.31
 },
 {
-"word": "completa",
+"word": "BOLA!",
 "start": 1.34,
-"end": 1.74
+"end": 1.66
+},
+{
+"word": "PAI?!",
+"start": 2.2,
+"end": 2.5
+},
+{
+"word": "EU",
+"start": 2.53,
+"end": 2.7
+},
+{
+"word": "TENHO",
+"start": 2.72,
+"end": 3.01
+},
+{
+"word": "DEZOITO",
+"start": 3.05,
+"end": 3.43
+},
+{
+"word": "ANOS!",
+"start": 3.47,
+"end": 3.77
+},
+{
+"word": "Nessa",
+"start": 4.6,
+"end": 4.78
+},
+{
+"word": "cidade,",
+"start": 4.8,
+"end": 5.03
+},
+{
+"word": "quando",
+"start": 5.06,
+"end": 5.26
+},
+{
+"word": "você",
+"start": 5.29,
+"end": 5.44
+},
+{
+"word": "completa",
+"start": 5.46,
+"end": 5.71
 },
 {
 "word": "dezoito",
-"start": 1.79,
-"end": 2.15
+"start": 5.74,
+"end": 5.97
 },
 {
 "word": "anos,",
-"start": 2.19,
-"end": 2.47
+"start": 6.0,
+"end": 6.18
 },
 {
 "word": "seu",
-"start": 2.55,
-"end": 2.79
-},
-{
-"word": "filho",
-"start": 2.82,
-"end": 3.15
-},
-{
-"word": "do",
-"start": 3.19,
-"end": 3.38
-},
-{
-"word": "futuro",
-"start": 3.4,
-"end": 3.78
-},
-{
-"word": "aparece",
-"start": 3.82,
-"end": 4.25
-},
-{
-"word": "pra",
-"start": 4.35,
-"end": 4.59
-},
-{
-"word": "te",
-"start": 4.62,
-"end": 4.81
-},
-{
-"word": "dar",
-"start": 4.83,
-"end": 5.07
-},
-{
-"word": "um",
-"start": 5.1,
-"end": 5.29
-},
-{
-"word": "conselho.",
-"start": 5.31,
-"end": 5.84
-},
-{
-"word": "Só",
-"start": 6.0,
-"end": 6.16
-},
-{
-"word": "que",
-"start": 6.18,
+"start": 6.25,
 "end": 6.38
 },
 {
-"word": "o",
-"start": 6.4,
-"end": 6.52
-},
-{
-"word": "meu",
-"start": 6.53,
-"end": 6.73
-},
-{
-"word": "apareceu",
-"start": 6.76,
-"end": 7.16
-},
-{
-"word": "na",
-"start": 7.2,
-"end": 7.36
-},
-{
-"word": "final",
-"start": 7.38,
-"end": 7.66
+"word": "filho",
+"start": 6.39,
+"end": 6.57
 },
 {
 "word": "do",
+"start": 6.59,
+"end": 6.69
+},
+{
+"word": "futuro",
+"start": 6.7,
+"end": 6.9
+},
+{
+"word": "aparece",
+"start": 6.93,
+"end": 7.16
+},
+{
+"word": "pra",
+"start": 7.18,
+"end": 7.31
+},
+{
+"word": "te",
+"start": 7.32,
+"end": 7.42
+},
+{
+"word": "dar",
+"start": 7.44,
+"end": 7.56
+},
+{
+"word": "um",
+"start": 7.58,
+"end": 7.68
+},
+{
+"word": "conselho.",
 "start": 7.69,
-"end": 7.85
+"end": 7.97
 },
 {
-"word": "campeonato",
-"start": 7.87,
-"end": 8.35
+"word": "Só",
+"start": 8.3,
+"end": 8.47
 },
 {
-"word": "e",
-"start": 8.45,
-"end": 8.71
+"word": "que",
+"start": 8.49,
+"end": 8.7
 },
 {
-"word": "falou...",
-"start": 8.74,
-"end": 9.6
+"word": "o",
+"start": 8.73,
+"end": 8.85
 },
 {
-"word": "PAI!",
-"start": 10.0,
-"end": 10.33
+"word": "meu",
+"start": 8.87,
+"end": 9.08
 },
 {
-"word": "ERRA",
-"start": 10.36,
-"end": 10.69
+"word": "apareceu",
+"start": 9.11,
+"end": 9.53
 },
 {
-"word": "ESSE",
-"start": 10.73,
-"end": 11.06
+"word": "na",
+"start": 9.58,
+"end": 9.75
 },
 {
-"word": "PÊNALTI!",
-"start": 11.09,
-"end": 11.64
+"word": "final",
+"start": 9.77,
+"end": 10.07
+},
+{
+"word": "do",
+"start": 10.1,
+"end": 10.27
+},
+{
+"word": "campeonato...",
+"start": 10.29,
+"end": 10.93
+},
+{
+"word": "E",
+"start": 12.2,
+"end": 12.35
+},
+{
+"word": "queria",
+"start": 12.37,
+"end": 12.77
+},
+{
+"word": "acabar",
+"start": 12.81,
+"end": 13.21
+},
+{
+"word": "com",
+"start": 13.26,
+"end": 13.51
+},
+{
+"word": "a",
+"start": 13.53,
+"end": 13.68
+},
+{
+"word": "minha",
+"start": 13.7,
+"end": 14.05
+},
+{
+"word": "carreira.",
+"start": 14.09,
+"end": 14.64
 }
 ]

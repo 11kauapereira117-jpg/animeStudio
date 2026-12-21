@@ -8,12 +8,12 @@
  "music": [
   {
    "file": "musica.wav",
-   "from": 0,
-   "to": 10.0,
-   "volume": 0.35,
+   "from": 1.9,
+   "to": "end",
+   "volume": 0.3,
    "duck": 0.25,
-   "fadeIn": 0,
-   "fadeOut": 0.05
+   "fadeIn": 0.2,
+   "fadeOut": 0.3
   }
  ],
  "captions": {
@@ -26,26 +26,285 @@
  },
  "scenes": [
   {
-   "id": "s01",
+   "id": "a01",
    "start": "start",
    "end": 1.0,
-   "set": "estadio",
+   "set": "estadioGol",
    "pacing": false,
    "actors": {
+    "extra04": {
+     "x": -300,
+     "facing": "right",
+     "view": "front",
+     "emotion": "happy",
+     "life": true,
+     "y": 1395,
+     "z": -0.6,
+     "scale": 0.5,
+     "cam": false,
+     "character": "extra04"
+    },
+    "extra13": {
+     "x": -120,
+     "facing": "right",
+     "view": "front",
+     "emotion": "happy",
+     "life": true,
+     "y": 1395,
+     "z": -0.6,
+     "scale": 0.5,
+     "cam": false,
+     "character": "extra13"
+    },
+    "extra22": {
+     "x": 60,
+     "facing": "right",
+     "view": "front",
+     "emotion": "happy",
+     "life": true,
+     "y": 1395,
+     "z": -0.6,
+     "scale": 0.5,
+     "cam": false,
+     "character": "extra22"
+    },
+    "extra31": {
+     "x": 240,
+     "facing": "right",
+     "view": "front",
+     "emotion": "happy",
+     "life": true,
+     "y": 1395,
+     "z": -0.6,
+     "scale": 0.5,
+     "cam": false,
+     "character": "extra31"
+    },
     "lucasJ": {
-     "x": 480,
+     "x": -200,
      "facing": "right",
      "view": "q64",
-     "emotion": "calm",
+     "emotion": "angry",
      "life": true
     }
    },
    "objects": {
     "bola": {
      "kind": "bola",
-     "x": 600,
+     "x": 560,
      "y": 1600,
-     "scale": 0.9,
+     "scale": 0.45,
+     "z": 1
+    }
+   },
+   "beats": [
+    {
+     "at": "+0",
+     "do": "grade",
+     "grade": "sol",
+     "until": "end",
+     "opacity": 0.15
+    },
+    {
+     "at": "+0.03",
+     "do": "clip",
+     "clip": "cheer",
+     "until": "end",
+     "actor": "extra04"
+    },
+    {
+     "at": "+0.14",
+     "do": "clip",
+     "clip": "pointLaugh",
+     "until": "end",
+     "actor": "extra13"
+    },
+    {
+     "at": "+0.25",
+     "do": "clip",
+     "clip": "handsOnHead",
+     "until": "end",
+     "actor": "extra22"
+    },
+    {
+     "at": "+0.36",
+     "do": "clip",
+     "clip": "cheer",
+     "until": "end",
+     "actor": "extra31"
+    },
+    {
+     "at": "+0",
+     "do": "walk",
+     "to": 300,
+     "dur": 1.0,
+     "actor": "lucasJ"
+    },
+    {
+     "at": "+0",
+     "do": "fx",
+     "fx": "speedLines",
+     "frames": 24,
+     "actor": "lucasJ"
+    },
+    {
+     "at": "+0",
+     "do": "sfx",
+     "sound": "cheer",
+     "volume": 0.35
+    },
+    {
+     "at": "+0.1",
+     "do": "sfx",
+     "sound": "step",
+     "volume": 0.4
+    }
+   ],
+   "camera": [
+    {
+     "at": "+0",
+     "move": "cut",
+     "target": [
+      -80,
+      1300
+     ],
+     "zoom": 1.5,
+     "lag": 0
+    },
+    {
+     "at": "+0.05",
+     "move": "track",
+     "target": [
+      280,
+      1300
+     ],
+     "zoom": 1.55
+    }
+   ],
+   "captions": "low"
+  },
+  {
+   "id": "a02",
+   "start": 1.0,
+   "end": 1.95,
+   "set": "estadioGol",
+   "pacing": false,
+   "actors": {
+    "theo": {
+     "x": 1100,
+     "facing": "left",
+     "view": "q64",
+     "emotion": "angry",
+     "life": true
+    },
+    "lucasJ": {
+     "x": 300,
+     "facing": "right",
+     "view": "q64",
+     "emotion": "surprised",
+     "life": true
+    }
+   },
+   "objects": {
+    "bola": {
+     "kind": "bola",
+     "x": 560,
+     "y": 1600,
+     "scale": 0.45,
+     "z": 1
+    }
+   },
+   "beats": [
+    {
+     "at": "+0",
+     "do": "grade",
+     "grade": "sol",
+     "until": "end",
+     "opacity": 0.15
+    },
+    {
+     "at": "+0",
+     "do": "walk",
+     "to": 680,
+     "dur": 0.45,
+     "actor": "theo"
+    },
+    {
+     "at": "+0.45",
+     "do": "clip",
+     "clip": "trip",
+     "until": "+0.3",
+     "actor": "theo"
+    },
+    {
+     "at": "+0.75",
+     "do": "clip",
+     "clip": "cheer",
+     "until": "end",
+     "actor": "theo"
+    },
+    {
+     "at": "+0",
+     "do": "talk",
+     "until": "+1.0",
+     "actor": "theo"
+    },
+    {
+     "at": "+0.45",
+     "do": "sfx",
+     "sound": "scuff",
+     "volume": 0.5
+    }
+   ],
+   "camera": [
+    {
+     "at": "+0",
+     "move": "cut",
+     "target": [
+      520,
+      1330
+     ],
+     "zoom": 1.6,
+     "lag": 0
+    },
+    {
+     "at": "+0.05",
+     "move": "track",
+     "target": [
+      520,
+      1330
+     ],
+     "zoom": 1.68
+    },
+    {
+     "at": "+0.75",
+     "shake": 5,
+     "frames": 6
+    }
+   ],
+   "captions": "low"
+  },
+  {
+   "id": "a03",
+   "start": 1.95,
+   "end": 2.5,
+   "set": "estadioGol",
+   "pacing": false,
+   "actors": {
+    "lucasJ": {
+     "x": 400,
+     "facing": "right",
+     "view": "q64",
+     "emotion": "surprised",
+     "life": true
+    }
+   },
+   "objects": {
+    "bola": {
+     "kind": "bola",
+     "x": 620,
+     "y": 1600,
+     "scale": 0.45,
      "z": 1
     }
    },
@@ -60,28 +319,90 @@
     {
      "at": "+0",
      "do": "clip",
-     "clip": "weightShift",
-     "until": "+2",
+     "clip": "trip",
+     "until": "+0.5",
      "actor": "lucasJ"
-    },
-    {
-     "at": "+0.1",
-     "do": "obj",
-     "object": "bola",
-     "rotation": 40,
-     "dur": 0.6
     },
     {
      "at": "+0",
      "do": "sfx",
-     "sound": "cheer",
+     "sound": "record_scratch",
      "volume": 0.5
     },
     {
-     "at": "+0.3",
-     "do": "sfx",
-     "sound": "apito",
-     "volume": 0.5
+     "at": "+0.05",
+     "do": "fx",
+     "fx": "dust",
+     "frames": 16,
+     "actor": "lucasJ"
+    }
+   ],
+   "camera": [
+    {
+     "at": "+0",
+     "move": "cut",
+     "target": [
+      470,
+      1360
+     ],
+     "zoom": 2.0,
+     "lag": 0
+    },
+    {
+     "at": "+0.05",
+     "move": "track",
+     "target": [
+      470,
+      1360
+     ],
+     "zoom": 2.1
+    }
+   ],
+   "captions": "low"
+  },
+  {
+   "id": "a04",
+   "start": 2.5,
+   "end": 3.85,
+   "set": "estadioGol",
+   "pacing": false,
+   "actors": {
+    "lucasJ": {
+     "x": 540,
+     "facing": "right",
+     "view": "q64",
+     "emotion": "surprised",
+     "life": true
+    }
+   },
+   "objects": {},
+   "beats": [
+    {
+     "at": "+0",
+     "do": "grade",
+     "grade": "sol",
+     "until": "end",
+     "opacity": 0.15
+    },
+    {
+     "at": "+0",
+     "do": "talk",
+     "until": "+1.3",
+     "actor": "lucasJ"
+    },
+    {
+     "at": "+0.05",
+     "do": "fx",
+     "fx": "wideEyes",
+     "frames": 12,
+     "actor": "lucasJ"
+    },
+    {
+     "at": "+0.6",
+     "do": "clip",
+     "clip": "handsOnHead",
+     "until": "end",
+     "actor": "lucasJ"
     }
    ],
    "camera": [
@@ -90,27 +411,90 @@
      "move": "cut",
      "target": [
       560,
-      1500
+      1210
      ],
-     "zoom": 3.0,
+     "zoom": 2.6,
+     "lag": 0
+    },
+    {
+     "at": "+0.05",
+     "move": "punch",
+     "target": [
+      560,
+      1200
+     ],
+     "zoom": 3.1
+    }
+   ],
+   "captions": "low"
+  },
+  {
+   "id": "a05",
+   "start": 3.85,
+   "end": 4.6,
+   "set": "estadioGol",
+   "pacing": false,
+   "actors": {
+    "gk": {
+     "x": 540,
+     "facing": "right",
+     "view": "front",
+     "emotion": "blank",
+     "life": true,
+     "character": "extra41"
+    }
+   },
+   "objects": {},
+   "beats": [
+    {
+     "at": "+0",
+     "do": "grade",
+     "grade": "sol",
+     "until": "end",
+     "opacity": 0.15
+    },
+    {
+     "at": "+0.05",
+     "do": "clip",
+     "clip": "scratchHead",
+     "until": "end",
+     "actor": "gk"
+    },
+    {
+     "at": "+0.1",
+     "do": "fx",
+     "fx": "question",
+     "frames": 20,
+     "actor": "gk"
+    }
+   ],
+   "camera": [
+    {
+     "at": "+0",
+     "move": "cut",
+     "target": [
+      540,
+      1250
+     ],
+     "zoom": 1.9,
      "lag": 0
     },
     {
      "at": "+0.05",
      "move": "track",
      "target": [
-      560,
-      1500
+      540,
+      1250
      ],
-     "zoom": 3.3
+     "zoom": 2.0
     }
    ],
    "captions": "low"
   },
   {
-   "id": "s02",
-   "start": 1.0,
-   "end": 2.55,
+   "id": "a06",
+   "start": 4.6,
+   "end": 6.25,
    "set": "estadio",
    "pacing": false,
    "actors": {
@@ -209,9 +593,121 @@
      "scale": 0.5,
      "cam": false,
      "character": "extra35"
+    }
+   },
+   "objects": {
+    "rw": {
+     "kind": "onomaF",
+     "x": 540,
+     "y": 760,
+     "scale": 0.8,
+     "z": 9,
+     "label": "◀◀ REBOBINANDO"
+    }
+   },
+   "beats": [
+    {
+     "at": "+0",
+     "do": "grade",
+     "grade": "flashback",
+     "until": "end",
+     "opacity": 0.5
     },
+    {
+     "at": "+0.03",
+     "do": "clip",
+     "clip": "lookAround",
+     "until": "end",
+     "actor": "extra04"
+    },
+    {
+     "at": "+0.14",
+     "do": "clip",
+     "clip": "cheer",
+     "until": "end",
+     "actor": "extra13"
+    },
+    {
+     "at": "+0.25",
+     "do": "clip",
+     "clip": "talkA",
+     "until": "end",
+     "actor": "extra22"
+    },
+    {
+     "at": "+0.36",
+     "do": "clip",
+     "clip": "cheer",
+     "until": "end",
+     "actor": "extra31"
+    },
+    {
+     "at": "+0.07",
+     "do": "clip",
+     "clip": "pointLaugh",
+     "until": "end",
+     "actor": "extra07"
+    },
+    {
+     "at": "+0.18",
+     "do": "clip",
+     "clip": "handsOnHead",
+     "until": "end",
+     "actor": "extra18"
+    },
+    {
+     "at": "+0.29",
+     "do": "clip",
+     "clip": "cheer",
+     "until": "end",
+     "actor": "extra26"
+    },
+    {
+     "at": "+0.40",
+     "do": "clip",
+     "clip": "chatGesture",
+     "until": "end",
+     "actor": "extra35"
+    },
+    {
+     "at": "+0",
+     "do": "sfx",
+     "sound": "whoosh_up",
+     "volume": 0.5
+    }
+   ],
+   "camera": [
+    {
+     "at": "+0",
+     "move": "cut",
+     "target": [
+      540,
+      1000
+     ],
+     "zoom": 1.0,
+     "lag": 0
+    },
+    {
+     "at": "+0.05",
+     "move": "track",
+     "target": [
+      600,
+      1220
+     ],
+     "zoom": 1.25
+    }
+   ],
+   "captions": "low"
+  },
+  {
+   "id": "a07",
+   "start": 6.25,
+   "end": 8.1,
+   "set": "estadio",
+   "pacing": false,
+   "actors": {
     "lucasJ": {
-     "x": 420,
+     "x": 330,
      "facing": "right",
      "view": "q64",
      "emotion": "calm",
@@ -221,242 +717,21 @@
    "objects": {
     "bola": {
      "kind": "bola",
-     "x": 560,
+     "x": 440,
      "y": 1600,
-     "scale": 0.9,
+     "scale": 0.45,
      "z": 1
     },
-    "fg": {
-     "kind": "bola",
-     "x": 980,
-     "y": 2050,
-     "scale": 3.2,
-     "z": 12
-    }
-   },
-   "beats": [
-    {
-     "at": "+0",
-     "do": "grade",
-     "grade": "sol",
-     "until": "end",
-     "opacity": 0.15
-    },
-    {
-     "at": "+0.19",
-     "do": "clip",
-     "clip": "cheer",
-     "until": "+4",
-     "actor": "extra04"
-    },
-    {
-     "at": "+0.26",
-     "do": "clip",
-     "clip": "pointLaugh",
-     "until": "+4",
-     "actor": "extra13"
-    },
-    {
-     "at": "+0.19",
-     "do": "clip",
-     "clip": "cheer",
-     "until": "+4",
-     "actor": "extra22"
-    },
-    {
-     "at": "+0.19",
-     "do": "clip",
-     "clip": "handsOnHead",
-     "until": "+4",
-     "actor": "extra31"
-    },
-    {
-     "at": "+0.05",
-     "do": "clip",
-     "clip": "cheer",
-     "until": "+4",
-     "actor": "extra07"
-    },
-    {
-     "at": "+0.33",
-     "do": "clip",
-     "clip": "pointLaugh",
-     "until": "+4",
-     "actor": "extra18"
-    },
-    {
-     "at": "+0.05",
-     "do": "clip",
-     "clip": "cheer",
-     "until": "+4",
-     "actor": "extra26"
-    },
-    {
-     "at": "+0.19",
-     "do": "clip",
-     "clip": "handsOnHead",
-     "until": "+4",
-     "actor": "extra35"
-    },
-    {
-     "at": "+0.1",
-     "do": "clip",
-     "clip": "weightShift",
-     "until": "+1.5",
-     "actor": "lucasJ"
-    },
-    {
-     "at": "+0",
-     "do": "sfx",
-     "sound": "murmur",
-     "volume": 0.4
-    }
-   ],
-   "camera": [
-    {
-     "at": "+0",
-     "move": "cut",
-     "target": [
-      520,
-      1250
-     ],
-     "zoom": 1.05,
-     "lag": 0
-    },
-    {
-     "at": "+0.05",
-     "move": "track",
-     "target": [
-      580,
-      1250
-     ],
-     "zoom": 1.16
-    }
-   ],
-   "captions": "low"
-  },
-  {
-   "id": "s03",
-   "start": 2.55,
-   "end": 4.35,
-   "set": "estadio",
-   "pacing": false,
-   "actors": {
-    "lucasJ": {
-     "x": 540,
-     "facing": "right",
-     "view": "q64",
-     "emotion": "calm",
-     "life": true
-    }
-   },
-   "objects": {
-    "luz": {
-     "kind": "portal",
-     "x": 860,
-     "y": 1500,
-     "scale": 0.25,
-     "z": -0.5,
-     "hidden": true
-    }
-   },
-   "beats": [
-    {
-     "at": "+0",
-     "do": "grade",
-     "grade": "sol",
-     "until": "end",
-     "opacity": 0.15
-    },
-    {
-     "at": "+0.3",
-     "do": "obj",
-     "object": "luz",
-     "opacity": 0.8,
-     "dur": 0.4
-    },
-    {
-     "at": "+0.3",
-     "do": "sfx",
-     "sound": "magic",
-     "volume": 0.5
-    },
-    {
-     "at": "+0.6",
-     "do": "look",
-     "target": "luz",
-     "actor": "lucasJ"
-    },
-    {
-     "at": "+0.9",
-     "do": "emotion",
-     "emotion": "surprised",
-     "actor": "lucasJ"
-    },
-    {
-     "at": "+1.0",
-     "do": "clip",
-     "clip": "flinch",
-     "until": "+1",
-     "actor": "lucasJ"
-    },
-    {
-     "at": "+1.0",
-     "do": "sfx",
-     "sound": "gasp_crowd",
-     "volume": 0.3
-    }
-   ],
-   "camera": [
-    {
-     "at": "+0",
-     "move": "cut",
-     "target": [
-      560,
-      1200
-     ],
-     "zoom": 3.2,
-     "lag": 0
-    },
-    {
-     "at": "+0.05",
-     "move": "track",
-     "target": [
-      560,
-      1200
-     ],
-     "zoom": 3.5
-    }
-   ],
-   "captions": "low"
-  },
-  {
-   "id": "s04",
-   "start": 4.35,
-   "end": 6.0,
-   "set": "estadio",
-   "pacing": false,
-   "actors": {
-    "theo": {
-     "x": 560,
-     "facing": "left",
-     "view": "q64",
-     "emotion": "scared",
-     "life": true,
-     "hidden": true
-    }
-   },
-   "objects": {
     "portal": {
      "kind": "portal",
-     "x": 600,
+     "x": 720,
      "y": 1600,
      "scale": 0.05,
      "z": -0.2
     },
     "fx": {
      "kind": "faiscas",
-     "x": 600,
+     "x": 720,
      "y": 1560,
      "scale": 0.2,
      "z": 9,
@@ -472,7 +747,7 @@
      "opacity": 0.2
     },
     {
-     "at": "+0",
+     "at": "+0.2",
      "do": "obj",
      "object": "portal",
      "scale": 1.0,
@@ -480,62 +755,123 @@
      "ease": "outBack"
     },
     {
-     "at": "+0",
+     "at": "+0.2",
      "do": "sfx",
      "sound": "teleport",
-     "volume": 0.7
+     "volume": 0.6
     },
     {
-     "at": "+0.05",
+     "at": "+0.25",
      "do": "obj",
      "object": "fx",
      "opacity": 1,
      "dur": 0.05
     },
     {
-     "at": "+0.05",
+     "at": "+0.25",
      "do": "obj",
      "object": "fx",
      "scale": 1.2,
-     "dur": 1.2
-    },
-    {
-     "at": "+0.35",
-     "do": "appear",
-     "actor": "theo"
+     "dur": 1.4
     },
     {
      "at": "+0.4",
+     "do": "look",
+     "target": "portal",
+     "actor": "lucasJ"
+    },
+    {
+     "at": "+0.5",
+     "do": "emotion",
+     "emotion": "scared",
+     "actor": "lucasJ"
+    }
+   ],
+   "camera": [
+    {
+     "at": "+0",
+     "move": "cut",
+     "target": [
+      540,
+      1280
+     ],
+     "zoom": 1.45,
+     "lag": 0
+    },
+    {
+     "at": "+0.05",
+     "move": "track",
+     "target": [
+      540,
+      1280
+     ],
+     "zoom": 1.52
+    },
+    {
+     "at": "+0.25",
+     "shake": 5,
+     "frames": 8
+    }
+   ],
+   "captions": "low"
+  },
+  {
+   "id": "a08",
+   "start": 8.1,
+   "end": 9.6,
+   "set": "estadio",
+   "pacing": false,
+   "actors": {
+    "theo": {
+     "x": 620,
+     "facing": "left",
+     "view": "q64",
+     "emotion": "scared",
+     "life": true
+    }
+   },
+   "objects": {
+    "portal": {
+     "kind": "portal",
+     "x": 720,
+     "y": 1600,
+     "scale": 1.0,
+     "z": -0.2
+    }
+   },
+   "beats": [
+    {
+     "at": "+0",
+     "do": "grade",
+     "grade": "portal",
+     "until": "end",
+     "opacity": 0.15
+    },
+    {
+     "at": "+0.05",
      "do": "clip",
      "clip": "fallBack",
-     "until": "+0.9",
+     "until": "+0.8",
      "actor": "theo"
     },
     {
-     "at": "+0.75",
+     "at": "+0.45",
      "do": "sfx",
      "sound": "body_fall",
-     "volume": 0.6
+     "volume": 0.5
     },
     {
-     "at": "+1.05",
+     "at": "+0.85",
      "do": "clip",
      "clip": "scareJump",
-     "until": "+0.6",
+     "until": "+0.5",
      "actor": "theo"
     },
     {
-     "at": "+1.3",
+     "at": "+1.2",
      "do": "obj",
      "object": "portal",
      "scale": 0.01,
-     "dur": 0.25
-    },
-    {
-     "at": "+1.3",
-     "do": "obj",
-     "object": "fx",
-     "opacity": 0,
      "dur": 0.25
     }
    ],
@@ -544,44 +880,53 @@
      "at": "+0",
      "move": "cut",
      "target": [
-      480,
-      1250
+      620,
+      1330
      ],
-     "zoom": 1.6,
+     "zoom": 2.0,
      "lag": 0
     },
     {
      "at": "+0.05",
      "move": "track",
      "target": [
-      480,
-      1250
+      620,
+      1330
      ],
-     "zoom": 1.72
-    },
-    {
-     "at": "+0.05",
-     "shake": 6,
-     "frames": 10
+     "zoom": 2.1
     }
    ],
    "captions": "low"
   },
   {
-   "id": "s05",
-   "start": 6.0,
-   "end": 6.7,
+   "id": "a09",
+   "start": 9.6,
+   "end": 11.0,
    "set": "estadio",
    "pacing": false,
-   "actors": {},
+   "actors": {
+    "theo": {
+     "x": 560,
+     "facing": "left",
+     "view": "q64",
+     "emotion": "neutral",
+     "life": true
+    },
+    "lucasJ": {
+     "x": -80,
+     "facing": "right",
+     "view": "q64",
+     "emotion": "calm",
+     "life": true
+    }
+   },
    "objects": {
-    "placar": {
-     "kind": "placar",
-     "x": 540,
-     "y": 1250,
-     "scale": 1.0,
-     "z": 0,
-     "label": "FINAL • 90+4'"
+    "bola": {
+     "kind": "bola",
+     "x": 80,
+     "y": 1600,
+     "scale": 0.45,
+     "z": 1
     }
    },
    "beats": [
@@ -593,10 +938,29 @@
      "opacity": 0.15
     },
     {
-     "at": "+0",
+     "at": "+0.1",
+     "do": "look",
+     "target": "lucasJ",
+     "actor": "theo"
+    },
+    {
+     "at": "+0.35",
+     "do": "emotion",
+     "emotion": "surprised",
+     "actor": "theo"
+    },
+    {
+     "at": "+0.35",
+     "do": "fx",
+     "fx": "exclaim",
+     "frames": 18,
+     "actor": "theo"
+    },
+    {
+     "at": "+0.35",
      "do": "sfx",
-     "sound": "heartbeat",
-     "volume": 0.5
+     "sound": "syn_pop",
+     "volume": 0.4
     }
    ],
    "camera": [
@@ -604,28 +968,28 @@
      "at": "+0",
      "move": "cut",
      "target": [
-      540,
-      1120
+      480,
+      1230
      ],
-     "zoom": 1.9,
+     "zoom": 2.4,
      "lag": 0
     },
     {
      "at": "+0.05",
      "move": "track",
      "target": [
-      540,
-      1120
+      480,
+      1230
      ],
-     "zoom": 2.1
+     "zoom": 2.5
     }
    ],
    "captions": "low"
   },
   {
-   "id": "s06",
-   "start": 6.7,
-   "end": 7.45,
+   "id": "a10",
+   "start": 11.0,
+   "end": 12.0,
    "set": "estadio",
    "pacing": false,
    "actors": {
@@ -677,21 +1041,63 @@
      "cam": false,
      "character": "extra31"
     },
-    "coach": {
-     "x": 540,
+    "extra07": {
+     "x": 820,
      "facing": "left",
-     "view": "q64",
-     "emotion": "nervous",
+     "view": "front",
+     "emotion": "happy",
      "life": true,
-     "character": "pai"
+     "y": 1395,
+     "z": -0.6,
+     "scale": 0.5,
+     "cam": false,
+     "character": "extra07"
+    },
+    "extra18": {
+     "x": 1000,
+     "facing": "left",
+     "view": "front",
+     "emotion": "happy",
+     "life": true,
+     "y": 1395,
+     "z": -0.6,
+     "scale": 0.5,
+     "cam": false,
+     "character": "extra18"
+    },
+    "extra26": {
+     "x": 1180,
+     "facing": "left",
+     "view": "front",
+     "emotion": "happy",
+     "life": true,
+     "y": 1395,
+     "z": -0.6,
+     "scale": 0.5,
+     "cam": false,
+     "character": "extra26"
+    },
+    "extra35": {
+     "x": 1360,
+     "facing": "left",
+     "view": "front",
+     "emotion": "happy",
+     "life": true,
+     "y": 1395,
+     "z": -0.6,
+     "scale": 0.5,
+     "cam": false,
+     "character": "extra35"
     }
    },
    "objects": {
-    "garr": {
-     "kind": "garrafa",
-     "heldBy": "coach",
+    "placar": {
+     "kind": "placar",
+     "x": 540,
+     "y": 1300,
      "scale": 0.8,
-     "z": 9
+     "z": 0,
+     "label": "FINAL • 90+4'"
     }
    },
    "beats": [
@@ -703,39 +1109,60 @@
      "opacity": 0.15
     },
     {
-     "at": "+0.19",
+     "at": "+0.03",
      "do": "clip",
-     "clip": "cheer",
-     "until": "+4",
+     "clip": "pointLaugh",
+     "until": "end",
      "actor": "extra04"
     },
     {
-     "at": "+0.26",
+     "at": "+0.14",
      "do": "clip",
-     "clip": "pointLaugh",
-     "until": "+4",
+     "clip": "handsOnHead",
+     "until": "end",
      "actor": "extra13"
     },
     {
-     "at": "+0.19",
+     "at": "+0.25",
      "do": "clip",
      "clip": "cheer",
-     "until": "+4",
+     "until": "end",
      "actor": "extra22"
     },
     {
-     "at": "+0.19",
+     "at": "+0.36",
      "do": "clip",
-     "clip": "handsOnHead",
-     "until": "+4",
+     "clip": "chatGesture",
+     "until": "end",
      "actor": "extra31"
     },
     {
-     "at": "+0.1",
+     "at": "+0.07",
      "do": "clip",
-     "clip": "shiver",
-     "until": "+0.8",
-     "actor": "coach"
+     "clip": "lookAround",
+     "until": "end",
+     "actor": "extra07"
+    },
+    {
+     "at": "+0.18",
+     "do": "clip",
+     "clip": "cheer",
+     "until": "end",
+     "actor": "extra18"
+    },
+    {
+     "at": "+0.29",
+     "do": "clip",
+     "clip": "talkA",
+     "until": "end",
+     "actor": "extra26"
+    },
+    {
+     "at": "+0.40",
+     "do": "clip",
+     "clip": "cheer",
+     "until": "end",
+     "actor": "extra35"
     }
    ],
    "camera": [
@@ -744,9 +1171,9 @@
      "move": "cut",
      "target": [
       540,
-      1220
+      1150
      ],
-     "zoom": 2.6,
+     "zoom": 1.3,
      "lag": 0
     },
     {
@@ -754,27 +1181,59 @@
      "move": "track",
      "target": [
       540,
-      1220
+      1150
      ],
-     "zoom": 2.85
+     "zoom": 1.38
     }
    ],
    "captions": "low"
   },
   {
-   "id": "s07",
-   "start": 7.45,
-   "end": 8.45,
-   "set": "estadioGol",
+   "id": "a11",
+   "start": 12.0,
+   "end": 13.6,
+   "set": "estadio",
    "pacing": false,
    "actors": {
-    "gk": {
-     "x": 540,
+    "extra04": {
+     "x": -300,
      "facing": "right",
      "view": "front",
      "emotion": "happy",
      "life": true,
-     "character": "extra41"
+     "y": 1395,
+     "z": -0.6,
+     "scale": 0.5,
+     "cam": false,
+     "character": "extra04"
+    },
+    "extra13": {
+     "x": -120,
+     "facing": "right",
+     "view": "front",
+     "emotion": "happy",
+     "life": true,
+     "y": 1395,
+     "z": -0.6,
+     "scale": 0.5,
+     "cam": false,
+     "character": "extra13"
+    },
+    "emp": {
+     "x": 380,
+     "facing": "right",
+     "view": "q64",
+     "emotion": "nervous",
+     "life": true,
+     "character": "empresario"
+    },
+    "coach": {
+     "x": 760,
+     "facing": "left",
+     "view": "q64",
+     "emotion": "scared",
+     "life": true,
+     "character": "pai"
     }
    },
    "objects": {},
@@ -787,17 +1246,38 @@
      "opacity": 0.15
     },
     {
+     "at": "+0.03",
+     "do": "clip",
+     "clip": "handsOnHead",
+     "until": "end",
+     "actor": "extra04"
+    },
+    {
+     "at": "+0.14",
+     "do": "clip",
+     "clip": "cheer",
+     "until": "end",
+     "actor": "extra13"
+    },
+    {
      "at": "+0.05",
      "do": "clip",
-     "clip": "pointLaugh",
-     "until": "+1",
-     "actor": "gk"
+     "clip": "crossArms",
+     "until": "end",
+     "actor": "emp"
     },
     {
      "at": "+0.1",
-     "do": "sfx",
-     "sound": "kids_laugh",
-     "volume": 0.3
+     "do": "clip",
+     "clip": "handsOnHead",
+     "until": "end",
+     "actor": "coach"
+    },
+    {
+     "at": "+0.4",
+     "do": "look",
+     "target": "coach",
+     "actor": "emp"
     }
    ],
    "camera": [
@@ -805,7 +1285,7 @@
      "at": "+0",
      "move": "cut",
      "target": [
-      540,
+      570,
       1240
      ],
      "zoom": 1.7,
@@ -815,117 +1295,23 @@
      "at": "+0.05",
      "move": "track",
      "target": [
-      540,
+      570,
       1240
      ],
-     "zoom": 1.85
+     "zoom": 1.78
     }
    ],
    "captions": "low"
   },
   {
-   "id": "s08",
-   "start": 8.45,
-   "end": 10.0,
+   "id": "a12",
+   "start": 13.6,
+   "end": "end",
    "set": "estadio",
    "pacing": false,
    "actors": {
     "theo": {
-     "x": 540,
-     "facing": "right",
-     "view": "q64",
-     "emotion": "scared",
-     "life": true
-    }
-   },
-   "objects": {},
-   "beats": [
-    {
-     "at": "+0",
-     "do": "grade",
-     "grade": "sol",
-     "until": "end",
-     "opacity": 0.15
-    },
-    {
-     "at": "+0.15",
-     "do": "emotion",
-     "emotion": "surprised",
-     "actor": "theo"
-    },
-    {
-     "at": "+0.15",
-     "do": "fx",
-     "fx": "wideEyes",
-     "frames": 14,
-     "actor": "theo"
-    },
-    {
-     "at": "+0.15",
-     "do": "sfx",
-     "sound": "syn_pop",
-     "volume": 0.5
-    },
-    {
-     "at": "+0.7",
-     "do": "clip",
-     "clip": "run",
-     "until": "+1",
-     "actor": "theo"
-    },
-    {
-     "at": "+0.7",
-     "do": "walk",
-     "to": 980,
-     "dur": 0.8,
-     "actor": "theo"
-    },
-    {
-     "at": "+0.7",
-     "do": "sfx",
-     "sound": "step_light",
-     "volume": 0.5
-    }
-   ],
-   "camera": [
-    {
-     "at": "+0",
-     "move": "cut",
-     "target": [
-      560,
-      1300
-     ],
-     "zoom": 2.6,
-     "lag": 0
-    },
-    {
-     "at": "+0.05",
-     "move": "track",
-     "target": [
-      560,
-      1300
-     ],
-     "zoom": 2.75
-    }
-   ],
-   "captions": "low"
-  },
-  {
-   "id": "s09",
-   "start": 10.0,
-   "end": "end",
-   "set": "estadioGol",
-   "pacing": false,
-   "actors": {
-    "lucasJ": {
-     "x": 120,
-     "facing": "right",
-     "view": "q64",
-     "emotion": "calm",
-     "life": true
-    },
-    "theo": {
-     "x": 640,
+     "x": 900,
      "facing": "left",
      "view": "q64",
      "emotion": "angry",
@@ -935,9 +1321,9 @@
    "objects": {
     "bola": {
      "kind": "bola",
-     "x": 560,
+     "x": 300,
      "y": 1600,
-     "scale": 0.9,
+     "scale": 0.45,
      "z": 1
     }
    },
@@ -951,60 +1337,22 @@
     },
     {
      "at": "+0",
-     "do": "clip",
-     "clip": "run",
-     "until": "+0.5",
-     "actor": "lucasJ"
-    },
-    {
-     "at": "+0",
      "do": "walk",
-     "to": 290,
-     "dur": 0.5,
-     "actor": "lucasJ"
-    },
-    {
-     "at": "+0",
-     "do": "clip",
-     "clip": "cheer",
-     "until": "+1.6",
+     "to": 380,
+     "dur": 1.3,
      "actor": "theo"
     },
     {
-     "at": "+0",
-     "do": "talk",
-     "until": "+1.7",
+     "at": "+0.05",
+     "do": "fx",
+     "fx": "speedLines",
+     "frames": 30,
      "actor": "theo"
     },
     {
      "at": "+0",
      "do": "sfx",
-     "sound": "record_scratch",
-     "volume": 0.7
-    },
-    {
-     "at": "+0.5",
-     "do": "clip",
-     "clip": "trip",
-     "until": "+0.8",
-     "actor": "lucasJ"
-    },
-    {
-     "at": "+0.55",
-     "do": "emotion",
-     "emotion": "surprised",
-     "actor": "lucasJ"
-    },
-    {
-     "at": "+0.5",
-     "do": "sfx",
-     "sound": "scuff",
-     "volume": 0.6
-    },
-    {
-     "at": "+0.2",
-     "do": "sfx",
-     "sound": "gasp_crowd",
+     "sound": "step_light",
      "volume": 0.4
     }
    ],
@@ -1013,26 +1361,20 @@
      "at": "+0",
      "move": "cut",
      "target": [
-      480,
+      880,
       1300
      ],
-     "zoom": 1.8,
+     "zoom": 1.7,
      "lag": 0
     },
     {
      "at": "+0.05",
      "move": "track",
      "target": [
-      480,
+      380,
       1300
      ],
-     "zoom": 1.85
-    },
-    {
-     "at": "+1.0",
-     "move": "punch",
-     "target": "lucasJ.head",
-     "zoom": 3.4
+     "zoom": 1.75
     }
    ],
    "captions": "low"
