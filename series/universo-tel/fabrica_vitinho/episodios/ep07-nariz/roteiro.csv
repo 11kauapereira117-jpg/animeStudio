@@ -1,0 +1,42 @@
+quadro|narracao|cena|efeitos
+F01|Nesta cidade, quem mente ganha um nariz de madeira.|Prefeito entalado na porta da prefeitura com nariz de madeira gigante preso no batente, multidão chocada, flash amarelo|P,FL
+F02|De verdade. Madeira mesmo.|Close de dedos batendo num nariz de madeira, ondas de TOC TOC, rosto espantado ao fundo|ZI,toc
+F03|Eu sou o Tadeu, o carpinteiro da cidade.|Tadeu centralizado, sorrindo, serra no ombro, placa OFICINA DO TADEU, serragem no chão|ZI
+F04|Aqui todo mundo passa pela minha oficina.|Interior da oficina, ferramentas penduradas, três moradores com narizes diferentes esperando, cartaz MORANGO CRAVEJADO R$ 6,70, Pãozin na prateleira|PR
+F05|Mentiu? Nariz. Quanto maior a mentira, maior o nariz.|Tabela grande TABELA DE MENTIRAS com 4 narizes crescentes, Tadeu apontando com régua|ZI
+F06|Tô chegando, mãe. Dois centímetros.|Homem de pijama no sofá ao celular, nariz pequeno medido por régua, relógio 20:00|P
+F07|Não vi sua mensagem. Cinco centímetros.|Mulher com celular e mensagens azuis lidas, olhar de culpa, nariz médio|P
+F08|Foi só um copinho. Dez centímetros.|Homem no bar com seis copos vazios, boné torto, nariz com um copo pendurado na ponta|W
+F09|Já tô saindo de casa. E o nariz chegava na porta.|Homem de pijama escovando os dentes, nariz comprido encostando na porta, chave e tênis na mão|PL
+F10|Todo dia, a fila na minha oficina dá a volta no quarteirão.|Vista de cima de fila enorme de moradores com narizes dobrando a esquina, placa R. SEIS SETE, 67|ZO
+F11|Eu corto, a pessoa agradece e jura que nunca mais mente.|Morador aliviado de olhos fechados com nariz de madeira, Tadeu ao lado segurando a serra, serragem dourada no ar|ZI,serra
+F12|Dura até a hora do almoço.|Mesmo morador de volta na fila com marmita e nariz novo, Tadeu de braços cruzados, entediado|P
+F13|Mas o campeão da minha oficina é um só: o prefeito.|Prefeito de queixo erguido com troféu dourado CAMPEÃO, oficina ao fundo|P
+F14|Prometeu um hospital novo. Nariz de dois metros.|Prefeito com maquete de hospital, nariz de 2 m apoiado no chão como ponte, moradores pulando por cima|ZO
+F15|Prometeu asfalto na cidade inteira. Quatro metros.|Prefeito discursando no palanque com bandeirinhas, nariz de 4 m atravessando a praça|PR
+F16|Prometeu nunca mais mentir. A porta da prefeitura trincou.|Fachada da prefeitura, porta rachando com estrelinhas, nariz gigante preso na entrada|S,quebra
+F17|Ele me chamou de madrugada.|Janela da oficina à noite com lua cheia, Prefeito de óculos escuros e chapéu, Tadeu abrindo a porta de pijama|ZI
+F18|Tadeu, corta rápido. Ninguém pode saber.|Close do Prefeito suando, olhos para os lados, nariz gigante ocupando o quadro|ZI
+F19|Liguei a serra. A serra quebrou.|Serra manual partida ao meio, dentes voando, rosto assustado de Tadeu|S,quebra
+F20|Liguei a motosserra. A motosserra quebrou.|Motosserra soltando fumaça e pedaços, Tadeu coberto de serragem, olhos arregalados|S,quebra
+F21|Nunca tinha visto uma mentira tão dura.|Close extremo do nariz de madeira com veios, nós e prego torto, Tadeu pequeno ao fundo suando|ZI
+F22|No fim, ele saiu carregando o próprio nariz num carrinho de mão.|Prefeito empurrando carrinho de mão com nariz de 4 m, rua à noite|PL
+F23|A cidade inteira viu. E a cidade inteira riu.|Praça cheia de moradores rindo e apontando, menino com pipoca, Pãozin no poste|ZO,risada
+F24|Foi o único dia em que a fila da minha oficina sumiu.|Oficina vazia, Tadeu sozinho sentado olhando o relógio, teia de aranha|ZO
+F25|Todo mundo foi pra casa ensaiar a verdade.|Quatro janelas de casas, cada uma com um morador ensaiando diante do espelho|P
+F26|E eu, o Tadeu, nunca precisei da minha serra pra mim.|Tadeu de peito estufado, nariz normal, serra nova brilhando atrás|ZI
+F27|Quarenta anos sem um milímetro de madeira no rosto.|Porta-retrato com foto 3x4 de Tadeu jovem e velho, medalha HONESTO|ZI
+F28|Até a semana passada.|Calendário com folha de quinta-feira rasgada, chuva na janela, clima azul-cinza|W
+F29|Eu tinha tido um dia ruim. Muito ruim.|Tadeu sentado na oficina de cabeça baixa, ombros caídos, chuva, luz fria de abajur|ZI
+F30|A Bia chegou da escola e perguntou: pai, você tá bem?|Bia de mochila amarela na porta, cabeça inclinada, olhos grandes preocupados, luz quente|ZI
+F31|Eu sorri e disse: tô ótimo, filha.|Tadeu forçando sorriso largo demais, suor na testa, mão no peito|P
+F32|Senti o nariz coçar.|Close extremo do nariz de Tadeu com a pele rachando e brilho de madeira, olhos vesgos|ZI,toc
+F33|Um dedo de madeira. Só um.|Ponta de madeira do tamanho de um dedo saindo do nariz, Tadeu tampando com a mão|P
+F34|A Bia olhou. E não falou nada.|Close de Bia séria, olhos brilhando, sobrancelhas baixas|ZI
+F35|Pegou a serra de brinquedo dela e se aproximou.|Bia ao lado de Tadeu sentado, segurando a serra rosa, ele surpreso, SEM CONTATO entre os corpos|P
+F36|E serrou o meu nariz bem devagar.|Close da serra rosa de brinquedo perto da ponta do nariz de madeira, serragem dourada brilhando, luz quente|ZI,serra
+F37|Aí ela disse: agora conta a verdade.|Close de Bia com um dedo erguido, olhar doce, abajur aceso|ZI
+F38|E eu contei.|Tadeu e Bia lado a lado, ele chorando e sorrindo, luz quente, SEM ABRAÇO|ZO
+F39|Nesta cidade, a mentira que mais custa não é a do prefeito.|Praça do alto ao pôr do sol, Prefeito pequeno com nariz gigante ao fundo, Tadeu e Bia indo pra casa de costas, sem dar as mãos|ZO
+F40|É a que a gente conta pra quem ama, pra não preocupar.|Janela de casa à noite, pai e filha em silhueta, luz amarela, estrelas|ZI
+F41|Qual foi a última mentira que você contou hoje? Comenta aí.|Tadeu olhando pra câmera com nariz minúsculo, apontando o dedo pra tela, Pãozin no ombro|P,FL
