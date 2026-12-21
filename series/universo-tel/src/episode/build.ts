@@ -41,7 +41,7 @@ import { autoActing } from "./autoact";
 import { EMOTIONS, type Reaction } from "../acting/emotions";
 import { COMIC, type ComicReaction, lifeClip } from "../acting/comic";
 import { TAKES } from "../acting/takes";
-import { objectDef, OBJECT_KINDS, type ObjectKind } from "../objects";
+import { objectDef, OBJECT_KINDS, EXTRA_OBJECTS, type ObjectKind } from "../objects";
 import { CARRY_SPEC, GRIPS, gripGrab, holdClipName, holdSpec } from "../interact/grips";
 import { PROP_SCALE } from "../acting/sheets";
 import { CameraDirector, type CameraOut, cameraTracks, type FocusTarget, type PostOp, PROFILES, resolver, type ZoomKind } from "../cine/camera";
@@ -156,6 +156,14 @@ export interface Episode {
 
 export async function loadEpisode(dir: string): Promise<Episode> {
   const script = JSON.parse(readFileSync(`${dir}/roteiro.json`, "utf8")) as EpisodeScript;
+  // episode-local sets / objects / grades (episodes/<id>/extras.ts), registered before validation
+  if (existsSync(`${dir}/extras.ts`)) {
+    const { resolve } = await import("node:path");
+    const X = await import(resolve(`${dir}/extras.ts`));
+    Object.assign(SETS, X.sets ?? {});
+    for (const [k, f] of Object.entries(X.objects ?? {})) { EXTRA_OBJECTS[k] = f as any; if (!(OBJECT_KINDS as string[]).includes(k)) (OBJECT_KINDS as string[]).push(k); }
+    Object.assign(V.GRADES as any, X.grades ?? {});
+  }
   const fps = +(process.env.EP_FPS ?? 0) || (script.fps ?? 30); // EP_FPS: the fast preset (720×1280 @ 24)
   const issues: Issue[] = [];
   const narration = `${dir}/${script.narration}`;

@@ -22,7 +22,10 @@ export interface ObjectDef {
 
 export const OBJECT_KINDS: ObjectKind[] = ["ring", "bouquet", "hanky", "giftBox", "charger", "fork", "camera", "calendar", "mask", "pepper", "crumb", "counter", "phone", "pepperMill", "broom", "menu", "pills", "status", ...OBJECT_KINDS2, ...OBJECT_KINDS3, ...OBJECT_KINDS4, ...OBJECT_KINDS5];
 
+/** Episode-local objects (episodes/<id>/extras.ts registers them; the engine stays untouched). */
+export const EXTRA_OBJECTS: Record<string, (ink: string, line: number, label: string) => ObjectDef> = {};
 export function objectDef(kind: ObjectKind, ink: string, line: number, label = ""): ObjectDef {
+  if (EXTRA_OBJECTS[kind]) return EXTRA_OBJECTS[kind]!(ink, line, label);
   if ((OBJECT_KINDS2 as string[]).includes(kind)) return objectDef2(kind as ObjectKind2, ink, line, label);
   if ((OBJECT_KINDS3 as string[]).includes(kind)) return objectDef3(kind as ObjectKind3, ink, line, label);
   if ((OBJECT_KINDS4 as string[]).includes(kind)) return objectDef4(kind as ObjectKind4, ink, line, label);
