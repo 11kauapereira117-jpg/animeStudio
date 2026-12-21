@@ -73,8 +73,10 @@ interface Dress { back?: string; front?: string; light: { color: string; side: "
 const DRESS: Record<string, Dress> = {
   praca: { back: crowd(7, 1330, 300, -500, 1700, 1), front: lamp(40, 1990, 1.0) + plant(150, 2010, 1.25) + bench(1000, 2000, 1.3), light: { color: "#ffd98a", side: "right", vig: 0.32 } },
   restaurante: { back: crowd(6, 1280, 280, -300, 1400, 2), front: tableEdge(130, 2010, 1.3) + plant(980, 2010, 1.3), light: { color: "#ffb870", side: "left", vig: 0.38 } },
-  cozinha: { front: pots(930, 2010, 1.25) + plant(110, 2010, 1.25), light: { color: "#ffe6a8", side: "right", vig: 0.3 } },
+  cozinha: { back: crowd(3, 1190, 190, -200, 1300, 4), front: pots(930, 2010, 1.25) + plant(110, 2010, 1.25), light: { color: "#ffe6a8", side: "right", vig: 0.3 } },
   rua: { back: crowd(8, 1340, 300, -500, 1700, 3), front: bin(90, 2010, 1.25) + hydrant(990, 2010, 1.25), light: { color: "#ffcf80", side: "left", vig: 0.34 } },
+  loja: { back: crowd(5, 1290, 280, -300, 1400, 5), front: plant(110, 2010, 1.25) + bin(990, 2010, 1.2), light: { color: "#fff2c8", side: "right", vig: 0.3 } },
+  casa: { back: crowd(3, 1200, 200, -200, 1300, 6), front: plant(990, 2010, 1.25) + lamp(60, 1990, 0.9), light: { color: "#ffd9a0", side: "left", vig: 0.34 } },
   igreja: { front: pew(150, 2010, 1.3) + pew(930, 2010, -1.3).replace("scale(-1.3)", "scale(-1.3 1.3)"), light: { color: "#fff0c0", side: "right", vig: 0.3 } },
 };
 
