@@ -37,14 +37,20 @@ import { coverMouth, headDown, touchMouth } from "../acting/clips4";
 import { crossArms, crouchDown, handOnShoulder, hideBehind, hug, knit, shiver, wipeTears } from "../acting/clips5";
 import * as C6 from "../acting/clips6";
 import * as C7 from "../acting/clips7";
-import { autoActing } from "./autoact";
+import { autoActing, balanceViews, phraseFaces } from "./autoact";
 import { EMOTIONS, type Reaction } from "../acting/emotions";
 import { COMIC, type ComicReaction, lifeClip } from "../acting/comic";
-import { TAKES } from "../acting/takes";
+import { gagForSet, gagTimes, OBJECT_GAGS, TAKES } from "../acting/takes";
 import { objectDef, OBJECT_KINDS, EXTRA_OBJECTS, type ObjectKind } from "../objects";
 import { CARRY_SPEC, GRIPS, gripGrab, holdClipName, holdSpec } from "../interact/grips";
 import { PROP_SCALE } from "../acting/sheets";
-import { CameraDirector, type CameraOut, cameraTracks, type FocusTarget, type PostOp, PROFILES, resolver, type ZoomKind } from "../cine/camera";
+import { dressLayers } from "../cine/dressing";
+import { CameraDirector, type CameraOut, cameraTracks, dofSpec, type FocusTarget, type PostOp, PROFILES, resolver, type ZoomKind } from "../cine/camera";
+/** Pacote 1: depth of field is on by default (scene/episode `dof: false` turns it off; EP_DOF=0 for a quick draft). */
+const DRESS_ON: unknown = process.env.EP_DRESS === "0" ? false : true;
+const GAGS_ON: unknown = process.env.EP_GAGS === "0" ? false : true;
+const FACES_ON = process.env.EP_FACES !== "0";
+const DOF_ON: unknown = process.env.EP_DOF === "0" ? false : true;
 import * as V from "../cine/vfx";
 import * as V3 from "../cine/vfx3";
 import { autoPace } from "../cine/pacing";
@@ -428,9 +434,16 @@ export async function buildScene(ep: Episode, index: number): Promise<BuiltScene
   const { characters, height } = cast();
   const S = STAND / height;
   const set = SETS[s.set]!;
+  // Pacote 1 item 4: faces react to the phrase + at most 35 % frontal views; `faces: false` turns it off
+  const faces = ((s as any).faces ?? (ep.script as any).faces ?? FACES_ON) !== false;
+  const person = (id: string) => !!characterOf(id, s) && !isAnimal(characterOf(id, s)!);
+  if (faces) balanceViews(s, person);
   const lookOpt: string | undefined = (s as any).look ?? (ep.script as any).look;
   const look = lookOpt ? pickLook(s.set, s.setOptions ?? {}, lookOpt === "v4" ? undefined : lookOpt) : undefined;
-  const setArt0 = nightTint(s.setOptions ?? {}, set.build(s.setOptions ?? {}));
+  // Pacote 1 item 2: background people, big foreground props and a light per set (cine/dressing.ts); `dress: false` turns it off
+  const built0 = set.build(s.setOptions ?? {});
+  const dress = ((s as any).dress ?? (ep.script as any).dress ?? DRESS_ON) !== false;
+  const setArt0 = nightTint(s.setOptions ?? {}, dress ? { ...built0, layers: [...built0.layers, ...dressLayers(s.set)] } : built0);
   // night look on a set without its own night re-grade: a light blue night first (cine/look.ts)
   const setArt = look ? gradeSet(look.night && !(s.setOptions as any)?.dark ? nightTint({ dark: 0.35 }, setArt0) : setArt0, look) : setArt0;
   const groundZ = ((setArt.layers as { id: string; z: number }[]).find((l) => l.id === "ground")?.z ?? -Infinity);
@@ -535,6 +548,7 @@ export async function buildScene(ep: Episode, index: number): Promise<BuiltScene
   const beats = [...(s.beats ?? [])].map((b, i) => ({ b, t: Math.max(0, Math.min(dur, bt[i]!)) }));
   // V5: nobody stands still while the story goes on (episode/autoact.ts)
   if (v5) for (const x of autoActing(s, beats as any, dur, (id) => !!characterOf(id, s) && !isAnimal(characterOf(id, s)!), lt)) beats.push(x as any);
+  if (faces) for (const x of phraseFaces(s, beats as any, ep.words.filter((w) => w.start >= start && w.start < start + dur).map((w) => ({ word: w.text, t: w.start - start })), dur, person)) beats.push(x as any);
   beats.sort((x, y) => x.t - y.t);
   let layer = 2;
   let grade: { name: string; keys: unknown[] } | undefined;
@@ -700,7 +714,28 @@ export async function buildScene(ep: Episode, index: number): Promise<BuiltScene
       tracks[`props.${oid}.scale`] = st.map(([t, v, e]: any) => [t, Math.round(v * k * 1000) / 1000, e]);
     }
   }
+  // Pacote 1 item 3: an object-gag insert (~0.7 s, 7 % push-in) every ~8 s of the episode (acting/takes.ts); `gags: false` turns it off
+  const gagWin: [number, number][] = [];
+  const gagLayers: { id: string; z: number; parallax: number; x: number; y: number; opacity: number; art: string }[] = [];
+  if (((s as any).gags ?? (ep.script as any).gags ?? GAGS_ON) !== false) {
+    for (const g of gagTimes(ep.duration)) {
+      const t0 = g - start;
+      if (t0 < 0.3 || t0 > dur - 0.8) continue;
+      const id = `gag${gagLayers.length}`, tt = (v: number) => R(Math.max(0, Math.min(dur, v)));
+      gagWin.push([t0, t0 + 0.7]);
+      gagLayers.push({ id, z: 9.6, parallax: 0, x: 540, y: 960, opacity: 0, art: OBJECT_GAGS[gagForSet(s.set)]! });
+      tracks[`layers.${id}.opacity`] = [[0, 0], [tt(t0 - 0.001), 0, "linear"], [tt(t0), 1, "linear"], [tt(t0 + 0.7), 1, "linear"], [tt(t0 + 0.701), 0, "linear"]];
+      tracks[`layers.${id}.scale`] = [[0, 1], [tt(t0), 1, "linear"], [tt(t0 + 0.7), 1.07, "easeOut"]];
+    }
+  }
+  if (gagLayers.length) (setArt as any).layers = [...setArt.layers, ...gagLayers];
   if ((setArt.layers as { id: string }[]).some((l) => l.id === "clouds")) tracks["layers.clouds.x"] = [[0, 0], [R(dur), 46 * (dur / 10), "linear"]];
+  // the object-gag insert is a sharp close: no depth blur while it is on screen
+  const gagSharp = (tr: Record<string, [number, number, string][]>) => {
+    if (!gagWin.length || !tr["camera.blur"]) return tr;
+    tr["camera.blur"] = tr["camera.blur"].map(([t, v, e]) => [t, gagWin.some(([a, b]) => t >= a - 0.05 && t <= b + 0.05) ? 0 : v, e] as [number, number, string]);
+    return tr;
+  };
   const doc = (cam?: CameraOut): SceneDoc => ({
     format: "toon-scene", version: 1, width: 1080, height: 1920, fps, duration: dur, background: setArt.background,
     characters: Object.fromEntries([...usedChars].map((c) => [c, `${c}.toon.json`])),
@@ -715,7 +750,7 @@ export async function buildScene(ep: Episode, index: number): Promise<BuiltScene
     props,
     actors,
     script: sc,
-    tracks: { ...tracks, ...(cam ? cameraTracks(cam, fps, (s as any).dof === true) : {}) },
+    tracks: { ...tracks, ...(cam ? gagSharp(cameraTracks(cam, fps, dofSpec((s as any).dof ?? (ep.script as any).dof ?? DOF_ON))) : {}) },
   }) as unknown as SceneDoc;
   // ---- camera, resolved on the compiled scene
   const chars = Object.fromEntries([...usedChars].map((c) => [c, characters[c]!]));
@@ -839,7 +874,7 @@ export async function buildScene(ep: Episode, index: number): Promise<BuiltScene
   for (let f = 0; f < n; f++) {
     const fz = freezes.find(([a, m]) => f >= a && f < a + m);
     times.push(R((fz ? fz[0] : f) / fps));
-    post.push(capBlur(fz && f > fz[0] ? null : cam.post[f] ?? null));
+    post.push(capBlur((fz && f > fz[0]) || gagWin.some(([a, b]) => f / fps >= a - 0.05 && f / fps <= b + 0.05) ? null : cam.post[f] ?? null));
   }
   sounds.push(...beatSounds(ep, index));
   return { id: s.id, doc: finalDoc, times, post, f0, f1, cam, sounds, captions: s.captions, compiled };
@@ -900,5 +935,7 @@ export function beatSounds(ep: Episode, index: number): BusClip[] {
       if (b.vanish) out.push({ bus: "sfx", src: "pop", start: t + 0.1, volume: 0.9 });
     } else if ((b.do === "vanish" || b.do === "appear") && b.sound !== false) out.push({ bus: "sfx", src: "pop", start: t, volume: 0.9 });
   }
+  if (((s as any).gags ?? (ep.script as any).gags ?? GAGS_ON) !== false)
+    for (const g of gagTimes(ep.duration)) if (g - start >= 0.3 && g - start <= end - start - 0.8) out.push({ bus: "sfx", src: "syn_pop", start: g, volume: 0.6 });
   return out;
 }

@@ -52,3 +52,33 @@ export const TAKES: Record<string, ComicReaction> = {
   },
   sustoPulo: { emotion: "scared", burst: "scare", burstAt: 6, act: (d: Doc) => scareJump(d) },
 };
+
+// ---------------------------------------------------------------- Pacote 1 item 3: object gags
+/**
+ * Close-up object gags (an insert ~0.7 s every ~8 s of the episode): a full-frame drawn close of an
+ * object with a glint, pushed in 7 %. Drawn around (0,0) so the layer can sit at the frame centre
+ * and scale. Picked per set (ring at the church, plate at the table, glasses glint outdoors…).
+ */
+const INK = "#262234";
+const S = (w = 10) => `stroke="${INK}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"`;
+const burst = (c1: string, c2: string) => `<defs><radialGradient id="gb-${c1.slice(1)}" cx="0.5" cy="0.45" r="0.75"><stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></radialGradient></defs>
+<rect x="-560" y="-980" width="1120" height="1960" fill="url(#gb-${c1.slice(1)})"/>
+${Array.from({ length: 16 }, (_, i) => { const a = (i * Math.PI) / 8; return `<path d="M0 0 L${Math.cos(a) * 1400} ${Math.sin(a) * 1400} L${Math.cos(a + 0.12) * 1400} ${Math.sin(a + 0.12) * 1400}Z" fill="#ffffff" fill-opacity="0.13"/>`; }).join("")}`;
+const glint = (x: number, y: number, r: number) => `<path d="M${x} ${y - r} L${x + r * 0.22} ${y - r * 0.22} L${x + r} ${y} L${x + r * 0.22} ${y + r * 0.22} L${x} ${y + r} L${x - r * 0.22} ${y + r * 0.22} L${x - r} ${y} L${x - r * 0.22} ${y - r * 0.22}Z" fill="#ffffff" ${S(5)}/>`;
+const hand = (x: number, y: number, s: number, skin = "#e8b98f") => `<g transform="translate(${x} ${y}) scale(${s})"><path d="M-150 260 L-120 -20 Q-130 -120 -60 -130 L-60 -330 Q-60 -370 -25 -370 Q10 -370 10 -330 L10 -150 L10 -360 Q10 -400 45 -400 Q80 -400 80 -360 L80 -150 L80 -330 Q80 -365 112 -365 Q145 -365 145 -330 L145 -120 L145 -250 Q145 -285 175 -285 Q205 -285 205 -250 L205 20 Q205 150 120 260Z" fill="${skin}" ${S(10)}/></g>`;
+export const OBJECT_GAGS: Record<string, string> = {
+  anel: `${burst("#ffe9a8", "#f1a7c0")}${hand(-60, 360, 1.5)}<g transform="translate(8 -100)"><path d="M-62 -14 Q0 26 62 -14" fill="none" stroke="${INK}" stroke-width="40" stroke-linecap="round"/><path d="M-62 -14 Q0 26 62 -14" fill="none" stroke="#f2c94c" stroke-width="26" stroke-linecap="round"/><path d="M-34 8 L0 -60 L34 8 L0 26Z" fill="#bfe9ff" ${S(8)}/><path d="M-12 -10 L0 -36" stroke="#ffffff" stroke-width="8" stroke-linecap="round"/>${glint(50, -90, 60)}</g>`,
+  prato: `${burst("#fff3d6", "#f3b07a")}<ellipse cx="0" cy="120" rx="470" ry="220" fill="#ffffff" ${S(12)}/><ellipse cx="0" cy="110" rx="330" ry="140" fill="#f4efe6" ${S(6)}/><path d="M-200 100 q60 -120 140 -40 q60 -110 150 -20 q90 -30 110 60 q-150 90 -400 0z" fill="#e8a33d" ${S(8)}/><circle cx="-90" cy="40" r="40" fill="#c8553d" ${S(6)}/><circle cx="60" cy="30" r="44" fill="#c8553d" ${S(6)}/><path d="M-20 70 q20 -40 50 -10" fill="none" stroke="#5fae66" stroke-width="16" stroke-linecap="round"/>${glint(260, 0, 60)}`,
+  oculos: `${burst("#d9f0ff", "#7aa7d9")}<g transform="translate(0 -60)"><circle cx="-210" cy="0" r="170" fill="#e8f6ff" ${S(16)}/><circle cx="210" cy="0" r="170" fill="#e8f6ff" ${S(16)}/><path d="M-45 -10 q45 -50 90 0" fill="none" ${S(16)}/><path d="M-300 -90 L-150 90" stroke="#ffffff" stroke-width="40" stroke-linecap="round"/><path d="M120 -90 L270 90" stroke="#ffffff" stroke-width="40" stroke-linecap="round"/>${glint(-120, -90, 80)}${glint(300, -100, 60)}</g>`,
+  celular: `${burst("#e6dcff", "#9a8ad9")}${hand(30, 420, 1.4)}<g transform="translate(20 -140) rotate(-8)"><rect x="-170" y="-300" width="340" height="600" rx="50" fill="#3d3b52" ${S(12)}/><rect x="-140" y="-250" width="280" height="480" rx="20" fill="#bfe9ff"/><path d="M-100 -150 h200 M-100 -80 h150 M-100 -10 h180" stroke="#7aa7d9" stroke-width="28" stroke-linecap="round"/><circle cx="90" cy="-200" r="40" fill="#e05252" ${S(6)}/><text x="90" y="-186" text-anchor="middle" font-size="44" font-weight="900" font-family="Inter" fill="#ffffff">!</text></g>${glint(180, -380, 60)}`,
+};
+/** The gag that fits a set. */
+export function gagForSet(set: string): string {
+  return set === "igreja" ? "anel" : set === "restaurante" || set === "cozinha" || set === "pizzaria" || set === "padaria" ? "prato" : set === "praca" || set === "rua" || set === "parque" ? "oculos" : "celular";
+}
+/** Episode times of the object gags: every `every` s, starting at `first`. */
+export function gagTimes(total: number, every = 8, first = 7.4): number[] {
+  const out: number[] = [];
+  for (let t = first; t < total - 1; t += every) out.push(Math.round(t * 100) / 100);
+  return out;
+}

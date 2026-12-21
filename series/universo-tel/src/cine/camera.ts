@@ -281,7 +281,23 @@ export class CameraDirector {
 }
 
 /** Camera tracks (scene `tracks` keys) from an evaluated camera. */
-export function cameraTracks(cam: CameraOut, fps = 30, dof = false): Record<string, [number, number, string][]> {
+/** Depth-of-field settings for one shot: `wide` px at zoom ≤ 1.2, rising to `max` px at zoom 2.6. */
+export interface DofSpec { wide: number; max: number }
+export const DOF_DEFAULT: DofSpec = { wide: 1.6, max: 6 };
+/** Normalises a scene's `dof` field: true → default, a number → `max` (wide scales with it), an object → as given, false/undefined → off. */
+export function dofSpec(v: unknown): DofSpec | null {
+  if (v === true) return DOF_DEFAULT;
+  if (typeof v === "number") return v > 0 ? { wide: DOF_DEFAULT.wide * (v / DOF_DEFAULT.max), max: v } : null;
+  if (v && typeof v === "object") return { ...DOF_DEFAULT, ...(v as Partial<DofSpec>) };
+  return null;
+}
+/** Set-layer blur (px) at a camera zoom for a shot's DOF spec. */
+export function dofBlur(z: number, d: DofSpec | null): number {
+  if (!d) return 0;
+  const k = Math.max(0, Math.min(1, (z - 1.2) / 1.4));
+  return Math.round((d.wide + (d.max - d.wide) * k) * 100) / 100;
+}
+export function cameraTracks(cam: CameraOut, fps = 30, dof: boolean | DofSpec | null = false): Record<string, [number, number, string][]> {
   const t = (f: number) => Math.round((f / fps) * 10000) / 10000;
   const r = (v: number) => Math.round(v * 100) / 100;
   const keys = (a: number[]) => a.map((v, f) => [t(f), r(v), "linear"] as [number, number, string]);
@@ -289,7 +305,8 @@ export function cameraTracks(cam: CameraOut, fps = 30, dof = false): Record<stri
   // parallax ≠ 1); wide shots stay sharp. Up to 6 px from zoom 1.8 to 2.6.
   // only in scenes that ask for it (`dof: true`, e.g. the cold open): resvg blurs the whole (very
   // wide) set layer and those frames render ~5× slower
-  const blur = cam.zoom.map((z) => (dof ? Math.max(0, Math.min(6, (z - 1.8) * 7.5)) : 0));
+  // Pacote 1: `dof` may be a DofSpec (per-shot intensity; wide shots get a light blur too).
+  const blur = cam.zoom.map((z) => (dof && typeof dof === "object" ? dofBlur(z, dof) : dof ? Math.max(0, Math.min(6, (z - 1.8) * 7.5)) : 0));
   return { "camera.x": keys(cam.x), "camera.y": keys(cam.y), "camera.zoom": keys(cam.zoom.map((z) => Math.round(z * 10000) / 10000)), "camera.rotation": keys(cam.rotation),
     "camera.blur": keys(blur), "camera.focus": [[0, 1, "linear"]], "camera.focusRange": [[0, 0.15, "linear"]] };
 }

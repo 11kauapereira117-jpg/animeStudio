@@ -69,3 +69,45 @@ export function autoActing(s: SceneScript, beats: B[], dur: number, isPerson: (i
   }
   return out;
 }
+
+/**
+ * Pacote 1 item 4: faces react to the phrase. On the narration's punctuation inside the scene the
+ * lead (first person actor) flicks an emotion for ~0.6 s — "?" raised brows (surprised), "!" wide
+ * (excited/surprised), "..." a sideways glance (nervous) — then returns to its own emotion; the
+ * listeners glance at the lead. Skipped near directed emotions/reactions (±1 s).
+ */
+export function phraseFaces(s: SceneScript, beats: B[], words: { word: string; t: number }[], dur: number, isPerson: (id: string) => boolean): B[] {
+  const out: B[] = [];
+  const people = Object.entries(s.actors).filter(([id, a]) => isPerson(id) && !(a as any).hidden && !(a as any).carriedBy);
+  if (!people.length) return out;
+  const [lead, la] = people[0]!;
+  const e0 = (la as any).emotion; const base = typeof e0 === "string" ? e0 : "neutral";
+  const directed = (id: string, t: number) => beats.some((x) => x.b.actor === id && ["emotion", "react", "take", "sneeze"].includes(String(x.b.do)) && Math.abs(x.t - t) < 1);
+  let last = -9;
+  for (const w of words) {
+    if (w.t < 0.2 || w.t > dur - 0.8 || w.t - last < 1.6) continue;
+    const m = /(\?|!|\.\.\.|…)["”]?$/.exec(w.word);
+    if (!m || directed(lead, w.t)) continue;
+    const kind = m[1] === "?" ? "surprised" : m[1] === "!" ? (base === "happy" || base === "excited" ? "excited" : "surprised") : "nervous";
+    if (kind === base) continue;
+    out.push({ b: { at: w.t, do: "emotion", actor: lead, value: kind, dur: 0.1, auto: true }, t: w.t });
+    out.push({ b: { at: w.t + 0.65, do: "emotion", actor: lead, value: base, dur: 0.2, auto: true }, t: w.t + 0.65 });
+    for (const [id] of people.slice(1, 4)) if (!directed(id, w.t)) out.push({ b: { at: w.t + 0.12, do: "look", actor: id, target: lead, auto: true }, t: w.t + 0.12 });
+    last = w.t;
+  }
+  return out;
+}
+
+/**
+ * Pacote 1 item 4: at most ~35 % of the people in a scene face the camera. Extras first, then the
+ * rest (never the first actor, the lead) turn to three-quarter views, alternating sides.
+ */
+export function balanceViews(s: SceneScript, isPerson: (id: string) => boolean, maxFront = 0.35): void {
+  const ids = Object.keys(s.actors).filter(isPerson);
+  const front = ids.filter((id) => ((s.actors as any)[id].view ?? "front") === "front");
+  let excess = front.length - Math.floor(ids.length * maxFront);
+  if (excess <= 0) return;
+  const order = [...front.filter((id) => /^extra/.test(id)), ...front.filter((id) => !/^extra/.test(id) && id !== ids[0])];
+  let k = 0;
+  for (const id of order) { if (excess-- <= 0) break; (s.actors as any)[id].view = k++ % 2 ? "q24" : "q50"; }
+}

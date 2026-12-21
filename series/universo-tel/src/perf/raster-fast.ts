@@ -222,12 +222,105 @@ export function clipFilterRegions(svg: string): string {
   });
 }
 
+/**
+ * Pacote 1 (depth of field): the engine writes a layer's depth blur as CSS `filter:blur(Npx)`, whose
+ * filter region is the layer's whole box. Wide set layers (≈4–5k px after the camera zoom) make resvg
+ * panic (geom.rs IntRect unwrap). Each CSS blur becomes an SVG blur filter whose region is the frame
+ * (user space, small margin): same picture inside the frame, bounded work, no panic.
+ */
+export function boundCssBlur(svg: string): string {
+  if (!svg.includes("filter:blur(")) return svg;
+  const vb = /<svg\b[^>]*viewBox="([-\d.]+)[ ,]+([-\d.]+)[ ,]+([\d.]+)[ ,]+([\d.]+)"/.exec(svg);
+  const [x, y, w, h] = vb ? vb.slice(1).map(Number) : [0, 0, 1080, 1920];
+  const used = new Set<string>();
+  const out = svg.replace(/style="filter:\s*blur\(([\d.]+)px\)\s*;?"/g, (_m, n: string) => { used.add(n); return `filter="url(#cssb-${n.replace(".", "_")})"`; });
+  if (!used.size) return svg;
+  const m = 40;
+  const defs = [...used].map((n) => `<filter id="cssb-${n.replace(".", "_")}" filterUnits="userSpaceOnUse" x="${x! - m}" y="${y! - m}" width="${w! + 2 * m}" height="${h! + 2 * m}"><feGaussianBlur stdDeviation="${n}"/></filter>`).join("");
+  return out.replace(/(<svg\b[^>]*>)/, `$1<defs>${defs}</defs>`);
+}
+
+/** Local bounding box of a clip shape (path/rect/circle/ellipse), or undefined when not understood. */
+export function shapeBox(name: string, attrs: string): [number, number, number, number] | undefined {
+  const n = (k: string) => Number(attr(attrs, k) ?? 0);
+  if (name === "rect") return [n("x"), n("y"), n("x") + n("width"), n("y") + n("height")];
+  if (name === "circle") return [n("cx") - n("r"), n("cy") - n("r"), n("cx") + n("r"), n("cy") + n("r")];
+  if (name === "ellipse") return [n("cx") - n("rx"), n("cy") - n("ry"), n("cx") + n("rx"), n("cy") + n("ry")];
+  if (name !== "path") return undefined;
+  const d = attr(attrs, "d"); if (!d) return undefined;
+  let x = 0, y = 0, sx = 0, sy = 0, pad = 0;
+  const xs: number[] = [], ys: number[] = [];
+  const arity: Record<string, number> = { M: 2, L: 2, H: 1, V: 1, C: 6, S: 4, Q: 4, T: 2, A: 7, Z: 0 };
+  for (const seg of d.matchAll(/([MLHVCSQTAZmlhvcsqtaz])([^MLHVCSQTAZmlhvcsqtaz]*)/g)) {
+    const c = seg[1]!, C = c.toUpperCase(), rel = c !== C, v = (seg[2]!.match(NUM) ?? []).map(Number), k = arity[C]!;
+    if (C === "Z") { x = sx; y = sy; continue; }
+    if (!k || v.length % k) return undefined;
+    for (let i = 0; i < v.length; i += k) {
+      const a = v.slice(i, i + k);
+      if (C === "H") x = rel ? x + a[0]! : a[0]!;
+      else if (C === "V") y = rel ? y + a[0]! : a[0]!;
+      else {
+        if (C === "A") pad = Math.max(pad, Math.abs(a[0]!), Math.abs(a[1]!));
+        else for (let j = 0; j + 1 < k - 2; j += 2) { xs.push(rel ? x + a[j]! : a[j]!); ys.push(rel ? y + a[j + 1]! : a[j + 1]!); }
+        x = rel ? x + a[k - 2]! : a[k - 2]!; y = rel ? y + a[k - 1]! : a[k - 1]!;
+      }
+      xs.push(x); ys.push(y);
+      if (C === "M") { sx = x; sy = y; }
+    }
+  }
+  if (!xs.length) return undefined;
+  return [Math.min(...xs) - pad, Math.min(...ys) - pad, Math.max(...xs) + pad, Math.max(...ys) + pad];
+}
+
+/**
+ * Pacote 1: a clipped group lying wholly outside the frame, inside a blurred layer, makes resvg
+ * panic (empty clip ∩ filter region → IntRect unwrap). Such groups draw nothing on the frame: they
+ * are dropped. Only groups whose clip shape and full transform chain are understood are touched.
+ */
+export function cullOffscreenClips(svg: string, margin = 80): string {
+  if (!svg.includes("clip-path") || !svg.includes("filter")) return svg;
+  const vb = svg.match(/<svg\b[^>]*\sviewBox\s*=\s*["']\s*([-\d.]+)[\s,]+([-\d.]+)[\s,]+([-\d.]+)[\s,]+([-\d.]+)/);
+  if (!vb) return svg;
+  const [X0, Y0, W, H] = vb.slice(1, 5).map(Number) as [number, number, number, number];
+  const clips = new Map<string, [number, number, number, number]>();
+  for (const m of svg.matchAll(/<clipPath\b([^>]*)>\s*<(path|rect|circle|ellipse)\b([^>]*?)\/?>\s*<\/clipPath>/g)) {
+    const id = attr(m[1]!, "id"), b = shapeBox(m[2]!, m[3]!);
+    if (id && b && !/clipPathUnits\s*=\s*["']objectBoundingBox/.test(m[1]!) && !/\stransform=/.test(m[3]!)) clips.set(id, b);
+  }
+  if (!clips.size) return svg;
+  const cuts: [number, number][] = [];
+  const stack: { m: M6 | undefined; cut?: number }[] = [];
+  const tags = new RegExp(TAG.source, "g");
+  for (let x = tags.exec(svg); x; x = tags.exec(svg)) {
+    const closing = x[1], name = x[2]!, attrs = x[3] ?? "", self = x[4];
+    if (closing) { const top = stack.pop(); if (top?.cut !== undefined) cuts.push([top.cut, x.index + x[0].length]); continue; }
+    const top = stack.length ? stack[stack.length - 1]!.m : I6;
+    const own = name === "svg" ? I6 : parseTransform(attr(attrs, "transform"));
+    const m = top && own ? mul(top, own) : undefined;
+    let cut: number | undefined;
+    const cid = name === "g" ? attrs.match(/\sclip-path\s*=\s*["']url\(#([^)]+)\)["']/)?.[1] : undefined;
+    if (cid && m && clips.has(cid) && !self) {
+      const [a, b, c, d] = clips.get(cid)!;
+      const pts = [[a, b], [c, b], [a, d], [c, d]].map(([px, py]) => [m[0] * px! + m[2] * py! + m[4], m[1] * px! + m[3] * py! + m[5]]);
+      const xs = pts.map((p) => p[0]!), ys = pts.map((p) => p[1]!);
+      if (Math.max(...xs) < X0 - margin || Math.min(...xs) > X0 + W + margin || Math.max(...ys) < Y0 - margin || Math.min(...ys) > Y0 + H + margin) cut = x.index;
+    }
+    if (!self) stack.push({ m, cut });
+  }
+  if (!cuts.length) return svg;
+  // outermost cuts only, applied from the end
+  const keep = cuts.sort((p, q) => p[0] - q[0]).filter((c, i, a) => !a.some((o, j) => j !== i && o[0] <= c[0] && o[1] >= c[1] && (o[0] !== c[0] || o[1] !== c[1])));
+  let out = svg;
+  for (const [s0, s1] of keep.reverse()) out = out.slice(0, s0) + out.slice(s1);
+  return out;
+}
+
 /** Drop-in for the engine's Rasterizer (same options and output) using guardLayers. */
 export class FastRasterizer {
   readonly fonts: FontResolver;
   constructor(private opts: { width: number; height: number; fonts?: string[] }) { this.fonts = new FontResolver(opts.fonts); }
   render(svg: string) {
-    return new Resvg(guardLayers(process.env.NOCLIPF ? svg : clipFilterRegions(svg)), { fitTo: { mode: "width", value: this.opts.width }, font: this.fonts.fontOptions(svg), shapeRendering: 2, textRendering: 1, imageRendering: 0 }).render();
+    return new Resvg(guardLayers(process.env.NOCLIPF ? boundCssBlur(cullOffscreenClips(svg)) : clipFilterRegions(boundCssBlur(cullOffscreenClips(svg)))), { fitTo: { mode: "width", value: this.opts.width }, font: this.fonts.fontOptions(svg), shapeRendering: 2, textRendering: 1, imageRendering: 0 }).render();
   }
   rgba(svg: string): Buffer {
     const img = this.render(svg), { width, height } = this.opts;
