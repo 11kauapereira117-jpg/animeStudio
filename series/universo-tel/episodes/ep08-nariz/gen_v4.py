@@ -138,6 +138,10 @@ GR = {"rua": ("frio", 0.55), "cozinha": ("desastre", 0.3)}
 for sc in S:
     g = GR.get(sc["set"]) or (("desastre", 0.3) if sc["start"] in ("c9",) else None)
     if g: sc["beats"][0].update(grade=g[0], opacity=g[1])
+for sc in S:  # front/tilted closes: nose sits higher on screen (checked per shot)
+    if sc["id"] in ("m01", "m05", "m09"):
+        for o in sc["objects"].values():
+            if o.get("kind") == "nariz": o["y"] -= 22
 for i, sc in enumerate(S): sc["end"] = S[i + 1]["start"] if i + 1 < len(S) else "end"
 d = {"episode": "ep08-nariz", "title": "Nariz", "fps": 30, "narration": "narracao.mp3", "subtitles": "narracao.srt", "words": "palavras.json",
      "music": [{"file": "musica.wav", "from": 0, "to": "end", "volume": 0.14, "duck": 0.25, "fadeIn": 0, "fadeOut": 0.3}],
