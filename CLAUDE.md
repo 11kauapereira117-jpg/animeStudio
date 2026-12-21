@@ -3,7 +3,7 @@
 animeStudio 2D engine (pnpm monorepo, TypeScript) + series **Universo TEL** (vertical 9:16 shorts).
 Read `series/universo-tel/PROJECT.md`, `STYLE_GUIDE.md` (proposal D approved), `CHARACTER_GUIDE.md`.
 Answer the director in pt-BR; code and docs in English. Original characters only, free tools only,
-no paid API/credits. Narration only from the director's Lovable project "Narrações de Animação" (free credits).
+no paid API/credits. Narration from the director's Lovable project "Narrações de Animação" (free credits); when it has no credits, Kokoro (free, local) voice pm_alex via the episode's narra.py (approved for EP10).
 Series code in `series/universo-tel/`; touch `packages/*` only for real engine fixes, with tests.
 LOOK at every rendered PNG/frame before reporting. Never render a full episode unless asked.
 
