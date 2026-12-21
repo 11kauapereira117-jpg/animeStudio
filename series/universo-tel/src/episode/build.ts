@@ -768,8 +768,19 @@ export async function buildScene(ep: Episode, index: number): Promise<BuiltScene
     props,
     actors,
     script: sc,
-    tracks: { ...tracks, ...(cam ? gagSharp(cameraTracks(cam, fps, dofSpec((s as any).dof ?? (ep.script as any).dof ?? DOF_ON))) : {}) },
+    tracks: { ...tracks, ...frontParallax(cam), ...(cam ? gagSharp(cameraTracks(cam, fps, dofSpec((s as any).dof ?? (ep.script as any).dof ?? DOF_ON))) : {}) },
   }) as unknown as SceneDoc;
+  // item B: the screen-fixed foreground props slide against the camera (faster than the world: 1.35×)
+  const frontParallax = (c: CameraOut | undefined): Record<string, [number, number, string][]> => {
+    if (!c || !dress || !(setArt.layers as { id: string }[]).some((l) => l.id === "dressFront")) return {};
+    const kx: [number, number, string][] = [], ky: [number, number, string][] = [];
+    for (let f = 0; f < c.x.length; f += 2) {
+      const z = c.zoom[f] ?? 1;
+      kx.push([R(f / fps), Math.round(-(c.x[f]! - 540) * z * 0.35), "linear"]);
+      ky.push([R(f / fps), Math.round(Math.max(-40, -(c.y[f]! - 960) * z * 0.2)), "linear"]);
+    }
+    return { "layers.dressFront.x": kx, "layers.dressFront.y": ky };
+  };
   // ---- camera, resolved on the compiled scene
   const chars = Object.fromEntries([...usedChars].map((c) => [c, characters[c]!]));
   let compiled = await prepareScene(doc(), { characters: chars });
