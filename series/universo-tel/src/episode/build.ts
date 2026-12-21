@@ -40,6 +40,7 @@ import * as C7 from "../acting/clips7";
 import { autoActing } from "./autoact";
 import { EMOTIONS, type Reaction } from "../acting/emotions";
 import { COMIC, type ComicReaction, lifeClip } from "../acting/comic";
+import { TAKES } from "../acting/takes";
 import { objectDef, OBJECT_KINDS, type ObjectKind } from "../objects";
 import { CARRY_SPEC, GRIPS, gripGrab, holdClipName, holdSpec } from "../interact/grips";
 import { PROP_SCALE } from "../acting/sheets";
@@ -65,7 +66,7 @@ const FLOOR = 1600;
 
 // ---------------------------------------------------------------- registries
 /** Every reaction by name: the ten emotions (acting/emotions) + the comic library (acting/comic). */
-export const REACTIONS: Record<string, ComicReaction> = { ...(EMOTIONS as Record<string, Reaction>), ...COMIC };
+export const REACTIONS: Record<string, ComicReaction> = { ...(EMOTIONS as Record<string, Reaction>), ...COMIC, ...TAKES };
 type Doc = Record<string, any>;
 /** Directed clips by name (authored on whichever cast member uses them). */
 export const CLIPS: Record<string, (d: Doc) => ActSpec> = {
@@ -122,6 +123,8 @@ export const FX: Record<string, FxFn> = {
   tears: (f, a) => V.tears(f, a), wideEyes: (f, a, b) => V.wideEyes(f, a, b.frames), impact: (f, a, b) => V.impactStar(f, a, "hand", b.scale),
   squash: (f, a, b) => V.squash(f, a, -0.1, b.frames ?? 10), dust: (f, a, b) => V.dust(f, a, b.offset, b.scale), speedLines: (f, _a, b) => V.speedLines(f, b.frames ?? 9, 0),
   focusLines: (f, _a, b) => V.radialLines(f, b.frames ?? 12),
+  // V6 take accent: two white impact frames
+  flash2: (f) => [V.radialLines(f, 3), { at: Math.round((f / 30) * 10000) / 10000, action: "fx", type: "impactFrame", style: "flash", duration: 0.084, color: "#ffffff" }] as never,
   // EP03 comic grammar (cine/vfx3)
   bgRed: (f, a, b) => V3.moodBg(f, b.frames ?? 30, "red", a || undefined), bgBlue: (f, a, b) => V3.moodBg(f, b.frames ?? 30, "blue", a || undefined),
   bgDark: (f, a, b) => V3.moodBg(f, b.frames ?? 30, "dark", a || undefined), bgGold: (f, a, b) => V3.moodBg(f, b.frames ?? 30, "gold", a || undefined),
@@ -132,7 +135,7 @@ export const FX: Record<string, FxFn> = {
   anger: (f, a, b) => V3.angerMark(f, a, b.frames ?? 30), confetti: (f, a) => V3.confetti(f, a), smear: (f, a, b) => V.smear(f, a, b.frames ?? 6), trail: (f, a, b) => V.trail(f, a, b.frames ?? 8),
 };
 /** Effects that need no actor. */
-const SCENE_FX = new Set(["speedLines", "focusLines", "rain", "bgRed", "bgBlue", "bgDark", "bgGold", "bgPink"]);
+const SCENE_FX = new Set(["flash2", "speedLines", "focusLines", "rain", "bgRed", "bgBlue", "bgDark", "bgGold", "bgPink"]);
 
 // ---------------------------------------------------------------- loading
 export interface Episode {
@@ -517,6 +520,8 @@ export async function buildScene(ep: Episode, index: number): Promise<BuiltScene
   const holderOf: Record<string, string | undefined> = Object.fromEntries(Object.entries(s.objects ?? {}).map(([oid, o]) => [oid, o.heldBy]));
   // ---- beats, in time order ("^" chains on the previous beat of the script)
   const bt = chainTimes(s.beats ?? [], lt);
+  // the VFX library counts frames at 30 fps (cine/vfx.ts): its times stay right at any render fps
+  const f30 = (t: number) => Math.round(t * 30);
   const beats = [...(s.beats ?? [])].map((b, i) => ({ b, t: Math.max(0, Math.min(dur, bt[i]!)) }));
   // V5: nobody stands still while the story goes on (episode/autoact.ts)
   if (v5) for (const x of autoActing(s, beats as any, dur, (id) => !!characterOf(id, s) && !isAnimal(characterOf(id, s)!), lt)) beats.push(x as any);
@@ -565,9 +570,9 @@ export async function buildScene(ep: Episode, index: number): Promise<BuiltScene
         if (r.view) act({ action: "pose", control: "view", value: r.view, duration: 0.1 });
         act({ action: "pose", control: "emotion", value: r.emotion, duration: 0.08 });
         act({ action: "play", clip: `react_${b.name}`, layer: layer++, fadeIn: 0.05, fadeOut: 0.2 });
-        if (r.fx) sc.push(V.faceFx(fr(t) + 2, A!, r.fx, 4) as unknown as Record<string, unknown>);
+        if (r.fx) sc.push(V.faceFx(f30(t) + 2, A!, r.fx, 4) as unknown as Record<string, unknown>);
         for (const [f, e] of r.seq ?? []) sc.push({ actor: A, at: R(t + f / fps), action: "pose", control: "emotion", value: e, duration: 0.06 });
-        if (r.burst && FX[r.burst]) { const x = FX[r.burst]!(fr(t) + (r.burstAt ?? 2), A!, {}); for (const y of Array.isArray(x) ? x : [x]) sc.push(y as Record<string, unknown>); }
+        if (r.burst && FX[r.burst]) { const x = FX[r.burst]!(f30(t) + (r.burstAt ?? 2), A!, {}); for (const y of Array.isArray(x) ? x : [x]) sc.push(y as Record<string, unknown>); }
         // whole-body moves (a faint, a hop, a stumble): deltas on the placement, "forward" = facing
         const fwd = (s.actors[A!]?.facing === "left") ? -1 : 1;
         const base: Record<string, number> = { rotation: 0, y: s.actors[A!]?.y ?? set.floor, x: xNow[A!] ?? 0 };
@@ -591,7 +596,7 @@ export async function buildScene(ep: Episode, index: number): Promise<BuiltScene
       }
       case "release": act({ action: "release", prop: b.prop ?? held[A!]?.id, ...(s.objects?.[b.prop ?? ""] ? { keep: true } : {}) }); if (b.prop) holderOf[b.prop] = undefined; break;
       case "fx": {
-        const r = FX[b.fx]!(fr(t), A ?? "", { frames: b.frames, offset: b.offset, scale: b.scale });
+        const r = FX[b.fx]!(f30(t), A ?? "", { frames: b.frames, offset: b.offset, scale: b.scale });
         for (const x of Array.isArray(r) ? r : [r]) sc.push(x as Record<string, unknown>);
         break;
       }

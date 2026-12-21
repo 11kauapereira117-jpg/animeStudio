@@ -18,6 +18,7 @@ type V3 = [number, number, number];
 type Key = [number, number | [number, number], string?];
 type Prim =
   | { t: "poly"; pts: V3[]; fill: string; op?: number; flat?: boolean }
+  | { t: "line"; pts: V3[]; width: number; color: string; flat?: boolean }
   | { t: "bb"; p: V3; art: string; flat?: boolean };
 export interface PerspSpec {
   world: "street" | "bakery";
@@ -27,6 +28,40 @@ export interface PerspSpec {
   actors: Record<string, { scale?: number; path: [number, number, number][]; shadow?: boolean }>;
   /** world-placed objects (not held): ground/height point and base scale */
   objects?: Record<string, { X: number; Y: number; Z: number; scale?: number }>;
+  /** effects in the world, scene-local seconds: a water jet in an arc, splash drops, face drips */
+  effects?: Effect[];
+  /** actor floor shadow: opacity and a sideways throw (light from the other side) */
+  shadow?: { op?: number; dx?: number };
+}
+export type Effect =
+  | { kind: "jet"; t0: number; t1: number; from: V3; to: V3; sag?: number }
+  | { kind: "drops"; t0: number; at: V3; n?: number; floor?: number; marks?: boolean }
+  | { kind: "drips"; t0: number; t1: number; at: V3; spread?: number };
+const EFX_TAIL = 0.9;
+function effectPrims(es: Effect[], t: number): Prim[] {
+  const P: Prim[] = [];
+  for (const e of es) {
+    if (e.kind === "jet") {
+      if (t < e.t0 || t > e.t1) continue;
+      const L = e.t1 - e.t0, uh = Math.min(1, (t - e.t0) / (0.6 * L)), ut = Math.max(0, (t - e.t0 - 0.4 * L) / (0.6 * L)), sag = e.sag ?? 160;
+      const pts: V3[] = [];
+      for (let k = 0; k <= 12; k++) { const u = ut + ((uh - ut) * k) / 12; pts.push([e.from[0] + (e.to[0] - e.from[0]) * u, e.from[1] + (e.to[1] - e.from[1]) * u + 4 * sag * u * (1 - u), e.from[2] + (e.to[2] - e.from[2]) * u]); }
+      P.push({ t: "line", pts, width: 34, color: "#8fd3ff" }, { t: "line", pts, width: 12, color: "#effaff" });
+    } else if (e.kind === "drops") {
+      const n = e.n ?? 14, fl = e.floor ?? 0;
+      for (let k = 0; k < n; k++) {
+        const vx = (rnd(k * 3 + e.t0) - 0.5) * 700, vy = 250 + rnd(k * 5 + e.t0) * 600, vz = (rnd(k * 7 + e.t0) - 0.5) * 300, g = 2600;
+        const tl = (vy + Math.sqrt(vy * vy + 2 * g * Math.max(0, e.at[1] - fl))) / g, dt = t - e.t0;
+        const land: V3 = [e.at[0] + vx * tl, fl, e.at[2] + vz * tl];
+        if (dt >= 0 && dt < tl) P.push({ t: "bb", p: [e.at[0] + vx * dt, e.at[1] + vy * dt - (g * dt * dt) / 2, e.at[2] + vz * dt], art: `<circle r="11" fill="#9fdcff" stroke="#e8f8ff" stroke-width="3"/>` });
+        else if (dt >= tl && e.marks !== false) P.push({ ...ellipseY(land[0], land[2], 34 + 20 * rnd(k), 18, "#7fc4ee", 0.55), pts: (ellipseY(land[0], land[2], 34 + 20 * rnd(k), 18, "#7fc4ee", 0.55) as any).pts.map((q: V3) => [q[0], fl + 1, q[2]]), flat: fl < 1 } as Prim);
+      }
+    } else if (t >= e.t0 && t <= e.t1) {
+      const sp = e.spread ?? 60;
+      for (let k = 0; k < 6; k++) { const ph = ((t - e.t0) / 0.45 + rnd(k)) % 1; P.push({ t: "bb", p: [e.at[0] + (rnd(k + 9) - 0.5) * 2 * sp, e.at[1] - 40 - ph * 260, e.at[2] - 20], art: `<path d="M0 -16 Q9 0 0 9 Q-9 0 0 -16Z" fill="#9fdcff" stroke="#e8f8ff" stroke-width="3"/>` }); }
+    }
+  }
+  return P;
 }
 
 const lerpKeys = (keys: number[][], t: number, i: number) => {
@@ -57,7 +92,6 @@ function street(font: string): Prim[] {
     for (let z = -400; z < LEN; z += 300) P.push(quadY(0.5, s * ROAD, s * W, z, z + 12, "#3c3956", flat));
     P.push(quadX(s * ROAD, -400, LEN, 0, 28, "#77739b", flat));
   }
-  for (const [x, z, rx] of [[-120, 700, 150], [170, 1500, 120], [-60, 2600, 160], [220, 380, 90]] as const) P.push(ellipseY(x, z, rx, rx * 0.6, "#5d6cae", 0.45));
   // buildings: side faces along the sidewalks, each with its height, colour, windows, door, balcony
   const COL = ["#3b2f5e", "#2f3a5e", "#4a2f4f", "#36324f", "#2f4a52", "#503a3a", "#41365f"];
   let eyes = 0, k = 0;
@@ -91,6 +125,7 @@ function street(font: string): Prim[] {
     P.push({ t: "bb", p: [s * (ROAD + 50), 0, lz], art: lamp(s) }, ellipseY(s * (ROAD - 80), lz, 230, 150, "#ffe7a0", 0.16));
   }
   const car = (c: string) => `<ellipse cx="0" cy="-4" rx="230" ry="18" fill="#000" opacity="0.35"/><rect x="-205" y="-70" width="58" height="70" rx="12" fill="#121019"/><rect x="147" y="-70" width="58" height="70" rx="12" fill="#121019"/><path d="M-215 -60 Q-220 -170 -170 -180 L-120 -280 Q-110 -300 -80 -300 H80 Q110 -300 120 -280 L170 -180 Q220 -170 215 -60 Z" fill="${c}" stroke="#14112a" stroke-width="8"/><path d="M-105 -270 H105 L140 -190 H-140 Z" fill="#1b2540"/><rect x="-200" y="-150" width="60" height="26" rx="8" fill="#ff3b3b"/><rect x="140" y="-150" width="60" height="26" rx="8" fill="#ff3b3b"/><rect x="-60" y="-120" width="120" height="34" rx="4" fill="#e8e4d0"/>`;
+  P.push({ t: "bb", p: [ROAD - 60, 0, 1300], art: car("#c9a23a") });
   P.push({ t: "bb", p: [ROAD - 170, 0, 2700], art: car("#2c8c9c") }, { t: "bb", p: [-(ROAD - 170), 0, 4000], art: car("#b63b3b") });
   const hydrant = `<rect x="-30" y="-150" width="60" height="150" rx="10" fill="#c8323c" stroke="#14112a" stroke-width="6"/><rect x="-46" y="-110" width="92" height="22" rx="8" fill="#a3262f"/><path d="M-26 -150 Q0 -190 26 -150 Z" fill="#c8323c" stroke="#14112a" stroke-width="6"/>`;
   const bags = `<path d="M-150 0 Q-170 -120 -80 -130 Q-60 -170 -20 -130 Q40 -140 30 0 Z" fill="#20202a" stroke="#0e0d14" stroke-width="6"/><path d="M0 0 Q-10 -150 80 -150 Q170 -130 150 0 Z" fill="#2b2b38" stroke="#0e0d14" stroke-width="6"/><rect x="40" y="-260" width="150" height="260" rx="10" fill="#3f5f3f" stroke="#14112a" stroke-width="6"/>`;
@@ -102,6 +137,13 @@ function street(font: string): Prim[] {
   let far = "";
   for (let x = -2400; x < 2400; x += 400) { const hh = 1400 + Math.round(rnd(x) * 1200); far += `<rect x="${x}" y="${-hh}" width="400" height="${hh}" fill="#241e45" stroke="#14112a" stroke-width="20"/><rect x="${x + 150}" y="${-hh + 300}" width="100" height="140" fill="${rnd(x + 3) < 0.5 ? "#ffd98a" : "#1d1a35"}"/>`; }
   P.push({ t: "bb", p: [0, 0, LEN], art: far, flat: true });
+  const hm = (k: number, l: number, w: number) => `<path d="M0 0 L${r1(l * Math.sin((k * Math.PI) / 30))} ${r1(-l * Math.cos((k * Math.PI) / 30))}" stroke="#1a1208" stroke-width="${w}" stroke-linecap="round"/>`;
+  const insert = `<rect x="-900" y="-2200" width="1800" height="2200" fill="#3b2f5e"/>${Array.from({ length: 9 }, (_, i) => `<rect x="-900" y="${-2200 + i * 250}" width="1800" height="10" fill="#2e244c"/>`).join("")}` +
+    `<rect x="-560" y="-1500" width="560" height="640" fill="#14102a" stroke="#1c1733" stroke-width="40"/><path d="M-280 -1500 V-860 M-560 -1180 H0" stroke="#1c1733" stroke-width="22"/>` +
+    `<ellipse cx="-360" cy="-1240" rx="44" ry="26" fill="#ff2a2a"/><ellipse cx="-200" cy="-1240" rx="44" ry="26" fill="#ff2a2a"/><circle cx="-360" cy="-1240" r="10" fill="#1a0000"/><circle cx="-200" cy="-1240" r="10" fill="#1a0000"/><ellipse cx="-280" cy="-1240" rx="190" ry="90" fill="#ff2a2a" opacity="0.18"/>` +
+    `<g transform="translate(420 -1240)"><circle r="300" fill="#fffaf0" stroke="#2a1d10" stroke-width="40"/>${Array.from({ length: 12 }, (_, i) => `<rect x="-8" y="-270" width="16" height="44" fill="#2a1d10" transform="rotate(${i * 30})"/>`).join("")}${hm(44.9, 160, 30)}${hm(59, 240, 18)}<circle r="22" fill="#c8323c"/></g>` +
+    `<text x="420" y="-840" font-family="${font}" font-size="110" font-weight="700" text-anchor="middle" fill="#ffd98a">20:59</text>`;
+  P.push({ t: "bb", p: [6000, 0, 3000], art: insert, flat: true });
   P.push({ t: "bb", p: [0, 72000, 200000], art: `<circle cx="0" cy="0" r="20000" fill="#f1f0dc"/><circle cx="-5200" cy="-4200" r="4200" fill="#d8d6bf"/>`, flat: true });
   return P;
 }
@@ -132,6 +174,10 @@ function bakery(font: string): Prim[] {
   for (let x = -440; x < 520; x += 240) P.push(quadZ(C1 - 2, x, x + 180, 70, CHT - 70, "#9c6a46"));
   P.push(quadY(CHT, -520, 520, C1, C2, "#d8b27a"));
   for (let x = -400, k = 0; x <= 400; x += 160, k++) P.push({ t: "bb", p: [x, CHT + 6, C1 + 110], art: bread(k) });
+  // foreground: a basket of baguettes and a chair near the door (fill the lower third of wide shots)
+  const basket = `<path d="M-170 -150 L-130 0 H130 L170 -150 Z" fill="#a8743f" stroke="#4a2c14" stroke-width="8"/><path d="M-160 -110 H160 M-150 -60 H150" stroke="#7a4e26" stroke-width="7"/>${[-90, -30, 30, 90].map((x, i) => `<rect x="${x - 18}" y="-330" width="36" height="220" rx="18" fill="#e0a75a" stroke="#6b3d1a" stroke-width="6" transform="rotate(${(i - 1.5) * 8} ${x} -150)"/>`).join("")}`;
+  const chair = `<rect x="-110" y="-230" width="220" height="30" rx="8" fill="#6b4226" stroke="#2e1a0c" stroke-width="6"/><rect x="-100" y="-200" width="18" height="200" fill="#4a2c16"/><rect x="82" y="-200" width="18" height="200" fill="#4a2c16"/><rect x="-100" y="-520" width="200" height="40" rx="10" fill="#6b4226" stroke="#2e1a0c" stroke-width="6"/><rect x="-100" y="-500" width="18" height="290" fill="#4a2c16"/><rect x="82" y="-500" width="18" height="290" fill="#4a2c16"/>`;
+  P.push({ t: "bb", p: [500, 0, 260], art: basket }, { t: "bb", p: [-560, 0, 340], art: chair });
   return P;
 }
 
@@ -149,14 +195,16 @@ export function perspScene(spec: PerspSpec, dur: number, fps: number, font = "sa
   const vars: { f0: number; f1: number; c: [number, number, number, number] }[] = [];
   for (let i = 0; i <= N; i++) {
     const c = camAt(i / fps), v = vars[vars.length - 1];
-    if (v && v.c.every((x, j) => Math.abs(x - c[j]!) < 0.05)) v.f1 = i + 1; else vars.push({ f0: i, f1: i + 1, c });
+    const live = (spec.effects ?? []).some((e) => i / fps >= e.t0 - 0.05 && i / fps <= ("t1" in e ? e.t1 : e.t0) + EFX_TAIL);
+    if (v && !live && !(v as any).live && v.c.every((x, j) => Math.abs(x - c[j]!) < 0.05)) v.f1 = i + 1;
+    else if (live) vars.push({ f0: i, f1: i + 1, c, live: true } as any); else vars.push({ f0: i, f1: i + 1, c });
   }
   vars.forEach((v, vi) => {
     const [cx, cz, h, hor] = v.c, tm = (v.f0 + v.f1 - 1) / 2 / fps;
     const proj = (p: V3) => { const d = p[2] - cz; return [540 + (f * (p[0] - cx)) / d, hor + (f * (h - p[1])) / d] as [number, number]; };
     const ad = Object.keys(spec.actors).map((id) => actorAt(id, tm)[1] - cz).sort((a, b) => a - b);
     const bins: { d: number; s: string }[][] = Array.from({ length: ad.length + 1 }, () => []);
-    for (const pr of world) {
+    for (const pr of [...world, ...effectPrims(spec.effects ?? [], tm)]) {
       let d: number, svg = "";
       if (pr.t === "poly") {
         // clip at the near plane (Sutherland–Hodgman on z)
@@ -171,6 +219,11 @@ export function perspScene(spec: PerspSpec, dur: number, fps: number, font = "sa
         if (Math.max(...xs) < -50 || Math.min(...xs) > 1130 || Math.max(...ys) < -50 || Math.min(...ys) > 1970) continue;
         d = out.reduce((s, p) => s + p[2], 0) / out.length - cz;
         svg = `<path d="M${sp.map((p) => `${r1(p[0])} ${r1(p[1])}`).join("L")}Z" fill="${pr.fill}"${pr.op !== undefined ? ` fill-opacity="${pr.op}"` : ""}/>`;
+      } else if (pr.t === "line") {
+        const q = pr.pts.filter((p) => p[2] - cz > NEAR);
+        if (q.length < 2) continue;
+        d = q.reduce((s2, p) => s2 + p[2], 0) / q.length - cz;
+        svg = `<path d="M${q.map(proj).map((p) => `${r1(p[0])} ${r1(p[1])}`).join("L")}" fill="none" stroke="${pr.color}" stroke-width="${r1((pr.width * f) / d)}" stroke-linecap="round" stroke-linejoin="round"/>`;
       } else {
         d = pr.p[2] - cz;
         if (d < NEAR) continue;
@@ -193,22 +246,27 @@ export function perspScene(spec: PerspSpec, dur: number, fps: number, font = "sa
   });
   // actors (and their soft shadow on the ground) and world-placed objects: tracks per frame
   const place = (key: string, X: (t: number) => number, Y: number, Z: (t: number) => number, base: number, shadow = false) => {
-    const kx: Key[] = [], ky: Key[] = [], ks: Key[] = [], kz: Key[] = [];
+    const kx: Key[] = [], ky: Key[] = [], ks: Key[] = [], kz: Key[] = [], ko: Key[] = [];
     for (let i = 0; i <= N; i++) {
       const t = i / fps, [cx, cz, h, hor] = camAt(t), d = Math.max(NEAR, Z(t) - cz), s = f / d;
       kx.push([t, r1(540 + f * (X(t) - cx) / d), "linear"]);
       ky.push([t, r1(hor + f * (h - Y) / d), "linear"]);
       ks.push([t, shadow ? [Math.round(base * s * 1000) / 1000, Math.round(base * s * Math.max(0.12, Math.min(0.6, h / d)) * 1000) / 1000] : Math.round(base * s * 1000) / 1000, "linear"]);
       kz.push([t, Math.round((zOf(d) + (shadow ? -0.001 : 0)) * 10000) / 10000, "linear"]);
+      // behind (or nearly at) the camera: hidden, never a giant off-frame drawing (resvg panics on those)
+      const vis = Z(t) - cz > 150 && Math.abs(540 + (f * (X(t) - cx)) / d - 540) < 3000 ? 1 : 0;
+      if (!ko.length || ko[ko.length - 1]![1] !== vis) ko.push([t, vis, "hold"]);
     }
     tracks[`${key}.x`] = kx; tracks[`${key}.y`] = ky; tracks[`${key}.scale`] = ks; tracks[`${key}.z`] = kz;
+    if (ko.some((k) => k[1] === 0) && !key.startsWith("props.splash")) tracks[`${key}.opacity`] = ko;
   };
   for (const [id, a] of Object.entries(spec.actors)) {
     place(`actors.${id}`, (t) => actorAt(id, t)[0], 0, (t) => actorAt(id, t)[1], a.scale ?? 1);
     if (a.shadow !== false) {
       const sid = `psh_${id}`;
-      props.push({ id: sid, art: `<ellipse cx="0" cy="0" rx="150" ry="150" fill="#05040c" fill-opacity="0.3"/>`, x: 0, y: 0, z: -1, scale: 1 });
-      place(`props.${sid}`, (t) => actorAt(id, t)[0], 0, (t) => actorAt(id, t)[1] + 1, 1, true);
+      const so = spec.shadow ?? {};
+      props.push({ id: sid, art: `<ellipse cx="0" cy="0" rx="150" ry="150" fill="#05040c" fill-opacity="${so.op ?? 0.3}"/>`, x: 0, y: 0, z: -1, scale: 1 });
+      place(`props.${sid}`, (t) => actorAt(id, t)[0] + (so.dx ?? 0), 0, (t) => actorAt(id, t)[1] + 1, 1, true);
     }
   }
   for (const [oid, o] of Object.entries(spec.objects ?? {})) place(`props.${oid}`, () => o.X, o.Y, () => o.Z, o.scale ?? 1);

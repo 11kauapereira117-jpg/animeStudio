@@ -69,7 +69,7 @@ export interface WorkerScene { dir: string; plan: FastPlan; scene: SceneDoc; com
 export function drawOne(ws: WorkerScene, f: number) {
   const { dir, plan, k } = ws;
   if (!ws.ras) {
-    ws.ras = new FastRasterizer({ width: plan.width, height: Math.round((ws.scene.height * plan.width) / ws.scene.width) });
+    ws.ras = new FastRasterizer({ width: plan.width, height: Math.round((ws.scene.height * plan.width) / ws.scene.width), fonts: [FONT_FILE] }); // text in world props (signs) needs a font: no glyphs = empty box = resvg panic
     ws.capRas = new FastRasterizer({ width: plan.width, height: Math.round((1920 * plan.width) / 1080), fonts: [FONT_FILE] });
     mkdirSync(`${dir}/capcache`, { recursive: true });
     appendFileSync(`${dir}/perf-${k}.log`, `prepare ${ws.prepMs.toFixed(0)}\n`);
