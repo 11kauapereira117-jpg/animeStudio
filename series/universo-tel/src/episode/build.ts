@@ -49,6 +49,7 @@ import * as V3 from "../cine/vfx3";
 import { autoPace } from "../cine/pacing";
 import { direct, sheetMarkdown } from "../cine/director";
 import { gradeSet, lookLighting, pickLook } from "../cine/look";
+import { perspStreet, perspSky } from "../cine/persp";
 import { mkdirSync as mkdirV4, writeFileSync as writeV4 } from "node:fs";
 import { type AudioPlan, BUS_GAIN_DEFAULT, type BusClip, monoOf, speechStretches } from "./audio";
 import { type Box, FONT_FAMILY as CAPTION_FONT } from "./captions";
@@ -97,6 +98,7 @@ export const SETS: Record<string, { floor: number; build: (o: Record<string, any
   mercado: { floor: FLOOR, build: (o) => aisle(o) },
   rua: { floor: FLOOR, build: (o) => street(o) },
   casa: { floor: FLOOR, build: (o) => houseFront(o) },
+  ruaP: { floor: FLOOR, build: (o) => perspSky(o) },
   parque: { floor: FLOOR, build: (o) => park(o) },
   escola: { floor: FLOOR, build: (o) => classroom(o) },
   cafe: { floor: FLOOR, build: (o) => cafe(o) },
@@ -150,7 +152,7 @@ export interface Episode {
 
 export async function loadEpisode(dir: string): Promise<Episode> {
   const script = JSON.parse(readFileSync(`${dir}/roteiro.json`, "utf8")) as EpisodeScript;
-  const fps = script.fps ?? 30;
+  const fps = +(process.env.EP_FPS ?? 0) || (script.fps ?? 30); // EP_FPS: the fast preset (720×1280 @ 24)
   const issues: Issue[] = [];
   const narration = `${dir}/${script.narration}`;
   if (!existsSync(narration)) throw new Error(`narration not found: ${narration}`);
@@ -667,6 +669,8 @@ export async function buildScene(ep: Episode, index: number): Promise<BuiltScene
     }
   }
   for (const [oid, K] of Object.entries(objKeys)) for (const [ch, L] of Object.entries(K)) tracks[`props.${oid}.${ch}`] = L;
+  // V4: a perspective street (cine/persp.ts): world props and actor placement from a moving camera
+  if ((s as any).persp) { const P = perspStreet((s as any).persp, dur); props.push(...P.props); Object.assign(tracks, P.tracks); }
   if ((setArt.layers as { id: string }[]).some((l) => l.id === "clouds")) tracks["layers.clouds.x"] = [[0, 0], [R(dur), 46 * (dur / 10), "linear"]];
   const doc = (cam?: CameraOut): SceneDoc => ({
     format: "toon-scene", version: 1, width: 1080, height: 1920, fps, duration: dur, background: setArt.background,
@@ -752,14 +756,12 @@ export async function buildScene(ep: Episode, index: number): Promise<BuiltScene
     }
     // silhouette against the moon: a big moon disc behind the subject (shown only for the shot) and
     // the actors and props in front of the set as solid ink shapes (impactFrame style "shadow")
-    for (const r of rows.filter((x) => x.angle === "silhueta")) {
-      const Rz = resolver(compiled, fps), hp = Rz({ actor: r.subject, anchor: "head" } as FocusTarget, r.f0 + 2);
-      const zc = (cams.find((c) => c.f === r.f0)?.cb.zoom as number) ?? 1.4;
-      const pid = `silmoon_${r.f0}`, art = objectDef("moon" as ObjectKind, p.ink, p.line).art;
-      props.push({ id: pid, art, x: hp[0], y: hp[1] + 170, z: -3.6, scale: 3.4 / zc });
-      tracks[`props.${pid}.opacity`] = [[0, 0], [R(r.f0 / fps), 0, "step"], [R(r.f0 / fps + 0.001), 1, "step"], [R(r.f1 / fps - 0.001), 1, "step"], [R(r.f1 / fps), 0, "step"]];
-      sc.push({ at: R(r.f0 / fps), action: "fx", type: "impactFrame", style: "shadow", duration: R((r.f1 - r.f0) / fps - 0.01), color: "#0c0a1e" });
-    }
+    // silhouette against the light behind (V4 note): never flat black — the shapes take a dark tone
+    // of the set and a cool rim from the back light (impactFrame style "shadow"); no extra disc
+    const mixHex = (x: string, y: string, k: number) => { const h = (c: string) => [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16)); const A = h(x), Bc = h(y); return "#" + A.map((v, i) => Math.round(v + (Bc[i]! - v) * k).toString(16).padStart(2, "0")).join(""); };
+    const bg0 = /^#[0-9a-f]{6}$/i.test(setArt.background ?? "") ? setArt.background! : "#10123a";
+    for (const r of rows.filter((x) => x.angle === "silhueta"))
+      sc.push({ at: R(r.f0 / fps), action: "fx", type: "impactFrame", style: "shadow", duration: R((r.f1 - r.f0) / fps - 0.01), color: mixHex(bg0, "#3a3f7a", 0.55), fill: "#e8eeff" });
     const dir = `out/episodes/${(ep.script as any).episode ?? "ep"}/shots`;
     mkdirV4(dir, { recursive: true });
     writeV4(`${dir}/${s.id}.md`, sheetMarkdown(s.id, rows, fps, start));

@@ -88,8 +88,18 @@ export type ImpactStyle = (typeof IMPACT_STYLES)[number];
 export function impactFilter(id: string, style: Exclude<ImpactStyle, "flash">, ink: string, paper: string): string {
   const head = `<filter id="${idOf(id)}" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">`;
   switch (style) {
-    case "silhouette":
     case "shadow":
+      // A held silhouette against a light behind: the shape filled with `ink` (a dark tone of the set,
+      // never flat black) and a rim of `paper` (the back light) along its top and light-side edges.
+      return (
+        head +
+        `<feComponentTransfer in="SourceAlpha" result="a"><feFuncA type="table" tableValues="0 0 1 1"/></feComponentTransfer>` +
+        `<feOffset in="a" dx="-4" dy="7" result="o"/><feComposite in="a" in2="o" operator="out" result="r"/>` +
+        `<feFlood flood-color="${safeColor(ink, "#000000")}"/><feComposite in2="a" operator="in" result="b"/>` +
+        `<feFlood flood-color="${safeColor(paper, "#ffffff")}"/><feComposite in2="r" operator="in" result="c"/>` +
+        `<feMerge><feMergeNode in="b"/><feMergeNode in="c"/></feMerge></filter>`
+      );
+    case "silhouette":
       // A solid shape of `ink`: the alpha made hard (faint shadows drop out, half-transparent parts
       // fill in, edges stay smooth), flooded.
       return (

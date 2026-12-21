@@ -50,6 +50,8 @@ const capAt = (caps: PlacedCaption[], t: number, fps: number) => {
 };
 
 async function main() {
+  // --mode fast: the quick-look preset, 720×1280 at 24 fps (cut timing kept: frames follow the narration clock)
+  if (opt("mode", "") === "fast" && !process.env.EP_FPS) process.env.EP_FPS = "24";
   if (!existsSync(`${folder}/roteiro.json`)) throw new Error(`no roteiro.json in ${folder}`);
   const ep = await loadEpisode(folder);
   const id = ep.script.episode ?? basename(folder);
@@ -103,7 +105,7 @@ async function main() {
   // production modes (Performance Engine V4): draft = 360 px, no camera post blur; preview = 720; final = 1080
   const mode = opt("mode", "");
   const engine = opt("engine", "fast");
-  const width = +opt("width", mode === "draft" ? "360" : mode === "preview" ? "720" : mode === "final" ? "1080" : cmd === "stills" ? "540" : "1080");
+  const width = +opt("width", mode === "draft" ? "360" : mode === "preview" || mode === "fast" ? "720" : mode === "final" ? "1080" : cmd === "stills" ? "540" : "1080");
 
   if (cmd === "stills") {
     const ras = engine === "legacy" ? new Rasterizer({ width, height: Math.round((1920 * width) / 1080), fonts: [FONT_FILE] }) : new FastRasterizer({ width, height: Math.round((1920 * width) / 1080), fonts: [FONT_FILE] });

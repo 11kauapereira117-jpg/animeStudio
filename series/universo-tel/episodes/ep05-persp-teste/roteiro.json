@@ -1,0 +1,258 @@
+{
+ "episode": "ep05-persp-teste",
+ "title": "O Último Caçador de Vampiros",
+ "fps": 30,
+ "acting": "v5",
+ "look": "v4",
+ "director": false,
+ "narration": "../ep05-cacador-vampiros/narracao.mp3",
+ "subtitles": "../ep05-cacador-vampiros/narracao.srt",
+ "words": "../ep05-cacador-vampiros/palavras.json",
+ "captions": {
+  "enabled": true,
+  "prefer": "low",
+  "zones": [
+   {
+    "from": 0,
+    "to": "end",
+    "zone": "bottom"
+   }
+  ],
+  "style": {
+   "size": 84,
+   "minSize": 84,
+   "maxWords": 3,
+   "pop": 1.1,
+   "upper": false
+  }
+ },
+ "music": [
+  {
+   "file": "../../assets/music/suspense.wav",
+   "from": 0,
+   "to": "c2.end",
+   "volume": 0.36,
+   "fadeIn": 0.02,
+   "fadeOut": 0.2,
+   "loop": true
+  },
+  {
+   "file": "../../assets/music/epica.wav",
+   "from": "c3-0.3",
+   "to": "c3+1.2",
+   "volume": 0.4,
+   "fadeIn": 0.05,
+   "fadeOut": 0.02,
+   "loop": true
+  },
+  {
+   "file": "../../assets/music/comica.wav",
+   "from": "c4",
+   "to": "c12.end+0.3",
+   "volume": 0.3,
+   "fadeIn": 0.1,
+   "fadeOut": 0.2,
+   "loop": true
+  }
+ ],
+ "ambience": [
+  {
+   "file": "../../assets/sfx/wind.wav",
+   "from": 0,
+   "to": "c2.end",
+   "volume": 0.12,
+   "fadeIn": 0.3,
+   "fadeOut": 0.4,
+   "loop": true
+  }
+ ],
+ "scenes": [
+  {
+   "id": "p01",
+   "start": "start",
+   "end": "c4.end+0.15",
+   "set": "ruaP",
+   "pacing": false,
+   "note": "teste de perspectiva: aberto com Lucas pequeno vindo pela rua e câmera avançando (dolly); médio de dois com grua; close",
+   "actors": {
+    "lucas": {
+     "x": 540,
+     "facing": "left",
+     "view": "q24",
+     "emotion": "smug",
+     "scale": 1.0
+    },
+    "extra14": {
+     "x": 700,
+     "facing": "left",
+     "view": "q24",
+     "emotion": "surprised",
+     "scale": 1.0
+    }
+   },
+   "objects": {},
+   "persp": {
+    "fov": 60,
+    "horizon": 760,
+    "cam": [
+     [
+      0,
+      0,
+      330
+     ],
+     [
+      5.4,
+      900,
+      330
+     ],
+     [
+      5.41,
+      900,
+      330
+     ],
+     [
+      9.3,
+      900,
+      560
+     ],
+     [
+      12.5,
+      900,
+      560
+     ]
+    ],
+    "actors": {
+     "lucas": {
+      "scale": 1.3,
+      "path": [
+       [
+        0,
+        60,
+        3300
+       ],
+       [
+        5.4,
+        60,
+        1900
+       ],
+       [
+        5.41,
+        -150,
+        1700
+       ],
+       [
+        12.5,
+        -150,
+        1700
+       ]
+      ]
+     },
+     "extra14": {
+      "scale": 1.3,
+      "path": [
+       [
+        0,
+        420,
+        6000
+       ],
+       [
+        5.4,
+        420,
+        6000
+       ],
+       [
+        5.41,
+        170,
+        1760
+       ],
+       [
+        12.5,
+        170,
+        1760
+       ]
+      ]
+     }
+    }
+   },
+   "beats": [
+    {
+     "at": "+0",
+     "do": "clip",
+     "actor": "lucas",
+     "clip": "walk",
+     "until": 5.4
+    },
+    {
+     "at": 5.7,
+     "do": "look",
+     "actor": "extra14",
+     "target": "lucas"
+    },
+    {
+     "at": 6.0,
+     "do": "clip",
+     "actor": "extra14",
+     "clip": "scareJump",
+     "dur": 0.9
+    },
+    {
+     "at": 6.800000000000001,
+     "do": "look",
+     "actor": "lucas",
+     "target": "extra14"
+    },
+    {
+     "at": 7.0,
+     "do": "react",
+     "actor": "lucas",
+     "name": "susto"
+    },
+    {
+     "at": 10.35,
+     "do": "react",
+     "actor": "lucas",
+     "name": "vergonha"
+    }
+   ],
+   "camera": [
+    {
+     "at": "+0",
+     "move": "cut",
+     "target": [
+      540,
+      960
+     ],
+     "zoom": 1.0,
+     "hold": true
+    },
+    {
+     "at": 5.4,
+     "move": "cut",
+     "target": {
+      "mix": [
+       "lucas.head",
+       "extra14.head"
+      ]
+     },
+     "zoom": 1.5,
+     "offset": [
+      0,
+      300
+     ],
+     "hold": true
+    },
+    {
+     "at": 9.3,
+     "move": "cut",
+     "target": "lucas.head",
+     "zoom": 2.3,
+     "offset": [
+      0,
+      120
+     ],
+     "hold": true
+    }
+   ]
+  }
+ ]
+}
