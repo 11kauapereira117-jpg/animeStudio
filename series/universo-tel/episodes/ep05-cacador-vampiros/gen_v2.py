@@ -79,9 +79,9 @@ s03 = {"id": "s03", "start": "s02b.end", "end": "c6.end+0.2", "set": "quarto", "
   *sum([[show(k, t, 0.06), B(t, "obj", object=k, scale=0.85, dur=0.22, ease="easeOut"), sfx(t, "equip", 0.6), SFX_(t, "focusLines", 8)] for k, _, t in CARDS], []),
   B(21.2, "clip", "lucas", clip="pointUp", dur=1.2), B(22.9, "clip", "lucas", clip="cheer", dur=1.0),
   show("bottle", 24.5, 0.1), B(24.6, "clip", "lucas", clip="offerItem", dur=1.0), FX("lucas", 24.7, "shine")],
- "camera": [cutk("+0", [560, 1000], 1.3), cutk(13.0, "lucas.head", 2.0, offset=[0, 200]), cutk(14.3, [430, 950], 1.4),
+ "camera": [cutk("+0", [560, 1050], 1.45), cutk(13.0, "lucas.head", 2.0, offset=[0, 200]), cutk(14.3, [430, 950], 1.4),
   cutk(15.9, "lucas.head", 1.9, offset=[0, 260]), cutk(16.9, [400, 1100], 1.5), cutk(18.64, "lucas.head", 1.6, offset=[0, 330]),
-  cutk(19.9, [540, 950], 1.15), cutk(21.6, "lucas.head", 2.1, offset=[0, 180]), cutk(22.87, [540, 950], 1.15),
+  cutk(19.9, [540, 1000], 1.4), cutk(21.6, "lucas.head", 2.1, offset=[0, 180]), cutk(22.87, [540, 1000], 1.4),
   cutk(23.8, "lucas.head", 1.8, offset=[0, 260]), cutk(24.6, "lucas.hand", 2.2)]}
 
 s03b = {"id": "s03b", "start": "s03.end", "end": "c7.end+0.2", "set": "cozinha", "setOptions": {"dark": 0.45},

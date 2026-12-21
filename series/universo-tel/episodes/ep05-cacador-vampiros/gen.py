@@ -84,7 +84,7 @@ s06a={"id":"s06a","start":"s05.end","end":"c20.end+0.2","set":"escola","pacing":
  "objects":{"mirror":obj("mirror",620,1560,1.0,-1),"refl":obj("bags",620,1270,0.6,-0.9),"g":garlic("lucas")},
  "beats":[B("+0.2","look","professora5",target=[620,1000]), B("+0.4","clip","professora5",clip="handsHips",dur=1.4),
   B("c20","look","lucas",target=[620,1000]), FX("lucas","c20+0.1","wideEyes",20), sfx("c20+0.1","reveal_sting",0.6), B("c20+1.0","react","lucas",name="alegria")],
- "camera":[cutk("+0",[540,1050],1.25), cutk("c20",[620,1050],1.9), cutk("c20+1.0","lucas.head",1.8,offset=[0,170])]}
+ "camera":[cutk("+0",[540,1050],1.4), cutk("c19+1.2","professora5.head",2.0,offset=[0,170]), cutk("c19+2.4","lucas.head",2.0,offset=[0,170]), cutk("c20",[620,1050],1.9), cutk("c20+1.0","lucas.head",1.8,offset=[0,170])]}
 
 s06b={"id":"s06b","start":"s06a.end","end":"c21.end+0.4","set":"escola","pacing":False,
  "note":"reunião de pais: a professora mostra a prova com 3 vermelho; a mãe cruza os braços; Lucas suando, olhando pra baixo",
@@ -102,14 +102,14 @@ s07={"id":"s07","start":"s06b.end","end":"c24.end+0.2","set":"praca","setOptions
   "lucas":{"x":840,"facing":"left","view":"q24","emotion":"surprised","z":1},
   **crowd({"extra210":150,"extra31":300,"extra212":690},y=1530,s=0.8,z=0.5,face="right")},
  "objects":{"moon":obj("moon",880,300,1.2,-4.6),"wanted":obj("wanted",280,1060,0.85,-0.5,label="R$ 50.000|julia"),"cover":obj("menu",280,960,1.3,-0.4),
-  "rs":word("R$ 50.000",540,520,1.4),"pc":obj("pcDesk",540,1500,0.9,9.0,hidden=True)},
+  "rs":word("R$ 50.000",290,700,0.75),"pc":obj("pcDesk",540,1500,0.9,9.0,hidden=True)},
  "beats":[B("+0","clip","extra30",clip="present",dur=1.6), say("extra30","+0","c22.end"), sfx("+0.2","murmur",0.4),
-  *pop("rs","c22+2.4",1.4,"cash"), B("c22+2.6","clip","extra31",clip="cheer",dur=1.2),
+  *pop("rs","c22+2.0",0.75,"cash"), B("c22+2.6","clip","extra31",clip="cheer",dur=1.2),
   FX("lucas","c22+2.8","shine"), B("c22+2.8","emotion","lucas",value="happy"),
   B("c23","fx","lucas",fx="bgGold",frames=60), show("pc","c23+0.1",0.15), sfx("c23+0.1","game_blips",0.7), B("c23+0.3","react","lucas",name="paixao"),
   hide("pc","c24+0.2",0.05), hide("rs","c24+0.2"), B("c24+0.2","obj",object="cover",to=[280,1500],rotation=40,dur=0.4,ease="easeIn"), sfx("c24+0.2","record_scratch",0.9),
   B("c24+0.3","react","lucas",name="susto"), FX("lucas","c24+0.3","wideEyes",24)],
- "camera":[cutk("+0","extra30.head",1.7,offset=[0,200]), cutk("c22+1.2",[280,1000],1.8), cutk("c22+2.8","lucas.head",2.2,offset=[0,120]),
+ "camera":[cutk("+0","extra30.head",1.7,offset=[0,200]), cutk("c22+1.2",[280,1000],1.8), cutk("c22+3.2","lucas.head",2.2,offset=[0,120]),
   cutk("c23",[540,1100],1.15), cutk("c24+0.2",[280,980],2.0), cutk("c24+0.9","lucas.head",2.3,offset=[0,120])]}
 
 # ================= CENA 08 — A PRINCESA (c25): flashback na escola
@@ -135,19 +135,19 @@ s09={"id":"s09","start":"s08.end","end":"c31.end+0.2","set":"praca","setOptions"
   B("c29+1.0","clip","extra214",clip="flinch",dur=1.0), sfx("c29+1.1","gasp_crowd",0.3),
   say("lucas","c30","c30.end"), B("c30","look","lucas",target="julia5"), B("c30+0.5","clip","lucas",clip="scratchHead",dur=1.6),
   B("c31","emotion","julia5",value="happy"), B("c31+0.2","react","julia5",name="paixao"), FX("julia5","c31+0.2","hearts",50), FX("lucas","c31+0.3","hearts",50), sfx("c31+0.2","magic",0.5)],
- "camera":[cutk("+0",[480,1100],1.1), cutk("c27","julia5.head",1.9,offset=[0,170]), cutk("c29",[600,1150],1.2), cutk("c29+1.0",[900,1100],1.5),
-  cutk("c30","lucas.head",2.0,offset=[0,150]), cutk("c31","julia5.head",1.9,offset=[0,170]), cutk("c31+1.0",[540,1100],1.3)]}
+ "camera":[cutk("+0",[480,1100],1.4), cutk("+1.7","lucas.head",1.9,offset=[0,220]), cutk("+3.3","julia5.head",2.0,offset=[0,170]), cutk("+4.5",[560,1100],1.45), cutk("c27","julia5.head",1.9,offset=[0,170]), cutk("c29",[600,1150],1.4), cutk("c29+1.0",[900,1100],1.5),
+  cutk("c30","lucas.head",2.0,offset=[0,150]), cutk("c31","julia5.head",1.9,offset=[0,170]), cutk("c31+1.0",[540,1100],1.45)]}
 
 # ================= CENA 10 — QUATRO SEGUNDOS (c32-c33)
 s10={"id":"s10","start":"s09.end","end":"c33.end+0.5","set":"praca","setOptions":NIGHT_SQ,"pacing":False,
  "note":"Lucas comemora; contagem 4-3-2-1 discreta no canto; trovão corta tudo; corações somem",
  "actors":{"lucas":{"x":380,"facing":"right","view":"q24","emotion":"happy"},"julia5":{"x":720,"facing":"left","view":"q24","emotion":"happy"}},
  "objects":{"moon":obj("moon",300,320,1.3,-4.6),"bench":obj("bench",960,1600,0.8,-1.5),
-  **{"n%d"%n:word(str(n),900,420,0.9,col="#ffffff") for n in (4,3,2,1)},"bolt":obj("bolt",540,0,1.4,-4.4,hidden=True)},
+  **{"n%d"%n:word(str(n),720,560,0.8,col="#ffffff") for n in (4,3,2,1)},"bolt":obj("bolt",540,0,1.4,-4.4,hidden=True)},
  "beats":[B("+0","clip","lucas",clip="cheer",dur=2.4), FX("lucas","+0","confetti"), B("+0.3","clip","julia5",clip="laugh",dur=1.6),
   *sum([[*pop("n%d"%n,at_("c32",1.0+0.45*i),0.9,"plip"), hide("n%d"%n,at_("c32",1.4+0.45*i))] for i,n in enumerate((4,3,2,1))],[]),
   show("bolt","c33.end+0.1",0.02), hide("bolt","c33.end+0.35",0.05), sfx("c33.end+0.1","thunder",0.9), SFX_("c33.end+0.1","bgDark",30)],
- "camera":[cutk("+0",[540,1100],1.2), cutk("c33",[540,1000],1.35), keep(cam("c33.end+0.1","punch",[540,1000],1.5)), {"at":"c33.end+0.1","shake":14,"frames":10}]}
+ "camera":[cutk("+0",[540,1100],1.4), cutk("c33",[540,1000],1.45), keep(cam("c33.end+0.1","punch",[540,1000],1.5)), {"at":"c33.end+0.1","shake":14,"frames":10}]}
 
 # ================= CENA 11 — O REI DOS VAMPIROS (c34-c36)
 BATS=[(-200,300,0.5,-3),(1300,250,0.4,-3.5),(-100,700,0.8,6),(1250,800,0.9,7),(-300,500,0.6,-2),(1400,600,0.7,5),(-250,1000,1.1,8),(1300,1050,1.0,8)]
@@ -208,14 +208,14 @@ s14={"id":"s14","start":"s13.end","end":"end","set":"praca","setOptions":{"dark"
  "actors":{"maeVamp":{"x":780,"facing":"left","view":"q24","emotion":"neutral"},"lucas":{"x":420,"facing":"right","view":"q24","emotion":"neutral"},
   "julia5":{"x":140,"facing":"right","view":"q24","emotion":"neutral"},"rei":{"x":1000,"facing":"left","view":"q24","emotion":"sad","z":-0.6}},
  "objects":{"moon":obj("moon",540,330,1.8,-4.6),"crown":{"kind":"crown","heldBy":"rei","anchor":"top","scale":0.6,"z":4},
-  "test":{"kind":"test","heldBy":"maeVamp","z":4,"scale":0.42,"hidden":True},"g3":word("3",540,560,1.8,col="#e8463a")},
+  "test":{"kind":"test","heldBy":"maeVamp","z":4,"scale":0.42,"hidden":True},"g3":word("3",900,930,1.0,col="#e8463a")},
  "beats":[B("+0","clip","rei",clip="bikeRide",until="end"), B("c47","look","lucas",target="julia5"), B("c47+0.9","look","lucas",target="maeVamp"),
   say("lucas","c48","c48.end"), B("c48","emotion","lucas",value="starry"), FX("lucas","c48","shine"),
   say("maeVamp","c50","c50.end"), B("c50","emotion","maeVamp",value="neutral"), B("c50.end+0.05","freeze",frames=6),
   say("lucas","c51","c51.end"), B("c51","react","lucas",name="desespero"), FX("lucas","c51","bgBlue",40),
-  show("test","c52+0.1",0.1), B("c52+0.1","clip","maeVamp",clip="present",dur=1.4), *pop("g3","c52+0.6",1.8,"stamp"), say("maeVamp","c52","c52.end"),
+  show("test","c52+0.1",0.1), B("c52+0.1","clip","maeVamp",clip="present",dur=1.4), *pop("g3","c52+0.6",1.0,"stamp"), say("maeVamp","c52","c52.end"),
   B("c52+1.2","clip","rei",clip="facepalm",dur=1.2), B("c52+1.3","clip","julia5",clip="coverMouth",dur=1.4),
-  B("c52.end","view","lucas",view="front"), B("c52.end","react","lucas",name="tristeza"), sfx("c52.end+0.05","wahwah",0.9), B("end-0.05","freeze",frames=8)],
+  B("c52.end","view","lucas",view="front"), B("c52.end","react","lucas",name="tristeza"), sfx("c52.end+0.05","wahwah",0.9), B("end-0.3","freeze",frames=8)],
  "camera":[cutk("+0","lucas.head",1.8,offset=[0,190]), cutk("c48",[600,1100],1.15), cutk("c50","maeVamp.head",2.3,offset=[0,120]),
   keep(cam("c51","punch","lucas.head",2.4,offset=[0,-20])), cutk("c52","maeVamp.hand",1.8), cutk("c52+1.2",[640,1150],1.15), keep(cam("c52.end","punch","lucas.head",2.2,offset=[0,40]))]}
 
