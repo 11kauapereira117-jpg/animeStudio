@@ -1,462 +1,422 @@
 [
 {
-"word": "Nesta",
+"word": "Nessa",
 "start": 0.0,
-"end": 0.26
+"end": 0.24
 },
 {
 "word": "cidade,",
-"start": 0.26,
-"end": 0.82
+"start": 0.32,
+"end": 1.04
 },
 {
-"word": "quem",
-"start": 1.06,
-"end": 1.3
+"word": "mentira",
+"start": 1.12,
+"end": 1.68
 },
 {
-"word": "mente",
-"start": 1.3,
-"end": 1.76
-},
-{
-"word": "ganha",
+"word": "vira",
 "start": 1.76,
-"end": 2.26
-},
-{
-"word": "um",
-"start": 2.26,
-"end": 2.32
+"end": 1.92
 },
 {
 "word": "nariz",
-"start": 2.32,
-"end": 2.66
+"start": 2.0,
+"end": 2.32
 },
 {
 "word": "de",
-"start": 2.66,
-"end": 2.8
+"start": 2.4,
+"end": 2.44
 },
 {
 "word": "madeira.",
-"start": 2.8,
-"end": 3.24
+"start": 2.48,
+"end": 3.04
 },
 {
-"word": "De",
+"word": "E",
+"start": 3.44,
+"end": 3.52
+},
+{
+"word": "eu",
+"start": 3.56,
+"end": 3.6
+},
+{
+"word": "estava",
 "start": 3.68,
-"end": 3.82
-},
-{
-"word": "verdade.",
-"start": 3.82,
-"end": 4.14
-},
-{
-"word": "Madeira",
-"start": 4.58,
-"end": 5.02
-},
-{
-"word": "mesmo.",
-"start": 5.02,
-"end": 5.32
-},
-{
-"word": "Eu",
-"start": 5.76,
-"end": 5.88
-},
-{
-"word": "sou",
-"start": 5.88,
-"end": 6.09
-},
-{
-"word": "o",
-"start": 6.09,
-"end": 6.29
-},
-{
-"word": "Tadeu,",
-"start": 6.29,
-"end": 6.5
-},
-{
-"word": "o",
-"start": 6.5,
-"end": 6.82
-},
-{
-"word": "carpinteiro",
-"start": 6.82,
-"end": 7.4
-},
-{
-"word": "Mentiu?",
-"start": 7.84,
-"end": 8.2
-},
-{
-"word": "Nariz.",
-"start": 8.64,
-"end": 9.2
-},
-{
-"word": "Quanto",
-"start": 9.6,
-"end": 9.86
-},
-{
-"word": "maior",
-"start": 9.86,
-"end": 10.2
-},
-{
-"word": "a",
-"start": 10.2,
-"end": 10.42
-},
-{
-"word": "mentira,",
-"start": 10.42,
-"end": 10.84
-},
-{
-"word": "maior",
-"start": 11.1,
-"end": 11.48
-},
-{
-"word": "o",
-"start": 11.48,
-"end": 11.66
-},
-{
-"word": "nariz.",
-"start": 11.66,
-"end": 12.04
-},
-{
-"word": "Tô",
-"start": 12.48,
-"end": 12.66
-},
-{
-"word": "chegando,",
-"start": 12.66,
-"end": 13.12
-},
-{
-"word": "mãe.",
-"start": 13.26,
-"end": 13.42
-},
-{
-"word": "Não",
-"start": 13.86,
-"end": 14.08
-},
-{
-"word": "vi",
-"start": 14.08,
-"end": 14.2
-},
-{
-"word": "sua",
-"start": 14.2,
-"end": 14.34
-},
-{
-"word": "mensagem.",
-"start": 14.34,
-"end": 14.84
-},
-{
-"word": "Foi",
-"start": 15.28,
-"end": 15.46
-},
-{
-"word": "só",
-"start": 15.46,
-"end": 15.64
-},
-{
-"word": "um",
-"start": 15.64,
-"end": 15.74
-},
-{
-"word": "copinho.",
-"start": 15.74,
-"end": 16.22
-},
-{
-"word": "Todo",
-"start": 16.66,
-"end": 17.38
-},
-{
-"word": "dia,",
-"start": 17.38,
-"end": 17.84
-},
-{
-"word": "a",
-"start": 18.06,
-"end": 18.16
-},
-{
-"word": "fila",
-"start": 18.16,
-"end": 18.54
-},
-{
-"word": "na",
-"start": 18.54,
-"end": 18.66
-},
-{
-"word": "minha",
-"start": 18.66,
-"end": 18.8
-},
-{
-"word": "oficina",
-"start": 18.8,
-"end": 19.32
-},
-{
-"word": "dá",
-"start": 19.32,
-"end": 19.54
-},
-{
-"word": "a",
-"start": 19.54,
-"end": 19.68
-},
-{
-"word": "volta",
-"start": 19.68,
-"end": 20.0
+"end": 4.0
 },
 {
 "word": "no",
-"start": 20.0,
-"end": 20.2
+"start": 4.08,
+"end": 4.16
 },
 {
-"word": "quarteirão.",
-"start": 20.2,
-"end": 20.7
+"word": "primeiro",
+"start": 4.32,
+"end": 4.56
 },
 {
-"word": "Mas",
-"start": 21.14,
-"end": 21.34
+"word": "encontro.",
+"start": 4.64,
+"end": 5.28
 },
 {
-"word": "o",
-"start": 21.34,
-"end": 21.46
-},
-{
-"word": "campeão",
-"start": 21.46,
-"end": 21.98
-},
-{
-"word": "é",
-"start": 22.24,
-"end": 22.5
-},
-{
-"word": "o",
-"start": 22.76,
-"end": 22.82
-},
-{
-"word": "prefeito.",
-"start": 22.82,
-"end": 23.34
-},
-{
-"word": "Prometeu",
-"start": 23.6,
-"end": 24.0
-},
-{
-"word": "asfalto",
-"start": 24.0,
-"end": 24.54
-},
-{
-"word": "na",
-"start": 24.54,
-"end": 24.66
-},
-{
-"word": "cidade",
-"start": 24.66,
-"end": 24.98
-},
-{
-"word": "inteira.",
-"start": 24.98,
-"end": 25.66
-},
-{
-"word": "Liguei",
-"start": 26.1,
-"end": 26.46
-},
-{
-"word": "a",
-"start": 26.46,
-"end": 26.56
-},
-{
-"word": "serra.",
-"start": 26.56,
-"end": 26.94
-},
-{
-"word": "A",
-"start": 27.28,
-"end": 27.4
-},
-{
-"word": "serra",
-"start": 27.4,
-"end": 27.64
-},
-{
-"word": "quebrou.",
-"start": 27.64,
-"end": 28.04
-},
-{
-"word": "A",
-"start": 28.48,
-"end": 28.64
-},
-{
-"word": "Bia",
-"start": 28.64,
-"end": 28.82
-},
-{
-"word": "chegou",
-"start": 28.82,
-"end": 29.02
-},
-{
-"word": "da",
-"start": 29.02,
-"end": 29.22
-},
-{
-"word": "escola",
-"start": 29.22,
-"end": 29.56
-},
-{
-"word": "e",
-"start": 29.56,
-"end": 29.72
+"word": "Ela",
+"start": 5.44,
+"end": 5.6
 },
 {
 "word": "perguntou:",
-"start": 29.72,
-"end": 30.22
-},
-{
-"word": "pai,",
-"start": 30.64,
-"end": 30.9
+"start": 5.68,
+"end": 6.24
 },
 {
 "word": "você",
-"start": 31.22,
-"end": 31.4
+"start": 6.56,
+"end": 6.8
 },
 {
-"word": "tá",
-"start": 31.4,
-"end": 31.6
+"word": "é",
+"start": 6.84,
+"end": 6.88
 },
 {
-"word": "bem?",
-"start": 31.6,
-"end": 31.78
+"word": "pontual?",
+"start": 6.96,
+"end": 7.76
 },
 {
 "word": "Eu",
-"start": 32.22,
-"end": 32.38
-},
-{
-"word": "sorri",
-"start": 32.38,
-"end": 32.8
-},
-{
-"word": "e",
-"start": 32.8,
-"end": 33.12
+"start": 7.84,
+"end": 8.0
 },
 {
 "word": "disse:",
-"start": 33.12,
-"end": 33.42
+"start": 8.08,
+"end": 8.64
 },
 {
-"word": "tô",
-"start": 33.9,
-"end": 33.98
+"word": "sempre.",
+"start": 8.72,
+"end": 9.44
 },
 {
-"word": "ótimo,",
-"start": 33.98,
-"end": 34.36
+"word": "Ela:",
+"start": 9.52,
+"end": 9.92
 },
 {
-"word": "filha.",
-"start": 34.5,
-"end": 34.74
+"word": "e",
+"start": 10.16,
+"end": 10.32
 },
 {
-"word": "Pegou",
-"start": 35.18,
-"end": 35.48
+"word": "trabalha",
+"start": 10.48,
+"end": 10.8
+},
+{
+"word": "com",
+"start": 10.88,
+"end": 10.96
+},
+{
+"word": "o",
+"start": 10.987,
+"end": 11.013
+},
+{
+"word": "quê?",
+"start": 11.04,
+"end": 11.44
+},
+{
+"word": "Eu",
+"start": 11.6,
+"end": 11.76
+},
+{
+"word": "disse:",
+"start": 11.84,
+"end": 12.32
+},
+{
+"word": "sou",
+"start": 12.4,
+"end": 12.56
+},
+{
+"word": "diretor",
+"start": 12.68,
+"end": 13.04
+},
+{
+"word": "da",
+"start": 13.08,
+"end": 13.12
+},
+{
+"word": "empresa.",
+"start": 13.36,
+"end": 13.92
+},
+{
+"word": "Ela:",
+"start": 14.0,
+"end": 14.48
+},
+{
+"word": "e",
+"start": 14.64,
+"end": 14.72
+},
+{
+"word": "aquele",
+"start": 14.8,
+"end": 15.04
+},
+{
+"word": "carro",
+"start": 15.12,
+"end": 15.28
+},
+{
+"word": "lá",
+"start": 15.36,
+"end": 15.44
+},
+{
+"word": "fora?",
+"start": 15.52,
+"end": 16.08
+},
+{
+"word": "Eu",
+"start": 16.16,
+"end": 16.32
+},
+{
+"word": "disse:",
+"start": 16.44,
+"end": 16.88
+},
+{
+"word": "é",
+"start": 16.96,
+"end": 17.04
+},
+{
+"word": "meu.",
+"start": 17.12,
+"end": 17.68
+},
+{
+"word": "O",
+"start": 17.76,
+"end": 17.8
+},
+{
+"word": "vaso",
+"start": 17.84,
+"end": 18.16
+},
+{
+"word": "caiu,",
+"start": 18.24,
+"end": 18.8
 },
 {
 "word": "a",
-"start": 35.48,
-"end": 35.62
+"start": 18.84,
+"end": 18.88
 },
 {
-"word": "serra",
-"start": 35.62,
-"end": 35.9
+"word": "vela",
+"start": 19.04,
+"end": 19.28
 },
 {
-"word": "de",
-"start": 35.9,
-"end": 36.02
+"word": "rolou",
+"start": 19.4,
+"end": 19.68
 },
 {
-"word": "brinquedo",
-"start": 36.02,
-"end": 36.42
+"word": "e",
+"start": 19.84,
+"end": 19.88
+},
+{
+"word": "o",
+"start": 19.92,
+"end": 19.96
+},
+{
+"word": "garçom",
+"start": 20.0,
+"end": 20.4
+},
+{
+"word": "veio",
+"start": 20.44,
+"end": 20.64
+},
+{
+"word": "correndo.",
+"start": 20.76,
+"end": 21.52
+},
+{
+"word": "Eu",
+"start": 21.6,
+"end": 21.68
+},
+{
+"word": "só",
+"start": 21.76,
+"end": 21.84
+},
+{
+"word": "queria",
+"start": 21.92,
+"end": 22.24
+},
+{
+"word": "sumir.",
+"start": 22.4,
+"end": 23.12
+},
+{
+"word": "Aí",
+"start": 23.2,
+"end": 23.52
+},
+{
+"word": "a",
+"start": 23.6,
+"end": 23.64
+},
+{
+"word": "Camila",
+"start": 23.68,
+"end": 24.08
+},
+{
+"word": "tirou",
+"start": 24.12,
+"end": 24.32
+},
+{
+"word": "o",
+"start": 24.36,
+"end": 24.4
+},
+{
+"word": "guardanapo",
+"start": 24.52,
+"end": 24.96
+},
+{
+"word": "do",
+"start": 25.0,
+"end": 25.04
+},
+{
+"word": "rosto.",
+"start": 25.12,
+"end": 25.76
+},
+{
+"word": "O",
+"start": 25.8,
+"end": 25.84
+},
+{
+"word": "nariz",
+"start": 25.92,
+"end": 26.24
 },
 {
 "word": "dela",
-"start": 36.42,
-"end": 36.8
+"start": 26.32,
+"end": 26.72
+},
+{
+"word": "era",
+"start": 26.84,
+"end": 26.96
+},
+{
+"word": "maior",
+"start": 27.04,
+"end": 27.36
+},
+{
+"word": "que",
+"start": 27.44,
+"end": 27.52
+},
+{
+"word": "o",
+"start": 27.56,
+"end": 27.6
+},
+{
+"word": "meu.",
+"start": 27.68,
+"end": 28.32
+},
+{
+"word": "Qual",
+"start": 28.4,
+"end": 28.48
+},
+{
+"word": "a",
+"start": 28.56,
+"end": 28.6
+},
+{
+"word": "maior",
+"start": 28.64,
+"end": 28.88
+},
+{
+"word": "mentira",
+"start": 28.96,
+"end": 29.44
+},
+{
+"word": "que",
+"start": 29.52,
+"end": 29.6
+},
+{
+"word": "você",
+"start": 29.68,
+"end": 29.84
+},
+{
+"word": "já",
+"start": 29.92,
+"end": 30.0
+},
+{
+"word": "contou",
+"start": 30.12,
+"end": 30.4
+},
+{
+"word": "num",
+"start": 30.48,
+"end": 30.56
+},
+{
+"word": "encontro?",
+"start": 30.64,
+"end": 31.28
 }
 ]

@@ -28,12 +28,963 @@
   {
    "id": "n01",
    "start": "start",
-   "end": "c1+1.7",
-   "set": "prefeituraV",
+   "end": "c1+1.6",
+   "set": "restaurante",
    "pacing": false,
    "actors": {
-    "prefeito": {
+    "namorado": {
+     "x": 540,
+     "facing": "right",
+     "view": "front",
+     "emotion": "scared",
+     "scale": 1.0,
+     "life": false
+    }
+   },
+   "objects": {
+    "toc": {
+     "kind": "onoma",
+     "x": 580,
+     "y": 1105,
+     "scale": 0.38,
+     "z": 9,
+     "label": "TOC!",
+     "hidden": false
+    },
+    "reg": {
+     "kind": "regua",
+     "x": 635,
+     "y": 1365,
+     "scale": 0.26,
+     "z": 9,
+     "label": "3 cm",
+     "hidden": false
+    },
+    "nose": {
+     "kind": "nariz",
+     "x": 540,
+     "y": 1190,
+     "scale": 0.3,
+     "z": 8,
+     "label": "110"
+    },
+    "cart": {
+     "kind": "cartazM",
+     "x": 860,
+     "y": 1060,
+     "scale": 0.7,
+     "z": -0.6
+    }
+   },
+   "beats": [
+    {
+     "at": "+0",
+     "do": "grade",
+     "grade": "vela",
+     "until": "end",
+     "opacity": 0.22
+    },
+    {
+     "at": "+0",
+     "do": "sfx",
+     "sound": "syn_whoosh",
+     "volume": 0.1
+    },
+    {
+     "at": "+0",
+     "do": "obj",
+     "object": "nose",
+     "scale": 1.0,
+     "dur": 0.27,
+     "ease": "outBack"
+    },
+    {
+     "at": "+0",
+     "do": "obj",
+     "object": "toc",
+     "opacity": 1,
+     "dur": 0.01
+    },
+    {
+     "at": "+0",
+     "do": "obj",
+     "object": "reg",
+     "opacity": 1,
+     "dur": 0.01
+    },
+    {
+     "at": "+0",
+     "do": "sfx",
+     "sound": "nariz_toc",
+     "volume": 0.85
+    },
+    {
+     "at": "+0.12",
+     "do": "fx",
+     "fx": "flash2"
+    }
+   ],
+   "camera": [
+    {
+     "at": "+0",
+     "move": "cut",
+     "target": [
+      560,
+      1210
+     ],
+     "zoom": 4.0,
+     "lag": 0
+    },
+    {
+     "at": "+0",
+     "shake": 6,
+     "frames": 8
+    },
+    {
+     "at": "+0.3",
+     "move": "emotional",
+     "target": [
+      560,
+      1210
+     ],
+     "zoom": 4.4
+    }
+   ],
+   "captions": "low"
+  },
+  {
+   "id": "n02",
+   "start": "c1+1.6",
+   "end": "c2",
+   "set": "cafe",
+   "pacing": false,
+   "actors": {
+    "namorado": {
+     "x": 540,
+     "facing": "right",
+     "view": "front",
+     "emotion": "nervous",
+     "scale": 1.0,
+     "life": false
+    }
+   },
+   "objects": {
+    "nose": {
+     "kind": "nariz",
+     "x": 540,
+     "y": 1190,
+     "scale": 1,
+     "z": 8,
+     "label": "110"
+    },
+    "mesa": {
+     "kind": "mesaDois",
+     "x": 540,
+     "y": 1560,
+     "scale": 1,
+     "z": 7
+    },
+    "vela": {
+     "kind": "vela",
+     "x": 800,
+     "y": 1540,
+     "scale": 0.8,
+     "z": 8
+    }
+   },
+   "beats": [
+    {
+     "at": "+0",
+     "do": "grade",
+     "grade": "vela",
+     "until": "end",
+     "opacity": 0.22
+    },
+    {
+     "at": "+0",
+     "do": "sfx",
+     "sound": "syn_whoosh",
+     "volume": 0.1
+    },
+    {
+     "at": "+0.1",
+     "do": "fx",
+     "actor": "namorado",
+     "fx": "sweat",
+     "frames": 40
+    }
+   ],
+   "camera": [
+    {
+     "at": "+0",
+     "move": "cut",
+     "target": [
+      580,
+      1250
+     ],
+     "zoom": 3.2,
+     "lag": 0
+    },
+    {
+     "at": "+0.05",
+     "move": "emotional",
+     "target": [
+      580,
+      1250
+     ],
+     "zoom": 3.52
+    }
+   ],
+   "captions": "low"
+  },
+  {
+   "id": "n03",
+   "start": "c2",
+   "end": "c3",
+   "set": "restaurante",
+   "pacing": false,
+   "actors": {
+    "namorado": {
+     "x": 330,
+     "facing": "right",
+     "view": "q64",
+     "emotion": "happy",
+     "scale": 1.0,
+     "life": true
+    },
+    "namorada": {
+     "x": 760,
+     "facing": "left",
+     "view": "q64",
+     "emotion": "happy",
+     "scale": 1.0,
+     "life": true
+    }
+   },
+   "objects": {
+    "mesa": {
+     "kind": "mesaDois",
+     "x": 540,
+     "y": 1560,
+     "scale": 1,
+     "z": 7
+    },
+    "vela": {
+     "kind": "vela",
+     "x": 545,
+     "y": 1520,
+     "scale": 0.8,
+     "z": 8
+    },
+    "t1": {
+     "kind": "taca",
+     "x": 420,
+     "y": 1530,
+     "scale": 0.6,
+     "z": 8
+    },
+    "t2": {
+     "kind": "taca",
+     "x": 670,
+     "y": 1530,
+     "scale": 0.6,
+     "z": 8
+    },
+    "cart": {
+     "kind": "cartazM",
+     "x": 545,
+     "y": 900,
+     "scale": 0.6,
+     "z": -0.6
+    }
+   },
+   "beats": [
+    {
+     "at": "+0",
+     "do": "grade",
+     "grade": "vela",
+     "until": "end",
+     "opacity": 0.22
+    },
+    {
+     "at": "+0",
+     "do": "sfx",
+     "sound": "syn_whoosh",
+     "volume": 0.1
+    }
+   ],
+   "camera": [
+    {
+     "at": "+0",
+     "move": "cut",
+     "target": [
+      545,
+      1220
+     ],
+     "zoom": 1.55,
+     "lag": 0
+    },
+    {
+     "at": "+0.05",
+     "move": "emotional",
+     "target": [
+      545,
+      1220
+     ],
+     "zoom": 1.71
+    }
+   ],
+   "captions": "low"
+  },
+  {
+   "id": "n04",
+   "start": "c3",
+   "end": "c4",
+   "set": "cafe",
+   "pacing": false,
+   "actors": {
+    "namorada": {
+     "x": 540,
+     "facing": "right",
+     "view": "front",
+     "emotion": "happy",
+     "scale": 1.0,
+     "life": true
+    }
+   },
+   "objects": {
+    "mesa": {
+     "kind": "mesaDois",
+     "x": 540,
+     "y": 1560,
+     "scale": 1,
+     "z": 7
+    },
+    "t": {
+     "kind": "taca",
+     "x": 720,
+     "y": 1520,
+     "scale": 0.7,
+     "z": 8
+    },
+    "pz": {
+     "kind": "paozin",
+     "x": 380,
+     "y": 1530,
+     "scale": 0.35,
+     "z": 8
+    }
+   },
+   "beats": [
+    {
+     "at": "+0",
+     "do": "grade",
+     "grade": "vela",
+     "until": "end",
+     "opacity": 0.22
+    },
+    {
+     "at": "+0",
+     "do": "sfx",
+     "sound": "syn_whoosh",
+     "volume": 0.1
+    }
+   ],
+   "camera": [
+    {
+     "at": "+0",
+     "move": "cut",
+     "target": [
+      560,
+      1202
+     ],
+     "zoom": 4.2,
+     "lag": 0
+    },
+    {
+     "at": "+0.05",
+     "move": "emotional",
+     "target": [
+      560,
+      1202
+     ],
+     "zoom": 4.62
+    }
+   ],
+   "captions": "low"
+  },
+  {
+   "id": "n05",
+   "start": "c4",
+   "end": "c5",
+   "set": "restaurante",
+   "pacing": false,
+   "actors": {
+    "namorado": {
+     "x": 540,
+     "facing": "right",
+     "view": "front",
+     "emotion": "nervous",
+     "scale": 1.0,
+     "life": false
+    }
+   },
+   "objects": {
+    "toc": {
+     "kind": "onoma",
+     "x": 580,
+     "y": 1105,
+     "scale": 0.38,
+     "z": 9,
+     "label": "TOC!",
+     "hidden": true
+    },
+    "reg": {
+     "kind": "regua",
+     "x": 635,
+     "y": 1365,
+     "scale": 0.26,
+     "z": 9,
+     "label": "2 cm",
+     "hidden": true
+    },
+    "nose": {
+     "kind": "nariz",
+     "x": 540,
+     "y": 1190,
+     "scale": 0.02,
+     "z": 8,
+     "label": "40"
+    },
+    "rel": {
+     "kind": "relogioP",
+     "x": 830,
+     "y": 980,
+     "scale": 0.55,
+     "z": -0.6,
+     "label": "21:40"
+    }
+   },
+   "beats": [
+    {
+     "at": "+0",
+     "do": "grade",
+     "grade": "vela",
+     "until": "end",
+     "opacity": 0.22
+    },
+    {
+     "at": "+0",
+     "do": "sfx",
+     "sound": "syn_whoosh",
+     "volume": 0.1
+    },
+    {
+     "at": 8.72,
+     "do": "obj",
+     "object": "nose",
+     "scale": 1.0,
+     "dur": 0.27,
+     "ease": "outBack"
+    },
+    {
+     "at": 8.72,
+     "do": "obj",
+     "object": "toc",
+     "opacity": 1,
+     "dur": 0.01
+    },
+    {
+     "at": 8.72,
+     "do": "obj",
+     "object": "reg",
+     "opacity": 1,
+     "dur": 0.01
+    },
+    {
+     "at": 8.72,
+     "do": "sfx",
+     "sound": "nariz_toc",
+     "volume": 0.85
+    },
+    {
+     "at": 8.72,
+     "do": "fx",
+     "fx": "flash2"
+    },
+    {
+     "at": "+0.05",
+     "do": "fx",
+     "actor": "namorado",
+     "fx": "sweat",
+     "frames": 40
+    }
+   ],
+   "camera": [
+    {
+     "at": "+0",
+     "move": "cut",
+     "target": [
+      540,
+      1210
+     ],
+     "zoom": 4.0,
+     "lag": 0
+    },
+    {
+     "at": "+0.05",
+     "move": "emotional",
+     "target": [
+      540,
+      1210
+     ],
+     "zoom": 4.32
+    },
+    {
+     "at": 8.72,
+     "shake": 6,
+     "frames": 8
+    }
+   ],
+   "captions": "low"
+  },
+  {
+   "id": "n06",
+   "start": "c5",
+   "end": "c6",
+   "set": "cafe",
+   "pacing": false,
+   "actors": {
+    "namorada": {
+     "x": 540,
+     "facing": "right",
+     "view": "front",
+     "emotion": "surprised",
+     "scale": 1.0,
+     "life": true
+    }
+   },
+   "objects": {
+    "vaso": {
+     "kind": "vasoFlor",
+     "x": 830,
+     "y": 1500,
+     "scale": 0.6,
+     "z": -0.5
+    }
+   },
+   "beats": [
+    {
+     "at": "+0",
+     "do": "grade",
+     "grade": "vela",
+     "until": "end",
+     "opacity": 0.22
+    },
+    {
+     "at": "+0",
+     "do": "sfx",
+     "sound": "syn_whoosh",
+     "volume": 0.1
+    }
+   ],
+   "camera": [
+    {
+     "at": "+0",
+     "move": "cut",
+     "target": [
+      540,
+      1202
+     ],
+     "zoom": 4.4,
+     "lag": 0
+    },
+    {
+     "at": "+0.05",
+     "move": "emotional",
+     "target": [
+      540,
+      1202
+     ],
+     "zoom": 4.84
+    }
+   ],
+   "captions": "low"
+  },
+  {
+   "id": "n07",
+   "start": "c6",
+   "end": "c7",
+   "set": "restaurante",
+   "pacing": false,
+   "actors": {
+    "namorado": {
+     "x": 540,
+     "facing": "right",
+     "view": "front",
+     "emotion": "nervous",
+     "scale": 1.0,
+     "life": false
+    }
+   },
+   "objects": {
+    "toc": {
+     "kind": "onoma",
+     "x": 580,
+     "y": 1105,
+     "scale": 0.38,
+     "z": 9,
+     "label": "TOC!",
+     "hidden": true
+    },
+    "reg": {
+     "kind": "regua",
+     "x": 635,
+     "y": 1365,
+     "scale": 0.26,
+     "z": 9,
+     "label": "10 cm",
+     "hidden": true
+    },
+    "nose": {
+     "kind": "nariz",
+     "x": 540,
+     "y": 1190,
+     "scale": 0.02,
+     "z": 8,
+     "label": "110"
+    },
+    "mesa": {
+     "kind": "mesaDois",
+     "x": 540,
+     "y": 1560,
+     "scale": 1,
+     "z": 7
+    },
+    "menu": {
+     "kind": "cardapio",
+     "x": 300,
+     "y": 1540,
+     "scale": 0.6,
+     "z": 8
+    }
+   },
+   "beats": [
+    {
+     "at": "+0",
+     "do": "grade",
+     "grade": "vela",
+     "until": "end",
+     "opacity": 0.22
+    },
+    {
+     "at": "+0",
+     "do": "sfx",
+     "sound": "syn_whoosh",
+     "volume": 0.1
+    },
+    {
+     "at": 13.36,
+     "do": "obj",
+     "object": "nose",
+     "scale": 1.0,
+     "dur": 0.27,
+     "ease": "outBack"
+    },
+    {
+     "at": 13.36,
+     "do": "obj",
+     "object": "toc",
+     "opacity": 1,
+     "dur": 0.01
+    },
+    {
+     "at": 13.36,
+     "do": "obj",
+     "object": "reg",
+     "opacity": 1,
+     "dur": 0.01
+    },
+    {
+     "at": 13.36,
+     "do": "sfx",
+     "sound": "nariz_toc",
+     "volume": 0.85
+    },
+    {
+     "at": 13.36,
+     "do": "fx",
+     "fx": "flash2"
+    },
+    {
+     "at": 13.5,
+     "do": "obj",
+     "object": "menu",
+     "to": [
+      230,
+      1900
+     ],
+     "rotation": -70,
+     "dur": 0.45,
+     "ease": "inQuad"
+    },
+    {
+     "at": 13.6,
+     "do": "sfx",
+     "sound": "nariz_quebra",
+     "volume": 0.25
+    }
+   ],
+   "camera": [
+    {
+     "at": "+0",
+     "move": "cut",
+     "target": [
+      540,
+      1210
+     ],
+     "zoom": 4.0,
+     "lag": 0
+    },
+    {
+     "at": "+0.05",
+     "move": "emotional",
+     "target": [
+      540,
+      1210
+     ],
+     "zoom": 4.24
+    },
+    {
+     "at": 13.36,
+     "shake": 6,
+     "frames": 8
+    }
+   ],
+   "captions": "low"
+  },
+  {
+   "id": "n08",
+   "start": "c7",
+   "end": "c8",
+   "set": "rua",
+   "pacing": false,
+   "actors": {
+    "namorada": {
+     "x": 420,
+     "facing": "right",
+     "view": "q64",
+     "emotion": "surprised",
+     "scale": 1.0,
+     "life": true
+    }
+   },
+   "objects": {
+    "jan": {
+     "kind": "janela",
+     "x": 690,
+     "y": 1500,
+     "scale": 0.6,
+     "z": -0.5
+    },
+    "car": {
+     "kind": "carro",
+     "x": 700,
+     "y": 1390,
+     "scale": 0.42,
+     "z": -0.4
+    }
+   },
+   "beats": [
+    {
+     "at": "+0",
+     "do": "grade",
+     "grade": "vela",
+     "until": "end",
+     "opacity": 0.22
+    },
+    {
+     "at": "+0",
+     "do": "sfx",
+     "sound": "syn_whoosh",
+     "volume": 0.1
+    }
+   ],
+   "camera": [
+    {
+     "at": "+0",
+     "move": "cut",
+     "target": [
+      540,
+      1220
+     ],
+     "zoom": 2.4,
+     "lag": 0
+    },
+    {
+     "at": "+0.05",
+     "move": "emotional",
+     "target": [
+      540,
+      1220
+     ],
+     "zoom": 2.64
+    }
+   ],
+   "captions": "low"
+  },
+  {
+   "id": "n09",
+   "start": "c8",
+   "end": "c9",
+   "set": "restaurante",
+   "pacing": false,
+   "actors": {
+    "namorado": {
      "x": 440,
+     "facing": "right",
+     "view": "front",
+     "emotion": "scared",
+     "scale": 1.0,
+     "life": false
+    }
+   },
+   "objects": {
+    "toc": {
+     "kind": "onoma",
+     "x": 610,
+     "y": 1050,
+     "scale": 0.5,
+     "z": 9,
+     "label": "TOC! GIGANTE",
+     "hidden": true
+    },
+    "reg": {
+     "kind": "regua",
+     "x": 670,
+     "y": 1450,
+     "scale": 0.36,
+     "z": 9,
+     "label": "40 cm",
+     "hidden": true
+    },
+    "nose": {
+     "kind": "nariz",
+     "x": 440,
+     "y": 1190,
+     "scale": 0.02,
+     "z": 8,
+     "label": "420"
+    },
+    "mesa": {
+     "kind": "mesaDois",
+     "x": 540,
+     "y": 1560,
+     "scale": 1,
+     "z": 7
+    },
+    "vela": {
+     "kind": "vela",
+     "x": 800,
+     "y": 1540,
+     "scale": 0.8,
+     "z": 8
+    }
+   },
+   "beats": [
+    {
+     "at": "+0",
+     "do": "grade",
+     "grade": "vela",
+     "until": "end",
+     "opacity": 0.22
+    },
+    {
+     "at": "+0",
+     "do": "sfx",
+     "sound": "syn_whoosh",
+     "volume": 0.1
+    },
+    {
+     "at": 17.12,
+     "do": "obj",
+     "object": "nose",
+     "scale": 1.0,
+     "dur": 0.27,
+     "ease": "outBack"
+    },
+    {
+     "at": 17.12,
+     "do": "obj",
+     "object": "toc",
+     "opacity": 1,
+     "dur": 0.01
+    },
+    {
+     "at": 17.12,
+     "do": "obj",
+     "object": "reg",
+     "opacity": 1,
+     "dur": 0.01
+    },
+    {
+     "at": 17.12,
+     "do": "sfx",
+     "sound": "nariz_toc",
+     "volume": 0.85
+    },
+    {
+     "at": 17.12,
+     "do": "fx",
+     "fx": "flash2"
+    },
+    {
+     "at": 17.4,
+     "do": "obj",
+     "object": "vela",
+     "to": [
+      880,
+      1700
+     ],
+     "rotation": 90,
+     "dur": 0.3,
+     "ease": "inQuad"
+    },
+    {
+     "at": 17.45,
+     "do": "sfx",
+     "sound": "nariz_taca",
+     "volume": 0.6
+    }
+   ],
+   "camera": [
+    {
+     "at": "+0",
+     "move": "cut",
+     "target": [
+      620,
+      1230
+     ],
+     "zoom": 2.0,
+     "lag": 0
+    },
+    {
+     "at": 17.12,
+     "shake": 6,
+     "frames": 8
+    }
+   ],
+   "captions": "low"
+  },
+  {
+   "id": "n10",
+   "start": "c9",
+   "end": 19.9,
+   "set": "cafe",
+   "pacing": false,
+   "actors": {
+    "namorado": {
+     "x": 420,
      "facing": "right",
      "view": "front",
      "emotion": "scared",
@@ -44,43 +995,57 @@
    "objects": {
     "nose": {
      "kind": "nariz",
-     "x": 441,
-     "y": 1125,
+     "x": 420,
+     "y": 1190,
      "scale": 1,
      "z": 8,
-     "label": "480"
+     "label": "420"
     },
-    "porta": {
-     "kind": "portaTrinca",
-     "x": 900,
-     "y": 1600,
-     "scale": 0.95,
-     "z": -0.5
+    "mesa": {
+     "kind": "mesaDois",
+     "x": 540,
+     "y": 1560,
+     "scale": 1,
+     "z": 7
+    },
+    "vaso": {
+     "kind": "vasoFlor",
+     "x": 690,
+     "y": 1540,
+     "scale": 0.6,
+     "z": 8
     }
    },
    "beats": [
     {
      "at": "+0",
      "do": "grade",
-     "grade": "quente",
+     "grade": "vela",
      "until": "end",
-     "opacity": 0.15
+     "opacity": 0.22
     },
     {
      "at": "+0",
      "do": "sfx",
      "sound": "syn_whoosh",
-     "volume": 0.12
+     "volume": 0.1
     },
     {
-     "at": "+0.05",
-     "do": "fx",
-     "fx": "flash2"
+     "at": 18.0,
+     "do": "obj",
+     "object": "vaso",
+     "to": [
+      760,
+      1820
+     ],
+     "rotation": 95,
+     "dur": 0.4,
+     "ease": "inQuad"
     },
     {
-     "at": "+0.05",
+     "at": 18.25,
      "do": "sfx",
-     "sound": "nariz_toc",
+     "sound": "nariz_taca",
      "volume": 0.7
     }
    ],
@@ -89,23 +1054,32 @@
      "at": "+0",
      "move": "cut",
      "target": [
-      680,
-      1180
+      540,
+      1230
      ],
-     "zoom": 1.35,
+     "zoom": 2.2,
      "lag": 0
+    },
+    {
+     "at": "+0.05",
+     "move": "emotional",
+     "target": [
+      540,
+      1230
+     ],
+     "zoom": 2.42
     }
    ],
    "captions": "low"
   },
   {
-   "id": "n02",
-   "start": "c1+1.7",
-   "end": "c2",
-   "set": "praca",
+   "id": "n11",
+   "start": 19.9,
+   "end": "c10",
+   "set": "restaurante",
    "pacing": false,
    "actors": {
-    "multado": {
+    "garcom": {
      "x": 540,
      "facing": "right",
      "view": "front",
@@ -115,21 +1089,34 @@
     }
    },
    "objects": {
-    "o": {
-     "kind": "onoma",
-     "x": 800,
-     "y": 740,
-     "scale": 0.9,
-     "z": 9,
-     "label": "PRESO!"
+    "ext": {
+     "kind": "extintor",
+     "x": 720,
+     "y": 1560,
+     "scale": 0.7,
+     "z": 6
     }
    },
    "beats": [
     {
      "at": "+0",
+     "do": "grade",
+     "grade": "vela",
+     "until": "end",
+     "opacity": 0.22
+    },
+    {
+     "at": "+0",
      "do": "sfx",
      "sound": "syn_whoosh",
-     "volume": 0.12
+     "volume": 0.1
+    },
+    {
+     "at": "+0.05",
+     "do": "fx",
+     "actor": "garcom",
+     "fx": "wideEyes",
+     "frames": 30
     },
     {
      "at": "+0.05",
@@ -147,696 +1134,34 @@
     {
      "at": "+0",
      "move": "cut",
-     "target": "multado.head",
-     "zoom": 3.0,
+     "target": [
+      560,
+      1150
+     ],
+     "zoom": 3.2,
      "lag": 0
     },
     {
-     "at": "+0.1",
+     "at": "+0.05",
      "move": "emotional",
-     "target": "multado.head",
-     "zoom": 3.21
-    }
-   ],
-   "captions": "low"
-  },
-  {
-   "id": "n03",
-   "start": "c2",
-   "end": "c3",
-   "set": "oficina",
-   "pacing": false,
-   "actors": {
-    "pai": {
-     "x": 540,
-     "facing": "right",
-     "view": "front",
-     "emotion": "surprised",
-     "scale": 1.0,
-     "life": false
-    }
-   },
-   "objects": {
-    "nose": {
-     "kind": "nariz",
-     "x": 541,
-     "y": 1122,
-     "scale": 0.12,
-     "z": 8,
-     "label": "260"
-    },
-    "toc": {
-     "kind": "onoma",
-     "x": 660,
-     "y": 972,
-     "scale": 0.55,
-     "z": 9,
-     "label": "TOC TOC",
-     "hidden": true
-    },
-    "reg": {
-     "kind": "regua",
-     "x": 790,
-     "y": 1422,
-     "scale": 0.4,
-     "z": 6,
-     "label": "M",
-     "hidden": true
-    }
-   },
-   "beats": [
-    {
-     "at": "+0",
-     "do": "sfx",
-     "sound": "syn_whoosh",
-     "volume": 0.12
-    },
-    {
-     "at": "+0.1",
-     "do": "obj",
-     "object": "nose",
-     "scale": 1.0,
-     "dur": 0.23,
-     "ease": "outBack"
-    },
-    {
-     "at": "+0.1",
-     "do": "obj",
-     "object": "toc",
-     "opacity": 1,
-     "dur": 0.01
-    },
-    {
-     "at": "+0.1",
-     "do": "obj",
-     "object": "reg",
-     "opacity": 1,
-     "dur": 0.01
-    },
-    {
-     "at": "+0.1",
-     "do": "sfx",
-     "sound": "nariz_toc",
-     "volume": 0.8
-    },
-    {
-     "at": "+0.1",
-     "do": "fx",
-     "fx": "flash2"
-    },
-    {
-     "at": "+0.1",
-     "do": "sfx",
-     "sound": "syn_pop",
-     "volume": 0.35
-    },
-    {
-     "at": "+0.5",
-     "do": "sfx",
-     "sound": "nariz_toc",
-     "volume": 0.7
-    }
-   ],
-   "camera": [
-    {
-     "at": "+0",
-     "move": "cut",
      "target": [
-      660,
+      560,
       1150
      ],
-     "zoom": 2.4,
-     "lag": 0
+     "zoom": 3.52
     }
    ],
    "captions": "low"
   },
   {
-   "id": "n04",
-   "start": "c3",
-   "end": "c4",
-   "set": "rua",
+   "id": "n12",
+   "start": "c10",
+   "end": "c11",
+   "set": "restaurante",
    "pacing": false,
    "actors": {
-    "padeiro": {
-     "x": 540,
-     "facing": "right",
-     "view": "front",
-     "emotion": "happy",
-     "scale": 1.0,
-     "life": true
-    }
-   },
-   "objects": {
-    "pl": {
-     "kind": "placaT",
-     "x": 540,
-     "y": 760,
-     "scale": 1,
-     "z": -0.5,
-     "label": "OFICINA DO TADEU"
-    },
-    "cart": {
-     "kind": "cartazM",
-     "x": 880,
-     "y": 1180,
-     "scale": 0.9,
-     "z": -0.6
-    },
-    "sw": {
-     "kind": "serraMao",
-     "x": 700,
-     "y": 1330,
-     "scale": 0.9,
-     "z": 6
-    }
-   },
-   "beats": [
-    {
-     "at": "+0",
-     "do": "sfx",
-     "sound": "syn_whoosh",
-     "volume": 0.12
-    }
-   ],
-   "camera": [
-    {
-     "at": "+0",
-     "move": "cut",
-     "target": [
-      540,
-      1270
-     ],
-     "zoom": 1.85,
-     "lag": 0
-    }
-   ],
-   "captions": "low"
-  },
-  {
-   "id": "n05",
-   "start": "c4",
-   "end": "c4+2.3",
-   "set": "loja",
-   "pacing": false,
-   "actors": {},
-   "objects": {
-    "tab": {
-     "kind": "tabela",
-     "x": 540,
-     "y": 1480,
-     "scale": 0.78,
-     "z": -0.5
-    },
-    "pz": {
-     "kind": "paozin",
-     "x": 830,
-     "y": 700,
-     "scale": 0.7,
-     "z": -0.4
-    }
-   },
-   "beats": [
-    {
-     "at": "+0",
-     "do": "sfx",
-     "sound": "syn_whoosh",
-     "volume": 0.12
-    }
-   ],
-   "camera": [
-    {
-     "at": "+0",
-     "move": "cut",
-     "target": [
-      540,
-      1060
-     ],
-     "zoom": 1.5,
-     "lag": 0
-    }
-   ],
-   "captions": "low"
-  },
-  {
-   "id": "n06",
-   "start": "c4+2.3",
-   "end": "c5",
-   "set": "oficina",
-   "pacing": false,
-   "actors": {
-    "padeiro": {
-     "x": 540,
-     "facing": "right",
-     "view": "front",
-     "emotion": "surprised",
-     "scale": 1.0,
-     "life": false
-    }
-   },
-   "objects": {
-    "nose": {
-     "kind": "nariz",
-     "x": 541,
-     "y": 1125,
-     "scale": 0.12,
-     "z": 8,
-     "label": "150"
-    },
-    "toc": {
-     "kind": "onoma",
-     "x": 660,
-     "y": 975,
-     "scale": 0.55,
-     "z": 9,
-     "label": "TOC!",
-     "hidden": true
-    },
-    "reg": {
-     "kind": "regua",
-     "x": 790,
-     "y": 1425,
-     "scale": 0.4,
-     "z": 6,
-     "label": "P → G",
-     "hidden": true
-    }
-   },
-   "beats": [
-    {
-     "at": "+0",
-     "do": "sfx",
-     "sound": "syn_whoosh",
-     "volume": 0.12
-    },
-    {
-     "at": "+0.3",
-     "do": "obj",
-     "object": "nose",
-     "scale": 1.0,
-     "dur": 0.23,
-     "ease": "outBack"
-    },
-    {
-     "at": "+0.3",
-     "do": "obj",
-     "object": "toc",
-     "opacity": 1,
-     "dur": 0.01
-    },
-    {
-     "at": "+0.3",
-     "do": "obj",
-     "object": "reg",
-     "opacity": 1,
-     "dur": 0.01
-    },
-    {
-     "at": "+0.3",
-     "do": "sfx",
-     "sound": "nariz_toc",
-     "volume": 0.8
-    },
-    {
-     "at": "+0.3",
-     "do": "fx",
-     "fx": "flash2"
-    },
-    {
-     "at": "+0.3",
-     "do": "sfx",
-     "sound": "syn_pop",
-     "volume": 0.35
-    }
-   ],
-   "camera": [
-    {
-     "at": "+0",
-     "move": "cut",
-     "target": [
-      640,
-      1150
-     ],
-     "zoom": 2.4,
-     "lag": 0
-    }
-   ],
-   "captions": "low"
-  },
-  {
-   "id": "n07",
-   "start": "c5",
-   "end": "c6",
-   "set": "sala",
-   "pacing": false,
-   "actors": {
-    "pai": {
-     "x": 540,
-     "facing": "right",
-     "view": "front",
-     "emotion": "nervous",
-     "scale": 1.0,
-     "life": false
-    }
-   },
-   "objects": {
-    "nose": {
-     "kind": "nariz",
-     "x": 541,
-     "y": 1122,
-     "scale": 0.12,
-     "z": 8,
-     "label": "40"
-    },
-    "toc": {
-     "kind": "onoma",
-     "x": 660,
-     "y": 972,
-     "scale": 0.55,
-     "z": 9,
-     "label": "TOC!",
-     "hidden": true
-    },
-    "reg": {
-     "kind": "regua",
-     "x": 790,
-     "y": 1422,
-     "scale": 0.4,
-     "z": 6,
-     "label": "2 cm",
-     "hidden": true
-    },
-    "rel": {
-     "kind": "relogioP",
-     "x": 220,
-     "y": 760,
-     "scale": 0.8,
-     "z": -0.5,
-     "label": "20:00"
-    }
-   },
-   "beats": [
-    {
-     "at": "+0",
-     "do": "sfx",
-     "sound": "syn_whoosh",
-     "volume": 0.12
-    },
-    {
-     "at": "+0.25",
-     "do": "obj",
-     "object": "nose",
-     "scale": 1.0,
-     "dur": 0.23,
-     "ease": "outBack"
-    },
-    {
-     "at": "+0.25",
-     "do": "obj",
-     "object": "toc",
-     "opacity": 1,
-     "dur": 0.01
-    },
-    {
-     "at": "+0.25",
-     "do": "obj",
-     "object": "reg",
-     "opacity": 1,
-     "dur": 0.01
-    },
-    {
-     "at": "+0.25",
-     "do": "sfx",
-     "sound": "nariz_toc",
-     "volume": 0.8
-    },
-    {
-     "at": "+0.25",
-     "do": "fx",
-     "fx": "flash2"
-    },
-    {
-     "at": "+0.25",
-     "do": "sfx",
-     "sound": "syn_pop",
-     "volume": 0.35
-    }
-   ],
-   "camera": [
-    {
-     "at": "+0",
-     "move": "cut",
-     "target": [
-      640,
-      1150
-     ],
-     "zoom": 2.4,
-     "lag": 0
-    }
-   ],
-   "captions": "low"
-  },
-  {
-   "id": "n08",
-   "start": "c6",
-   "end": "c7",
-   "set": "quarto",
-   "pacing": false,
-   "actors": {
-    "maeMenino": {
-     "x": 540,
-     "facing": "right",
-     "view": "front",
-     "emotion": "nervous",
-     "scale": 1.0,
-     "life": false
-    }
-   },
-   "objects": {
-    "nose": {
-     "kind": "nariz",
-     "x": 541,
-     "y": 1140,
-     "scale": 0.12,
-     "z": 8,
-     "label": "90"
-    },
-    "toc": {
-     "kind": "onoma",
-     "x": 660,
-     "y": 990,
-     "scale": 0.55,
-     "z": 9,
-     "label": "TOC!",
-     "hidden": true
-    },
-    "reg": {
-     "kind": "regua",
-     "x": 790,
-     "y": 1440,
-     "scale": 0.4,
-     "z": 6,
-     "label": "5 cm",
-     "hidden": true
-    },
-    "bal": {
-     "kind": "baloes",
-     "x": 220,
-     "y": 900,
-     "scale": 0.7,
-     "z": -0.4,
-     "label": "Oi?|Tá aí??|✓✓ lida"
-    }
-   },
-   "beats": [
-    {
-     "at": "+0",
-     "do": "sfx",
-     "sound": "syn_whoosh",
-     "volume": 0.12
-    },
-    {
-     "at": "+0.25",
-     "do": "obj",
-     "object": "nose",
-     "scale": 1.0,
-     "dur": 0.23,
-     "ease": "outBack"
-    },
-    {
-     "at": "+0.25",
-     "do": "obj",
-     "object": "toc",
-     "opacity": 1,
-     "dur": 0.01
-    },
-    {
-     "at": "+0.25",
-     "do": "obj",
-     "object": "reg",
-     "opacity": 1,
-     "dur": 0.01
-    },
-    {
-     "at": "+0.25",
-     "do": "sfx",
-     "sound": "nariz_toc",
-     "volume": 0.8
-    },
-    {
-     "at": "+0.25",
-     "do": "fx",
-     "fx": "flash2"
-    },
-    {
-     "at": "+0.25",
-     "do": "sfx",
-     "sound": "syn_pop",
-     "volume": 0.35
-    }
-   ],
-   "camera": [
-    {
-     "at": "+0",
-     "move": "cut",
-     "target": [
-      640,
-      1150
-     ],
-     "zoom": 2.4,
-     "lag": 0
-    }
-   ],
-   "captions": "low"
-  },
-  {
-   "id": "n09",
-   "start": "c7",
-   "end": "c8",
-   "set": "bar",
-   "pacing": false,
-   "actors": {
-    "multado": {
-     "x": 540,
-     "facing": "right",
-     "view": "front",
-     "emotion": "happy",
-     "scale": 1.0,
-     "life": false
-    }
-   },
-   "objects": {
-    "nose": {
-     "kind": "nariz",
-     "x": 541,
-     "y": 1125,
-     "scale": 0.12,
-     "z": 8,
-     "label": "200"
-    },
-    "toc": {
-     "kind": "onoma",
-     "x": 660,
-     "y": 975,
-     "scale": 0.55,
-     "z": 9,
-     "label": "TOC!",
-     "hidden": true
-    },
-    "reg": {
-     "kind": "regua",
-     "x": 790,
-     "y": 1425,
-     "scale": 0.4,
-     "z": 6,
-     "label": "10 cm",
-     "hidden": true
-    },
-    "cp": {
-     "kind": "copos",
-     "x": 540,
-     "y": 1640,
-     "scale": 1.2,
-     "z": 6
-    },
-    "cop": {
-     "kind": "copos",
-     "x": 742,
-     "y": 1180,
-     "scale": 0.25,
-     "z": 9
-    }
-   },
-   "beats": [
-    {
-     "at": "+0",
-     "do": "sfx",
-     "sound": "syn_whoosh",
-     "volume": 0.12
-    },
-    {
-     "at": "+0.25",
-     "do": "obj",
-     "object": "nose",
-     "scale": 1.0,
-     "dur": 0.23,
-     "ease": "outBack"
-    },
-    {
-     "at": "+0.25",
-     "do": "obj",
-     "object": "toc",
-     "opacity": 1,
-     "dur": 0.01
-    },
-    {
-     "at": "+0.25",
-     "do": "obj",
-     "object": "reg",
-     "opacity": 1,
-     "dur": 0.01
-    },
-    {
-     "at": "+0.25",
-     "do": "sfx",
-     "sound": "nariz_toc",
-     "volume": 0.8
-    },
-    {
-     "at": "+0.25",
-     "do": "fx",
-     "fx": "flash2"
-    },
-    {
-     "at": "+0.25",
-     "do": "sfx",
-     "sound": "syn_pop",
-     "volume": 0.35
-    }
-   ],
-   "camera": [
-    {
-     "at": "+0",
-     "move": "cut",
-     "target": [
-      660,
-      1150
-     ],
-     "zoom": 2.4,
-     "lag": 0
-    }
-   ],
-   "captions": "low"
-  },
-  {
-   "id": "n10",
-   "start": "c8",
-   "end": "c8+2.2",
-   "set": "rua",
-   "pacing": false,
-   "actors": {
-    "senhor": {
-     "x": 540,
+    "namorado": {
+     "x": 440,
      "facing": "right",
      "view": "front",
      "emotion": "sad",
@@ -847,27 +1172,40 @@
    "objects": {
     "nose": {
      "kind": "nariz",
-     "x": 541,
-     "y": 1192,
+     "x": 440,
+     "y": 1190,
      "scale": 1,
      "z": 8,
-     "label": "120"
+     "label": "420"
     },
-    "pl": {
-     "kind": "sign",
-     "x": 860,
+    "door": {
+     "kind": "portaRest",
+     "x": 870,
      "y": 1600,
-     "scale": 1,
-     "z": -0.5,
-     "label": "R. SEIS SETE|67"
+     "scale": 0.6,
+     "z": -0.6
     }
    },
    "beats": [
     {
      "at": "+0",
+     "do": "grade",
+     "grade": "vela",
+     "until": "end",
+     "opacity": 0.22
+    },
+    {
+     "at": "+0",
      "do": "sfx",
      "sound": "syn_whoosh",
-     "volume": 0.12
+     "volume": 0.1
+    },
+    {
+     "at": "+0.1",
+     "do": "fx",
+     "actor": "namorado",
+     "fx": "blush",
+     "frames": 40
     }
    ],
    "camera": [
@@ -875,23 +1213,32 @@
      "at": "+0",
      "move": "cut",
      "target": [
-      540,
-      1270
+      510,
+      1220
      ],
-     "zoom": 1.85,
+     "zoom": 2.6,
      "lag": 0
+    },
+    {
+     "at": "+0.05",
+     "move": "emotional",
+     "target": [
+      510,
+      1220
+     ],
+     "zoom": 2.86
     }
    ],
    "captions": "low"
   },
   {
-   "id": "n11",
-   "start": "c8+2.2",
-   "end": "c9",
-   "set": "feira",
+   "id": "n13",
+   "start": "c11",
+   "end": "c12",
+   "set": "cafe",
    "pacing": false,
    "actors": {
-    "senhora": {
+    "namorada": {
      "x": 540,
      "facing": "right",
      "view": "front",
@@ -901,75 +1248,38 @@
     }
    },
    "objects": {
-    "nose": {
-     "kind": "nariz",
-     "x": 541,
-     "y": 1192,
-     "scale": 1,
-     "z": 8,
-     "label": "110"
+    "guard": {
+     "kind": "guardanapo",
+     "x": 545,
+     "y": 1345,
+     "scale": 0.5,
+     "z": 9
     }
    },
    "beats": [
     {
      "at": "+0",
-     "do": "sfx",
-     "sound": "syn_whoosh",
-     "volume": 0.12
-    }
-   ],
-   "camera": [
-    {
-     "at": "+0",
-     "move": "cut",
-     "target": [
-      600,
-      1250
-     ],
-     "zoom": 1.9,
-     "lag": 0
-    }
-   ],
-   "captions": "low"
-  },
-  {
-   "id": "n12",
-   "start": "c9",
-   "end": 23.6,
-   "set": "praca_d",
-   "pacing": false,
-   "actors": {
-    "prefeito": {
-     "x": 540,
-     "facing": "right",
-     "view": "front",
-     "emotion": "happy",
-     "scale": 1.0,
-     "life": true
-    }
-   },
-   "objects": {
-    "pal": {
-     "kind": "palanque",
-     "x": 540,
-     "y": 1700,
-     "scale": 1,
-     "z": 7
+     "do": "grade",
+     "grade": "vela",
+     "until": "end",
+     "opacity": 0.22
     },
-    "tr": {
-     "kind": "trofeu",
-     "x": 860,
-     "y": 1500,
-     "scale": 0.6,
-     "z": 6
-    }
-   },
-   "beats": [
     {
      "at": "+0",
      "do": "sfx",
      "sound": "syn_whoosh",
-     "volume": 0.12
+     "volume": 0.1
+    },
+    {
+     "at": 24.3,
+     "do": "obj",
+     "object": "guard",
+     "to": [
+      545,
+      1650
+     ],
+     "dur": 0.5,
+     "ease": "outQuad"
     }
    ],
    "camera": [
@@ -978,23 +1288,32 @@
      "move": "cut",
      "target": [
       540,
-      1200
+      1202
      ],
-     "zoom": 1.85,
+     "zoom": 4.0,
      "lag": 0
+    },
+    {
+     "at": "+0.05",
+     "move": "emotional",
+     "target": [
+      540,
+      1202
+     ],
+     "zoom": 4.32
     }
    ],
    "captions": "low"
   },
   {
-   "id": "n13",
-   "start": 23.6,
-   "end": "c10",
-   "set": "praca",
+   "id": "n14",
+   "start": "c12",
+   "end": "c13",
+   "set": "restaurante",
    "pacing": false,
    "actors": {
-    "prefeito": {
-     "x": 360,
+    "namorada": {
+     "x": 440,
      "facing": "right",
      "view": "front",
      "emotion": "happy",
@@ -1003,84 +1322,93 @@
     }
    },
    "objects": {
-    "nose": {
-     "kind": "nariz",
-     "x": 361,
-     "y": 1125,
-     "scale": 0.12,
-     "z": 8,
-     "label": "520"
-    },
     "toc": {
      "kind": "onoma",
-     "x": 640,
-     "y": 900,
-     "scale": 0.6,
+     "x": 610,
+     "y": 1042,
+     "scale": 0.5,
      "z": 9,
-     "label": "TOC GIGANTE!",
+     "label": "TOC! GIGANTE",
      "hidden": true
     },
     "reg": {
      "kind": "regua",
-     "x": 860,
-     "y": 1720,
-     "scale": 0.7,
-     "z": 6,
-     "label": "4 m",
+     "x": 670,
+     "y": 1442,
+     "scale": 0.36,
+     "z": 9,
+     "label": "1 m+",
      "hidden": true
+    },
+    "nose": {
+     "kind": "nariz",
+     "x": 440,
+     "y": 1182,
+     "scale": 0.02,
+     "z": 8,
+     "label": "520"
+    },
+    "nose0": {
+     "kind": "nariz",
+     "x": 440,
+     "y": 1182,
+     "scale": 0.2,
+     "z": 7.9,
+     "label": "520"
     }
    },
    "beats": [
     {
      "at": "+0",
-     "do": "sfx",
-     "sound": "syn_whoosh",
-     "volume": 0.12
+     "do": "grade",
+     "grade": "vela",
+     "until": "end",
+     "opacity": 0.22
     },
     {
-     "at": "+0.25",
+     "at": "+0",
+     "do": "sfx",
+     "sound": "syn_whoosh",
+     "volume": 0.1
+    },
+    {
+     "at": 26.0,
      "do": "obj",
      "object": "nose",
      "scale": 1.0,
-     "dur": 0.23,
+     "dur": 0.27,
      "ease": "outBack"
     },
     {
-     "at": "+0.25",
+     "at": 26.0,
      "do": "obj",
      "object": "toc",
      "opacity": 1,
      "dur": 0.01
     },
     {
-     "at": "+0.25",
+     "at": 26.0,
      "do": "obj",
      "object": "reg",
      "opacity": 1,
      "dur": 0.01
     },
     {
-     "at": "+0.25",
+     "at": 26.0,
      "do": "sfx",
      "sound": "nariz_toc",
-     "volume": 0.8
+     "volume": 0.85
     },
     {
-     "at": "+0.25",
+     "at": 26.0,
      "do": "fx",
      "fx": "flash2"
     },
     {
-     "at": "+0.25",
+     "at": 26.2,
      "do": "sfx",
-     "sound": "syn_pop",
+     "sound": "nariz_risada",
      "volume": 0.35
-    },
-    {
-     "at": "+0.3",
-     "do": "sfx",
-     "sound": "nariz_quebra",
-     "volume": 0.3
     }
    ],
    "camera": [
@@ -1089,193 +1417,37 @@
      "move": "cut",
      "target": [
       620,
-      1150
+      1230
      ],
-     "zoom": 1.4,
+     "zoom": 2.0,
      "lag": 0
-    }
-   ],
-   "captions": "low"
-  },
-  {
-   "id": "n14",
-   "start": "c10",
-   "end": "c11",
-   "set": "oficinaNoite",
-   "pacing": false,
-   "actors": {
-    "padeiro": {
-     "x": 540,
-     "facing": "right",
-     "view": "front",
-     "emotion": "scared",
-     "scale": 1.0,
-     "life": true
-    }
-   },
-   "objects": {
-    "sq": {
-     "kind": "serraQuebrada",
-     "x": 720,
-     "y": 1330,
-     "scale": 1,
-     "z": 6
-    },
-    "o": {
-     "kind": "onoma",
-     "x": 800,
-     "y": 760,
-     "scale": 0.9,
-     "z": 9,
-     "label": "CRAC!",
-     "hidden": true
-    }
-   },
-   "beats": [
-    {
-     "at": "+0",
-     "do": "sfx",
-     "sound": "syn_whoosh",
-     "volume": 0.12
     },
     {
-     "at": "+0.2",
-     "do": "sfx",
-     "sound": "nariz_serra",
-     "volume": 0.5
-    },
-    {
-     "at": 27.64,
-     "do": "obj",
-     "object": "o",
-     "opacity": 1,
-     "dur": 0.01
-    },
-    {
-     "at": 27.64,
-     "do": "sfx",
-     "sound": "nariz_quebra",
-     "volume": 0.7
-    },
-    {
-     "at": 27.64,
-     "do": "fx",
-     "fx": "flash2"
-    }
-   ],
-   "camera": [
-    {
-     "at": "+0",
-     "move": "cut",
-     "target": [
-      540,
-      1270
-     ],
-     "zoom": 1.85,
-     "lag": 0
+     "at": 26.0,
+     "shake": 6,
+     "frames": 8
     }
    ],
    "captions": "low"
   },
   {
    "id": "n15",
-   "start": "c11",
-   "end": 30.64,
-   "set": "casa",
+   "start": "c13",
+   "end": "end",
+   "set": "restaurante",
    "pacing": false,
    "actors": {
-    "liaKid": {
-     "x": 540,
+    "namorado": {
+     "x": 330,
      "facing": "right",
      "view": "front",
-     "emotion": "sad",
+     "emotion": "happy",
      "scale": 1.0,
-     "life": true
-    }
-   },
-   "objects": {
-    "vaso": {
-     "kind": "vaso",
-     "x": 860,
-     "y": 1600,
-     "scale": 1,
-     "z": -0.4
-    }
-   },
-   "beats": [
-    {
-     "at": "+0",
-     "do": "sfx",
-     "sound": "syn_whoosh",
-     "volume": 0.12
-    }
-   ],
-   "camera": [
-    {
-     "at": "+0",
-     "move": "cut",
-     "target": [
-      540,
-      1330
-     ],
-     "zoom": 2.2,
-     "lag": 0
-    }
-   ],
-   "captions": "low"
-  },
-  {
-   "id": "n16",
-   "start": 30.64,
-   "end": "c12",
-   "set": "sala",
-   "pacing": false,
-   "actors": {
-    "liaKid": {
-     "x": 540,
-     "facing": "right",
-     "view": "front",
-     "emotion": "sad",
-     "scale": 1.0,
-     "life": true
-    }
-   },
-   "objects": {},
-   "beats": [
-    {
-     "at": "+0",
-     "do": "sfx",
-     "sound": "syn_whoosh",
-     "volume": 0.12
-    }
-   ],
-   "camera": [
-    {
-     "at": "+0",
-     "move": "cut",
-     "target": "liaKid.head",
-     "zoom": 2.8,
-     "lag": 0
+     "life": false
     },
-    {
-     "at": "+0.1",
-     "move": "emotional",
-     "target": "liaKid.head",
-     "zoom": 2.97
-    }
-   ],
-   "captions": "low"
-  },
-  {
-   "id": "n17",
-   "start": "c12",
-   "end": "c13",
-   "set": "oficinaFria",
-   "pacing": false,
-   "actors": {
-    "padeiro": {
-     "x": 540,
-     "facing": "right",
+    "namorada": {
+     "x": 760,
+     "facing": "left",
      "view": "front",
      "emotion": "happy",
      "scale": 1.0,
@@ -1283,92 +1455,54 @@
     }
    },
    "objects": {
-    "nose": {
+    "n1": {
      "kind": "nariz",
-     "x": 541,
-     "y": 1125,
-     "scale": 0.12,
+     "x": 330,
+     "y": 1190,
+     "scale": 1,
      "z": 8,
-     "label": "40"
+     "label": "160"
     },
-    "toc": {
-     "kind": "onoma",
-     "x": 660,
-     "y": 975,
-     "scale": 0.55,
-     "z": 9,
-     "label": "TOC!",
-     "hidden": true
+    "n2": {
+     "kind": "nariz",
+     "x": 760,
+     "y": 1182,
+     "scale": 1,
+     "z": 8,
+     "label": "300"
     },
-    "reg": {
-     "kind": "regua",
-     "x": 790,
-     "y": 1425,
-     "scale": 0.4,
-     "z": 6,
-     "label": "1 dedo",
-     "hidden": true
+    "mesa": {
+     "kind": "mesaDois",
+     "x": 540,
+     "y": 1560,
+     "scale": 1,
+     "z": 7
     }
    },
    "beats": [
     {
      "at": "+0",
      "do": "grade",
-     "grade": "frio",
+     "grade": "vela",
      "until": "end",
-     "opacity": 0.3
+     "opacity": 0.22
     },
     {
      "at": "+0",
      "do": "sfx",
      "sound": "syn_whoosh",
-     "volume": 0.12
+     "volume": 0.1
     },
     {
-     "at": 33.98,
-     "do": "obj",
-     "object": "nose",
-     "scale": 1.0,
-     "dur": 0.23,
-     "ease": "outBack"
-    },
-    {
-     "at": 33.98,
-     "do": "obj",
-     "object": "toc",
-     "opacity": 1,
-     "dur": 0.01
-    },
-    {
-     "at": 33.98,
-     "do": "obj",
-     "object": "reg",
-     "opacity": 1,
-     "dur": 0.01
-    },
-    {
-     "at": 33.98,
-     "do": "sfx",
-     "sound": "nariz_toc",
-     "volume": 0.8
-    },
-    {
-     "at": 33.98,
+     "at": "+0.05",
      "do": "fx",
      "fx": "flash2"
     },
     {
-     "at": 33.98,
+     "at": "+0.05",
      "do": "sfx",
      "sound": "syn_pop",
-     "volume": 0.35
-    },
-    {
-     "at": "+0.2",
-     "do": "fx",
-     "actor": "padeiro",
-     "fx": "sweat",
-     "frames": 50
+     "volume": 0.4
     }
    ],
    "camera": [
@@ -1376,109 +1510,20 @@
      "at": "+0",
      "move": "cut",
      "target": [
-      600,
-      1130
+      545,
+      1220
      ],
-     "zoom": 3.0,
+     "zoom": 1.5,
      "lag": 0
-    }
-   ],
-   "captions": "low"
-  },
-  {
-   "id": "n18",
-   "start": "c13",
-   "end": "c13.end-0.1",
-   "set": "oficina",
-   "pacing": false,
-   "actors": {
-    "liaKid": {
-     "x": 540,
-     "facing": "right",
-     "view": "front",
-     "emotion": "determined",
-     "scale": 1.0,
-     "life": true
-    }
-   },
-   "objects": {
-    "sr": {
-     "kind": "serraRosa",
-     "x": 700,
-     "y": 1400,
-     "scale": 0.45,
-     "z": 6
-    }
-   },
-   "beats": [
-    {
-     "at": "+0",
-     "do": "grade",
-     "grade": "suave",
-     "until": "end",
-     "opacity": 0.25
     },
     {
-     "at": "+0",
-     "do": "sfx",
-     "sound": "syn_whoosh",
-     "volume": 0.12
-    },
-    {
-     "at": "+0.4",
-     "do": "sfx",
-     "sound": "nariz_serra",
-     "volume": 0.25
-    }
-   ],
-   "camera": [
-    {
-     "at": "+0",
-     "move": "cut",
+     "at": "+0.05",
+     "move": "emotional",
      "target": [
-      560,
-      1300
+      545,
+      1220
      ],
-     "zoom": 2.2,
-     "lag": 0
-    }
-   ],
-   "captions": "low"
-  },
-  {
-   "id": "n19",
-   "start": "c13.end-0.1",
-   "end": "end",
-   "set": "oficina",
-   "pacing": false,
-   "actors": {},
-   "objects": {
-    "p": {
-     "kind": "preto",
-     "x": 540,
-     "y": 1900,
-     "scale": 1,
-     "z": 10
-    }
-   },
-   "beats": [
-    {
-     "at": "+0",
-     "do": "sfx",
-     "sound": "syn_whoosh",
-     "volume": 0.12
-    }
-   ],
-   "camera": [
-    {
-     "at": "+0",
-     "move": "cut",
-     "target": [
-      540,
-      960
-     ],
-     "zoom": 1.0,
-     "lag": 0
+     "zoom": 1.65
     }
    ],
    "captions": "low"

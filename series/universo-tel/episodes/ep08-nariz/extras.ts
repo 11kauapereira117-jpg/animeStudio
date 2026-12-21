@@ -50,6 +50,16 @@ export const objects = {
   regua: (_i: string, _l: number, l: string) => wrap(rect(-40, -520, 80, 520, "#ffd400", 6, 6) + Array.from({ length: 13 }, (_, i) => `<path d="M-40 ${-20 - i * 40} h${i % 2 ? 22 : 40}" stroke="${OL}" stroke-width="5"/>`).join("") + rect(-110, -620, 220, 80, "#fff", 6, 16) + TX(0, -566, 46, OL, l)),
   preto: () => wrap(`<rect x="-2000" y="-3000" width="4000" height="4000" fill="#000"/>`),
   vaso: () => wrap(`<path d="M-80 -200 h160 l-30 200 h-100 Z" ${st("#3a8ae8")}/><circle cx="-40" cy="-260" r="50" ${st("#3ab04a", 5)}/><circle cx="40" cy="-270" r="55" ${st("#3ab04a", 5)}/>` + pz(0, -200, 0.6)),
+  vela: () => wrap(rect(-18, -140, 36, 140, "#fff4d8", 5, 6) + `<path d="M0 -140 q-22 -40 0 -80 q22 40 0 80 Z" ${st("#ffb43a", 4)}/><circle cx="0" cy="-170" r="70" fill="#ffd86a" opacity="0.25"/>`),
+  mesaDois: () => wrap(`<path d="M-520 -40 H520 L560 60 H-560 Z" ${st("#8a2a3a", 7)}/>` + rect(-540, -60, 1080, 30, "#f4ecd8", 6, 8)),
+  cardapio: () => wrap(rect(-110, -300, 220, 300, "#5a2a1a", 7, 10) + rect(-90, -280, 180, 260, "#f4e8c8", 4, 6) + TX(0, -230, 34, OL, "MENU") + [0, 1, 2, 3].map((i) => `<path d="M-60 ${-180 + i * 40} h120" stroke="${OL}" stroke-width="5"/>`).join("")),
+  taca: () => wrap(`<path d="M-50 -260 Q-50 -150 0 -140 Q50 -150 50 -260 Z" ${st("#e8f4ff", 5)}/><path d="M-40 -220 Q-35 -160 0 -152 Q35 -160 40 -220 Z" fill="#a8203a"/><path d="M0 -140 V-20 M-50 0 h100" stroke="${OL}" stroke-width="9" stroke-linecap="round"/>`),
+  vasoFlor: () => wrap(`<path d="M-70 -180 h140 l-25 180 h-90 Z" ${st("#3a8ae8")}/><path d="M0 -180 V-330 M-20 -200 L-70 -300 M20 -200 L70 -290" stroke="#2a8a3a" stroke-width="10"/>` + [[0, -350], [-75, -310], [75, -300]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="34" ${st("#e83a5a", 5)}/><circle cx="${x}" cy="${y}" r="12" fill="#ffd400"/>`).join("") + pz(0, -110, 0.45)),
+  carro: () => wrap(`<path d="M-300 -60 L-260 -170 Q-200 -230 -80 -230 L80 -230 Q180 -230 240 -150 L300 -140 Q330 -120 320 -60 Z" ${st("#c9c0b0", 7)}/>` + rect(-200, -210, 140, 60, "#9ad0e8", 5, 8) + rect(-40, -210, 150, 60, "#9ad0e8", 5, 8) + `<circle cx="-170" cy="-50" r="50" ${st("#2a2a2a")}/><circle cx="190" cy="-50" r="50" ${st("#2a2a2a")}/><circle cx="-170" cy="-50" r="18" fill="#aaa"/><circle cx="190" cy="-50" r="18" fill="#aaa"/><path d="M200 -110 l40 -6" stroke="${OL}" stroke-width="6"/>`),
+  janela: () => wrap(rect(-330, -700, 660, 600, "#1a2a5a", 12, 8) + `<path d="M0 -700 V-100 M-330 -400 H330" stroke="#5a2a1a" stroke-width="14"/>` + `<circle cx="220" cy="-620" r="34" fill="#fff4c0"/>`),
+  extintor: () => wrap(rect(-60, -420, 120, 400, "#e8323a", 7, 40) + rect(-40, -470, 80, 60, "#2a2a2a", 6, 6) + `<path d="M40 -450 q90 0 100 80" stroke="${OL}" stroke-width="14" fill="none"/>` + TX(0, -220, 30, "#fff", "FOGO")),
+  guardanapo: () => wrap(`<path d="M-160 -320 L160 -320 L140 0 L-140 0 Z" ${st("#ffffff", 6)}/><path d="M-120 -260 h240 M-110 -200 h220" stroke="#d8d0c8" stroke-width="6"/>`),
+  portaRest: () => wrap(rect(-260, -1000, 520, 1000, "#5a2a1a", 10, 10) + rect(-200, -940, 400, 420, "#ffd86a", 6, 200) + TX(0, -1060, 70, "#ffd400", "RESTAURANTE")),
   paozin: () => wrap(pz(0, 0, 1.6)),
   cartazM: () => wrap(rect(-200, -300, 400, 300, "#ff5a7a", 7, 12) + TX(0, -190, 40, "#fff", "MORANGO") + TX(0, -140, 40, "#fff", "CRAVEJADO") + TX(0, -60, 64, "#ffd400", "R$ 6,70")),
 };
@@ -66,4 +76,5 @@ export const grades = {
   quente: { color: "#ffb060", blend: "multiply" },
   frio: { color: "#7a9ac8", blend: "multiply" },
   suave: { color: "#ffd8a0", blend: "multiply" },
+  vela: { color: "#ff9a50", blend: "multiply" },
 };
