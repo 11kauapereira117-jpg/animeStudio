@@ -49,7 +49,7 @@ import * as V3 from "../cine/vfx3";
 import { autoPace } from "../cine/pacing";
 import { direct, sheetMarkdown } from "../cine/director";
 import { gradeSet, lookLighting, pickLook } from "../cine/look";
-import { perspStreet, perspSky } from "../cine/persp";
+import { perspScene, perspSky, perspRoom } from "../cine/persp";
 import { mkdirSync as mkdirV4, writeFileSync as writeV4 } from "node:fs";
 import { type AudioPlan, BUS_GAIN_DEFAULT, type BusClip, monoOf, speechStretches } from "./audio";
 import { type Box, FONT_FAMILY as CAPTION_FONT } from "./captions";
@@ -80,7 +80,7 @@ export const CLIPS: Record<string, (d: Doc) => ActSpec> = {
   leanCounter: (d) => C6.leanCounter(d), slipFaceplant: (d) => C6.slipFaceplant(d), laughBend: (d) => C6.laughBend(d), pointLaugh: (d) => C6.pointLaugh(d),
   talkA: (d) => C6.talkA(d), talkB: (d) => C6.talkB(d), handsHips: (d) => C6.handsHips(d), scratchHead: (d) => C6.scratchHead(d), handsOnHead: (d) => C6.handsOnHead(d),
   galaLean: (d) => C6.galaLean(d), weightShift: (d) => C6.weightShift(d), lookAround: (d) => C6.lookAround(d), chatGesture: (d) => C6.chatGesture(d), offerItem: (d) => C6.offerItem(d), flinch: (d) => C6.flinch(d), bikeRide: (d) => C6.ride(d),
-  push: (d) => C7.push(d), throwSplash: (d) => C7.throwSplash(d), recoil: (d) => C7.recoil(d), fallBack: (d) => C7.fallBack(d), trip: (d) => C7.trip(d), scareJump: (d) => C7.scareJump(d),
+  push: (d) => C7.push(d), throwSplash: (d) => C7.throwSplash(d), recoil: (d) => C7.recoil(d), fallBack: (d) => C7.fallBack(d), trip: (d) => C7.trip(d), scareJump: (d) => C7.scareJump(d), crouch: (d) => C7.crouch(d),
 };
 
 /** Sets by name. Options override the defaults (curbX, horizon, frontBushes…). */
@@ -98,7 +98,8 @@ export const SETS: Record<string, { floor: number; build: (o: Record<string, any
   mercado: { floor: FLOOR, build: (o) => aisle(o) },
   rua: { floor: FLOOR, build: (o) => street(o) },
   casa: { floor: FLOOR, build: (o) => houseFront(o) },
-  ruaP: { floor: FLOOR, build: (o) => perspSky(o) },
+  ruaP: { floor: FLOOR, build: () => perspSky() },
+  padariaP: { floor: FLOOR, build: () => perspRoom() },
   parque: { floor: FLOOR, build: (o) => park(o) },
   escola: { floor: FLOOR, build: (o) => classroom(o) },
   cafe: { floor: FLOOR, build: (o) => cafe(o) },
@@ -670,7 +671,17 @@ export async function buildScene(ep: Episode, index: number): Promise<BuiltScene
   }
   for (const [oid, K] of Object.entries(objKeys)) for (const [ch, L] of Object.entries(K)) tracks[`props.${oid}.${ch}`] = L;
   // V4: a perspective street (cine/persp.ts): world props and actor placement from a moving camera
-  if ((s as any).persp) { const P = perspStreet((s as any).persp, dur); props.push(...P.props); Object.assign(tracks, P.tracks); }
+  if ((s as any).persp) {
+    const ps = (s as any).persp, P = perspScene(ps, dur, fps, CAPTION_FONT);
+    props.push(...P.props); Object.assign(tracks, P.tracks);
+    // held objects follow their holder's perspective scale (position comes from the hand)
+    for (const [oid, o] of Object.entries((s as any).objects ?? {}) as [string, any][]) {
+      const A = o.heldBy && ps.actors[o.heldBy], st = tracks[`actors.${o.heldBy}.scale`] as any[] | undefined, pr = props.find((q: any) => q.id === oid) as any;
+      if (!A || !st || !pr) continue;
+      const k = (typeof pr.scale === "number" ? pr.scale : 1) / (A.scale ?? 1);
+      tracks[`props.${oid}.scale`] = st.map(([t, v, e]: any) => [t, Math.round(v * k * 1000) / 1000, e]);
+    }
+  }
   if ((setArt.layers as { id: string }[]).some((l) => l.id === "clouds")) tracks["layers.clouds.x"] = [[0, 0], [R(dur), 46 * (dur / 10), "linear"]];
   const doc = (cam?: CameraOut): SceneDoc => ({
     format: "toon-scene", version: 1, width: 1080, height: 1920, fps, duration: dur, background: setArt.background,

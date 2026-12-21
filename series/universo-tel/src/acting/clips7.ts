@@ -128,3 +128,20 @@ export function scareJump(doc: Doc): ActSpec {
     B: [{ f: 0, pose: "relaxed" }, { f: 4, pose: "chest", ease: "easeOut" }, { f: 8, ...fling(1), ease: "easeOut" }, { f: 16, ...fling(1) }, { f: 30, pose: "open", dx: [0, -T * 0.2, T * 0.2], ease: "easeInOut" }] as never,
   };
 }
+
+/** crouch: a squat to hide or to wind up (knees bend: the hips drop with the feet planted), hands
+ *  on the knees, head up; held, then back up. Play with dur ≥ 1 s for a held hide. */
+export function crouch(doc: Doc): ActSpec {
+  const { T } = bodyMeasures(doc) as any;
+  const knee = (s: number) => ({ pose: "open", dx: [s * T * 0.06, T * 0.5, T * 0.18] });
+  return {
+    frames: 36,
+    keys: {
+      "bones.hips.y": [[0, 0], [6, T * 0.5, "easeOut"], [8, T * 0.46], [28, T * 0.48], [36, 0, "easeInOut"]],
+      "bones.body.rotation": [[0, 0], [6, 16, "easeOut"], [28, 14], [36, 0, "easeInOut"]],
+      "bones.head.rotation": [[0, 0], [6, -10, "easeOut"], [18, -6], [28, -10], [36, 0, "easeInOut"]],
+    },
+    F: [{ f: 0, pose: "relaxed" }, { f: 6, ...knee(-1), ease: "easeOut" }, { f: 28, ...knee(-1) }, { f: 36, pose: "relaxed", ease: "easeInOut" }] as never,
+    B: [{ f: 0, pose: "relaxed" }, { f: 6, ...knee(1), ease: "easeOut" }, { f: 28, ...knee(1) }, { f: 36, pose: "relaxed", ease: "easeInOut" }] as never,
+  };
+}

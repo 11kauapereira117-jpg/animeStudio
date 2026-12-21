@@ -205,7 +205,8 @@ export function auditCaptions(ep: Episode, built: BuiltScene[]): Finding[] {
   let speech = 0; for (let i = 0; i < ep.mono.length; i += 480) speech = Math.max(speech, Math.abs(ep.mono[i]!));
   const thr = speech * 0.06;
   for (const p of caps) {
-    const g = p.group, b = built.find((x) => g.start >= x.f0 / ep.fps && g.start < x.f1 / ep.fps)!;
+    const g = p.group, b = built.find((x) => g.start >= x.f0 / ep.fps && g.start < x.f1 / ep.fps);
+    if (!b) continue; // a caption past the last scene (a partial preview)
     const pad = p.layout.size * 0.3, cy = ZONES[p.zone] * H;
     const box = { x0: (W - p.layout.width) / 2 - pad, x1: (W + p.layout.width) / 2 + pad, y0: cy - p.layout.height / 2 - pad, y1: cy + p.layout.height / 2 + pad };
     const hits = [0.1, 0.5, 0.9].some((u) => avoidBoxes(b, g.start + (g.end - g.start) * u - b.f0 / ep.fps).some((o) => Math.min(box.x1, o.x1) > Math.max(box.x0, o.x0) && Math.min(box.y1, o.y1) > Math.max(box.y0, o.y0)));

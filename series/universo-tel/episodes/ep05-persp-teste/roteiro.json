@@ -70,55 +70,100 @@
   {
    "id": "p01",
    "start": "start",
-   "end": "c4.end+0.15",
+   "end": 5.2,
    "set": "ruaP",
    "pacing": false,
-   "note": "teste de perspectiva: aberto com Lucas pequeno vindo pela rua e câmera avançando (dolly); médio de dois com grua; close",
+   "note": "V5: rua em perspectiva; a) aberto dolly in com Lucas vindo; b) médio de dois com grua; c) close do Lucas com o colar",
    "actors": {
     "lucas": {
      "x": 540,
      "facing": "left",
      "view": "q24",
-     "emotion": "smug",
-     "scale": 1.0
+     "emotion": "determined",
+     "scale": 1.3
     },
     "extra14": {
      "x": 700,
      "facing": "left",
      "view": "q24",
-     "emotion": "surprised",
-     "scale": 1.0
+     "emotion": "neutral",
+     "scale": 1.3
+    },
+    "extra16": {
+     "x": 300,
+     "facing": "left",
+     "view": "q24",
+     "emotion": "neutral",
+     "scale": 1.3
+    },
+    "extra209": {
+     "x": 800,
+     "facing": "right",
+     "view": "q24",
+     "emotion": "neutral",
+     "scale": 1.3
     }
    },
-   "objects": {},
+   "objects": {
+    "g": {
+     "kind": "garlic",
+     "heldBy": "lucas",
+     "anchor": "top",
+     "label": "300",
+     "scale": 0.585,
+     "z": 4
+    },
+    "broom": {
+     "kind": "broom",
+     "heldBy": "lucas",
+     "z": 4
+    }
+   },
    "persp": {
+    "world": "street",
     "fov": 60,
-    "horizon": 760,
     "cam": [
      [
       0,
       0,
-      330
+      0,
+      330,
+      760
      ],
      [
-      5.4,
-      900,
-      330
+      2.2,
+      0,
+      650,
+      330,
+      760
      ],
      [
-      5.41,
-      900,
-      330
+      2.201,
+      10,
+      950,
+      330,
+      760
      ],
      [
-      9.3,
-      900,
-      560
+      3.8,
+      10,
+      950,
+      600,
+      760
      ],
      [
-      12.5,
-      900,
-      560
+      3.801,
+      -150,
+      1200,
+      560,
+      900
+     ],
+     [
+      5.2,
+      -150,
+      1200,
+      560,
+      900
      ]
     ],
     "actors": {
@@ -128,22 +173,22 @@
        [
         0,
         60,
-        3300
+        2400
        ],
        [
-        5.4,
+        2.2,
         60,
-        1900
+        1500
        ],
        [
-        5.41,
+        2.201,
         -150,
-        1700
+        1600
        ],
        [
-        12.5,
+        5.2,
         -150,
-        1700
+        1600
        ]
       ]
      },
@@ -152,23 +197,53 @@
       "path": [
        [
         0,
-        420,
-        6000
+        640,
+        1900
        ],
        [
-        5.4,
-        420,
-        6000
+        2.2,
+        640,
+        1900
        ],
        [
-        5.41,
-        170,
-        1760
+        2.201,
+        180,
+        1660
        ],
        [
-        12.5,
-        170,
-        1760
+        5.2,
+        180,
+        1660
+       ]
+      ]
+     },
+     "extra16": {
+      "scale": 1.3,
+      "path": [
+       [
+        0,
+        560,
+        5600
+       ],
+       [
+        5.2,
+        560,
+        4700
+       ]
+      ]
+     },
+     "extra209": {
+      "scale": 1.3,
+      "path": [
+       [
+        0,
+        -560,
+        3700
+       ],
+       [
+        5.2,
+        -560,
+        4400
        ]
       ]
      }
@@ -176,42 +251,84 @@
    },
    "beats": [
     {
-     "at": "+0",
+     "at": 0,
      "do": "clip",
-     "actor": "lucas",
      "clip": "walk",
-     "until": 5.4
+     "until": 0.9,
+     "actor": "lucas"
     },
     {
-     "at": 5.7,
-     "do": "look",
-     "actor": "extra14",
-     "target": "lucas"
-    },
-    {
-     "at": 6.0,
+     "at": 0.9,
      "do": "clip",
-     "actor": "extra14",
-     "clip": "scareJump",
-     "dur": 0.9
+     "clip": "trip",
+     "dur": 0.55,
+     "actor": "lucas"
     },
     {
-     "at": 6.800000000000001,
+     "at": 1.45,
+     "do": "clip",
+     "clip": "walk",
+     "until": 2.2,
+     "actor": "lucas"
+    },
+    {
+     "at": 0,
+     "do": "clip",
+     "clip": "walk",
+     "until": 5.2,
+     "actor": "extra16"
+    },
+    {
+     "at": 0,
+     "do": "clip",
+     "clip": "walk",
+     "until": 5.2,
+     "actor": "extra209"
+    },
+    {
+     "at": 2.3,
      "do": "look",
-     "actor": "lucas",
-     "target": "extra14"
+     "target": "lucas",
+     "actor": "extra14"
     },
     {
-     "at": 7.0,
-     "do": "react",
-     "actor": "lucas",
-     "name": "susto"
+     "at": 2.4,
+     "do": "clip",
+     "clip": "scareJump",
+     "dur": 0.9,
+     "actor": "extra14"
     },
     {
-     "at": 10.35,
+     "at": 2.45,
      "do": "react",
+     "name": "susto",
+     "actor": "extra14"
+    },
+    {
+     "at": 2.3,
+     "do": "look",
+     "target": "extra14",
+     "actor": "lucas"
+    },
+    {
+     "at": 3.0,
+     "do": "react",
+     "name": "vergonha",
+     "actor": "lucas"
+    },
+    {
+     "at": 3.9,
+     "do": "clip",
+     "clip": "pointUp",
+     "dur": 1.2,
+     "actor": "lucas"
+    },
+    {
+     "at": 4.0,
+     "do": "fx",
      "actor": "lucas",
-     "name": "vergonha"
+     "fx": "shine",
+     "frames": 20
     }
    ],
    "camera": [
@@ -224,32 +341,263 @@
      ],
      "zoom": 1.0,
      "hold": true
+    }
+   ]
+  },
+  {
+   "id": "p02",
+   "start": 5.2,
+   "end": "c4.end+0.15",
+   "set": "padariaP",
+   "pacing": false,
+   "note": "V5: padaria em perspectiva; d) médio Lucas joga água; e) close padeiro recua/reage; f) aberto dolly in; g) reação do Lucas",
+   "actors": {
+    "lucas": {
+     "x": 300,
+     "facing": "right",
+     "view": "q24",
+     "emotion": "determined",
+     "scale": 1.3
     },
-    {
-     "at": 5.4,
-     "move": "cut",
-     "target": {
-      "mix": [
-       "lucas.head",
-       "extra14.head"
+    "padeiro5": {
+     "x": 700,
+     "facing": "left",
+     "view": "q24",
+     "emotion": "annoyed",
+     "scale": 1.3
+    }
+   },
+   "objects": {
+    "g": {
+     "kind": "garlic",
+     "heldBy": "lucas",
+     "anchor": "top",
+     "label": "300",
+     "scale": 0.585,
+     "z": 4
+    },
+    "bottle": {
+     "kind": "bottle",
+     "heldBy": "lucas",
+     "z": 4,
+     "scale": 0.91
+    },
+    "splash": {
+     "kind": "splash",
+     "x": 700,
+     "y": 1000,
+     "scale": 0.7,
+     "z": 7,
+     "hidden": true
+    }
+   },
+   "persp": {
+    "world": "bakery",
+    "fov": 60,
+    "cam": [
+     [
+      0,
+      -40,
+      150,
+      430,
+      760
+     ],
+     [
+      1.8,
+      -40,
+      150,
+      430,
+      760
+     ],
+     [
+      1.801,
+      170,
+      1030,
+      600,
+      900
+     ],
+     [
+      3.4,
+      170,
+      1030,
+      600,
+      900
+     ],
+     [
+      3.401,
+      0,
+      -500,
+      450,
+      760
+     ],
+     [
+      5.4,
+      0,
+      100,
+      450,
+      760
+     ],
+     [
+      5.401,
+      -180,
+      380,
+      560,
+      880
+     ],
+     [
+      7.3,
+      -180,
+      380,
+      560,
+      880
+     ]
+    ],
+    "actors": {
+     "lucas": {
+      "scale": 1.3,
+      "path": [
+       [
+        0,
+        -250,
+        800
+       ],
+       [
+        7.3,
+        -250,
+        800
+       ]
       ]
      },
-     "zoom": 1.5,
-     "offset": [
-      0,
-      300
-     ],
-     "hold": true
+     "padeiro5": {
+      "scale": 1.3,
+      "path": [
+       [
+        0,
+        170,
+        1450
+       ],
+       [
+        7.3,
+        170,
+        1450
+       ]
+      ]
+     }
+    },
+    "objects": {
+     "splash": {
+      "X": 130,
+      "Y": 520,
+      "Z": 1400,
+      "scale": 0.8
+     }
+    }
+   },
+   "beats": [
+    {
+     "at": 5.25,
+     "do": "clip",
+     "clip": "crouch",
+     "dur": 0.6,
+     "actor": "lucas"
     },
     {
-     "at": 9.3,
+     "at": 5.85,
+     "do": "clip",
+     "clip": "throwSplash",
+     "dur": 0.9,
+     "actor": "lucas"
+    },
+    {
+     "at": 6.05,
+     "do": "obj",
+     "object": "bottle",
+     "rotation": -70,
+     "dur": 0.25,
+     "ease": "easeOut"
+    },
+    {
+     "at": 6.05,
+     "do": "sfx",
+     "sound": "water_throw",
+     "volume": 0.9
+    },
+    {
+     "at": 6.15,
+     "do": "obj",
+     "object": "splash",
+     "opacity": 1,
+     "dur": 0.05
+    },
+    {
+     "at": 7.6,
+     "do": "obj",
+     "object": "splash",
+     "opacity": 0,
+     "dur": 0.3
+    },
+    {
+     "at": 8.6,
+     "do": "obj",
+     "object": "bottle",
+     "opacity": 0,
+     "dur": 0.05
+    },
+    {
+     "at": 6.2,
+     "do": "clip",
+     "clip": "recoil",
+     "dur": 1.4,
+     "actor": "padeiro5"
+    },
+    {
+     "at": 7.3,
+     "do": "react",
+     "name": "raiva",
+     "actor": "padeiro5"
+    },
+    {
+     "at": 7.4,
+     "do": "fx",
+     "actor": "padeiro5",
+     "fx": "anger",
+     "frames": 20
+    },
+    {
+     "at": 8.7,
+     "do": "look",
+     "target": "lucas",
+     "actor": "padeiro5"
+    },
+    {
+     "at": 8.9,
+     "do": "clip",
+     "clip": "crouch",
+     "dur": 1.3,
+     "actor": "lucas"
+    },
+    {
+     "at": 10.7,
+     "do": "react",
+     "name": "susto",
+     "actor": "lucas"
+    },
+    {
+     "at": 11.5,
+     "do": "react",
+     "name": "vergonha",
+     "actor": "lucas"
+    }
+   ],
+   "camera": [
+    {
+     "at": "+0",
      "move": "cut",
-     "target": "lucas.head",
-     "zoom": 2.3,
-     "offset": [
-      0,
-      120
+     "target": [
+      540,
+      960
      ],
+     "zoom": 1.0,
      "hold": true
     }
    ]

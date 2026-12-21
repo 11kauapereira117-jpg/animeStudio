@@ -155,11 +155,12 @@ export function direct(cams: PaceCam[], ctx: DirectorCtx): ShotRow[] {
     else if (busy) cand.push("perfil", "3/4");
     else {
       // a quiet shot: rotate the least used of the four, a back view only on a wide/medium shot
-      const pool: Angle[] = (type === "close" || type === "close extremo" ? ["perfil", "3/4", "frente"] : ["costas", "perfil", "3/4", "frente"]) as Angle[];
+      // a back view only where it reads (a wide shot: who walks into the place), never on a face shot
+      const pool: Angle[] = (type === "aberto" ? ["costas", "perfil", "3/4", "frente"] : ["perfil", "3/4", "frente"]) as Angle[];
       cand.push(...pool.map((a, i) => [a, (used[a] ?? 0) * 10 + i] as const).sort((x, y) => x[1] - y[1]).map((x) => x[0]));
     }
     // a silhouette against the moon: once per night scene, a wide/medium shot of a quiet subject
-    if (ctx.moon && !sil && !talk && !emo && (type === "aberto" || type === "médio" || type === "contra-plongée") && len >= Math.round(0.5 * fps) && len <= Math.round(1.6 * fps) && id !== "cena") { cand.unshift("silhueta"); }
+    if (ctx.moon && !sil && !talk && !emo && type === "aberto" && len >= Math.round(0.5 * fps) && len <= Math.round(1.6 * fps) && id !== "cena") { cand.unshift("silhueta"); }
     // hands: one insert per scene on a subject holding something, on a quiet medium shot
     if (!hands && ctx.holds?.(id) && type === "médio" && !talk && !emo && !written) cand.unshift("mãos");
     for (const a of cand) {
