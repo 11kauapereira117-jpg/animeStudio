@@ -21,6 +21,8 @@ const HAS_CLIP = /\s(?:clip-path|mask)\s*=/;
 const LEAVES = new Set(["path", "circle", "ellipse", "rect", "line", "polyline", "polygon", "use", "image"]);
 const NO_PAD = new Set(["defs", "clipPath", "mask", "pattern", "symbol", "marker", "filter", "linearGradient", "radialGradient", "text"]);
 const HAS_FILTER = /\sfilter\s*=|\sstyle\s*=\s*["'][^"']*(?<![-\w])filter\s*:/;
+/** A colour-only impact filter (ink silhouette): padding inside it changes no pixel, and resvg needs it. */
+const IMPACT_FILTER = /\sfilter\s*=\s*["']url\(#impact-/;
 const MOVED = /\s(?:opacity|clip-path|mask|transform)\s*=\s*(?:"[^"]*"|'[^']*')/g;
 const TAG = /<(\/?)([a-zA-Z][\w:-]*)(\s[^<>]*?)?(\/?)>/g;
 
@@ -142,7 +144,7 @@ export function guardLayers(input: string): string {
     const ctm = top ? top.m : I6;
     const own = name === "svg" ? I6 : parseTransform(attr(attrs, "transform"));
     const m = ctm && own ? mul(ctm, own) : undefined;
-    const padHere = allowed && !NO_PAD.has(name) && !HAS_FILTER.test(attrs);
+    const padHere = allowed && !NO_PAD.has(name) && !(HAS_FILTER.test(attrs) && !IMPACT_FILTER.test(attrs));
     const guarded = HAS_OPACITY.test(attrs) || (clips && HAS_CLIP.test(attrs));
     const filtered = guarded && padHere && name === "g" && !self && filteredInside(svg, offset + tag.length);
     if (!self) open.push({ pad: padHere && !filtered, m });

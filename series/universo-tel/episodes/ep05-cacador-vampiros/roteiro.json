@@ -356,6 +356,13 @@
      "frames": 20
     },
     {
+     "at": "+0.6",
+     "do": "clip",
+     "actor": "extra201",
+     "clip": "trip",
+     "dur": 0.5
+    },
+    {
      "at": "+1.7",
      "do": "vanish",
      "actor": "extra201"
@@ -405,6 +412,13 @@
      "dur": 1.4,
      "arc": -200,
      "ease": "easeIn"
+    },
+    {
+     "at": "+0.95",
+     "do": "clip",
+     "actor": "extra203",
+     "clip": "scareJump",
+     "dur": 0.9
     },
     {
      "at": "+1.0",
@@ -672,6 +686,19 @@
      "do": "react",
      "actor": "extra16",
      "name": "alegria"
+    },
+    {
+     "at": "+1.25",
+     "do": "clip",
+     "actor": "extra14",
+     "clip": "recoil",
+     "dur": 1.1
+    },
+    {
+     "at": "+1.25",
+     "do": "look",
+     "actor": "extra14",
+     "target": "extra207"
     }
    ],
    "camera": [
@@ -932,6 +959,13 @@
      "actor": "mae5",
      "fx": "anger",
      "frames": 20
+    },
+    {
+     "at": 11.95,
+     "do": "clip",
+     "actor": "lucas",
+     "clip": "scareJump",
+     "dur": 0.9
     },
     {
      "at": 12.0,

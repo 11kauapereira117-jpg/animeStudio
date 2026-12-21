@@ -200,7 +200,7 @@ export function impactItems(scene: CompiledScene, t: number, items: FrameItem[],
   for (const f of scene.fx) if (f.type === "impactFrame" && f.variant && f.variant !== "flash" && t >= f.start && t <= f.start + f.duration) e = f;
   if (!e) return items;
   const style = e.variant as Exclude<ImpactStyle, "flash">;
-  const swap = (t - e.start) / e.duration >= 0.5 - 1e-6;
+  const swap = style !== "shadow" && (t - e.start) / e.duration >= 0.5 - 1e-6;
   const ink = e.color, paper = e.fill ?? "#ffffff";
   const [shape, back] = swap ? [paper, ink] : [ink, paper];
   const id = `impact-${e.seed}`;
@@ -218,6 +218,12 @@ export function impactItems(scene: CompiledScene, t: number, items: FrameItem[],
   if (style === "posterize") {
     const bg = scene.background ? [{ z: -Infinity, order: -1, node: { kind: "markup", key: "impact-bg", markup: rect(posterizeColor(scene.background, shape, back)) } as RenderNode }] : [];
     return [...bg, ...keep.map((it) => ({ ...it, node: restyle(it.node) }))];
+  }
+  // Shadow: the set (and props behind the first actor, e.g. the moon) as drawn; from the first actor
+  // up, actors, props and afterimages as solid ink shapes; no swap.
+  if (style === "shadow") {
+    const a0 = keep.findIndex((it) => it.z < 1e6 && /^actor-/.test(it.node.key));
+    return keep.map((it, i) => (a0 >= 0 && i >= a0 && it.z < 1e6 && /^(actor|prop|afterimage)-/.test(it.node.key) ? { ...it, node: restyle(it.node) } : it));
   }
   // Silhouette: the backdrop just under the first actor, afterimage or prop drawn (items are sorted:
   // what is drawn before it — the set, effects behind the actors — is covered and left out).

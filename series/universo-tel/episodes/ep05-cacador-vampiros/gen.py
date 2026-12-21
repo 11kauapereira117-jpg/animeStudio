@@ -53,7 +53,7 @@ s02a={"id":"s02a","start":"s01.end","end":"c2.end+0.1","set":"rua","setOptions":
  "beats":[walk("extra205","+0",420,2.2), B("+0.2","clip","extra14",clip="wave",dur=1.2), B("+0.3","look","extra14",target="extra205"),
   B("+0","obj",object="bat",to=[860,1150],dur=1.2,arc=-120,ease="easeOut"), sfx("+0","flap",0.6),
   hide("bat","+1.2"), show("puff","+1.2"), B("+1.2","obj",object="puff",scale=1.5,opacity=0,dur=0.7), sfx("+1.2","teleport",0.6),
-  B("+1.25","appear","extra207",x=860), B("+1.5","clip","extra207",clip="shrug",dur=1.0), B("+1.4","react","extra16",name="alegria")],
+  B("+1.25","appear","extra207",x=860), B("+1.5","clip","extra207",clip="shrug",dur=1.0), B("+1.4","react","extra16",name="alegria"), B("+1.25","clip","extra14",clip="recoil",dur=1.1), B("+1.25","look","extra14",target="extra207")],
  "camera":[cutk("+0",[540,1150],1.2), cutk("+1.2","extra207.head",1.9,offset=[0,170])]}
 
 # ================= CENA 03 — EQUIPAMENTOS (c5-c7): inventário de videogame

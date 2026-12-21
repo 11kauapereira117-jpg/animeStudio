@@ -77,9 +77,11 @@ export const afterimageOpacity = (opacity: number, k: number, count: number): nu
  * Looks of an `impactFrame`: `flash` (the whole frame white, then black), `silhouette` (the actors,
  * props and everything in front of the set as solid shapes on a plain backdrop, the two tones swapping
  * halfway), `invert` (the whole drawing's colours inverted), `posterize` (the whole drawing reduced
- * to two tones by brightness, swapping halfway).
+ * to two tones by brightness, swapping halfway), `shadow` (a held silhouette shot: the set stays
+ * as drawn, only the actors and props in front of it become solid `ink` shapes, no swap — a figure
+ * against the moon).
  */
-export const IMPACT_STYLES = ["flash", "silhouette", "invert", "posterize"] as const;
+export const IMPACT_STYLES = ["flash", "silhouette", "invert", "posterize", "shadow"] as const;
 export type ImpactStyle = (typeof IMPACT_STYLES)[number];
 
 /** The SVG filter of an impact frame's look, set on each node it restyles (not for `flash`). */
@@ -87,6 +89,7 @@ export function impactFilter(id: string, style: Exclude<ImpactStyle, "flash">, i
   const head = `<filter id="${idOf(id)}" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">`;
   switch (style) {
     case "silhouette":
+    case "shadow":
       // A solid shape of `ink`: the alpha made hard (faint shadows drop out, half-transparent parts
       // fill in, edges stay smooth), flooded.
       return (

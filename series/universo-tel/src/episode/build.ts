@@ -36,6 +36,7 @@ import { SNEEZE_HIT, sneeze } from "../acting/sneeze";
 import { coverMouth, headDown, touchMouth } from "../acting/clips4";
 import { crossArms, crouchDown, handOnShoulder, hideBehind, hug, knit, shiver, wipeTears } from "../acting/clips5";
 import * as C6 from "../acting/clips6";
+import * as C7 from "../acting/clips7";
 import { autoActing } from "./autoact";
 import { EMOTIONS, type Reaction } from "../acting/emotions";
 import { COMIC, type ComicReaction, lifeClip } from "../acting/comic";
@@ -78,6 +79,7 @@ export const CLIPS: Record<string, (d: Doc) => ActSpec> = {
   leanCounter: (d) => C6.leanCounter(d), slipFaceplant: (d) => C6.slipFaceplant(d), laughBend: (d) => C6.laughBend(d), pointLaugh: (d) => C6.pointLaugh(d),
   talkA: (d) => C6.talkA(d), talkB: (d) => C6.talkB(d), handsHips: (d) => C6.handsHips(d), scratchHead: (d) => C6.scratchHead(d), handsOnHead: (d) => C6.handsOnHead(d),
   galaLean: (d) => C6.galaLean(d), weightShift: (d) => C6.weightShift(d), lookAround: (d) => C6.lookAround(d), chatGesture: (d) => C6.chatGesture(d), offerItem: (d) => C6.offerItem(d), flinch: (d) => C6.flinch(d), bikeRide: (d) => C6.ride(d),
+  push: (d) => C7.push(d), throwSplash: (d) => C7.throwSplash(d), recoil: (d) => C7.recoil(d), fallBack: (d) => C7.fallBack(d), trip: (d) => C7.trip(d), scareJump: (d) => C7.scareJump(d),
 };
 
 /** Sets by name. Options override the defaults (curbX, horizon, frontBushes…). */
@@ -232,6 +234,8 @@ function ensureClip(doc: Doc, name: string): boolean {
   if (l) { doc.clips[name] = authorClip(doc, lifeClip(+l[1]!)); return true; }
   const l2 = name.match(/^life2_(\d)$/);
   if (l2) { doc.clips[name] = authorClip(doc, C6.life2(+l2[1]!)); return true; }
+  const l3 = name.match(/^life3_(\d)$/);
+  if (l3) { doc.clips[name] = authorClip(doc, C7.life3(doc, +l3[1]!)); return true; }
   return false;
 }
 
@@ -452,7 +456,8 @@ export async function buildScene(ep: Episode, index: number): Promise<BuiltScene
     sc.push({ actor: id, at: 0, action: "play", clip: "idle", loop: true, layer: -1 });
     if (a.life !== false) {
       const v = [...id].reduce((h, ch) => h + ch.charCodeAt(0), 0) % 4;
-      const ln = v5 ? `life2_${v}` : `life_${v}`;
+      // V4 (director on): the idle with live arms (clips7.life3); V5: life2; else the V4-era life
+      const ln = ((s as any).director ?? (ep.script as any).director) ? `life3_${v}` : v5 ? `life2_${v}` : `life_${v}`;
       ensureClip(characters[c] as Doc, ln);
       sc.push({ actor: id, at: 0, action: "play", clip: ln, loop: true, layer: 0 });
     }
@@ -726,7 +731,35 @@ export async function buildScene(ep: Episode, index: number): Promise<BuiltScene
     const views = (s.beats ?? []).filter((b: any) => b.do === "view").map((b: any) => ({ a: b.actor, f: fr(lt(b.at)), v: b.view }));
     const viewOf = (id: string, f: number) => views.filter((v) => v.a === id && v.f <= f).pop()?.v ?? (s.actors[id] as any)?.view ?? "front";
     const focusId = (s as any).focus ?? Object.keys(s.actors).find((k) => !/^extra\d+$/.test(k));
-    const rows = direct(cams, { n, fps, t0: start, actors: vis, focus: focusId, emotions, viewOf, locked: (cb) => cb.lock === true });
+    const span = (b: any, d = 1) => [fr(lt(b.at)), b.until !== undefined ? fr(lt(b.until)) : fr(lt(b.at) + (b.dur ?? d))] as const;
+    const overl = (bs: any[], f0: number, f1: number, d = 1) => bs.some((b) => { const [a, z] = span(b, d); return a < f1 && z > f0; });
+    const BS = (s.beats ?? []) as any[];
+    const speaking = (id: string, a: number, z: number) => overl(BS.filter((b) => b.do === "talk" && b.actor === id), a, z);
+    const busy = (id: string, a: number, z: number) => overl(BS.filter((b) => b.actor === id && (b.do === "walk" || (b.do === "clip" && /ride|bike/i.test(b.clip)))), a, z, 1);
+    const holds = (id: string) => Object.values((s as any).objects ?? {}).some((o: any) => o.heldBy === id && !o.hidden && o.anchor === undefined);
+    const moonObj = Object.entries((s as any).objects ?? {}).find(([, o]: any) => o.kind === "moon" && !o.hidden);
+    const night = !!look?.night;
+    const rows = direct(cams, { n, fps, t0: start, actors: vis, focus: focusId, emotions, viewOf, speaking, busy, holds, moon: night && !!moonObj, locked: (cb) => cb.lock === true });
+    // apply the chosen angles: the subject's view for the shot, back to its written view after
+    for (const r of rows) {
+      if (!r.view || !s.actors[r.subject]) continue;
+      const c0 = characterOf(r.subject, s)!;
+      const wrote = viewOf(r.subject, r.f0);
+      const want = r.view === "q24" && wrote !== "front" ? wrote : r.view;
+      if (viewFor(c0, want) === viewFor(c0, wrote)) continue;
+      sc.push({ actor: r.subject, at: R(r.f0 / fps), action: "pose", control: "view", value: viewFor(c0, want), duration: 0.01 });
+      sc.push({ actor: r.subject, at: R(Math.max(r.f0 + 1, r.f1 - 1) / fps), action: "pose", control: "view", value: viewFor(c0, viewOf(r.subject, r.f1)), duration: 0.01 });
+    }
+    // silhouette against the moon: a big moon disc behind the subject (shown only for the shot) and
+    // the actors and props in front of the set as solid ink shapes (impactFrame style "shadow")
+    for (const r of rows.filter((x) => x.angle === "silhueta")) {
+      const Rz = resolver(compiled, fps), hp = Rz({ actor: r.subject, anchor: "head" } as FocusTarget, r.f0 + 2);
+      const zc = (cams.find((c) => c.f === r.f0)?.cb.zoom as number) ?? 1.4;
+      const pid = `silmoon_${r.f0}`, art = objectDef("moon" as ObjectKind, p.ink, p.line).art;
+      props.push({ id: pid, art, x: hp[0], y: hp[1] + 170, z: -3.6, scale: 3.4 / zc });
+      tracks[`props.${pid}.opacity`] = [[0, 0], [R(r.f0 / fps), 0, "step"], [R(r.f0 / fps + 0.001), 1, "step"], [R(r.f1 / fps - 0.001), 1, "step"], [R(r.f1 / fps), 0, "step"]];
+      sc.push({ at: R(r.f0 / fps), action: "fx", type: "impactFrame", style: "shadow", duration: R((r.f1 - r.f0) / fps - 0.01), color: "#0c0a1e" });
+    }
     const dir = `out/episodes/${(ep.script as any).episode ?? "ep"}/shots`;
     mkdirV4(dir, { recursive: true });
     writeV4(`${dir}/${s.id}.md`, sheetMarkdown(s.id, rows, fps, start));

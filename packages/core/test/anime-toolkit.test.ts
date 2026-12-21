@@ -241,6 +241,18 @@ describe("impact frames", () => {
     expect(keys(sc, 29)).toEqual(["layer-set", "actor-a", "prop-ball"]);
   });
 
+  it("shadow: a held silhouette, the set kept, actors and props in ink, no swap", () => {
+    const sc = hit("shadow");
+    for (const f of [24, 26]) {
+      const fr = frame(sc, f);
+      expect(fr.nodes.map((n) => n.key)).toEqual(["layer-set", "actor-a", "prop-ball"]);
+      expect((fr.nodes[0] as { svgFilter?: string }).svgFilter).toBeUndefined();
+      expect(fr.nodes.slice(1).every((n) => (n as { svgFilter?: string }).svgFilter?.startsWith("url(#impact-"))).toBe(true);
+      expect(fr.defs).toContain('flood-color="#1D2833"');
+    }
+    expect(keys(sc, 29)).toEqual(["layer-set", "actor-a", "prop-ball"]);
+  });
+
   it("invert and posterize restyle every node and the background", () => {
     const inv = frame(hit("invert"), 24);
     expect(inv.nodes[0].key).toBe("impact-bg");

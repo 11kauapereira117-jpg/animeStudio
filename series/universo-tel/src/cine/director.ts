@@ -26,11 +26,17 @@ export interface DirectorCtx {
   emotions: { actor: string; f: number }[];
   /** Actor view at a frame ("front", "q24", ...). */
   viewOf: (id: string, f: number) => string;
+  /** Who talks in a frame range; who walks or rides (a moving body); who holds a prop. */
+  speaking?: (id: string, f0: number, f1: number) => boolean;
+  busy?: (id: string, f0: number, f1: number) => boolean;
+  holds?: (id: string) => boolean;
+  /** A night scene with a moon: one silhouette shot is allowed. */
+  moon?: boolean;
   /** Shots that must stay as written (none by default). */
   locked?: (cb: Record<string, any>) => boolean;
 }
 
-export interface ShotRow { f0: number; f1: number; type: ShotType; move: string; subject: string; heroX: number; heroY: number; front: boolean; why: string }
+export interface ShotRow { f0: number; f1: number; type: ShotType; move: string; subject: string; heroX: number; heroY: number; front: boolean; angle: string; view?: string; why: string }
 
 const MIN = 1.2, MAX = 2.5, SIGN_EVERY = 9;
 
@@ -126,19 +132,62 @@ export function direct(cams: PaceCam[], ctx: DirectorCtx): ShotRow[] {
 
   // a cut in the last 6 frames is a flash, not a shot
   for (const c of moves()) if (c.f > 0 && c.f > n - 6 && !ctx.locked?.(c.cb)) cams.splice(cams.indexOf(c), 1);
-  // sheet
-  const fin = moves().filter((c, k, arr) => !arr.slice(k + 1).some((d) => d.f - c.f < 4));
-  return fin.map((c, k) => {
-    const f1 = fin[k + 1]?.f ?? n, id = typeof c.cb.target === "string" ? subjectOf(c.cb) : hero(c.f) ?? "cena";
+  // 5. the director CHOOSES the angle of each shot (V4 item 2): 3/4, profile, back, front, eyes,
+  // hands, silhouette against the moon. Rules: <= 35% front; never two shots in a row with the same
+  // type and angle; a talking or strongly reacting face stays readable (3/4 or front); a moving
+  // subject (walking, riding) is seen 3/4 or in profile (a back view would moonwalk).
+  const fin0 = moves().filter((c, k, arr) => !arr.slice(k + 1).some((d) => d.f - c.f < 4));
+  let fronts = 0, sil = 0, hands = 0, prev = "";
+  const used: Record<string, number> = {}, lastOf: Record<string, string> = {};
+  const rows: ShotRow[] = [];
+  fin0.forEach((c, k) => {
+    const f1 = fin0[k + 1]?.f ?? n, len = f1 - c.f;
+    const id = typeof c.cb.target === "string" && ctx.actors.some((a) => a.id === subjectOf(c.cb)) ? subjectOf(c.cb) : hero(c.f) ?? "cena";
+    let type = classify(c.cb);
+    const talk = ctx.speaking?.(id, c.f, f1) ?? false, busy = ctx.busy?.(id, c.f, f1) ?? false;
+    const emo = ctx.emotions.some((e) => e.actor === id && e.f >= c.f - 3 && e.f < f1);
+    const written = !(c.cb.auto || c.cb.director);
+    let angle: Angle = "3/4";
+    const cand: Angle[] = [];
+    if (type === "close extremo") cand.push("olhos");
+    else if (type === "insert") cand.push("mãos");
+    else if (talk || emo) cand.push("3/4", "frente");
+    else if (busy) cand.push("perfil", "3/4");
+    else {
+      // a quiet shot: rotate the least used of the four, a back view only on a wide/medium shot
+      const pool: Angle[] = (type === "close" || type === "close extremo" ? ["perfil", "3/4", "frente"] : ["costas", "perfil", "3/4", "frente"]) as Angle[];
+      cand.push(...pool.map((a, i) => [a, (used[a] ?? 0) * 10 + i] as const).sort((x, y) => x[1] - y[1]).map((x) => x[0]));
+    }
+    // a silhouette against the moon: once per night scene, a wide/medium shot of a quiet subject
+    if (ctx.moon && !sil && !talk && !emo && (type === "aberto" || type === "médio" || type === "contra-plongée") && len >= Math.round(0.5 * fps) && len <= Math.round(1.6 * fps) && id !== "cena") { cand.unshift("silhueta"); }
+    // hands: one insert per scene on a subject holding something, on a quiet medium shot
+    if (!hands && ctx.holds?.(id) && type === "médio" && !talk && !emo && !written) cand.unshift("mãos");
+    for (const a of cand) {
+      const key = `${a === "mãos" ? "insert" : type}|${a}`;
+      if (key === prev || lastOf[id] === a) continue;
+      if (a === "frente" && (fronts + 1) / fin0.length > 0.35) continue;
+      if (a === "costas" && ((used.costas ?? 0) + 1) / fin0.length > 0.25) continue;
+      angle = a; break;
+    }
+    if (angle === "silhueta") { sil++; c.cb = { ...c.cb, zoom: Math.min(c.cb.zoom ?? 1.4, 1.45), screen: [0.5, 0.55], why: (c.cb.why ? c.cb.why + "; " : "") + "silhueta contra a lua" }; }
+    if (angle === "mãos" && type !== "insert") { hands++; c.cb = { ...c.cb, target: `${id}.hand`, zoom: 2.5, offset: [0, 0], why: "insert: só mãos" }; type = "insert"; }
+    if (angle === "frente") fronts++;
+    used[angle] = (used[angle] ?? 0) + 1; lastOf[id] = angle;
+    prev = `${type}|${angle}`;
     const sc = (c.cb.screen as number[] | undefined) ?? [0.5, 0.5];
-    return { f0: c.f, f1, type: classify(c.cb), move: c.cb.move, subject: id, heroX: sc[0]!, heroY: sc[1]!, front: ctx.viewOf(id, c.f) === "front", why: c.cb.why ?? (c.cb.auto ? "pacing" : c.cb.director ? "diretor" : "roteiro") };
+    rows.push({ f0: c.f, f1, type, move: c.cb.move, subject: id, heroX: sc[0]!, heroY: sc[1]!, front: angle === "frente", angle, view: VIEW_OF[angle], why: c.cb.why ?? (c.cb.auto ? "pacing" : c.cb.director ? "diretor" : "roteiro") });
   });
+  return rows;
 }
+
+export type Angle = "3/4" | "perfil" | "costas" | "frente" | "olhos" | "mãos" | "silhueta";
+/** The rig view each angle draws (undefined: keep the authored view). */
+const VIEW_OF: Record<Angle, string | undefined> = { "3/4": "q24", "perfil": "profile", "costas": "away", "frente": "front", "olhos": "half", "mãos": undefined, "silhueta": "profile" };
 
 export function sheetMarkdown(sid: string, rows: ShotRow[], fps: number, t0: number): string {
   const s = (f: number) => (t0 + f / fps).toFixed(2);
   const front = rows.filter((r) => r.front).length;
-  let md = `## ${sid} — ${rows.length} planos, de frente: ${rows.length ? Math.round((front / rows.length) * 100) : 0}% (meta <= 35%)\n\n| início | fim | dur | tipo | movimento | herói | posição | motivo |\n|---|---|---|---|---|---|---|---|\n`;
-  for (const r of rows) md += `| ${s(r.f0)} | ${s(r.f1)} | ${((r.f1 - r.f0) / fps).toFixed(2)} | ${r.type} | ${r.move} | ${r.subject}${r.front ? " (frente)" : ""} | ${r.heroX.toFixed(2)},${r.heroY.toFixed(2)} | ${r.why} |\n`;
+  let md = `## ${sid} — ${rows.length} planos, de frente: ${rows.length ? Math.round((front / rows.length) * 100) : 0}% (meta <= 35%)\n\n| início | fim | dur | tipo | ângulo | movimento | herói | posição | motivo |\n|---|---|---|---|---|---|---|---|---|\n`;
+  for (const r of rows) md += `| ${s(r.f0)} | ${s(r.f1)} | ${((r.f1 - r.f0) / fps).toFixed(2)} | ${r.type} | ${r.angle} | ${r.move} | ${r.subject}${r.front ? " (frente)" : ""} | ${r.heroX.toFixed(2)},${r.heroY.toFixed(2)} | ${r.why} |\n`;
   return md;
 }
