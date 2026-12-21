@@ -10,9 +10,9 @@
    "file": "musica.wav",
    "from": 0,
    "to": "end",
-   "volume": 0.2,
-   "duck": 0.25,
-   "fadeIn": 0.05,
+   "volume": 0.13,
+   "duck": 0.6,
+   "fadeIn": 0,
    "fadeOut": 0.8
   }
  ],
@@ -39,25 +39,17 @@
    "end": "c2",
    "set": "padaria",
    "pacing": false,
-   "note": "L1 [S]",
-   "actors": {},
+   "note": "L1 [A]",
+   "actors": {
+    "menino": {
+     "x": 560,
+     "facing": "right",
+     "view": "q64",
+     "scale": 0.85,
+     "emotion": "scared"
+    }
+   },
    "objects": {
-    "p": {
-     "kind": "presente",
-     "x": 540,
-     "y": 1650,
-     "label": "gap",
-     "scale": 1.7,
-     "z": 3
-    },
-    "rel": {
-     "kind": "relogio",
-     "x": 1800,
-     "y": 1500,
-     "scale": 1.0,
-     "z": 3,
-     "label": "23:59!"
-    },
     "tree": {
      "kind": "arvore",
      "x": 1250,
@@ -73,21 +65,56 @@
      "z": -3,
      "label": "PADARIA PÃO DE ALHO &amp; FILHOS"
     },
-    "vig": {
-     "kind": "vinheta",
-     "x": 540,
-     "y": 1960,
+    "pg": {
+     "kind": "presente",
+     "x": 660,
+     "y": 1640,
+     "label": "gap",
      "scale": 1.0,
-     "z": 9
+     "z": 3
+    },
+    "rel": {
+     "kind": "relogio",
+     "x": 1800,
+     "y": 1500,
+     "scale": 1.0,
+     "z": 3,
+     "label": "23:48!"
+    },
+    "pb": {
+     "kind": "presente",
+     "x": 560,
+     "y": 1660,
+     "label": "open",
+     "scale": 0.9,
+     "z": 3,
+     "hidden": true
+    },
+    "pc": {
+     "kind": "presente",
+     "x": 560,
+     "y": 1660,
+     "label": "c",
+     "scale": 1.5,
+     "z": 3,
+     "hidden": true
+    },
+    "laco": {
+     "kind": "laco",
+     "x": 560,
+     "y": 1600,
+     "scale": 1.0,
+     "z": 3,
+     "hidden": true
     }
    },
    "beats": [
     {
      "at": "+0",
      "do": "grade",
-     "grade": "natalS",
-     "until": "c1.end",
-     "opacity": 0.75
+     "grade": "natalA",
+     "until": "c2",
+     "opacity": 0.7
     },
     {
      "at": "+0",
@@ -96,113 +123,199 @@
      "volume": 0.22
     },
     {
-     "at": "+0.0",
-     "do": "obj",
-     "object": "p",
-     "scale": 1.785,
-     "dur": 0.45,
-     "ease": "easeInOut"
-    },
-    {
-     "at": "+0.45",
-     "do": "obj",
-     "object": "p",
-     "scale": 1.7,
-     "dur": 0.45,
-     "ease": "easeInOut"
-    },
-    {
-     "at": "+0.9",
-     "do": "obj",
-     "object": "p",
-     "scale": 1.785,
-     "dur": 0.45,
-     "ease": "easeInOut"
-    },
-    {
-     "at": "+1.35",
-     "do": "obj",
-     "object": "p",
-     "scale": 1.7,
-     "dur": 0.45,
-     "ease": "easeInOut"
-    },
-    {
-     "at": "+1.8",
-     "do": "obj",
-     "object": "p",
-     "scale": 1.785,
-     "dur": 0.45,
-     "ease": "easeInOut"
-    },
-    {
-     "at": "+2.25",
-     "do": "obj",
-     "object": "p",
-     "scale": 1.7,
-     "dur": 0.45,
-     "ease": "easeInOut"
-    },
-    {
-     "at": "+2.7",
-     "do": "obj",
-     "object": "p",
-     "scale": 1.785,
-     "dur": 0.45,
-     "ease": "easeInOut"
-    },
-    {
-     "at": "+3.15",
-     "do": "obj",
-     "object": "p",
-     "scale": 1.7,
-     "dur": 0.45,
-     "ease": "easeInOut"
-    },
-    {
-     "at": "+3.6",
-     "do": "obj",
-     "object": "p",
-     "scale": 1.785,
-     "dur": 0.45,
-     "ease": "easeInOut"
-    },
-    {
-     "at": "+4.05",
-     "do": "obj",
-     "object": "p",
-     "scale": 1.7,
-     "dur": 0.45,
-     "ease": "easeInOut"
-    },
-    {
-     "at": 0.05,
+     "at": 0,
      "do": "sfx",
-     "sound": "ep06_respira",
+     "sound": "ep06_rasga",
+     "volume": 0.9
+    },
+    {
+     "at": "+0",
+     "do": "clip",
+     "clip": "flinch",
+     "dur": 0.8,
+     "actor": "menino"
+    },
+    {
+     "at": "+0.1",
+     "do": "react",
+     "name": "olhosSaltando",
+     "actor": "menino"
+    },
+    {
+     "at": "+0.1",
+     "do": "fx",
+     "fx": "flash2"
+    },
+    {
+     "at": "+1.0",
+     "do": "obj",
+     "object": "rel",
+     "opacity": 0,
+     "dur": 0.02
+    },
+    {
+     "at": "+1.25",
+     "do": "obj",
+     "object": "rel",
+     "opacity": 1,
+     "dur": 0.02
+    },
+    {
+     "at": "+1.5",
+     "do": "obj",
+     "object": "rel",
+     "opacity": 0,
+     "dur": 0.02
+    },
+    {
+     "at": "+1.75",
+     "do": "obj",
+     "object": "rel",
+     "opacity": 1,
+     "dur": 0.02
+    },
+    {
+     "at": "+2.0",
+     "do": "fx",
+     "fx": "flash2"
+    },
+    {
+     "at": "+2.1",
+     "do": "obj",
+     "object": "pg",
+     "opacity": 0,
+     "dur": 0.02
+    },
+    {
+     "at": "+2.1",
+     "do": "obj",
+     "object": "pb",
+     "opacity": 1,
+     "dur": 0.02
+    },
+    {
+     "at": "+2.1",
+     "do": "obj",
+     "object": "pb",
+     "scale": 2.8,
+     "dur": 0.4,
+     "ease": "easeOut"
+    },
+    {
+     "at": "+2.9",
+     "do": "vanish",
+     "sound": false,
+     "actor": "menino"
+    },
+    {
+     "at": "+2.9",
+     "do": "obj",
+     "object": "pb",
+     "opacity": 0,
+     "dur": 0.02
+    },
+    {
+     "at": "+2.9",
+     "do": "obj",
+     "object": "pc",
+     "opacity": 1,
+     "dur": 0.02
+    },
+    {
+     "at": "+2.9",
+     "do": "sfx",
+     "sound": "ep06_gulp",
+     "volume": 0.9
+    },
+    {
+     "at": "+3.0",
+     "do": "sfx",
+     "sound": "syn_whoosh",
      "volume": 0.5
+    },
+    {
+     "at": "+3.0",
+     "do": "obj",
+     "object": "pc",
+     "scale": 1.59,
+     "dur": 0.25,
+     "ease": "easeInOut"
+    },
+    {
+     "at": "+3.25",
+     "do": "obj",
+     "object": "pc",
+     "scale": 1.5,
+     "dur": 0.25,
+     "ease": "easeInOut"
+    },
+    {
+     "at": "+3.5",
+     "do": "obj",
+     "object": "pc",
+     "scale": 1.59,
+     "dur": 0.25,
+     "ease": "easeInOut"
+    },
+    {
+     "at": "+3.75",
+     "do": "obj",
+     "object": "pc",
+     "scale": 1.5,
+     "dur": 0.25,
+     "ease": "easeInOut"
+    },
+    {
+     "at": "+4.0",
+     "do": "obj",
+     "object": "pc",
+     "scale": 1.59,
+     "dur": 0.25,
+     "ease": "easeInOut"
+    },
+    {
+     "at": "+4.2",
+     "do": "obj",
+     "object": "pc",
+     "opacity": 0,
+     "dur": 0.05
+    },
+    {
+     "at": "+4.2",
+     "do": "obj",
+     "object": "laco",
+     "opacity": 1,
+     "dur": 0.05
     }
    ],
    "camera": [
     {
      "at": "+0",
      "move": "cut",
-     "target": [
-      540,
-      1395
-     ],
-     "zoom": 4.2
+     "target": "menino.head",
+     "zoom": 4.55,
+     "offset": [
+      0,
+      40
+     ]
     },
     {
      "at": "+0.05",
      "move": "punch",
-     "target": [
-      540,
-      1405
-     ],
-     "zoom": 5.0
+     "target": "menino.head",
+     "zoom": 4.9,
+     "offset": [
+      0,
+      40
+     ]
     },
     {
-     "at": "+0.8",
+     "at": "+0.1",
+     "shake": 0.35,
+     "frames": 20
+    },
+    {
+     "at": "+0.95",
      "move": "cut",
      "target": [
       1800,
@@ -211,31 +324,50 @@
      "zoom": 2.6
     },
     {
-     "at": "+1.2",
-     "move": "punch",
-     "target": [
-      1800,
-      1330
-     ],
-     "zoom": 2.8
+     "at": "+1.0",
+     "shake": 0.5,
+     "frames": 24
     },
     {
-     "at": "+2.6",
+     "at": "+2.05",
      "move": "cut",
      "target": [
-      540,
-      1520
+      560,
+      1250
      ],
-     "zoom": 3.0
+     "zoom": 1.15
     },
     {
-     "at": "+2.7",
+     "at": "+2.9",
+     "shake": 0.6,
+     "frames": 10
+    },
+    {
+     "at": "+3.6",
+     "move": "cut",
+     "target": [
+      560,
+      1480
+     ],
+     "zoom": 2.4
+    },
+    {
+     "at": "+4.2",
+     "move": "cut",
+     "target": [
+      560,
+      1540
+     ],
+     "zoom": 2.0
+    },
+    {
+     "at": "+4.3",
      "move": "punch",
      "target": [
-      540,
-      1520
+      560,
+      1540
      ],
-     "zoom": 3.25
+     "zoom": 2.15
     }
    ]
   },
@@ -282,7 +414,7 @@
      "at": "+0",
      "do": "grade",
      "grade": "natalS",
-     "until": "c2.end",
+     "until": "c3",
      "opacity": 0.75
     },
     {
@@ -295,11 +427,11 @@
      "at": "+0",
      "do": "walk",
      "to": 1500,
-     "dur": 2.6,
+     "dur": 3.0,
      "actor": "extra05"
     },
     {
-     "at": "+2.6",
+     "at": "+3.0",
      "do": "vanish",
      "sound": false,
      "actor": "extra05"
@@ -325,13 +457,22 @@
      "zoom": 2.35
     },
     {
-     "at": "+1.9",
+     "at": "+2.0",
      "move": "cut",
      "target": [
       1150,
       1300
      ],
      "zoom": 1.0
+    },
+    {
+     "at": "+2.9",
+     "move": "cut",
+     "target": [
+      560,
+      1540
+     ],
+     "zoom": 2.6
     }
    ]
   },

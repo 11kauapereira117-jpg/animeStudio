@@ -47,7 +47,7 @@ function presente(label: string) {
 function clock(label: string) {
   const [a, b] = (label || "23:59").split("|");
   const face = (t: string, x: number, red: boolean) => {
-    const [h, m] = t.split(":").map(Number) as [number, number];
+    const [h, m] = t.replace("!", "").split(":").map(Number) as [number, number];
     const ha = ((h % 12) + m / 60) * 30, ma = m * 6;
     let g = `<circle cx="${x}" cy="-170" r="160" ${st(red ? "#ffe0d8" : "#fbf4e2", 10)}/><circle cx="${x}" cy="-170" r="138" fill="none" stroke="${red ? "#c8323a" : "#b08a50"}" stroke-width="6"/>`;
     for (let i = 0; i < 12; i++) { const r = (i * 30 * Math.PI) / 180; g += `<line x1="${x + 118 * Math.sin(r)}" y1="${-170 - 118 * Math.cos(r)}" x2="${x + 132 * Math.sin(r)}" y2="${-170 - 132 * Math.cos(r)}" stroke="${INK}" stroke-width="${i % 3 ? 5 : 10}"/>`; }

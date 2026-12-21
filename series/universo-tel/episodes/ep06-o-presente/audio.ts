@@ -38,3 +38,4 @@ const dir = `${import.meta.dirname}/../../assets/sfx`;
 { const x = buf(0.9); for (let i = 0; i < x.length; i++) { const t = i / SR; x[i] = noise() * (0.6 + 0.4 * Math.sin(t * 90)) * Math.exp(-t / 0.5) * (Math.abs(Math.sin(t * 37)) > 0.3 ? 1 : 0.3); } writeWav(`${dir}/ep06_rasga.wav`, norm(x, 0.8), SR); }
 { const x = buf(2.6); for (let k = 0; k < 12; k++) tone(x, k * 0.17, 392, 1.2, 0.4, "bell"); writeWav(`${dir}/ep06_sino12.wav`, norm(x, 0.85), SR); }
 { const x = buf(1.2); for (let k = 0; k < 6; k++) tone(x, k * 0.06, 1800 + k * 300, 0.5, 0.3, "bell"); writeWav(`${dir}/ep06_plim.wav`, norm(x, 0.6), SR); }
+{ const x = buf(0.7); let ph = 0; for (let i = 0; i < x.length; i++) { const t = i / SR, hz = 260 * Math.exp(-t * 3.2) + 60; ph += (2 * Math.PI * hz) / SR; x[i] = Math.sin(ph) * Math.exp(-((t - 0.18) ** 2) / 0.02) + 0.3 * noise() * Math.exp(-t / 0.05); } writeWav(`${dir}/ep06_gulp.wav`, norm(lp(x, 1200), 0.85), SR); }

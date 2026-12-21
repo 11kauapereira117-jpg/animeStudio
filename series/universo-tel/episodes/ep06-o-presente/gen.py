@@ -7,7 +7,7 @@ for b in srt:
     a, z = re.findall(r'(\d+):(\d+):(\d+),(\d+)', b.split('\n')[1])
     f = lambda m: int(m[0])*3600+int(m[1])*60+int(m[2])+int(m[3])/1000
     T.append((f(a), f(z)))
-MOOD = "S S C C S S S S S C C A A A C A C A A A C C C S S".split()
+MOOD = "A S C C S S S S S C C A A A C A C A A A C C C S S".split()
 moods = []
 for i, m in enumerate(MOOD):
     a = T[i][0] if i else 0; b = T[i+1][0] if i < 24 else T[i][1] + 1.2
@@ -69,17 +69,27 @@ def A(x, facing="right", view="q64", emotion=None, scale=1.0, **k):
     if emotion: a["emotion"] = emotion
     return a
 
-# L1 [S] hook: extreme close of the bow, fast push-in; the gap with teeth and an eye; cut < 1 s to 23:59
-scene("s01", 1, "start", "c1.end", "padaria", "S", {},
-      {"p": P(540, 1650, "gap", 1.7), "rel": O("relogio", 1800, 1500, 1.0, label="23:59!"), **SALA},
-      [*breathe("p", 0.0, 4.2, 0.05, 1.7), sfx(0.05, "ep06_respira", 0.5)],
-      [cut("+0", [540, 1395], 4.2), push("+0.05", [540, 1405], 5.0), cut("+0.8", [1800, 1330], 2.6), push("+1.2", [1800, 1330], 2.8),
-       cut("+2.6", [540, 1520], 3.0), push("+2.7", [540, 1520], 3.25)])
+# L1 [A] new hook (0-4 s): extreme close of Gui tearing the paper, red 23:48 blinking, shake, flash;
+# the box's mouth closes on him (gulp + whoosh); only the bow is left on the floor
+blink = [B(f"+{round(1.0 + k * 0.25, 2)}", "obj", object="rel", opacity=(0 if k % 2 == 0 else 1), dur=0.02) for k in range(4)]
+scene("s01", 1, "start", "c2", "padaria", "A", {"menino": A(560, "right", "q64", "scared", scale=0.85)},
+      {**SALA, "pg": P(660, 1640, "gap", 1.0), "rel": O("relogio", 1800, 1500, 1.0, label="23:48!"),
+       "pb": P(560, 1660, "open", 0.9, hidden=True), "pc": P(560, 1660, "c", 1.5, hidden=True), "laco": O("laco", 560, 1600, 1.0, hidden=True)},
+      [sfx(0, "ep06_rasga", 0.9), B("+0", "clip", "menino", clip="flinch", dur=0.8), *take("+0.1", "menino", "olhosSaltando", pop=False),
+       *blink, {"at": "+2.0", "do": "fx", "fx": "flash2"},
+       B("+2.1", "obj", object="pg", opacity=0, dur=0.02), B("+2.1", "obj", object="pb", opacity=1, dur=0.02), B("+2.1", "obj", object="pb", scale=2.8, dur=0.4, ease="easeOut"),
+       B("+2.9", "vanish", "menino", sound=False), B("+2.9", "obj", object="pb", opacity=0, dur=0.02), B("+2.9", "obj", object="pc", opacity=1, dur=0.02),
+       sfx("+2.9", "ep06_gulp", 0.9), sfx("+3.0", "syn_whoosh", 0.5), *breathe("pc", 3.0, 4.2, 0.06, 1.5, 0.5),
+       B("+4.2", "obj", object="pc", opacity=0, dur=0.05), B("+4.2", "obj", object="laco", opacity=1, dur=0.05)],
+      [cut("+0", "menino.head", 2.6), push("+0.05", "menino.head", 2.8), {"at": "+0.1", "shake": 0.35, "frames": 20},
+       cut("+0.95", [1800, 1330], 2.6), {"at": "+1.0", "shake": 0.5, "frames": 24},
+       cut("+2.05", [560, 1250], 1.15), {"at": "+2.9", "shake": 0.6, "frames": 10},
+       cut("+3.6", [560, 1480], 2.4), cut("+4.2", [560, 1540], 2.0), push("+4.3", [560, 1540], 2.15)])
 # L2 [S] the bow alone on the floor; a silhouette fading away
-scene("s02", 2, "c2", "c2.end", "rua", "S", {"extra05": A(900, "right", "back", scale=1.0)},
+scene("s02", 2, "c2", "c3", "rua", "S", {"extra05": A(900, "right", "back", scale=1.0)},
       {"laco": O("laco", 540, 1590, 1.2), "pz": O("paozin", -400, 1600, 0.6)},
-      [B("+0", "walk", "extra05", to=1500, dur=2.6), B("+2.6", "vanish", "extra05", sound=False)],
-      [cut("+0", [560, 1520], 2.2), push("+0.2", [560, 1520], 2.35), cut("+1.9", [1150, 1300], 1.0)])
+      [B("+0", "walk", "extra05", to=1500, dur=3.0), B("+3.0", "vanish", "extra05", sound=False)],
+      [cut("+0", [560, 1520], 2.2), push("+0.2", [560, 1520], 2.35), cut("+2.0", [1150, 1300], 1.0), cut("+2.9", [560, 1540], 2.6)])
 # L3 [C] Lucas to camera (take), Gui beside with a goofy smile
 scene("s03", 3, "c3", "c3.end", "padaria", "C",
       {"lucas": A(460, "right", "front", "neutral"), "menino": A(720, "left", "q64", "happy", scale=0.85)},
@@ -235,7 +245,7 @@ for sc in S:  # actor framing: a head close needs ~4.5x, a body medium ~2.3x at 
 for sc in S:  # drop the actor-less react artefacts
     sc["beats"] = [b for b in sc["beats"] if not (b.get("do") == "react" and not b.get("actor"))]
 d = {"episode": "ep06-o-presente", "title": "O Presente", "fps": 30, "narration": "narracao.mp3", "subtitles": "narracao.srt", "words": "palavras.json",
-     "music": [{"file": "musica.wav", "from": 0, "to": "end", "volume": 0.2, "duck": 0.25, "fadeIn": 0.05, "fadeOut": 0.8}],
+     "music": [{"file": "musica.wav", "from": 0, "to": "end", "volume": 0.13, "duck": 0.6, "fadeIn": 0, "fadeOut": 0.8}],
      "ambience": [{"file": "../../assets/sfx/amb_noite.wav", "from": 0, "to": "end", "volume": 0.06, "loop": True}],
      "captions": {"enabled": True, "style": {"maxWords": 4}}, "acting": "v5", "scenes": S}
 json.dump(d, open('roteiro.json', 'w'), ensure_ascii=False, indent=1)
