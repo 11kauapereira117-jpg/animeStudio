@@ -121,7 +121,9 @@ export function gradeKeys(on: number, off: number, opacity = 0.35, frames = 6): 
  * `at` is the snap frame.
  */
 export const sneezeBurst = (at: number, actor: string): Action[] => [
-  fx("impact", at, actor, { anchor: "mouth", offset: [70, 10], scale: 1.4, duration: 8, color: INK, fill: "#ffffff" }),
+  // a small spray: a shaded dust puff + pale droplets (no empty white star)
+  fx("splash", at, actor, { anchor: "mouth", offset: [60, 10], scale: 0.5, duration: 10 }),
+  fx("sparkle", at, actor, { anchor: "mouth", offset: [90, 0], scale: 0.8, duration: 8, fill: "#bfe9ff" }),
   fx("surprise", at, actor, { anchor: "head", offset: [0, -10], scale: 1.5, duration: 10, color: INK }),
 ];
 
@@ -136,10 +138,11 @@ export function poof(at: number, actor: string, appear = false): Action[] {
     : [{ at: s(at), actor, action: "set", channel: "opacity", value: 0, duration: s(2), ease: "easeIn" }];
   return [
     ...op,
-    fx("dust", at, actor, { anchor: "origin", offset: [0, -40], scale: 2.6, duration: 18 }),
-    fx("dust", at + 1, actor, { anchor: "head", offset: [0, 40], scale: 2.2, duration: 16 }),
+    // filled, shaded smoke puffs (fxlib puffCloud), smaller than the body: no empty white circles in closes
+    fx("smoke", at, actor, { anchor: "origin", offset: [0, -60], scale: 1.1, duration: 18 }),
+    fx("smoke", at + 1, actor, { anchor: "head", offset: [0, 40], scale: 0.8, duration: 16 }),
     fx("sparkle", at, actor, { anchor: "head", offset: [0, 120], scale: 2.2, duration: 14, fill: "#fff6b0" }),
-    fx("impact", at, actor, { anchor: "head", offset: [0, 160], scale: 2.6, duration: 6, color: INK, fill: "#ffffff" }),
+    fx("impact", at, actor, { anchor: "head", offset: [0, 160], scale: 1.2, duration: 4, color: INK, fill: "#ffe39a" }),
     ...(appear ? [{ at: s(at), actor, action: "stretch", amount: 0.14, angle: 90, duration: s(8), anchor: "origin" }] : []),
   ];
 }
