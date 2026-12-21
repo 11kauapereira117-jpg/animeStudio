@@ -130,4 +130,5 @@ export const sets = {
 export const grades = {
   petroleo: { color: "#1a4a54", blend: "multiply" },
   sirene: { color: "#ff2a2a", blend: "multiply" },
+  frio: { color: "#6aa8ff", blend: "multiply" },
 };
