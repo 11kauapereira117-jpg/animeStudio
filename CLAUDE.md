@@ -31,6 +31,12 @@ Stills: `EP_FPS=24 npx tsx src/episode/cli.ts episodes/<id> stills 1.5,7`. QA: `
   (`duck` 0.25); ambience per place; at most one effect every 2–3 s.
 - Git: commit/push only to the session branch; no PRs; no model ids in commits.
 
+## 4b. Visual look (Pacote 1, approved — on by default)
+Depth of field (`EP_DOF`), set dressing + light tone ≤15% (`EP_DRESS`, cine/dressing.ts), object-gag insert every ~8 s
+(`EP_GAGS`, acting/takes.ts), faces react to ?/!/... + gaze to speaker + ≤35% frontal (`EP_FACES`, episode/autoact.ts),
+camera variety + mood palette (`EP_VARIETY`, cine/variety.ts). Turn one off with `EP_X=0` or scene field `false`.
+Cost: ~26 min render per video minute (fast, 2 cores). Preview = `--only s01,s02` → `out/previews/`.
+
 ## 5. Available
 Sets: praca praca_d igreja cozinha restaurante loja quarto prefeitura academia banco sala mercado rua casa
 parque escola cafe escritorio feira casaAvo padaria pizzaria cinema fantasia; perspective: ruaP padariaP.
