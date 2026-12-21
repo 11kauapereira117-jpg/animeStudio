@@ -1,0 +1,69 @@
+/** EP07 "Nariz": episode-local objects and sets (engine frozen). Objects are drawn with (0,0) at their base. */
+import { woodNose, handSaw, paozin as pz, TX as T0 } from "../../fabrica_vitinho/chars";
+import { oficina, prefeitura as prefArt, bar as barArt } from "../../fabrica_vitinho/cenarios";
+const OL = "#4a2614";
+const st = (fill: string, w = 6) => `fill="${fill}" stroke="${OL}" stroke-width="${w}" stroke-linejoin="round"`;
+const TX = (x: number, y: number, s: number, f: string, t: string) => T0(x, y, s, f, t, "middle", false);
+const rect = (x: number, y: number, w: number, h: number, f: string, sw = 6, rx = 0) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" ${st(f, sw)}/>`;
+const wrap = (art: string) => ({ art });
+// nose: label = length in px (pointing right from x=0); drawn centred on (0,0)
+function nariz(l: string) {
+  // tapered wooden cone: round wooden bulb on the face, thin rounded tip, grain lines, knots on long ones
+  const L = Math.max(20, Number(l || 120)), R = Math.min(30, 16 + L / 60), tip = Math.max(5, R * 0.28);
+  let g = `<path d="M0 ${-R} L${L} ${-tip} Q${L + tip * 1.6} 0 ${L} ${tip} L0 ${R} Z" ${st("#d9a86a", 5)}/>`;
+  g += `<path d="M6 ${-R * 0.55} L${L * 0.95} ${-tip * 0.5}" stroke="#f2cf98" stroke-width="${Math.max(3, R * 0.22)}" stroke-linecap="round" opacity="0.8"/>`;
+  for (const k of [0.35, 0.7]) g += `<path d="M${R} ${R * (k - 0.5) * 1.2} Q${L * 0.5} ${R * (k - 0.5) * 0.9} ${L * 0.9} ${tip * (k - 0.5)}" stroke="#a8763e" stroke-width="3" fill="none"/>`;
+  if (L > 250) g += `<ellipse cx="${L * 0.45}" cy="${R * 0.15}" rx="${R * 0.35}" ry="${R * 0.2}" fill="#8a5a2e"/><ellipse cx="${L * 0.75}" cy="${-tip * 0.2}" rx="${tip * 0.8}" ry="${tip * 0.5}" fill="#8a5a2e"/>`;
+  return g + `<circle cx="0" cy="0" r="${R * 0.85}" fill="#d9a86a"/><path d="M${-R * 0.5} ${-R * 0.45} q${R * 0.4} ${-R * 0.25} ${R * 0.8} 0" stroke="#f2cf98" stroke-width="4" fill="none"/>`;
+}
+const motosserra = () => `<g transform="rotate(-15)">${rect(-120, -60, 170, 110, "#ff8a1e", 7, 20)}${rect(40, -30, 300, 60, "#c9ced8", 7, 30)}<circle cx="-60" cy="-5" r="22" ${st("#2a2a2a", 5)}/></g>` + [0, 1, 2].map((i) => `<circle cx="${-60 + i * 60}" cy="${-150 - i * 70}" r="${50 + i * 15}" ${st("#b8b8c8", 5)}/>`).join("");
+const trofeu = () => `<path d="M-120 -420 h240 q0 160 -120 190 q-120 -30 -120 -190 Z" ${st("#ffd400")}/>` + rect(-40, -230, 80, 120, "#e0a800") + rect(-90, -110, 180, 110, "#8a4a1e") + TX(0, -50, 34, "#ffd400", "CAMPEÃO");
+const tabela = () => rect(-420, -900, 840, 900, "#2a6a4a", 10, 16) + TX(0, -800, 62, "#fff", "TABELA DE MENTIRAS") + [[60, "2 cm"], [130, "5 cm"], [220, "10 cm"], [420, "2 m"]].map(([l, t], i) => TX(-300, -628 + i * 150, 46, "#fff", t as string) + woodNose(-200, -640 + i * 150, l as number, 24)).join("");
+const carrinho = (l: string) => `<path d="M-320 -200 L320 -260 L300 -100 L-280 -40 Z" ${st("#3a8ae8")}/><circle cx="160" cy="-30" r="60" ${st("#2a2a2a")}/><path d="M-320 -200 L-460 -120" stroke="${OL}" stroke-width="16"/>` + woodNose(-300, -280, Number(l || 600), 60);
+const calendario = () => rect(-200, -480, 400, 460, "#fff", 7, 10) + rect(-200, -480, 400, 110, "#e8323a", 7, 10) + TX(0, -400, 44, "#fff", "SEMANA") + TX(0, -160, 120, OL, "QUI") + `<path d="M-200 -20 l40 -40 40 40 40 -40 40 40 40 -40 40 40 40 -40 40 40 40 -40" stroke="${OL}" stroke-width="6" fill="none"/>`;
+const retrato = () => rect(-330, -900, 660, 820, "#c87a3a", 12, 20) + rect(-280, -850, 260, 360, "#f4e8d0") + rect(20, -850, 260, 360, "#f4e8d0") + TX(-150, -440, 38, OL, "1986") + TX(150, -440, 38, OL, "HOJE") +
+  [-150, 150].map((x, i) => `<circle cx="${x}" cy="-690" r="80" ${st("#a8693e")}/><circle cx="${x - 28}" cy="-700" r="10" fill="${OL}"/><circle cx="${x + 28}" cy="-700" r="10" fill="${OL}"/><path d="M${x - 45} ${-655} q45 -25 90 0" stroke="${i ? "#9a9a9a" : "#3a2a1a"}" stroke-width="16" fill="none" stroke-linecap="round"/>`).join("") +
+  `<path d="M-60 -80 L0 30 L60 -80" stroke="#e8323a" stroke-width="30" fill="none"/><circle cx="0" cy="90" r="90" ${st("#ffd400")}/>` + TX(0, 104, 32, OL, "HONESTO");
+const copos = () => [-250, -150, -50, 50, 150, 250].map((x) => `<path d="M${x - 30} -100 L${x - 22} 0 H${x + 22} L${x + 30} -100 Z" ${st("#d8f4ff", 5)}/>`).join("");
+const maquete = () => rect(-200, -260, 400, 260, "#fff", 7) + rect(-60, -340, 120, 80, "#fff", 7) + `<path d="M-30 -200 h60 M0 -230 v60" stroke="#e8323a" stroke-width="18"/>` + TX(0, -40, 34, OL, "HOSPITAL");
+const palanque = () => rect(-260, -300, 520, 300, "#8a4a1e", 8, 10) + `<path d="M-260 -300 h520" stroke="#ffd400" stroke-width="20"/>` + `<path d="M-700 -900 Q0 -800 700 -900" stroke="${OL}" stroke-width="5" fill="none"/>` + Array.from({ length: 12 }, (_, i) => `<path d="M${-660 + i * 115} -870 l30 60 l30 -60 Z" ${st(["#e8323a", "#ffd400", "#1e9a4a", "#3a8ae8"][i % 4]!, 4)}/>`).join("");
+const portaTrinca = () => rect(-200, -620, 400, 620, "#8a4a1e", 8) + `<path d="M0 -620 V0" stroke="${OL}" stroke-width="7"/><path d="M-200 -560 l50 40 -30 60 60 50 -40 70 M200 -520 l-50 60 40 60 -50 70" stroke="${OL}" stroke-width="9" fill="none"/>` + [[-220, -580], [220, -540], [-160, -330], [180, -300]].map(([x, y]) => `<path d="M${x} ${y! - 30} l9 21 21 9 -21 9 -9 21 -9 -21 -21 -9 21 -9 Z" fill="#ffd400" stroke="${OL}" stroke-width="3"/>`).join("");
+const janelas = () => [[-260, -1500], [60, -1500], [-260, -850], [60, -850]].map(([x, y], i) => rect(x!, y!, 280, 420, "#ffd86a", 10, 8) + `<circle cx="${x! + 140}" cy="${y! + 200}" r="80" ${st(["#f0c8a0", "#7a4a2a", "#d8a070", "#f4d0b0"][i]!)}/>` + rect(x! + 80, y! + 60, 120, 40, "#cfe6ff", 4) + `<circle cx="${x! + 115}" cy="${y! + 190}" r="9" fill="${OL}"/><circle cx="${x! + 165}" cy="${y! + 190}" r="9" fill="${OL}"/><path d="M${x! + 110} ${y! + 235} q30 20 60 0" stroke="${OL}" stroke-width="7" fill="none"/>`).join("");
+const relogio = (l: string) => `<circle cx="0" cy="-130" r="120" ${st("#fff8e8", 8)}/><path d="M0 -130 V-210 M0 -130 H60" stroke="${OL}" stroke-width="10" stroke-linecap="round"/>` + (l ? rect(-110, 10, 220, 70, "#2a2a3a", 5, 10) + `<text x="0" y="60" font-family="Inter" font-weight="900" font-size="48" text-anchor="middle" fill="#7dff9a">${l}</text>` : "");
+const placa = (l: string) => rect(-360, -140, 720, 140, "#8a4a1e", 8, 16) + TX(0, -45, 60, "#ffd400", l);
+const balao = (l: string) => l.split("|").map((t, i) => rect(-150, -330 + i * 110, 300, 90, "#3a8ae8", 6, 40) + TX(0, -270 + i * 110, 38, "#fff", t)).join("");
+const serragem = () => Array.from({ length: 30 }, (_, i) => `<ellipse cx="${-450 + (i * 211) % 900}" cy="${-1300 + (i * 137) % 1250}" rx="${8 + (i % 3) * 4}" ry="5" fill="#ffd400" stroke="${OL}" stroke-width="2"/>`).join("");
+const onoma = (l: string) => `<text x="0" y="0" font-family="Inter" font-weight="900" font-size="120" text-anchor="middle" fill="#ffd400" stroke="${OL}" stroke-width="12" paint-order="stroke" transform="rotate(-8)">${l}</text>`;
+export const objects = {
+  nariz: (_i: string, _l: number, l: string) => wrap(nariz(l)),
+  serraMao: () => wrap(handSaw(-120, -40, 1.3)),
+  serraQuebrada: () => wrap(handSaw(-160, -40, 1.4, true)),
+  serraRosa: () => wrap(handSaw(-120, -40, 1.3, false, "#ff8ac8", "#e83a8a")),
+  serraNova: () => wrap(`<g opacity="0.95">${handSaw(-200, -60, 2, false, "#eef8ff")}</g>`),
+  motosserra: () => wrap(motosserra()),
+  trofeu: () => wrap(trofeu()), tabela: () => wrap(tabela()),
+  carrinho: (_i: string, _l: number, l: string) => wrap(carrinho(l)),
+  calendario: () => wrap(calendario()), retratoTadeu: () => wrap(retrato()), copos: () => wrap(copos()),
+  maquete: () => wrap(maquete()), palanque: () => wrap(palanque()), portaTrinca: () => wrap(portaTrinca()), janelas: () => wrap(janelas()),
+  relogioP: (_i: string, _l: number, l: string) => wrap(relogio(l)), placaT: (_i: string, _l: number, l: string) => wrap(placa(l)),
+  baloes: (_i: string, _l: number, l: string) => wrap(balao(l)), serragem: () => wrap(serragem()), onoma: (_i: string, _l: number, l: string) => wrap(onoma(l)),
+  regua: (_i: string, _l: number, l: string) => wrap(rect(-40, -520, 80, 520, "#ffd400", 6, 6) + Array.from({ length: 13 }, (_, i) => `<path d="M-40 ${-20 - i * 40} h${i % 2 ? 22 : 40}" stroke="${OL}" stroke-width="5"/>`).join("") + rect(-110, -620, 220, 80, "#fff", 6, 16) + TX(0, -566, 46, OL, l)),
+  preto: () => wrap(`<rect x="-2000" y="-3000" width="4000" height="4000" fill="#000"/>`),
+  vaso: () => wrap(`<path d="M-80 -200 h160 l-30 200 h-100 Z" ${st("#3a8ae8")}/><circle cx="-40" cy="-260" r="50" ${st("#3ab04a", 5)}/><circle cx="40" cy="-270" r="55" ${st("#3ab04a", 5)}/>` + pz(0, -200, 0.6)),
+  paozin: () => wrap(pz(0, 0, 1.6)),
+  cartazM: () => wrap(rect(-200, -300, 400, 300, "#ff5a7a", 7, 12) + TX(0, -190, 40, "#fff", "MORANGO") + TX(0, -140, 40, "#fff", "CRAVEJADO") + TX(0, -60, 64, "#ffd400", "R$ 6,70")),
+};
+// sets: the fábrica backgrounds shifted so their floor line sits at the engine floor (1600), widened for zoom-outs
+const shift = (art: string, dy: number, bg: string) => `<rect x="-900" y="-1200" width="2880" height="3600" fill="${bg}"/><g transform="translate(0 ${dy})">${art}</g>`;
+export const sets = {
+  oficina: { floor: 1600, build: () => ({ background: "#f0a860", layers: [{ id: "of", z: -4, parallax: 1, art: shift(oficina(), 180, "#f0a860") }] }) },
+  oficinaNoite: { floor: 1600, build: () => ({ background: "#5a3a5a", layers: [{ id: "of", z: -4, parallax: 1, art: shift(oficina({ night: true }), 180, "#5a3a5a") }] }) },
+  oficinaFria: { floor: 1600, build: () => ({ background: "#6a7a8a", layers: [{ id: "of", z: -4, parallax: 1, art: shift(oficina({ cold: true, cobweb: true }), 180, "#6a7a8a") }] }) },
+  prefeituraV: { floor: 1600, build: () => ({ background: "#4ac8ff", layers: [{ id: "pf", z: -4, parallax: 1, art: shift(prefArt({ door: false }), 200, "#4ac8ff") }] }) },
+  bar: { floor: 1600, build: () => ({ background: "#8a3a5a", layers: [{ id: "bar", z: -4, parallax: 1, art: shift(barArt(), 300, "#8a3a5a") }] }) },
+};
+export const grades = {
+  quente: { color: "#ffb060", blend: "multiply" },
+  frio: { color: "#7a9ac8", blend: "multiply" },
+  suave: { color: "#ffd8a0", blend: "multiply" },
+};
