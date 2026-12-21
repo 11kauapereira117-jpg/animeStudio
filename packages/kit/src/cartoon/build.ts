@@ -137,9 +137,11 @@ function buildCartoon(look: CartoonLook, opts: CartoonOptions, style: Required<C
       // (Where the face's rules put the mouth in this angle.)
       mouth: views[v].face.mouthAt,
       eye: sp.point(0, m.y.eye, u * 0.04),
+      // The tip of the nose (a prop that grows out of the face: a liar's wooden nose).
+      nose: sp.point(0, m.y.nose, u * 0.04),
       top: project([0, m.y.top, 0], th),
     }];
-  })) as Record<ViewKey, Record<"ear" | "earB" | "mouth" | "eye" | "top", P2>>;
+  })) as Record<ViewKey, Record<"ear" | "earB" | "mouth" | "eye" | "nose" | "top", P2>>;
   // The arm's radii at the shoulder, the elbow and the wrist: tube arms one width; TV proportions a
   // gentle taper.
   const tube = style.limbs === "tube";
@@ -345,7 +347,7 @@ function buildCartoon(look: CartoonLook, opts: CartoonOptions, style: Required<C
     { id: "pupils", parent: "head", from: [r(eyeMid[0]), r(eyeMid[1])] },
     // (Anime eyes: a bone per eye and angle, and one per iris under the pupils.)
     ...(eyeSides ? animeEyeBones(views) : []),
-    ...(["ear", "earB", "mouth", "eye", "top"] as const).map((k) => ({ id: `${k}Pt`, parent: "head", from: [r(headPoints.profile[k][0]), r(headPoints.profile[k][1])] })),
+    ...(["ear", "earB", "mouth", "eye", "nose", "top"] as const).map((k) => ({ id: `${k}Pt`, parent: "head", from: [r(headPoints.profile[k][0]), r(headPoints.profile[k][1])] })),
     ...limbBones({ ...j, toeF: 30 * b.shoe, toeB: 30 * b.shoe }),
   ] as { id: string; from?: P; to?: P; parent?: string }[];
   const top2 = look.top2 ?? shade(look.topColor, 0.75);
@@ -419,7 +421,7 @@ function buildCartoon(look: CartoonLook, opts: CartoonOptions, style: Required<C
     anchors: {
       head: { bone: "head", at: project([0, m.y.eye - u * 0.1, u * 0.45], vh("profile")).map(r) },
       // Where props fit on the head, in every view (the points move with the drawing).
-      ...Object.fromEntries((["ear", "earB", "mouth", "eye", "top"] as const).map((k) => [k, { bone: `${k}Pt`, at: [r(headPoints.profile[k][0]), r(headPoints.profile[k][1])] }])),
+      ...Object.fromEntries((["ear", "earB", "mouth", "eye", "nose", "top"] as const).map((k) => [k, { bone: `${k}Pt`, at: [r(headPoints.profile[k][0]), r(headPoints.profile[k][1])] }])),
       face: { bone: "head", at: project([0, m.y.eye + u * 0.2, u * 0.9], vh("profile")).map(r) },
       // Held props turn with the hand (a phone at the ear, a bottle tipped to the mouth).
       hand: { bone: "handF", at: j.handF, turn: 1 },

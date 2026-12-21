@@ -24,7 +24,7 @@ export function jawParts(F: ReturnType<typeof faceView>, s: string): Record<stri
  * move to where each angle puts them, the face parts of each angle follow the same emotions,
  * blinks and lip sync.
  */
-export function withTurnaround(doc: Record<string, any>, views: Record<ViewKey, { face: ReturnType<typeof faceView> }>, sx: number, hx: number, tail: boolean, headPoints: Record<ViewKey, Record<"ear" | "earB" | "mouth" | "eye" | "top", P2>>): ToonDoc {
+export function withTurnaround(doc: Record<string, any>, views: Record<ViewKey, { face: ReturnType<typeof faceView> }>, sx: number, hx: number, tail: boolean, headPoints: Record<ViewKey, Record<"ear" | "earB" | "mouth" | "eye" | "nose" | "top", P2>>): ToonDoc {
   const { stroke: LIPS, strokeWidth: LIPS_W } = doc.parts.find((p: { id: string }) => p.id === "mouth");
   // (Inked teeth — the adventure register's — are inked in every angle.)
   const { stroke: TS, strokeWidth: TW, attrs: TA } = doc.parts.find((p: { id: string }) => p.id === "teeth") ?? {};
@@ -88,7 +88,7 @@ export function withTurnaround(doc: Record<string, any>, views: Record<ViewKey, 
   // Where an angle puts the shoulders and hips (relative to the three-quarter skeleton).
   const move = (theta: number, v: ViewKey) => {
     const c = Math.cos(theta);
-    const pts = Object.fromEntries((["ear", "earB", "mouth", "eye", "top"] as const).map((k) => [`${k}Pt`, [r(headPoints[v][k][0] - headPoints.profile[k][0]), r(headPoints[v][k][1] - headPoints.profile[k][1])] as P]));
+    const pts = Object.fromEntries((["ear", "earB", "mouth", "eye", "nose", "top"] as const).map((k) => [`${k}Pt`, [r(headPoints[v][k][0] - headPoints.profile[k][0]), r(headPoints[v][k][1] - headPoints.profile[k][1])] as P]));
     return { armF1: [r(sx * (cq - c)), 0] as P, armB1: [r(sx * (c - cq)), 0] as P, legF1: [r(hx * (cq - c)), 0] as P, legB1: [r(hx * (c - cq)), 0] as P, ...pts };
   };
   const jaws = ["jaw", "jawShade", "jawLine"].filter((id) => doc.parts.some((p: { id: string }) => p.id === id));
@@ -229,7 +229,7 @@ function withHeadTurn(out: Record<string, any>, others: ViewKey[]) {
   // The head's points (where props fit: the mouth, an ear…) go with the head's drawing, not the
   // body's view: the head control sets them (override) for its angle, mirrored ones flipped about the
   // head's middle.
-  const pts = (["ear", "earB", "mouth", "eye", "top"] as const).filter((k) => out.skeleton.some((b: { id: string }) => b.id === `${k}Pt`));
+  const pts = (["ear", "earB", "mouth", "eye", "nose", "top"] as const).filter((k) => out.skeleton.some((b: { id: string }) => b.id === `${k}Pt`));
   const fromX = (k: string) => (out.skeleton.find((b: { id: string; from?: number[] }) => b.id === `${k}Pt`)?.from?.[0] ?? 0) as number;
   const ptPose = (v: string): Record<string, number> => {
     const mirror = v.startsWith("~"), base = mirror ? v.slice(1) : v;

@@ -44,11 +44,11 @@
    "objects": {
     "nose": {
      "kind": "nariz",
-     "x": 540,
-     "y": 1190,
      "scale": 0.3,
      "z": 8,
-     "label": "110"
+     "label": "110",
+     "heldBy": "namorado",
+     "anchor": "nose"
     },
     "toc": {
      "kind": "onoma",
@@ -251,11 +251,11 @@
    "objects": {
     "nose": {
      "kind": "nariz",
-     "x": 545,
-     "y": 1212,
      "scale": 1,
      "z": 8,
-     "label": "110"
+     "label": "110",
+     "heldBy": "namorado",
+     "anchor": "nose"
     },
     "fg": {
      "kind": "velaFg",
@@ -581,11 +581,11 @@
    "objects": {
     "nose": {
      "kind": "nariz",
-     "x": 540,
-     "y": 1190,
      "scale": 0.02,
      "z": 8,
-     "label": "40"
+     "label": "40",
+     "heldBy": "namorado",
+     "anchor": "nose"
     },
     "toc": {
      "kind": "onoma",
@@ -980,11 +980,11 @@
    "objects": {
     "nose": {
      "kind": "nariz",
-     "x": 520,
-     "y": 1212,
      "scale": 0.02,
      "z": 8,
-     "label": "110"
+     "label": "110",
+     "heldBy": "namorado",
+     "anchor": "nose"
     },
     "toc": {
      "kind": "onoma",
@@ -1363,11 +1363,11 @@
    "objects": {
     "nose": {
      "kind": "nariz",
-     "x": 440,
-     "y": 1190,
      "scale": 0.02,
      "z": 8,
-     "label": "420"
+     "label": "420",
+     "heldBy": "namorado",
+     "anchor": "nose"
     },
     "toc": {
      "kind": "onoma",
@@ -1643,11 +1643,11 @@
    "objects": {
     "nose": {
      "kind": "nariz",
-     "x": 542,
-     "y": 1212,
      "scale": 1,
      "z": 8,
-     "label": "420"
+     "label": "420",
+     "heldBy": "namorado",
+     "anchor": "nose"
     },
     "mesa": {
      "kind": "mesaDois",
@@ -1985,11 +1985,11 @@
    "objects": {
     "nose": {
      "kind": "nariz",
-     "x": 545,
-     "y": 1212,
      "scale": 1,
      "z": 8,
-     "label": "420"
+     "label": "420",
+     "heldBy": "namorado",
+     "anchor": "nose"
     },
     "fg": {
      "kind": "narizFg",
@@ -2263,11 +2263,11 @@
    "objects": {
     "nose": {
      "kind": "nariz",
-     "x": 540,
-     "y": 1200,
      "scale": 0.02,
      "z": 8,
-     "label": "520"
+     "label": "520",
+     "heldBy": "namorada",
+     "anchor": "nose"
     },
     "toc": {
      "kind": "onoma",
@@ -2313,11 +2313,11 @@
     },
     "nf": {
      "kind": "nariz",
-     "x": 1182,
-     "y": 1212,
      "scale": 1,
      "z": 8,
-     "label": "30"
+     "label": "30",
+     "heldBy": "namorado",
+     "anchor": "nose"
     }
    },
    "beats": [
@@ -2541,19 +2541,19 @@
    "objects": {
     "n1": {
      "kind": "nariz",
-     "x": 332,
-     "y": 1212,
      "scale": 1,
      "z": 8,
-     "label": "120"
+     "label": "120",
+     "heldBy": "namorado",
+     "anchor": "nose"
     },
     "n2": {
      "kind": "nariz",
-     "x": 758,
-     "y": 1200,
      "scale": 1,
      "z": 8,
-     "label": "200"
+     "label": "200",
+     "heldBy": "namorada",
+     "anchor": "nose"
     },
     "mesa": {
      "kind": "mesaDois",

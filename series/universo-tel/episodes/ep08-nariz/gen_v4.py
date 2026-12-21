@@ -142,6 +142,12 @@ for sc in S:  # front/tilted closes: nose sits higher on screen (checked per sho
     if sc["id"] in ("m01", "m05", "m09"):
         for o in sc["objects"].values():
             if o.get("kind") == "nariz": o["y"] -= 22
+for sc in S:  # every wooden nose rides the face's nose anchor (follows blinks, breath, head turns)
+    for o in sc["objects"].values():
+        if o.get("kind") == "nariz":
+            who = min((a for a in sc["actors"] if not a.startswith("ex")), key=lambda a: abs(sc["actors"][a]["x"] - o["x"]))
+            o["heldBy"], o["anchor"] = who, "nose"
+            o.pop("x"); o.pop("y")
 for i, sc in enumerate(S): sc["end"] = S[i + 1]["start"] if i + 1 < len(S) else "end"
 d = {"episode": "ep08-nariz", "title": "Nariz", "fps": 30, "narration": "narracao.mp3", "subtitles": "narracao.srt", "words": "palavras.json",
      "music": [{"file": "musica.wav", "from": 0, "to": "end", "volume": 0.14, "duck": 0.25, "fadeIn": 0, "fadeOut": 0.3}],

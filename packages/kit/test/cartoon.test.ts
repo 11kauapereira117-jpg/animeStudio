@@ -83,6 +83,11 @@ describe("sitcom characters", () => {
     expect(legs.bodies[0].fill).toBeUndefined();
     expect(legs.bodies.some((b) => b.fill === "palette(bottom)")).toBe(true);
     expect((lady.anchors as Record<string, { turn?: number }>).hand.turn).toBe(1);
+    // A nose anchor on the face (a prop that grows out of it), between the eyes and the mouth.
+    const an = lady.anchors as Record<string, { bone: string; at: number[] }>;
+    expect(an.nose.bone).toBe("nosePt");
+    expect(an.nose.at[1]).toBeGreaterThan(an.eye.at[1]);
+    expect(an.nose.at[1]).toBeLessThan(an.mouth.at[1]);
     // Shoes are volumes on 3D feet (level: turning with the body, not the shin).
     expect((lady.rig3d as { bones: Record<string, unknown> }).bones.footF).toBeDefined();
     const w = (v: string, b: string) => seated(v).world[rig.boneIndex.get(b)!];
