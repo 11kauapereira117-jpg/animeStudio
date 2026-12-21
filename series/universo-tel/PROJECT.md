@@ -129,3 +129,8 @@ Known issues found: `rsvg-convert` is not installed in the container (skills' ex
 `Rasterizer` instead); a full board render is CPU-heavy (each scene evaluation builds all 12 views);
 the kit's default figures read lanky with stick limbs for this series → corrected per proposal through
 anatomy (never by editing kit drawing code).
+
+## Engine notes (V3.1)
+- `episodes/<id>/extras.ts` may export `cast` (episode-local characters, same shape as CAST entries) besides sets/objects/grades.
+- Cartoon faces have a `nose` anchor: props with `heldBy` + `anchor: "nose"` ride the face (EP08 wooden nose).
+- Re-render only changed shots with `--only`; preview mode = 720x1280 @ episode fps (30).

@@ -163,6 +163,8 @@ export async function loadEpisode(dir: string): Promise<Episode> {
     Object.assign(SETS, X.sets ?? {});
     for (const [k, f] of Object.entries(X.objects ?? {})) { EXTRA_OBJECTS[k] = f as any; if (!(OBJECT_KINDS as string[]).includes(k)) (OBJECT_KINDS as string[]).push(k); }
     Object.assign(V.GRADES as any, X.grades ?? {});
+    // episode-local characters ({ id: { id, role, look, detail } }), reused like the series cast
+    for (const [k, c] of Object.entries(X.cast ?? {})) { (CAST as any)[k] = c; if (!(ALL_CAST_IDS as string[]).includes(k)) (ALL_CAST_IDS as string[]).push(k); }
   }
   const fps = +(process.env.EP_FPS ?? 0) || (script.fps ?? 30); // EP_FPS: the fast preset (720×1280 @ 24)
   const issues: Issue[] = [];
