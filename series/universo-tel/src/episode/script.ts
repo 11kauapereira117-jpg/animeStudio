@@ -99,6 +99,8 @@ export type Beat = { at: TimeRef; actor?: string } & (
   /** Poof away / poof in (the sneeze teleport); `appear` at a new place: give `x`. */
   | { do: "vanish"; sound?: boolean }
   | { do: "appear"; x?: number; sound?: boolean }
+  /** Fade the actor's opacity to `opacity` over `dur` s (a time traveller fading out, a ghost). */
+  | { do: "fade"; opacity: number; dur?: number }
   /** Move an object by keyed tracks: to a point (optionally on an arc), turn, scale, fade. */
   | { do: "obj"; object: string; to?: Vec; dur?: number; rotation?: number; scale?: number; opacity?: number; ease?: string; arc?: number }
   /** Let go of a held object with a velocity (it falls with the physics), or kick a loose one. */
@@ -157,7 +159,7 @@ export interface EpisodeScript {
   scenes: SceneScript[];
 }
 
-export const BEAT_KINDS = ["walk", "place", "face", "view", "emotion", "look", "clip", "react", "grab", "release", "fx", "sfx", "talk", "grade", "freeze", "sneeze", "vanish", "appear", "obj", "drop"] as const;
+export const BEAT_KINDS = ["walk", "place", "face", "view", "emotion", "look", "clip", "react", "grab", "release", "fx", "sfx", "talk", "grade", "freeze", "sneeze", "vanish", "appear", "obj", "drop", "fade"] as const;
 
 /** Problems found in a script, with where. Errors stop the build; warnings do not. */
 export interface Issue { level: "error" | "warning"; where: string; msg: string }

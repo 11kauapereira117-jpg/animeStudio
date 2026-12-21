@@ -1,0 +1,2630 @@
+{
+  "title": "O Filho do Futuro",
+  "language": "pt-BR",
+  "lines": [
+    {
+      "id": "01",
+      "character": "THEO",
+      "text": "PAI! SE TU FIZER ESSE GOL, EU VOU DEIXAR DE EXISTIR!",
+      "audio": "01.mp3",
+      "voice": "Will",
+      "voice_id": "bIHbv24MWmeRgasZH58o",
+      "model": "eleven_multilingual_v2",
+      "settings": {
+        "stability": 0.4,
+        "similarity_boost": 0.8,
+        "style": 0.45,
+        "use_speaker_boost": true,
+        "speed": 1.08
+      },
+      "duration_seconds": 3.5759,
+      "words": [
+        {
+          "word": "PAI!",
+          "start": 0.0,
+          "end": 0.511
+        },
+        {
+          "word": "SE",
+          "start": 0.917,
+          "end": 1.033
+        },
+        {
+          "word": "TU",
+          "start": 1.08,
+          "end": 1.149
+        },
+        {
+          "word": "FIZER",
+          "start": 1.196,
+          "end": 1.474
+        },
+        {
+          "word": "ESSE",
+          "start": 1.533,
+          "end": 1.66
+        },
+        {
+          "word": "GOL,",
+          "start": 1.718,
+          "end": 1.974
+        },
+        {
+          "word": "EU",
+          "start": 2.009,
+          "end": 2.125
+        },
+        {
+          "word": "VOU",
+          "start": 2.148,
+          "end": 2.252
+        },
+        {
+          "word": "DEIXAR",
+          "start": 2.299,
+          "end": 2.624
+        },
+        {
+          "word": "DE",
+          "start": 2.647,
+          "end": 2.705
+        },
+        {
+          "word": "EXISTIR!",
+          "start": 2.728,
+          "end": 3.576
+        }
+      ]
+    },
+    {
+      "id": "02",
+      "character": "LUCAS",
+      "text": "PAI?! EU NEM BEIJEI NINGUÉM AINDA!",
+      "audio": "02.mp3",
+      "voice": "Liam",
+      "voice_id": "TX3LPaxmHKxFdv7VOQHJ",
+      "model": "eleven_multilingual_v2",
+      "settings": {
+        "stability": 0.4,
+        "similarity_boost": 0.8,
+        "style": 0.45,
+        "use_speaker_boost": true,
+        "speed": 1.08
+      },
+      "duration_seconds": 2.6935,
+      "words": [
+        {
+          "word": "PAI?!",
+          "start": 0.0,
+          "end": 0.522
+        },
+        {
+          "word": "EU",
+          "start": 0.882,
+          "end": 1.045
+        },
+        {
+          "word": "NEM",
+          "start": 1.091,
+          "end": 1.196
+        },
+        {
+          "word": "BEIJEI",
+          "start": 1.254,
+          "end": 1.556
+        },
+        {
+          "word": "NINGUÉM",
+          "start": 1.602,
+          "end": 1.95
+        },
+        {
+          "word": "AINDA!",
+          "start": 2.02,
+          "end": 2.694
+        }
+      ]
+    },
+    {
+      "id": "03",
+      "character": "NARRADOR",
+      "text": "Nessa cidade, quando você completa dezoito anos, seu primeiro filho do futuro aparece pra te dar um único conselho.",
+      "audio": "03.mp3",
+      "voice": "Liam",
+      "voice_id": "TX3LPaxmHKxFdv7VOQHJ",
+      "model": "eleven_multilingual_v2",
+      "settings": {
+        "stability": 0.4,
+        "similarity_boost": 0.8,
+        "style": 0.45,
+        "use_speaker_boost": true,
+        "speed": 1.08
+      },
+      "duration_seconds": 6.3623,
+      "words": [
+        {
+          "word": "Nessa",
+          "start": 0.0,
+          "end": 0.279
+        },
+        {
+          "word": "cidade,",
+          "start": 0.313,
+          "end": 0.731
+        },
+        {
+          "word": "quando",
+          "start": 0.755,
+          "end": 0.94
+        },
+        {
+          "word": "você",
+          "start": 0.975,
+          "end": 1.173
+        },
+        {
+          "word": "completa",
+          "start": 1.242,
+          "end": 1.672
+        },
+        {
+          "word": "dezoito",
+          "start": 1.73,
+          "end": 2.171
+        },
+        {
+          "word": "anos,",
+          "start": 2.276,
+          "end": 2.67
+        },
+        {
+          "word": "seu",
+          "start": 2.926,
+          "end": 3.053
+        },
+        {
+          "word": "primeiro",
+          "start": 3.088,
+          "end": 3.413
+        },
+        {
+          "word": "filho",
+          "start": 3.471,
+          "end": 3.68
+        },
+        {
+          "word": "do",
+          "start": 3.715,
+          "end": 3.785
+        },
+        {
+          "word": "futuro",
+          "start": 3.843,
+          "end": 4.156
+        },
+        {
+          "word": "aparece",
+          "start": 4.18,
+          "end": 4.586
+        },
+        {
+          "word": "pra",
+          "start": 4.632,
+          "end": 4.714
+        },
+        {
+          "word": "te",
+          "start": 4.748,
+          "end": 4.818
+        },
+        {
+          "word": "dar",
+          "start": 4.865,
+          "end": 5.004
+        },
+        {
+          "word": "um",
+          "start": 5.074,
+          "end": 5.132
+        },
+        {
+          "word": "único",
+          "start": 5.236,
+          "end": 5.561
+        },
+        {
+          "word": "conselho.",
+          "start": 5.608,
+          "end": 6.362
+        }
+      ]
+    },
+    {
+      "id": "04",
+      "character": "NARRADOR",
+      "text": "O meu amigo recebeu um conselho pra investir em tecnologia.",
+      "audio": "04.mp3",
+      "voice": "Liam",
+      "voice_id": "TX3LPaxmHKxFdv7VOQHJ",
+      "model": "eleven_multilingual_v2",
+      "settings": {
+        "stability": 0.4,
+        "similarity_boost": 0.8,
+        "style": 0.45,
+        "use_speaker_boost": true,
+        "speed": 1.08
+      },
+      "duration_seconds": 3.2508,
+      "words": [
+        {
+          "word": "O",
+          "start": 0.0,
+          "end": 0.081
+        },
+        {
+          "word": "meu",
+          "start": 0.151,
+          "end": 0.29
+        },
+        {
+          "word": "amigo",
+          "start": 0.325,
+          "end": 0.604
+        },
+        {
+          "word": "recebeu",
+          "start": 0.65,
+          "end": 0.998
+        },
+        {
+          "word": "um",
+          "start": 1.033,
+          "end": 1.08
+        },
+        {
+          "word": "conselho",
+          "start": 1.126,
+          "end": 1.544
+        },
+        {
+          "word": "pra",
+          "start": 1.579,
+          "end": 1.695
+        },
+        {
+          "word": "investir",
+          "start": 1.718,
+          "end": 2.125
+        },
+        {
+          "word": "em",
+          "start": 2.171,
+          "end": 2.218
+        },
+        {
+          "word": "tecnologia.",
+          "start": 2.287,
+          "end": 3.251
+        }
+      ]
+    },
+    {
+      "id": "05",
+      "character": "NARRADOR",
+      "text": "O outro foi avisado pra nunca fazer um corte americano.",
+      "audio": "05.mp3",
+      "voice": "Liam",
+      "voice_id": "TX3LPaxmHKxFdv7VOQHJ",
+      "model": "eleven_multilingual_v2",
+      "settings": {
+        "stability": 0.4,
+        "similarity_boost": 0.8,
+        "style": 0.45,
+        "use_speaker_boost": true,
+        "speed": 1.08
+      },
+      "duration_seconds": 3.2044,
+      "words": [
+        {
+          "word": "O",
+          "start": 0.0,
+          "end": 0.07
+        },
+        {
+          "word": "outro",
+          "start": 0.174,
+          "end": 0.406
+        },
+        {
+          "word": "foi",
+          "start": 0.441,
+          "end": 0.58
+        },
+        {
+          "word": "avisado",
+          "start": 0.615,
+          "end": 1.01
+        },
+        {
+          "word": "pra",
+          "start": 1.045,
+          "end": 1.173
+        },
+        {
+          "word": "nunca",
+          "start": 1.254,
+          "end": 1.533
+        },
+        {
+          "word": "fazer",
+          "start": 1.591,
+          "end": 1.904
+        },
+        {
+          "word": "um",
+          "start": 1.95,
+          "end": 1.997
+        },
+        {
+          "word": "corte",
+          "start": 2.067,
+          "end": 2.357
+        },
+        {
+          "word": "americano.",
+          "start": 2.38,
+          "end": 3.204
+        }
+      ]
+    },
+    {
+      "id": "06",
+      "character": "NARRADOR",
+      "text": "Já o meu resolveu aparecer justamente no dia mais importante da minha vida.",
+      "audio": "06.mp3",
+      "voice": "Liam",
+      "voice_id": "TX3LPaxmHKxFdv7VOQHJ",
+      "model": "eleven_multilingual_v2",
+      "settings": {
+        "stability": 0.4,
+        "similarity_boost": 0.8,
+        "style": 0.45,
+        "use_speaker_boost": true,
+        "speed": 1.08
+      },
+      "duration_seconds": 4.4582,
+      "words": [
+        {
+          "word": "Já",
+          "start": 0.0,
+          "end": 0.197
+        },
+        {
+          "word": "o",
+          "start": 0.255,
+          "end": 0.302
+        },
+        {
+          "word": "meu",
+          "start": 0.372,
+          "end": 0.569
+        },
+        {
+          "word": "resolveu",
+          "start": 0.639,
+          "end": 1.115
+        },
+        {
+          "word": "aparecer",
+          "start": 1.161,
+          "end": 1.66
+        },
+        {
+          "word": "justamente",
+          "start": 1.776,
+          "end": 2.403
+        },
+        {
+          "word": "no",
+          "start": 2.45,
+          "end": 2.531
+        },
+        {
+          "word": "dia",
+          "start": 2.589,
+          "end": 2.728
+        },
+        {
+          "word": "mais",
+          "start": 2.798,
+          "end": 2.995
+        },
+        {
+          "word": "importante",
+          "start": 3.042,
+          "end": 3.529
+        },
+        {
+          "word": "da",
+          "start": 3.564,
+          "end": 3.622
+        },
+        {
+          "word": "minha",
+          "start": 3.669,
+          "end": 3.855
+        },
+        {
+          "word": "vida.",
+          "start": 3.913,
+          "end": 4.458
+        }
+      ]
+    },
+    {
+      "id": "07",
+      "character": "NARRADOR",
+      "text": "Era a final do campeonato. E tinha um empresário europeu me observando da arquibancada.",
+      "audio": "07.mp3",
+      "voice": "Liam",
+      "voice_id": "TX3LPaxmHKxFdv7VOQHJ",
+      "model": "eleven_multilingual_v2",
+      "settings": {
+        "stability": 0.4,
+        "similarity_boost": 0.8,
+        "style": 0.45,
+        "use_speaker_boost": true,
+        "speed": 1.08
+      },
+      "duration_seconds": 5.1084,
+      "words": [
+        {
+          "word": "Era",
+          "start": 0.0,
+          "end": 0.209
+        },
+        {
+          "word": "a",
+          "start": 0.232,
+          "end": 0.267
+        },
+        {
+          "word": "final",
+          "start": 0.337,
+          "end": 0.615
+        },
+        {
+          "word": "do",
+          "start": 0.662,
+          "end": 0.72
+        },
+        {
+          "word": "campeonato.",
+          "start": 0.766,
+          "end": 1.335
+        },
+        {
+          "word": "E",
+          "start": 1.892,
+          "end": 1.997
+        },
+        {
+          "word": "tinha",
+          "start": 2.067,
+          "end": 2.241
+        },
+        {
+          "word": "um",
+          "start": 2.276,
+          "end": 2.322
+        },
+        {
+          "word": "empresário",
+          "start": 2.357,
+          "end": 2.856
+        },
+        {
+          "word": "europeu",
+          "start": 2.902,
+          "end": 3.297
+        },
+        {
+          "word": "me",
+          "start": 3.355,
+          "end": 3.413
+        },
+        {
+          "word": "observando",
+          "start": 3.448,
+          "end": 4.005
+        },
+        {
+          "word": "da",
+          "start": 4.052,
+          "end": 4.122
+        },
+        {
+          "word": "arquibancada.",
+          "start": 4.145,
+          "end": 5.108
+        }
+      ]
+    },
+    {
+      "id": "08",
+      "character": "EMPRESÁRIO",
+      "text": "Se esse garoto marcar, amanhã ele embarca pra Espanha.",
+      "audio": "08.mp3",
+      "voice": "George",
+      "voice_id": "JBFqnCBsd6RMkjVDRZzb",
+      "model": "eleven_multilingual_v2",
+      "settings": {
+        "stability": 0.4,
+        "similarity_boost": 0.8,
+        "style": 0.45,
+        "use_speaker_boost": true,
+        "speed": 1.08
+      },
+      "duration_seconds": 3.3901,
+      "words": [
+        {
+          "word": "Se",
+          "start": 0.0,
+          "end": 0.197
+        },
+        {
+          "word": "esse",
+          "start": 0.255,
+          "end": 0.43
+        },
+        {
+          "word": "garoto",
+          "start": 0.476,
+          "end": 0.789
+        },
+        {
+          "word": "marcar,",
+          "start": 0.848,
+          "end": 1.312
+        },
+        {
+          "word": "amanhã",
+          "start": 1.416,
+          "end": 1.811
+        },
+        {
+          "word": "ele",
+          "start": 1.881,
+          "end": 2.009
+        },
+        {
+          "word": "embarca",
+          "start": 2.032,
+          "end": 2.426
+        },
+        {
+          "word": "pra",
+          "start": 2.461,
+          "end": 2.577
+        },
+        {
+          "word": "Espanha.",
+          "start": 2.601,
+          "end": 3.39
+        }
+      ]
+    },
+    {
+      "id": "09",
+      "character": "NARRADOR",
+      "text": "Eu já tava até escolhendo a cor da minha Lamborghini.",
+      "audio": "09.mp3",
+      "voice": "Liam",
+      "voice_id": "TX3LPaxmHKxFdv7VOQHJ",
+      "model": "eleven_multilingual_v2",
+      "settings": {
+        "stability": 0.4,
+        "similarity_boost": 0.8,
+        "style": 0.45,
+        "use_speaker_boost": true,
+        "speed": 1.08
+      },
+      "duration_seconds": 2.74,
+      "words": [
+        {
+          "word": "Eu",
+          "start": 0.0,
+          "end": 0.128
+        },
+        {
+          "word": "já",
+          "start": 0.174,
+          "end": 0.244
+        },
+        {
+          "word": "tava",
+          "start": 0.29,
+          "end": 0.488
+        },
+        {
+          "word": "até",
+          "start": 0.511,
+          "end": 0.685
+        },
+        {
+          "word": "escolhendo",
+          "start": 0.72,
+          "end": 1.173
+        },
+        {
+          "word": "a",
+          "start": 1.207,
+          "end": 1.231
+        },
+        {
+          "word": "cor",
+          "start": 1.3,
+          "end": 1.498
+        },
+        {
+          "word": "da",
+          "start": 1.556,
+          "end": 1.625
+        },
+        {
+          "word": "minha",
+          "start": 1.683,
+          "end": 1.834
+        },
+        {
+          "word": "Lamborghini.",
+          "start": 1.881,
+          "end": 2.74
+        }
+      ]
+    },
+    {
+      "id": "10",
+      "character": "THEO",
+      "text": "Aí, meu Deus. Cheguei atrasado!",
+      "audio": "10.mp3",
+      "voice": "Will",
+      "voice_id": "bIHbv24MWmeRgasZH58o",
+      "model": "eleven_multilingual_v2",
+      "settings": {
+        "stability": 0.4,
+        "similarity_boost": 0.8,
+        "style": 0.45,
+        "use_speaker_boost": true,
+        "speed": 1.08
+      },
+      "duration_seconds": 2.1362,
+      "words": [
+        {
+          "word": "Aí,",
+          "start": 0.0,
+          "end": 0.232
+        },
+        {
+          "word": "meu",
+          "start": 0.255,
+          "end": 0.372
+        },
+        {
+          "word": "Deus.",
+          "start": 0.418,
+          "end": 0.789
+        },
+        {
+          "word": "Cheguei",
+          "start": 0.906,
+          "end": 1.219
+        },
+        {
+          "word": "atrasado!",
+          "start": 1.254,
+          "end": 2.136
+        }
+      ]
+    },
+    {
+      "id": "11",
+      "character": "THEO",
+      "text": "PAI! PARA!",
+      "audio": "11.mp3",
+      "voice": "Will",
+      "voice_id": "bIHbv24MWmeRgasZH58o",
+      "model": "eleven_multilingual_v2",
+      "settings": {
+        "stability": 0.4,
+        "similarity_boost": 0.8,
+        "style": 0.45,
+        "use_speaker_boost": true,
+        "speed": 1.08
+      },
+      "duration_seconds": 1.0681,
+      "words": [
+        {
+          "word": "PAI!",
+          "start": 0.0,
+          "end": 0.372
+        },
+        {
+          "word": "PARA!",
+          "start": 0.418,
+          "end": 1.068
+        }
+      ]
+    },
+    {
+      "id": "12",
+      "character": "LUCAS",
+      "text": "Espera aí... tu é meu filho mesmo?",
+      "audio": "12.mp3",
+      "voice": "Liam",
+      "voice_id": "TX3LPaxmHKxFdv7VOQHJ",
+      "model": "eleven_multilingual_v2",
+      "settings": {
+        "stability": 0.4,
+        "similarity_boost": 0.8,
+        "style": 0.45,
+        "use_speaker_boost": true,
+        "speed": 1.08
+      },
+      "duration_seconds": 2.5078,
+      "words": [
+        {
+          "word": "Espera",
+          "start": 0.0,
+          "end": 0.406
+        },
+        {
+          "word": "aí...",
+          "start": 0.464,
+          "end": 0.836
+        },
+        {
+          "word": "tu",
+          "start": 1.312,
+          "end": 1.416
+        },
+        {
+          "word": "é",
+          "start": 1.463,
+          "end": 1.486
+        },
+        {
+          "word": "meu",
+          "start": 1.521,
+          "end": 1.637
+        },
+        {
+          "word": "filho",
+          "start": 1.695,
+          "end": 1.892
+        },
+        {
+          "word": "mesmo?",
+          "start": 1.927,
+          "end": 2.508
+        }
+      ]
+    },
+    {
+      "id": "13",
+      "character": "THEO",
+      "text": "Infelizmente.",
+      "audio": "13.mp3",
+      "voice": "Will",
+      "voice_id": "bIHbv24MWmeRgasZH58o",
+      "model": "eleven_multilingual_v2",
+      "settings": {
+        "stability": 0.4,
+        "similarity_boost": 0.8,
+        "style": 0.45,
+        "use_speaker_boost": true,
+        "speed": 1.08
+      },
+      "duration_seconds": 1.2074,
+      "words": [
+        {
+          "word": "Infelizmente.",
+          "start": 0.0,
+          "end": 1.207
+        }
+      ]
+    },
+    {
+      "id": "14",
+      "character": "LUCAS",
+      "text": "Então prova!",
+      "audio": "14.mp3",
+      "voice": "Liam",
+      "voice_id": "TX3LPaxmHKxFdv7VOQHJ",
+      "model": "eleven_multilingual_v2",
+      "settings": {
+        "stability": 0.4,
+        "similarity_boost": 0.8,
+        "style": 0.45,
+        "use_speaker_boost": true,
+        "speed": 1.08
+      },
+      "duration_seconds": 1.0681,
+      "words": [
+        {
+          "word": "Então",
+          "start": 0.0,
+          "end": 0.337
+        },
+        {
+          "word": "prova!",
+          "start": 0.383,
+          "end": 1.068
+        }
+      ]
+    },
+    {
+      "id": "15",
+      "character": "THEO",
+      "text": "Tu dorme abraçado com um travesseiro que chama Juliana.",
+      "audio": "15.mp3",
+      "voice": "Will",
+      "voice_id": "bIHbv24MWmeRgasZH58o",
+      "model": "eleven_multilingual_v2",
+      "settings": {
+        "stability": 0.4,
+        "similarity_boost": 0.8,
+        "style": 0.45,
+        "use_speaker_boost": true,
+        "speed": 1.08
+      },
+      "duration_seconds": 3.4366,
+      "words": [
+        {
+          "word": "Tu",
+          "start": 0.0,
+          "end": 0.163
+        },
+        {
+          "word": "dorme",
+          "start": 0.221,
+          "end": 0.522
+        },
+        {
+          "word": "abraçado",
+          "start": 0.546,
+          "end": 1.115
+        },
+        {
+          "word": "com",
+          "start": 1.173,
+          "end": 1.289
+        },
+        {
+          "word": "um",
+          "start": 1.335,
+          "end": 1.393
+        },
+        {
+          "word": "travesseiro",
+          "start": 1.44,
+          "end": 2.043
+        },
+        {
+          "word": "que",
+          "start": 2.09,
+          "end": 2.194
+        },
+        {
+          "word": "chama",
+          "start": 2.241,
+          "end": 2.496
+        },
+        {
+          "word": "Juliana.",
+          "start": 2.554,
+          "end": 3.437
+        }
+      ]
+    },
+    {
+      "id": "16",
+      "character": "LUCAS",
+      "text": "Fala baixo, desgraça!",
+      "audio": "16.mp3",
+      "voice": "Liam",
+      "voice_id": "TX3LPaxmHKxFdv7VOQHJ",
+      "model": "eleven_multilingual_v2",
+      "settings": {
+        "stability": 0.4,
+        "similarity_boost": 0.8,
+        "style": 0.45,
+        "use_speaker_boost": true,
+        "speed": 1.08
+      },
+      "duration_seconds": 1.6254,
+      "words": [
+        {
+          "word": "Fala",
+          "start": 0.0,
+          "end": 0.302
+        },
+        {
+          "word": "baixo,",
+          "start": 0.36,
+          "end": 0.708
+        },
+        {
+          "word": "desgraça!",
+          "start": 0.731,
+          "end": 1.625
+        }
+      ]
+    },
+    {
+      "id": "17",
+      "character": "THEO",
+      "text": "Se tu fizer esse gol, vai morar na Espanha.",
+      "audio": "17.mp3",
+      "voice": "Will",
+      "voice_id": "bIHbv24MWmeRgasZH58o",
+      "model": "eleven_multilingual_v2",
+      "settings": {
+        "stability": 0.4,
+        "similarity_boost": 0.8,
+        "style": 0.45,
+        "use_speaker_boost": true,
+        "speed": 1.08
+      },
+      "duration_seconds": 2.3684,
+      "words": [
+        {
+          "word": "Se",
+          "start": 0.0,
+          "end": 0.174
+        },
+        {
+          "word": "tu",
+          "start": 0.221,
+          "end": 0.325
+        },
+        {
+          "word": "fizer",
+          "start": 0.383,
+          "end": 0.639
+        },
+        {
+          "word": "esse",
+          "start": 0.697,
+          "end": 0.836
+        },
+        {
+          "word": "gol,",
+          "start": 0.894,
+          "end": 1.103
+        },
+        {
+          "word": "vai",
+          "start": 1.149,
+          "end": 1.265
+        },
+        {
+          "word": "morar",
+          "start": 1.3,
+          "end": 1.498
+        },
+        {
+          "word": "na",
+          "start": 1.533,
+          "end": 1.579
+        },
+        {
+          "word": "Espanha.",
+          "start": 1.602,
+          "end": 2.368
+        }
+      ]
+    },
+    {
+      "id": "18",
+      "character": "LUCAS",
+      "text": "Essa é meio que a ideia.",
+      "audio": "18.mp3",
+      "voice": "Liam",
+      "voice_id": "TX3LPaxmHKxFdv7VOQHJ",
+      "model": "eleven_multilingual_v2",
+      "settings": {
+        "stability": 0.4,
+        "similarity_boost": 0.8,
+        "style": 0.45,
+        "use_speaker_boost": true,
+        "speed": 1.08
+      },
+      "duration_seconds": 1.4396,
+      "words": [
+        {
+          "word": "Essa",
+          "start": 0.0,
+          "end": 0.244
+        },
+        {
+          "word": "é",
+          "start": 0.279,
+          "end": 0.313
+        },
+        {
+          "word": "meio",
+          "start": 0.36,
+          "end": 0.522
+        },
+        {
+          "word": "que",
+          "start": 0.569,
+          "end": 0.662
+        },
+        {
+          "word": "a",
+          "start": 0.697,
+          "end": 0.72
+        },
+        {
+          "word": "ideia.",
+          "start": 0.755,
+          "end": 1.44
+        }
+      ]
+    },
+    {
+      "id": "19",
+      "character": "THEO",
+      "text": "Só que lá tu conhece outra mulher. Nunca conhece minha mãe. E eu nunca nasço.",
+      "audio": "19.mp3",
+      "voice": "Will",
+      "voice_id": "bIHbv24MWmeRgasZH58o",
+      "model": "eleven_multilingual_v2",
+      "settings": {
+        "stability": 0.4,
+        "similarity_boost": 0.8,
+        "style": 0.45,
+        "use_speaker_boost": true,
+        "speed": 1.08
+      },
+      "duration_seconds": 4.9226,
+      "words": [
+        {
+          "word": "Só",
+          "start": 0.0,
+          "end": 0.174
+        },
+        {
+          "word": "que",
+          "start": 0.221,
+          "end": 0.29
+        },
+        {
+          "word": "lá",
+          "start": 0.348,
+          "end": 0.453
+        },
+        {
+          "word": "tu",
+          "start": 0.499,
+          "end": 0.569
+        },
+        {
+          "word": "conhece",
+          "start": 0.615,
+          "end": 0.964
+        },
+        {
+          "word": "outra",
+          "start": 1.068,
+          "end": 1.347
+        },
+        {
+          "word": "mulher.",
+          "start": 1.382,
+          "end": 1.858
+        },
+        {
+          "word": "Nunca",
+          "start": 2.264,
+          "end": 2.543
+        },
+        {
+          "word": "conhece",
+          "start": 2.577,
+          "end": 2.902
+        },
+        {
+          "word": "minha",
+          "start": 2.937,
+          "end": 3.088
+        },
+        {
+          "word": "mãe.",
+          "start": 3.123,
+          "end": 3.437
+        },
+        {
+          "word": "E",
+          "start": 3.692,
+          "end": 3.762
+        },
+        {
+          "word": "eu",
+          "start": 3.808,
+          "end": 3.866
+        },
+        {
+          "word": "nunca",
+          "start": 3.947,
+          "end": 4.249
+        },
+        {
+          "word": "nasço.",
+          "start": 4.296,
+          "end": 4.923
+        }
+      ]
+    },
+    {
+      "id": "20",
+      "character": "LUCAS",
+      "text": "Tá... mas essa mulher da Espanha é bonita?",
+      "audio": "20.mp3",
+      "voice": "Liam",
+      "voice_id": "TX3LPaxmHKxFdv7VOQHJ",
+      "model": "eleven_multilingual_v2",
+      "settings": {
+        "stability": 0.4,
+        "similarity_boost": 0.8,
+        "style": 0.45,
+        "use_speaker_boost": true,
+        "speed": 1.08
+      },
+      "duration_seconds": 2.9722,
+      "words": [
+        {
+          "word": "Tá...",
+          "start": 0.0,
+          "end": 0.43
+        },
+        {
+          "word": "mas",
+          "start": 0.731,
+          "end": 0.917
+        },
+        {
+          "word": "essa",
+          "start": 0.987,
+          "end": 1.161
+        },
+        {
+          "word": "mulher",
+          "start": 1.207,
+          "end": 1.463
+        },
+        {
+          "word": "da",
+          "start": 1.533,
+          "end": 1.579
+        },
+        {
+          "word": "Espanha",
+          "start": 1.625,
+          "end": 2.067
+        },
+        {
+          "word": "é",
+          "start": 2.136,
+          "end": 2.183
+        },
+        {
+          "word": "bonita?",
+          "start": 2.252,
+          "end": 2.972
+        }
+      ]
+    },
+    {
+      "id": "21",
+      "character": "THEO",
+      "text": "Eu atravessei quinze anos pra ouvir isso.",
+      "audio": "21.mp3",
+      "voice": "Will",
+      "voice_id": "bIHbv24MWmeRgasZH58o",
+      "model": "eleven_multilingual_v2",
+      "settings": {
+        "stability": 0.4,
+        "similarity_boost": 0.8,
+        "style": 0.45,
+        "use_speaker_boost": true,
+        "speed": 1.08
+      },
+      "duration_seconds": 2.4149,
+      "words": [
+        {
+          "word": "Eu",
+          "start": 0.0,
+          "end": 0.163
+        },
+        {
+          "word": "atravessei",
+          "start": 0.186,
+          "end": 0.673
+        },
+        {
+          "word": "quinze",
+          "start": 0.731,
+          "end": 1.08
+        },
+        {
+          "word": "anos",
+          "start": 1.126,
+          "end": 1.347
+        },
+        {
+          "word": "pra",
+          "start": 1.382,
+          "end": 1.486
+        },
+        {
+          "word": "ouvir",
+          "start": 1.509,
+          "end": 1.788
+        },
+        {
+          "word": "isso.",
+          "start": 1.834,
+          "end": 2.415
+        }
+      ]
+    },
+    {
+      "id": "22",
+      "character": "ÁRBITRO",
+      "text": "VAI BATER OU VAI MATRICULAR O MENINO NA ESCOLA?!",
+      "audio": "22.mp3",
+      "voice": "Eric",
+      "voice_id": "cjVigY5qzO86Huf0OWal",
+      "model": "eleven_multilingual_v2",
+      "settings": {
+        "stability": 0.4,
+        "similarity_boost": 0.8,
+        "style": 0.45,
+        "use_speaker_boost": true,
+        "speed": 1.08
+      },
+      "duration_seconds": 3.2508,
+      "words": [
+        {
+          "word": "VAI",
+          "start": 0.0,
+          "end": 0.209
+        },
+        {
+          "word": "BATER",
+          "start": 0.255,
+          "end": 0.662
+        },
+        {
+          "word": "OU",
+          "start": 0.964,
+          "end": 1.091
+        },
+        {
+          "word": "VAI",
+          "start": 1.126,
+          "end": 1.254
+        },
+        {
+          "word": "MATRICULAR",
+          "start": 1.3,
+          "end": 1.881
+        },
+        {
+          "word": "O",
+          "start": 1.916,
+          "end": 1.939
+        },
+        {
+          "word": "MENINO",
+          "start": 1.985,
+          "end": 2.322
+        },
+        {
+          "word": "NA",
+          "start": 2.368,
+          "end": 2.438
+        },
+        {
+          "word": "ESCOLA?!",
+          "start": 2.461,
+          "end": 3.251
+        }
+      ]
+    },
+    {
+      "id": "23",
+      "character": "TREINADOR",
+      "text": "LUCAS! CHUTA ESSA BOLA!",
+      "audio": "23.mp3",
+      "voice": "Brian",
+      "voice_id": "nPczCjzI2devNBz1zQrb",
+      "model": "eleven_multilingual_v2",
+      "settings": {
+        "stability": 0.4,
+        "similarity_boost": 0.8,
+        "style": 0.45,
+        "use_speaker_boost": true,
+        "speed": 1.08
+      },
+      "duration_seconds": 1.7647,
+      "words": [
+        {
+          "word": "LUCAS!",
+          "start": 0.0,
+          "end": 0.511
+        },
+        {
+          "word": "CHUTA",
+          "start": 0.627,
+          "end": 0.94
+        },
+        {
+          "word": "ESSA",
+          "start": 0.964,
+          "end": 1.161
+        },
+        {
+          "word": "BOLA!",
+          "start": 1.207,
+          "end": 1.765
+        }
+      ]
+    },
+    {
+      "id": "24",
+      "character": "NARRADOR",
+      "text": "De um lado, milhões de reais, fama e uma carreira internacional.",
+      "audio": "24.mp3",
+      "voice": "Liam",
+      "voice_id": "TX3LPaxmHKxFdv7VOQHJ",
+      "model": "eleven_multilingual_v2",
+      "settings": {
+        "stability": 0.4,
+        "similarity_boost": 0.8,
+        "style": 0.45,
+        "use_speaker_boost": true,
+        "speed": 1.08
+      },
+      "duration_seconds": 4.0867,
+      "words": [
+        {
+          "word": "De",
+          "start": 0.0,
+          "end": 0.128
+        },
+        {
+          "word": "um",
+          "start": 0.197,
+          "end": 0.267
+        },
+        {
+          "word": "lado,",
+          "start": 0.302,
+          "end": 0.662
+        },
+        {
+          "word": "milhões",
+          "start": 0.882,
+          "end": 1.3
+        },
+        {
+          "word": "de",
+          "start": 1.335,
+          "end": 1.405
+        },
+        {
+          "word": "reais,",
+          "start": 1.463,
+          "end": 1.881
+        },
+        {
+          "word": "fama",
+          "start": 1.939,
+          "end": 2.276
+        },
+        {
+          "word": "e",
+          "start": 2.31,
+          "end": 2.38
+        },
+        {
+          "word": "uma",
+          "start": 2.426,
+          "end": 2.554
+        },
+        {
+          "word": "carreira",
+          "start": 2.589,
+          "end": 2.961
+        },
+        {
+          "word": "internacional.",
+          "start": 3.03,
+          "end": 4.087
+        }
+      ]
+    },
+    {
+      "id": "25",
+      "character": "NARRADOR",
+      "text": "Do outro, um moleque que eu conhecia fazia trinta segundos e já tinha me chamado de burro três vezes.",
+      "audio": "25.mp3",
+      "voice": "Liam",
+      "voice_id": "TX3LPaxmHKxFdv7VOQHJ",
+      "model": "eleven_multilingual_v2",
+      "settings": {
+        "stability": 0.4,
+        "similarity_boost": 0.8,
+        "style": 0.45,
+        "use_speaker_boost": true,
+        "speed": 1.08
+      },
+      "duration_seconds": 6.0372,
+      "words": [
+        {
+          "word": "Do",
+          "start": 0.0,
+          "end": 0.197
+        },
+        {
+          "word": "outro,",
+          "start": 0.244,
+          "end": 0.639
+        },
+        {
+          "word": "um",
+          "start": 0.94,
+          "end": 1.033
+        },
+        {
+          "word": "moleque",
+          "start": 1.057,
+          "end": 1.37
+        },
+        {
+          "word": "que",
+          "start": 1.405,
+          "end": 1.474
+        },
+        {
+          "word": "eu",
+          "start": 1.498,
+          "end": 1.556
+        },
+        {
+          "word": "conhecia",
+          "start": 1.602,
+          "end": 2.101
+        },
+        {
+          "word": "fazia",
+          "start": 2.159,
+          "end": 2.426
+        },
+        {
+          "word": "trinta",
+          "start": 2.496,
+          "end": 2.798
+        },
+        {
+          "word": "segundos",
+          "start": 2.856,
+          "end": 3.379
+        },
+        {
+          "word": "e",
+          "start": 3.541,
+          "end": 3.646
+        },
+        {
+          "word": "já",
+          "start": 3.704,
+          "end": 3.785
+        },
+        {
+          "word": "tinha",
+          "start": 3.82,
+          "end": 3.959
+        },
+        {
+          "word": "me",
+          "start": 3.994,
+          "end": 4.063
+        },
+        {
+          "word": "chamado",
+          "start": 4.098,
+          "end": 4.447
+        },
+        {
+          "word": "de",
+          "start": 4.493,
+          "end": 4.563
+        },
+        {
+          "word": "burro",
+          "start": 4.632,
+          "end": 4.923
+        },
+        {
+          "word": "três",
+          "start": 4.992,
+          "end": 5.283
+        },
+        {
+          "word": "vezes.",
+          "start": 5.352,
+          "end": 6.037
+        }
+      ]
+    },
+    {
+      "id": "26",
+      "character": "THEO",
+      "text": "Por favor, pai.",
+      "audio": "26.mp3",
+      "voice": "Will",
+      "voice_id": "bIHbv24MWmeRgasZH58o",
+      "model": "eleven_multilingual_v2",
+      "settings": {
+        "stability": 0.4,
+        "similarity_boost": 0.8,
+        "style": 0.45,
+        "use_speaker_boost": true,
+        "speed": 1.08
+      },
+      "duration_seconds": 1.2539,
+      "words": [
+        {
+          "word": "Por",
+          "start": 0.0,
+          "end": 0.186
+        },
+        {
+          "word": "favor,",
+          "start": 0.244,
+          "end": 0.65
+        },
+        {
+          "word": "pai.",
+          "start": 0.685,
+          "end": 1.254
+        }
+      ]
+    },
+    {
+      "id": "27",
+      "character": "LUCAS",
+      "text": "Ah, quer saber?",
+      "audio": "27.mp3",
+      "voice": "Liam",
+      "voice_id": "TX3LPaxmHKxFdv7VOQHJ",
+      "model": "eleven_multilingual_v2",
+      "settings": {
+        "stability": 0.4,
+        "similarity_boost": 0.8,
+        "style": 0.45,
+        "use_speaker_boost": true,
+        "speed": 1.08
+      },
+      "duration_seconds": 1.0681,
+      "words": [
+        {
+          "word": "Ah,",
+          "start": 0.0,
+          "end": 0.174
+        },
+        {
+          "word": "quer",
+          "start": 0.221,
+          "end": 0.372
+        },
+        {
+          "word": "saber?",
+          "start": 0.43,
+          "end": 1.068
+        }
+      ]
+    },
+    {
+      "id": "28",
+      "character": "GOLEIRO",
+      "text": "Rapaz...",
+      "audio": "28.mp3",
+      "voice": "Charlie",
+      "voice_id": "IKne3meq5aSn9XLyUdCD",
+      "model": "eleven_multilingual_v2",
+      "settings": {
+        "stability": 0.4,
+        "similarity_boost": 0.8,
+        "style": 0.45,
+        "use_speaker_boost": true,
+        "speed": 1.08
+      },
+      "duration_seconds": 0.7895,
+      "words": [
+        {
+          "word": "Rapaz...",
+          "start": 0.0,
+          "end": 0.789
+        }
+      ]
+    },
+    {
+      "id": "29",
+      "character": "EMPRESÁRIO",
+      "text": "Pode cancelar a passagem.",
+      "audio": "29.mp3",
+      "voice": "George",
+      "voice_id": "JBFqnCBsd6RMkjVDRZzb",
+      "model": "eleven_multilingual_v2",
+      "settings": {
+        "stability": 0.4,
+        "similarity_boost": 0.8,
+        "style": 0.45,
+        "use_speaker_boost": true,
+        "speed": 1.08
+      },
+      "duration_seconds": 1.6718,
+      "words": [
+        {
+          "word": "Pode",
+          "start": 0.0,
+          "end": 0.279
+        },
+        {
+          "word": "cancelar",
+          "start": 0.325,
+          "end": 0.731
+        },
+        {
+          "word": "a",
+          "start": 0.778,
+          "end": 0.801
+        },
+        {
+          "word": "passagem.",
+          "start": 0.836,
+          "end": 1.672
+        }
+      ]
+    },
+    {
+      "id": "30",
+      "character": "NARRADOR",
+      "text": "Em menos de cinco segundos, eu perdi o campeonato, meu contrato e qualquer possibilidade de voltar naquele bairro.",
+      "audio": "30.mp3",
+      "voice": "Liam",
+      "voice_id": "TX3LPaxmHKxFdv7VOQHJ",
+      "model": "eleven_multilingual_v2",
+      "settings": {
+        "stability": 0.4,
+        "similarity_boost": 0.8,
+        "style": 0.45,
+        "use_speaker_boost": true,
+        "speed": 1.08
+      },
+      "duration_seconds": 6.8267,
+      "words": [
+        {
+          "word": "Em",
+          "start": 0.0,
+          "end": 0.174
+        },
+        {
+          "word": "menos",
+          "start": 0.209,
+          "end": 0.476
+        },
+        {
+          "word": "de",
+          "start": 0.511,
+          "end": 0.58
+        },
+        {
+          "word": "cinco",
+          "start": 0.662,
+          "end": 0.952
+        },
+        {
+          "word": "segundos,",
+          "start": 0.998,
+          "end": 1.637
+        },
+        {
+          "word": "eu",
+          "start": 1.834,
+          "end": 1.939
+        },
+        {
+          "word": "perdi",
+          "start": 1.985,
+          "end": 2.252
+        },
+        {
+          "word": "o",
+          "start": 2.299,
+          "end": 2.322
+        },
+        {
+          "word": "campeonato,",
+          "start": 2.368,
+          "end": 3.03
+        },
+        {
+          "word": "meu",
+          "start": 3.193,
+          "end": 3.344
+        },
+        {
+          "word": "contrato",
+          "start": 3.39,
+          "end": 3.924
+        },
+        {
+          "word": "e",
+          "start": 4.122,
+          "end": 4.238
+        },
+        {
+          "word": "qualquer",
+          "start": 4.307,
+          "end": 4.667
+        },
+        {
+          "word": "possibilidade",
+          "start": 4.725,
+          "end": 5.364
+        },
+        {
+          "word": "de",
+          "start": 5.399,
+          "end": 5.457
+        },
+        {
+          "word": "voltar",
+          "start": 5.503,
+          "end": 5.84
+        },
+        {
+          "word": "naquele",
+          "start": 5.875,
+          "end": 6.153
+        },
+        {
+          "word": "bairro.",
+          "start": 6.2,
+          "end": 6.827
+        }
+      ]
+    },
+    {
+      "id": "31",
+      "character": "JÚLIA",
+      "text": "Ô, ANIMAL! TU VAI PAGAR O MEU CARRINHO!",
+      "audio": "31.mp3",
+      "voice": "Jessica",
+      "voice_id": "cgSgspJ2msm6clMCkdW9",
+      "model": "eleven_multilingual_v2",
+      "settings": {
+        "stability": 0.4,
+        "similarity_boost": 0.8,
+        "style": 0.45,
+        "use_speaker_boost": true,
+        "speed": 1.08
+      },
+      "duration_seconds": 2.4149,
+      "words": [
+        {
+          "word": "Ô,",
+          "start": 0.0,
+          "end": 0.186
+        },
+        {
+          "word": "ANIMAL!",
+          "start": 0.255,
+          "end": 0.743
+        },
+        {
+          "word": "TU",
+          "start": 0.906,
+          "end": 1.01
+        },
+        {
+          "word": "VAI",
+          "start": 1.045,
+          "end": 1.138
+        },
+        {
+          "word": "PAGAR",
+          "start": 1.173,
+          "end": 1.393
+        },
+        {
+          "word": "O",
+          "start": 1.428,
+          "end": 1.451
+        },
+        {
+          "word": "MEU",
+          "start": 1.474,
+          "end": 1.579
+        },
+        {
+          "word": "CARRINHO!",
+          "start": 1.625,
+          "end": 2.415
+        }
+      ]
+    },
+    {
+      "id": "32",
+      "character": "THEO",
+      "text": "Caramba... que saudade dessa voz.",
+      "audio": "32.mp3",
+      "voice": "Will",
+      "voice_id": "bIHbv24MWmeRgasZH58o",
+      "model": "eleven_multilingual_v2",
+      "settings": {
+        "stability": 0.4,
+        "similarity_boost": 0.8,
+        "style": 0.45,
+        "use_speaker_boost": true,
+        "speed": 1.08
+      },
+      "duration_seconds": 2.6935,
+      "words": [
+        {
+          "word": "Caramba...",
+          "start": 0.0,
+          "end": 0.848
+        },
+        {
+          "word": "que",
+          "start": 1.324,
+          "end": 1.416
+        },
+        {
+          "word": "saudade",
+          "start": 1.463,
+          "end": 1.788
+        },
+        {
+          "word": "dessa",
+          "start": 1.834,
+          "end": 2.009
+        },
+        {
+          "word": "voz.",
+          "start": 2.067,
+          "end": 2.694
+        }
+      ]
+    },
+    {
+      "id": "33",
+      "character": "LUCAS",
+      "text": "Essa é tua mãe?!",
+      "audio": "33.mp3",
+      "voice": "Liam",
+      "voice_id": "TX3LPaxmHKxFdv7VOQHJ",
+      "model": "eleven_multilingual_v2",
+      "settings": {
+        "stability": 0.4,
+        "similarity_boost": 0.8,
+        "style": 0.45,
+        "use_speaker_boost": true,
+        "speed": 1.08
+      },
+      "duration_seconds": 1.161,
+      "words": [
+        {
+          "word": "Essa",
+          "start": 0.0,
+          "end": 0.221
+        },
+        {
+          "word": "é",
+          "start": 0.244,
+          "end": 0.267
+        },
+        {
+          "word": "tua",
+          "start": 0.337,
+          "end": 0.488
+        },
+        {
+          "word": "mãe?!",
+          "start": 0.557,
+          "end": 1.161
+        }
+      ]
+    },
+    {
+      "id": "34",
+      "character": "LUCAS",
+      "text": "Bom... acho que a Espanha pode esperar.",
+      "audio": "34.mp3",
+      "voice": "Liam",
+      "voice_id": "TX3LPaxmHKxFdv7VOQHJ",
+      "model": "eleven_multilingual_v2",
+      "settings": {
+        "stability": 0.4,
+        "similarity_boost": 0.8,
+        "style": 0.45,
+        "use_speaker_boost": true,
+        "speed": 1.08
+      },
+      "duration_seconds": 2.8793,
+      "words": [
+        {
+          "word": "Bom...",
+          "start": 0.0,
+          "end": 0.406
+        },
+        {
+          "word": "acho",
+          "start": 1.057,
+          "end": 1.265
+        },
+        {
+          "word": "que",
+          "start": 1.312,
+          "end": 1.44
+        },
+        {
+          "word": "a",
+          "start": 1.474,
+          "end": 1.509
+        },
+        {
+          "word": "Espanha",
+          "start": 1.579,
+          "end": 1.95
+        },
+        {
+          "word": "pode",
+          "start": 1.997,
+          "end": 2.194
+        },
+        {
+          "word": "esperar.",
+          "start": 2.218,
+          "end": 2.879
+        }
+      ]
+    },
+    {
+      "id": "35",
+      "character": "THEO",
+      "text": "Vai lá. Pede desculpa, pergunta o nome dela e tenta agir como uma pessoa normal.",
+      "audio": "35.mp3",
+      "voice": "Will",
+      "voice_id": "bIHbv24MWmeRgasZH58o",
+      "model": "eleven_multilingual_v2",
+      "settings": {
+        "stability": 0.4,
+        "similarity_boost": 0.8,
+        "style": 0.45,
+        "use_speaker_boost": true,
+        "speed": 1.08
+      },
+      "duration_seconds": 4.5976,
+      "words": [
+        {
+          "word": "Vai",
+          "start": 0.0,
+          "end": 0.174
+        },
+        {
+          "word": "lá.",
+          "start": 0.221,
+          "end": 0.511
+        },
+        {
+          "word": "Pede",
+          "start": 0.65,
+          "end": 0.882
+        },
+        {
+          "word": "desculpa,",
+          "start": 0.94,
+          "end": 1.463
+        },
+        {
+          "word": "pergunta",
+          "start": 1.486,
+          "end": 1.916
+        },
+        {
+          "word": "o",
+          "start": 1.939,
+          "end": 1.962
+        },
+        {
+          "word": "nome",
+          "start": 1.997,
+          "end": 2.183
+        },
+        {
+          "word": "dela",
+          "start": 2.229,
+          "end": 2.508
+        },
+        {
+          "word": "e",
+          "start": 2.543,
+          "end": 2.577
+        },
+        {
+          "word": "tenta",
+          "start": 2.612,
+          "end": 2.856
+        },
+        {
+          "word": "agir",
+          "start": 2.879,
+          "end": 3.123
+        },
+        {
+          "word": "como",
+          "start": 3.181,
+          "end": 3.32
+        },
+        {
+          "word": "uma",
+          "start": 3.344,
+          "end": 3.46
+        },
+        {
+          "word": "pessoa",
+          "start": 3.495,
+          "end": 3.82
+        },
+        {
+          "word": "normal.",
+          "start": 3.866,
+          "end": 4.598
+        }
+      ]
+    },
+    {
+      "id": "36",
+      "character": "LUCAS",
+      "text": "Oi, amor. Nosso filho mandou eu vir aqui.",
+      "audio": "36.mp3",
+      "voice": "Liam",
+      "voice_id": "TX3LPaxmHKxFdv7VOQHJ",
+      "model": "eleven_multilingual_v2",
+      "settings": {
+        "stability": 0.4,
+        "similarity_boost": 0.8,
+        "style": 0.45,
+        "use_speaker_boost": true,
+        "speed": 1.08
+      },
+      "duration_seconds": 2.5078,
+      "words": [
+        {
+          "word": "Oi,",
+          "start": 0.0,
+          "end": 0.186
+        },
+        {
+          "word": "amor.",
+          "start": 0.209,
+          "end": 0.546
+        },
+        {
+          "word": "Nosso",
+          "start": 0.766,
+          "end": 1.033
+        },
+        {
+          "word": "filho",
+          "start": 1.091,
+          "end": 1.289
+        },
+        {
+          "word": "mandou",
+          "start": 1.324,
+          "end": 1.556
+        },
+        {
+          "word": "eu",
+          "start": 1.591,
+          "end": 1.66
+        },
+        {
+          "word": "vir",
+          "start": 1.718,
+          "end": 1.869
+        },
+        {
+          "word": "aqui.",
+          "start": 1.916,
+          "end": 2.508
+        }
+      ]
+    },
+    {
+      "id": "37",
+      "character": "THEO",
+      "text": "NÃO! NÃO! NÃO! ERA SÓ PEDIR DESCULPA!",
+      "audio": "37.mp3",
+      "voice": "Will",
+      "voice_id": "bIHbv24MWmeRgasZH58o",
+      "model": "eleven_multilingual_v2",
+      "settings": {
+        "stability": 0.4,
+        "similarity_boost": 0.8,
+        "style": 0.45,
+        "use_speaker_boost": true,
+        "speed": 1.08
+      },
+      "duration_seconds": 2.5542,
+      "words": [
+        {
+          "word": "NÃO!",
+          "start": 0.0,
+          "end": 0.383
+        },
+        {
+          "word": "NÃO!",
+          "start": 0.43,
+          "end": 0.755
+        },
+        {
+          "word": "NÃO!",
+          "start": 0.789,
+          "end": 1.08
+        },
+        {
+          "word": "ERA",
+          "start": 1.103,
+          "end": 1.254
+        },
+        {
+          "word": "SÓ",
+          "start": 1.3,
+          "end": 1.428
+        },
+        {
+          "word": "PEDIR",
+          "start": 1.474,
+          "end": 1.707
+        },
+        {
+          "word": "DESCULPA!",
+          "start": 1.753,
+          "end": 2.554
+        }
+      ]
+    },
+    {
+      "id": "38",
+      "character": "JÚLIA",
+      "text": "Então é você?",
+      "audio": "38.mp3",
+      "voice": "Jessica",
+      "voice_id": "cgSgspJ2msm6clMCkdW9",
+      "model": "eleven_multilingual_v2",
+      "settings": {
+        "stability": 0.4,
+        "similarity_boost": 0.8,
+        "style": 0.45,
+        "use_speaker_boost": true,
+        "speed": 1.08
+      },
+      "duration_seconds": 1.0681,
+      "words": [
+        {
+          "word": "Então",
+          "start": 0.0,
+          "end": 0.302
+        },
+        {
+          "word": "é",
+          "start": 0.348,
+          "end": 0.372
+        },
+        {
+          "word": "você?",
+          "start": 0.395,
+          "end": 1.068
+        }
+      ]
+    },
+    {
+      "id": "39",
+      "character": "LUCAS",
+      "text": "Como assim?",
+      "audio": "39.mp3",
+      "voice": "Liam",
+      "voice_id": "TX3LPaxmHKxFdv7VOQHJ",
+      "model": "eleven_multilingual_v2",
+      "settings": {
+        "stability": 0.4,
+        "similarity_boost": 0.8,
+        "style": 0.45,
+        "use_speaker_boost": true,
+        "speed": 1.08
+      },
+      "duration_seconds": 0.8359,
+      "words": [
+        {
+          "word": "Como",
+          "start": 0.0,
+          "end": 0.267
+        },
+        {
+          "word": "assim?",
+          "start": 0.29,
+          "end": 0.836
+        }
+      ]
+    },
+    {
+      "id": "40",
+      "character": "MANU",
+      "text": "MÃE! É ESSE AÍ MESMO!",
+      "audio": "40.mp3",
+      "voice": "Lily",
+      "voice_id": "pFZP5JQG7iQjIQuC4Bku",
+      "model": "eleven_multilingual_v2",
+      "settings": {
+        "stability": 0.4,
+        "similarity_boost": 0.8,
+        "style": 0.45,
+        "use_speaker_boost": true,
+        "speed": 1.08
+      },
+      "duration_seconds": 1.579,
+      "words": [
+        {
+          "word": "MÃE!",
+          "start": 0.0,
+          "end": 0.325
+        },
+        {
+          "word": "É",
+          "start": 0.488,
+          "end": 0.557
+        },
+        {
+          "word": "ESSE",
+          "start": 0.627,
+          "end": 0.848
+        },
+        {
+          "word": "AÍ",
+          "start": 0.882,
+          "end": 0.975
+        },
+        {
+          "word": "MESMO!",
+          "start": 1.01,
+          "end": 1.579
+        }
+      ]
+    },
+    {
+      "id": "41",
+      "character": "THEO",
+      "text": "MANU?!",
+      "audio": "41.mp3",
+      "voice": "Will",
+      "voice_id": "bIHbv24MWmeRgasZH58o",
+      "model": "eleven_multilingual_v2",
+      "settings": {
+        "stability": 0.4,
+        "similarity_boost": 0.8,
+        "style": 0.45,
+        "use_speaker_boost": true,
+        "speed": 1.08
+      },
+      "duration_seconds": 0.7895,
+      "words": [
+        {
+          "word": "MANU?!",
+          "start": 0.0,
+          "end": 0.789
+        }
+      ]
+    },
+    {
+      "id": "42",
+      "character": "LUCAS",
+      "text": "EU TENHO GÊMEOS?!",
+      "audio": "42.mp3",
+      "voice": "Liam",
+      "voice_id": "TX3LPaxmHKxFdv7VOQHJ",
+      "model": "eleven_multilingual_v2",
+      "settings": {
+        "stability": 0.4,
+        "similarity_boost": 0.8,
+        "style": 0.45,
+        "use_speaker_boost": true,
+        "speed": 1.08
+      },
+      "duration_seconds": 1.3468,
+      "words": [
+        {
+          "word": "EU",
+          "start": 0.0,
+          "end": 0.209
+        },
+        {
+          "word": "TENHO",
+          "start": 0.279,
+          "end": 0.522
+        },
+        {
+          "word": "GÊMEOS?!",
+          "start": 0.58,
+          "end": 1.347
+        }
+      ]
+    },
+    {
+      "id": "43",
+      "character": "JÚLIA",
+      "text": "Minha filha também veio do futuro me dar um conselho.",
+      "audio": "43.mp3",
+      "voice": "Jessica",
+      "voice_id": "cgSgspJ2msm6clMCkdW9",
+      "model": "eleven_multilingual_v2",
+      "settings": {
+        "stability": 0.4,
+        "similarity_boost": 0.8,
+        "style": 0.45,
+        "use_speaker_boost": true,
+        "speed": 1.08
+      },
+      "duration_seconds": 2.6471,
+      "words": [
+        {
+          "word": "Minha",
+          "start": 0.0,
+          "end": 0.232
+        },
+        {
+          "word": "filha",
+          "start": 0.29,
+          "end": 0.488
+        },
+        {
+          "word": "também",
+          "start": 0.522,
+          "end": 0.743
+        },
+        {
+          "word": "veio",
+          "start": 0.778,
+          "end": 0.952
+        },
+        {
+          "word": "do",
+          "start": 0.975,
+          "end": 1.033
+        },
+        {
+          "word": "futuro",
+          "start": 1.091,
+          "end": 1.451
+        },
+        {
+          "word": "me",
+          "start": 1.486,
+          "end": 1.556
+        },
+        {
+          "word": "dar",
+          "start": 1.591,
+          "end": 1.707
+        },
+        {
+          "word": "um",
+          "start": 1.741,
+          "end": 1.788
+        },
+        {
+          "word": "conselho.",
+          "start": 1.823,
+          "end": 2.647
+        }
+      ]
+    },
+    {
+      "id": "44",
+      "character": "LUCAS",
+      "text": "Deixa eu adivinhar... casar comigo?",
+      "audio": "44.mp3",
+      "voice": "Liam",
+      "voice_id": "TX3LPaxmHKxFdv7VOQHJ",
+      "model": "eleven_multilingual_v2",
+      "settings": {
+        "stability": 0.4,
+        "similarity_boost": 0.8,
+        "style": 0.45,
+        "use_speaker_boost": true,
+        "speed": 1.08
+      },
+      "duration_seconds": 2.322,
+      "words": [
+        {
+          "word": "Deixa",
+          "start": 0.0,
+          "end": 0.348
+        },
+        {
+          "word": "eu",
+          "start": 0.383,
+          "end": 0.453
+        },
+        {
+          "word": "adivinhar...",
+          "start": 0.499,
+          "end": 1.103
+        },
+        {
+          "word": "casar",
+          "start": 1.207,
+          "end": 1.591
+        },
+        {
+          "word": "comigo?",
+          "start": 1.649,
+          "end": 2.322
+        }
+      ]
+    },
+    {
+      "id": "45",
+      "character": "JÚLIA",
+      "text": "Não. Cobrar o carrinho de pipoca adiantado.",
+      "audio": "45.mp3",
+      "voice": "Jessica",
+      "voice_id": "cgSgspJ2msm6clMCkdW9",
+      "model": "eleven_multilingual_v2",
+      "settings": {
+        "stability": 0.4,
+        "similarity_boost": 0.8,
+        "style": 0.45,
+        "use_speaker_boost": true,
+        "speed": 1.08
+      },
+      "duration_seconds": 2.5078,
+      "words": [
+        {
+          "word": "Não.",
+          "start": 0.0,
+          "end": 0.279
+        },
+        {
+          "word": "Cobrar",
+          "start": 0.534,
+          "end": 0.836
+        },
+        {
+          "word": "o",
+          "start": 0.871,
+          "end": 0.894
+        },
+        {
+          "word": "carrinho",
+          "start": 0.917,
+          "end": 1.207
+        },
+        {
+          "word": "de",
+          "start": 1.242,
+          "end": 1.3
+        },
+        {
+          "word": "pipoca",
+          "start": 1.335,
+          "end": 1.66
+        },
+        {
+          "word": "adiantado.",
+          "start": 1.683,
+          "end": 2.508
+        }
+      ]
+    },
+    {
+      "id": "46",
+      "character": "MANU",
+      "text": "Porque daqui a quinze anos ele ainda tá falando que vai pagar!",
+      "audio": "46.mp3",
+      "voice": "Lily",
+      "voice_id": "pFZP5JQG7iQjIQuC4Bku",
+      "model": "eleven_multilingual_v2",
+      "settings": {
+        "stability": 0.4,
+        "similarity_boost": 0.8,
+        "style": 0.45,
+        "use_speaker_boost": true,
+        "speed": 1.08
+      },
+      "duration_seconds": 2.9722,
+      "words": [
+        {
+          "word": "Porque",
+          "start": 0.0,
+          "end": 0.29
+        },
+        {
+          "word": "daqui",
+          "start": 0.348,
+          "end": 0.546
+        },
+        {
+          "word": "a",
+          "start": 0.58,
+          "end": 0.604
+        },
+        {
+          "word": "quinze",
+          "start": 0.65,
+          "end": 0.952
+        },
+        {
+          "word": "anos",
+          "start": 0.987,
+          "end": 1.173
+        },
+        {
+          "word": "ele",
+          "start": 1.231,
+          "end": 1.347
+        },
+        {
+          "word": "ainda",
+          "start": 1.37,
+          "end": 1.567
+        },
+        {
+          "word": "tá",
+          "start": 1.614,
+          "end": 1.683
+        },
+        {
+          "word": "falando",
+          "start": 1.753,
+          "end": 2.032
+        },
+        {
+          "word": "que",
+          "start": 2.067,
+          "end": 2.136
+        },
+        {
+          "word": "vai",
+          "start": 2.171,
+          "end": 2.287
+        },
+        {
+          "word": "pagar!",
+          "start": 2.334,
+          "end": 2.972
+        }
+      ]
+    }
+  ]
+}

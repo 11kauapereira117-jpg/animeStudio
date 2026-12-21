@@ -145,3 +145,22 @@ export function crouch(doc: Doc): ActSpec {
     B: [{ f: 0, pose: "relaxed" }, { f: 6, ...knee(1), ease: "easeOut" }, { f: 28, ...knee(1) }, { f: 36, pose: "relaxed", ease: "easeInOut" }] as never,
   };
 }
+
+/** kick: a penalty kick from a standing plant: the kicking leg (near, F) swings back with the knee
+ *  bent (anticipation), whips through straight (contact ~f12), follows through high, lands; the torso
+ *  leans back and the far arm swings out for balance. */
+export function kick(doc: Doc): ActSpec {
+  const { T } = bodyMeasures(doc) as any;
+  return {
+    frames: 30,
+    keys: {
+      "bones.legF1.rotation": [[0, 0], [7, -38, "easeOut"], [12, 52, "easeIn"], [17, 74, "easeOut"], [24, 20, "easeInOut"], [30, 0]],
+      "bones.legF2.rotation": [[0, 0], [7, 70, "easeOut"], [12, 6, "easeIn"], [17, 0], [24, 20], [30, 0]],
+      "bones.body.rotation": [[0, 0], [7, 6], [12, -10, "easeIn"], [17, -16, "easeOut"], [30, 0, "easeInOut"]],
+      "bones.hips.y": [[0, 0], [7, T * 0.04], [12, T * 0.02], [17, -T * 0.03], [30, 0]],
+      "bones.head.rotation": [[0, 0], [7, 6], [12, 10], [20, 4], [30, 0]],
+    },
+    F: [{ f: 0, pose: "relaxed" }, { f: 7, pose: "open", dx: [-T * 0.1, -T * 0.2, T * 0.2], ease: "easeOut" }, { f: 14, pose: "open", dx: [T * 0.2, -T * 0.3, T * 0.1], ease: "easeIn" }, { f: 30, pose: "relaxed", ease: "easeInOut" }],
+    B: [{ f: 0, pose: "relaxed" }, { f: 7, pose: "open", dx: [T * 0.2, -T * 0.3, T * 0.2], ease: "easeOut" }, { f: 14, pose: "open", dx: [-T * 0.3, -T * 0.45, T * 0.1], ease: "easeIn" }, { f: 30, pose: "relaxed", ease: "easeInOut" }],
+  };
+}

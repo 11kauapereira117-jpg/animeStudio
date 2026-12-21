@@ -81,7 +81,7 @@ export const CLIPS: Record<string, (d: Doc) => ActSpec> = {
   leanCounter: (d) => C6.leanCounter(d), slipFaceplant: (d) => C6.slipFaceplant(d), laughBend: (d) => C6.laughBend(d), pointLaugh: (d) => C6.pointLaugh(d),
   talkA: (d) => C6.talkA(d), talkB: (d) => C6.talkB(d), handsHips: (d) => C6.handsHips(d), scratchHead: (d) => C6.scratchHead(d), handsOnHead: (d) => C6.handsOnHead(d),
   galaLean: (d) => C6.galaLean(d), weightShift: (d) => C6.weightShift(d), lookAround: (d) => C6.lookAround(d), chatGesture: (d) => C6.chatGesture(d), offerItem: (d) => C6.offerItem(d), flinch: (d) => C6.flinch(d), bikeRide: (d) => C6.ride(d),
-  push: (d) => C7.push(d), throwSplash: (d) => C7.throwSplash(d), recoil: (d) => C7.recoil(d), fallBack: (d) => C7.fallBack(d), trip: (d) => C7.trip(d), scareJump: (d) => C7.scareJump(d), crouch: (d) => C7.crouch(d),
+  push: (d) => C7.push(d), throwSplash: (d) => C7.throwSplash(d), recoil: (d) => C7.recoil(d), fallBack: (d) => C7.fallBack(d), trip: (d) => C7.trip(d), scareJump: (d) => C7.scareJump(d), crouch: (d) => C7.crouch(d), kick: (d) => C7.kick(d),
 };
 
 /** Sets by name. Options override the defaults (curbX, horizon, frontBushes…). */
@@ -656,6 +656,9 @@ export async function buildScene(ep: Episode, index: number): Promise<BuiltScene
       }
       case "vanish":
         for (const x of V.poof(fr(t), A!)) sc.push(x as Record<string, unknown>);
+        break;
+      case "fade":
+        act({ action: "set", channel: "opacity", value: Math.max(0, Math.min(1, b.opacity)), duration: Math.max(1 / fps, b.dur ?? 0.5), ease: "easeInOut" });
         break;
       case "appear":
         if (b.x !== undefined) { act({ action: "set", channel: "x", value: b.x, duration: 0 }); xNow[A!] = b.x; }

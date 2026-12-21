@@ -1,23 +1,183 @@
 1
-00:00:00,100 --> 00:00:01,700
-PAI! NÃO CHUTA ESSA BOLA!
+00:00:00,500 --> 00:00:04,076
+PAI! SE TU FIZER ESSE GOL, EU VOU DEIXAR DE EXISTIR!
 
 2
-00:00:02,200 --> 00:00:03,800
-PAI?! EU TENHO DEZOITO ANOS!
+00:00:04,376 --> 00:00:07,069
+PAI?! EU NEM BEIJEI NINGUÉM AINDA!
 
 3
-00:00:04,600 --> 00:00:06,200
-Nessa cidade, quando você completa dezoito anos,
+00:00:08,469 --> 00:00:14,832
+Nessa cidade, quando você completa dezoito anos, seu primeiro filho do futuro aparece pra te dar um único conselho.
 
 4
-00:00:06,250 --> 00:00:08,000
-seu filho do futuro aparece pra te dar um conselho.
+00:00:17,232 --> 00:00:20,482
+O meu amigo recebeu um conselho pra investir em tecnologia.
 
 5
-00:00:08,300 --> 00:00:11,000
-Só que o meu apareceu na final do campeonato...
+00:00:21,382 --> 00:00:24,587
+O outro foi avisado pra nunca fazer um corte americano.
 
 6
-00:00:12,200 --> 00:00:14,700
-E queria acabar com a minha carreira.
+00:00:25,787 --> 00:00:30,245
+Já o meu resolveu aparecer justamente no dia mais importante da minha vida.
+
+7
+00:00:30,645 --> 00:00:35,753
+Era a final do campeonato. E tinha um empresário europeu me observando da arquibancada.
+
+8
+00:00:36,153 --> 00:00:39,544
+Se esse garoto marcar, amanhã ele embarca pra Espanha.
+
+9
+00:00:39,844 --> 00:00:42,583
+Eu já tava até escolhendo a cor da minha Lamborghini.
+
+10
+00:00:45,583 --> 00:00:47,720
+Aí, meu Deus. Cheguei atrasado!
+
+11
+00:00:48,620 --> 00:00:49,688
+PAI! PARA!
+
+12
+00:00:51,088 --> 00:00:53,596
+Espera aí... tu é meu filho mesmo?
+
+13
+00:00:53,896 --> 00:00:55,103
+Infelizmente.
+
+14
+00:00:55,603 --> 00:00:56,671
+Então prova!
+
+15
+00:00:56,971 --> 00:01:00,408
+Tu dorme abraçado com um travesseiro que chama Juliana.
+
+16
+00:01:00,908 --> 00:01:02,533
+Fala baixo, desgraça!
+
+17
+00:01:04,133 --> 00:01:06,502
+Se tu fizer esse gol, vai morar na Espanha.
+
+18
+00:01:06,802 --> 00:01:08,241
+Essa é meio que a ideia.
+
+19
+00:01:08,641 --> 00:01:13,564
+Só que lá tu conhece outra mulher. Nunca conhece minha mãe. E eu nunca nasço.
+
+20
+00:01:14,564 --> 00:01:17,536
+Tá... mas essa mulher da Espanha é bonita?
+
+21
+00:01:18,536 --> 00:01:20,951
+Eu atravessei quinze anos pra ouvir isso.
+
+22
+00:01:21,551 --> 00:01:24,802
+VAI BATER OU VAI MATRICULAR O MENINO NA ESCOLA?!
+
+23
+00:01:25,402 --> 00:01:27,166
+LUCAS! CHUTA ESSA BOLA!
+
+24
+00:01:27,966 --> 00:01:32,053
+De um lado, milhões de reais, fama e uma carreira internacional.
+
+25
+00:01:32,453 --> 00:01:38,490
+Do outro, um moleque que eu conhecia fazia trinta segundos e já tinha me chamado de burro três vezes.
+
+26
+00:01:38,890 --> 00:01:40,144
+Por favor, pai.
+
+27
+00:01:41,944 --> 00:01:43,012
+Ah, quer saber?
+
+28
+00:01:46,412 --> 00:01:47,202
+Rapaz...
+
+29
+00:01:50,202 --> 00:01:51,874
+Pode cancelar a passagem.
+
+30
+00:01:52,274 --> 00:01:59,100
+Em menos de cinco segundos, eu perdi o campeonato, meu contrato e qualquer possibilidade de voltar naquele bairro.
+
+31
+00:02:00,700 --> 00:02:03,115
+Ô, ANIMAL! TU VAI PAGAR O MEU CARRINHO!
+
+32
+00:02:03,715 --> 00:02:06,409
+Caramba... que saudade dessa voz.
+
+33
+00:02:06,709 --> 00:02:07,870
+Essa é tua mãe?!
+
+34
+00:02:09,270 --> 00:02:12,149
+Bom... acho que a Espanha pode esperar.
+
+35
+00:02:12,549 --> 00:02:17,146
+Vai lá. Pede desculpa, pergunta o nome dela e tenta agir como uma pessoa normal.
+
+36
+00:02:18,946 --> 00:02:21,454
+Oi, amor. Nosso filho mandou eu vir aqui.
+
+37
+00:02:23,854 --> 00:02:26,408
+NÃO! NÃO! NÃO! ERA SÓ PEDIR DESCULPA!
+
+38
+00:02:27,108 --> 00:02:28,177
+Então é você?
+
+39
+00:02:28,477 --> 00:02:29,312
+Como assim?
+
+40
+00:02:30,912 --> 00:02:32,491
+MÃE! É ESSE AÍ MESMO!
+
+41
+00:02:32,891 --> 00:02:33,681
+MANU?!
+
+42
+00:02:34,081 --> 00:02:35,428
+EU TENHO GÊMEOS?!
+
+43
+00:02:36,128 --> 00:02:38,775
+Minha filha também veio do futuro me dar um conselho.
+
+44
+00:02:39,075 --> 00:02:41,397
+Deixa eu adivinhar... casar comigo?
+
+45
+00:02:41,997 --> 00:02:44,504
+Não. Cobrar o carrinho de pipoca adiantado.
+
+46
+00:02:44,904 --> 00:02:47,877
+Porque daqui a quinze anos ele ainda tá falando que vai pagar!

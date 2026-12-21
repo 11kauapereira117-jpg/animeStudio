@@ -1,0 +1,101 @@
+{
+ "episode": "ep09-capa",
+ "title": "capa",
+ "fps": 30,
+ "narration": "narracao.mp3",
+ "subtitles": "narracao.srt",
+ "captions": {
+  "enabled": false
+ },
+ "scenes": [
+  {
+   "id": "c1",
+   "start": "start",
+   "end": "end",
+   "set": "estadio",
+   "pacing": false,
+   "actors": {
+    "lucasJ": {
+     "x": 420,
+     "facing": "right",
+     "view": "q64",
+     "emotion": "scared",
+     "life": true
+    },
+    "theo": {
+     "x": 690,
+     "facing": "left",
+     "view": "q64",
+     "emotion": "smug",
+     "life": true
+    }
+   },
+   "objects": {
+    "portal": {
+     "kind": "portal",
+     "x": 560,
+     "y": 1600,
+     "scale": 1.25,
+     "z": -0.3
+    },
+    "fx": {
+     "kind": "faiscas",
+     "x": 560,
+     "y": 1560,
+     "scale": 1.0,
+     "z": 9
+    },
+    "bola": {
+     "kind": "bola",
+     "heldBy": "theo",
+     "scale": 0.45,
+     "z": 9
+    },
+    "tit": {
+     "kind": "onomaF",
+     "x": 540,
+     "y": 720,
+     "scale": 0.5,
+     "z": 10,
+     "label": "O FILHO DO FUTURO"
+    }
+   },
+   "beats": [
+    {
+     "at": "+0",
+     "do": "grade",
+     "grade": "portal",
+     "until": "end",
+     "opacity": 0.15
+    },
+    {
+     "at": "+0",
+     "do": "clip",
+     "actor": "lucasJ",
+     "clip": "handsOnHead",
+     "until": "end"
+    },
+    {
+     "at": "+0",
+     "do": "fx",
+     "actor": "lucasJ",
+     "fx": "wideEyes",
+     "frames": 60
+    }
+   ],
+   "camera": [
+    {
+     "at": "+0",
+     "move": "cut",
+     "target": [
+      555,
+      1180
+     ],
+     "zoom": 1.45,
+     "lag": 0
+    }
+   ],
+   "captions": "off"
+  }
+ ]
+}
