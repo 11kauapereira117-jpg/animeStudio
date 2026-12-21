@@ -1,0 +1,2851 @@
+{
+ "episode": "ep07-nariz",
+ "title": "Nariz",
+ "fps": 30,
+ "narration": "narracao.mp3",
+ "subtitles": "narracao.srt",
+ "words": "palavras.json",
+ "music": [
+  {
+   "file": "musica.wav",
+   "from": 0,
+   "to": "end",
+   "volume": 0.12,
+   "duck": 0.25,
+   "fadeIn": 0,
+   "fadeOut": 0.4
+  }
+ ],
+ "captions": {
+  "enabled": true,
+  "style": {
+   "maxWords": 3,
+   "minWords": 2
+  }
+ },
+ "scenes": [
+  {
+   "id": "v01",
+   "start": "start",
+   "end": "c1+1.8",
+   "set": "prefeituraV",
+   "pacing": false,
+   "actors": {
+    "prefeito": {
+     "x": 540,
+     "facing": "right",
+     "view": "front",
+     "emotion": "scared",
+     "scale": 1.0,
+     "life": true
+    }
+   },
+   "objects": {
+    "nose": {
+     "kind": "nariz",
+     "x": 556,
+     "y": 1160,
+     "scale": 1.0,
+     "z": 8,
+     "label": "520"
+    },
+    "porta": {
+     "kind": "portaTrinca",
+     "x": 900,
+     "y": 1600,
+     "scale": 0.9,
+     "z": -0.5
+    }
+   },
+   "beats": [
+    {
+     "at": "+0",
+     "do": "grade",
+     "grade": "quente",
+     "until": "end",
+     "opacity": 0.15
+    },
+    {
+     "at": "+0",
+     "do": "sfx",
+     "sound": "syn_whoosh",
+     "volume": 0.12
+    },
+    {
+     "at": "+0.05",
+     "do": "fx",
+     "fx": "flash2"
+    }
+   ],
+   "camera": [
+    {
+     "at": "+0",
+     "move": "cut",
+     "target": [
+      540,
+      1150
+     ],
+     "zoom": 2.4,
+     "lag": 0
+    }
+   ]
+  },
+  {
+   "id": "v02",
+   "start": "c1+1.8",
+   "end": "c2",
+   "set": "prefeituraV",
+   "pacing": false,
+   "actors": {
+    "multado": {
+     "x": 540,
+     "facing": "right",
+     "view": "front",
+     "emotion": "surprised",
+     "scale": 1.0,
+     "life": true
+    }
+   },
+   "objects": {
+    "o": {
+     "kind": "onoma",
+     "x": 820,
+     "y": 700,
+     "scale": 1,
+     "z": 9,
+     "label": "PRESO!"
+    }
+   },
+   "beats": [
+    {
+     "at": "+0",
+     "do": "sfx",
+     "sound": "syn_whoosh",
+     "volume": 0.12
+    },
+    {
+     "at": "+0.05",
+     "do": "fx",
+     "fx": "flash2"
+    },
+    {
+     "at": "+0.05",
+     "do": "sfx",
+     "sound": "syn_pop",
+     "volume": 0.5
+    }
+   ],
+   "camera": [
+    {
+     "at": "+0",
+     "move": "cut",
+     "target": "multado.head",
+     "zoom": 3.4,
+     "lag": 0
+    },
+    {
+     "at": "+0.1",
+     "move": "emotional",
+     "target": "multado.head",
+     "zoom": 3.64
+    }
+   ]
+  },
+  {
+   "id": "v03",
+   "start": "c2",
+   "end": "c3",
+   "set": "oficina",
+   "pacing": false,
+   "actors": {
+    "pai": {
+     "x": 540,
+     "facing": "right",
+     "view": "front",
+     "emotion": "surprised",
+     "scale": 1.0,
+     "life": true
+    }
+   },
+   "objects": {
+    "nose": {
+     "kind": "nariz",
+     "x": 556,
+     "y": 1140,
+     "scale": 1.0,
+     "z": 8,
+     "label": "300"
+    },
+    "o": {
+     "kind": "onoma",
+     "x": 830,
+     "y": 820,
+     "scale": 0.8,
+     "z": 9,
+     "label": "TOC TOC"
+    }
+   },
+   "beats": [
+    {
+     "at": "+0",
+     "do": "sfx",
+     "sound": "syn_whoosh",
+     "volume": 0.12
+    },
+    {
+     "at": "+0.1",
+     "do": "sfx",
+     "sound": "nariz_toc",
+     "volume": 0.7
+    }
+   ],
+   "camera": [
+    {
+     "at": "+0",
+     "move": "cut",
+     "target": "pai.head",
+     "zoom": 3.2,
+     "lag": 0
+    },
+    {
+     "at": "+0.1",
+     "move": "emotional",
+     "target": "pai.head",
+     "zoom": 3.42
+    }
+   ]
+  },
+  {
+   "id": "v04",
+   "start": "c3",
+   "end": "c4",
+   "set": "rua",
+   "pacing": false,
+   "actors": {
+    "padeiro": {
+     "x": 540,
+     "facing": "right",
+     "view": "front",
+     "emotion": "happy",
+     "scale": 1.0,
+     "life": true
+    }
+   },
+   "objects": {
+    "pl": {
+     "kind": "placaT",
+     "x": 540,
+     "y": 760,
+     "scale": 1,
+     "z": -0.5,
+     "label": "OFICINA DO TADEU"
+    },
+    "sw": {
+     "kind": "serraMao",
+     "x": 700,
+     "y": 1330,
+     "scale": 0.9,
+     "z": 6
+    }
+   },
+   "beats": [
+    {
+     "at": "+0",
+     "do": "sfx",
+     "sound": "syn_whoosh",
+     "volume": 0.12
+    }
+   ],
+   "camera": [
+    {
+     "at": "+0",
+     "move": "cut",
+     "target": [
+      540,
+      1270
+     ],
+     "zoom": 1.85,
+     "lag": 0
+    }
+   ]
+  },
+  {
+   "id": "v05",
+   "start": "c4",
+   "end": "c5",
+   "set": "oficina",
+   "pacing": false,
+   "actors": {
+    "senhora": {
+     "x": 540,
+     "facing": "right",
+     "view": "front",
+     "emotion": "nervous",
+     "scale": 1.0,
+     "life": true
+    }
+   },
+   "objects": {
+    "nose": {
+     "kind": "nariz",
+     "x": 556,
+     "y": 1140,
+     "scale": 1.0,
+     "z": 8,
+     "label": "110"
+    },
+    "pz": {
+     "kind": "paozin",
+     "x": 150,
+     "y": 760,
+     "scale": 1,
+     "z": -0.5
+    },
+    "cart": {
+     "kind": "cartazM",
+     "x": 880,
+     "y": 1000,
+     "scale": 1,
+     "z": -0.5
+    }
+   },
+   "beats": [
+    {
+     "at": "+0",
+     "do": "sfx",
+     "sound": "syn_whoosh",
+     "volume": 0.12
+    }
+   ],
+   "camera": [
+    {
+     "at": "+0",
+     "move": "cut",
+     "target": [
+      540,
+      1270
+     ],
+     "zoom": 1.85,
+     "lag": 0
+    }
+   ]
+  },
+  {
+   "id": "v06",
+   "start": "c5",
+   "end": "c5+2.2",
+   "set": "loja",
+   "pacing": false,
+   "actors": {
+    "padeiro": {
+     "x": 540,
+     "facing": "right",
+     "view": "front",
+     "emotion": "determined",
+     "scale": 1.0,
+     "life": true
+    }
+   },
+   "objects": {
+    "tab": {
+     "kind": "tabela",
+     "x": 540,
+     "y": 1180,
+     "scale": 0.8,
+     "z": -0.5
+    }
+   },
+   "beats": [
+    {
+     "at": "+0",
+     "do": "sfx",
+     "sound": "syn_whoosh",
+     "volume": 0.12
+    }
+   ],
+   "camera": [
+    {
+     "at": "+0",
+     "move": "cut",
+     "target": [
+      540,
+      1150
+     ],
+     "zoom": 1.6,
+     "lag": 0
+    }
+   ]
+  },
+  {
+   "id": "v07",
+   "start": "c5+2.2",
+   "end": "c6",
+   "set": "oficina",
+   "pacing": false,
+   "actors": {
+    "padeiro": {
+     "x": 540,
+     "facing": "right",
+     "view": "front",
+     "emotion": "surprised",
+     "scale": 1.0,
+     "life": true
+    }
+   },
+   "objects": {
+    "nose": {
+     "kind": "nariz",
+     "x": 556,
+     "y": 1135,
+     "scale": 1.0,
+     "z": 8,
+     "label": "160"
+    }
+   },
+   "beats": [
+    {
+     "at": "+0",
+     "do": "sfx",
+     "sound": "syn_whoosh",
+     "volume": 0.12
+    },
+    {
+     "at": "+0.05",
+     "do": "fx",
+     "fx": "flash2"
+    },
+    {
+     "at": "+0.05",
+     "do": "sfx",
+     "sound": "syn_pop",
+     "volume": 0.5
+    }
+   ],
+   "camera": [
+    {
+     "at": "+0",
+     "move": "cut",
+     "target": "padeiro.head",
+     "zoom": 3.4,
+     "lag": 0
+    },
+    {
+     "at": "+0.1",
+     "move": "emotional",
+     "target": "padeiro.head",
+     "zoom": 3.64
+    }
+   ]
+  },
+  {
+   "id": "v08",
+   "start": "c6",
+   "end": "c7",
+   "set": "sala",
+   "pacing": false,
+   "actors": {
+    "pai": {
+     "x": 540,
+     "facing": "right",
+     "view": "front",
+     "emotion": "nervous",
+     "scale": 1.0,
+     "life": true
+    }
+   },
+   "objects": {
+    "nose": {
+     "kind": "nariz",
+     "x": 556,
+     "y": 1140,
+     "scale": 1.0,
+     "z": 8,
+     "label": "40"
+    },
+    "rel": {
+     "kind": "relogioP",
+     "x": 860,
+     "y": 800,
+     "scale": 1,
+     "z": -0.5,
+     "label": "20:00"
+    }
+   },
+   "beats": [
+    {
+     "at": "+0",
+     "do": "sfx",
+     "sound": "syn_whoosh",
+     "volume": 0.12
+    },
+    {
+     "at": "+0.05",
+     "do": "fx",
+     "fx": "flash2"
+    },
+    {
+     "at": "+0.05",
+     "do": "sfx",
+     "sound": "syn_pop",
+     "volume": 0.5
+    }
+   ],
+   "camera": [
+    {
+     "at": "+0",
+     "move": "cut",
+     "target": [
+      540,
+      1150
+     ],
+     "zoom": 2.4,
+     "lag": 0
+    }
+   ]
+  },
+  {
+   "id": "v09",
+   "start": "c7",
+   "end": "c8",
+   "set": "quarto",
+   "pacing": false,
+   "actors": {
+    "maeMenino": {
+     "x": 540,
+     "facing": "right",
+     "view": "front",
+     "emotion": "nervous",
+     "scale": 1.0,
+     "life": true
+    }
+   },
+   "objects": {
+    "nose": {
+     "kind": "nariz",
+     "x": 556,
+     "y": 1140,
+     "scale": 1.0,
+     "z": 8,
+     "label": "90"
+    },
+    "b": {
+     "kind": "baloes",
+     "x": 850,
+     "y": 900,
+     "scale": 0.9,
+     "z": 6,
+     "label": "Oi?|Tá aí??|✓✓ lida"
+    }
+   },
+   "beats": [
+    {
+     "at": "+0",
+     "do": "sfx",
+     "sound": "syn_whoosh",
+     "volume": 0.12
+    },
+    {
+     "at": "+0.05",
+     "do": "fx",
+     "fx": "flash2"
+    },
+    {
+     "at": "+0.05",
+     "do": "sfx",
+     "sound": "syn_pop",
+     "volume": 0.5
+    }
+   ],
+   "camera": [
+    {
+     "at": "+0",
+     "move": "cut",
+     "target": [
+      540,
+      1150
+     ],
+     "zoom": 2.4,
+     "lag": 0
+    }
+   ]
+  },
+  {
+   "id": "v10",
+   "start": "c8",
+   "end": "c9",
+   "set": "bar",
+   "pacing": false,
+   "actors": {
+    "multado": {
+     "x": 540,
+     "facing": "right",
+     "view": "front",
+     "emotion": "happy",
+     "scale": 1.0,
+     "life": true
+    }
+   },
+   "objects": {
+    "nose": {
+     "kind": "nariz",
+     "x": 556,
+     "y": 1140,
+     "scale": 1.0,
+     "z": 8,
+     "label": "200"
+    },
+    "cp": {
+     "kind": "copos",
+     "x": 540,
+     "y": 1620,
+     "scale": 1.2,
+     "z": 6
+    }
+   },
+   "beats": [
+    {
+     "at": "+0",
+     "do": "sfx",
+     "sound": "syn_whoosh",
+     "volume": 0.12
+    },
+    {
+     "at": "+0.05",
+     "do": "fx",
+     "fx": "flash2"
+    },
+    {
+     "at": "+0.05",
+     "do": "sfx",
+     "sound": "syn_pop",
+     "volume": 0.5
+    }
+   ],
+   "camera": [
+    {
+     "at": "+0",
+     "move": "cut",
+     "target": [
+      540,
+      1150
+     ],
+     "zoom": 2.4,
+     "lag": 0
+    }
+   ]
+  },
+  {
+   "id": "v11",
+   "start": "c9",
+   "end": "c10",
+   "set": "casa",
+   "pacing": false,
+   "actors": {
+    "douglas": {
+     "x": 300,
+     "facing": "right",
+     "view": "front",
+     "emotion": "nervous",
+     "scale": 1.0,
+     "life": true
+    }
+   },
+   "objects": {
+    "nose": {
+     "kind": "nariz",
+     "x": 308,
+     "y": 1140,
+     "scale": 1.0,
+     "z": 8,
+     "label": "420"
+    }
+   },
+   "beats": [
+    {
+     "at": "+0",
+     "do": "sfx",
+     "sound": "syn_whoosh",
+     "volume": 0.12
+    },
+    {
+     "at": "+0.05",
+     "do": "fx",
+     "fx": "flash2"
+    },
+    {
+     "at": "+0.05",
+     "do": "sfx",
+     "sound": "syn_pop",
+     "volume": 0.5
+    }
+   ],
+   "camera": [
+    {
+     "at": "+0",
+     "move": "cut",
+     "target": [
+      530,
+      1150
+     ],
+     "zoom": 1.9,
+     "lag": 0
+    }
+   ]
+  },
+  {
+   "id": "v12",
+   "start": "c10",
+   "end": "c11",
+   "set": "rua",
+   "pacing": false,
+   "actors": {
+    "senhor": {
+     "x": 540,
+     "facing": "right",
+     "view": "front",
+     "emotion": "sad",
+     "scale": 1.0,
+     "life": true
+    }
+   },
+   "objects": {
+    "nose": {
+     "kind": "nariz",
+     "x": 556,
+     "y": 1140,
+     "scale": 1.0,
+     "z": 8,
+     "label": "120"
+    },
+    "pl": {
+     "kind": "sign",
+     "x": 860,
+     "y": 1600,
+     "scale": 1,
+     "z": -0.5,
+     "label": "R. SEIS SETE|67"
+    }
+   },
+   "beats": [
+    {
+     "at": "+0",
+     "do": "sfx",
+     "sound": "syn_whoosh",
+     "volume": 0.12
+    }
+   ],
+   "camera": [
+    {
+     "at": "+0",
+     "move": "cut",
+     "target": [
+      540,
+      1270
+     ],
+     "zoom": 1.85,
+     "lag": 0
+    }
+   ]
+  },
+  {
+   "id": "v13",
+   "start": "c11",
+   "end": "c11+2.4",
+   "set": "oficina",
+   "pacing": false,
+   "actors": {
+    "multado": {
+     "x": 540,
+     "facing": "right",
+     "view": "front",
+     "emotion": "calm",
+     "scale": 1.0,
+     "life": true
+    }
+   },
+   "objects": {
+    "nose": {
+     "kind": "nariz",
+     "x": 556,
+     "y": 1140,
+     "scale": 1.0,
+     "z": 8,
+     "label": "180"
+    },
+    "sd": {
+     "kind": "serragem",
+     "x": 540,
+     "y": 1600,
+     "scale": 1,
+     "z": 7
+    }
+   },
+   "beats": [
+    {
+     "at": "+0",
+     "do": "sfx",
+     "sound": "syn_whoosh",
+     "volume": 0.12
+    },
+    {
+     "at": "+0.2",
+     "do": "sfx",
+     "sound": "nariz_serra",
+     "volume": 0.5
+    }
+   ],
+   "camera": [
+    {
+     "at": "+0",
+     "move": "cut",
+     "target": [
+      540,
+      1150
+     ],
+     "zoom": 2.4,
+     "lag": 0
+    }
+   ]
+  },
+  {
+   "id": "v14",
+   "start": "c11+2.4",
+   "end": "c12",
+   "set": "oficinaNoite",
+   "pacing": false,
+   "actors": {
+    "padeiro": {
+     "x": 540,
+     "facing": "right",
+     "view": "front",
+     "emotion": "determined",
+     "scale": 1.0,
+     "life": true
+    }
+   },
+   "objects": {
+    "sw": {
+     "kind": "serraMao",
+     "x": 700,
+     "y": 1330,
+     "scale": 0.9,
+     "z": 6
+    }
+   },
+   "beats": [
+    {
+     "at": "+0",
+     "do": "sfx",
+     "sound": "syn_whoosh",
+     "volume": 0.12
+    }
+   ],
+   "camera": [
+    {
+     "at": "+0",
+     "move": "cut",
+     "target": [
+      540,
+      1270
+     ],
+     "zoom": 1.85,
+     "lag": 0
+    }
+   ]
+  },
+  {
+   "id": "v15",
+   "start": "c12",
+   "end": "c13",
+   "set": "rua",
+   "pacing": false,
+   "actors": {
+    "padeiro": {
+     "x": 540,
+     "facing": "right",
+     "view": "front",
+     "emotion": "annoyed",
+     "scale": 1.0,
+     "life": true
+    }
+   },
+   "objects": {},
+   "beats": [
+    {
+     "at": "+0",
+     "do": "sfx",
+     "sound": "syn_whoosh",
+     "volume": 0.12
+    },
+    {
+     "at": "+0.05",
+     "do": "fx",
+     "fx": "flash2"
+    },
+    {
+     "at": "+0.05",
+     "do": "sfx",
+     "sound": "syn_pop",
+     "volume": 0.5
+    }
+   ],
+   "camera": [
+    {
+     "at": "+0",
+     "move": "cut",
+     "target": "padeiro.head",
+     "zoom": 3.4,
+     "lag": 0
+    },
+    {
+     "at": "+0.1",
+     "move": "emotional",
+     "target": "padeiro.head",
+     "zoom": 3.6
+    }
+   ]
+  },
+  {
+   "id": "v16",
+   "start": "c13",
+   "end": "c14",
+   "set": "oficina",
+   "pacing": false,
+   "actors": {
+    "prefeito": {
+     "x": 540,
+     "facing": "right",
+     "view": "front",
+     "emotion": "happy",
+     "scale": 1.0,
+     "life": true
+    }
+   },
+   "objects": {
+    "tr": {
+     "kind": "trofeu",
+     "x": 540,
+     "y": 1560,
+     "scale": 0.9,
+     "z": 6
+    }
+   },
+   "beats": [
+    {
+     "at": "+0",
+     "do": "sfx",
+     "sound": "syn_whoosh",
+     "volume": 0.12
+    }
+   ],
+   "camera": [
+    {
+     "at": "+0",
+     "move": "cut",
+     "target": [
+      540,
+      1270
+     ],
+     "zoom": 1.85,
+     "lag": 0
+    }
+   ]
+  },
+  {
+   "id": "v17",
+   "start": "c14",
+   "end": "c15",
+   "set": "praca",
+   "pacing": false,
+   "actors": {
+    "prefeito": {
+     "x": 300,
+     "facing": "right",
+     "view": "front",
+     "emotion": "happy",
+     "scale": 1.0,
+     "life": true
+    }
+   },
+   "objects": {
+    "nose": {
+     "kind": "nariz",
+     "x": 308,
+     "y": 1160,
+     "scale": 1.0,
+     "z": 8,
+     "label": "700"
+    },
+    "mq": {
+     "kind": "maquete",
+     "x": 220,
+     "y": 1620,
+     "scale": 0.8,
+     "z": 7
+    }
+   },
+   "beats": [
+    {
+     "at": "+0",
+     "do": "sfx",
+     "sound": "syn_whoosh",
+     "volume": 0.12
+    },
+    {
+     "at": "+0.05",
+     "do": "fx",
+     "fx": "flash2"
+    },
+    {
+     "at": "+0.05",
+     "do": "sfx",
+     "sound": "syn_pop",
+     "volume": 0.5
+    }
+   ],
+   "camera": [
+    {
+     "at": "+0",
+     "move": "cut",
+     "target": [
+      530,
+      1150
+     ],
+     "zoom": 1.7,
+     "lag": 0
+    }
+   ]
+  },
+  {
+   "id": "v18",
+   "start": "c15",
+   "end": "c16",
+   "set": "praca_d",
+   "pacing": false,
+   "actors": {
+    "prefeito": {
+     "x": 250,
+     "facing": "right",
+     "view": "front",
+     "emotion": "joy",
+     "scale": 1.0,
+     "life": true
+    }
+   },
+   "objects": {
+    "nose": {
+     "kind": "nariz",
+     "x": 258,
+     "y": 1160,
+     "scale": 1.0,
+     "z": 8,
+     "label": "760"
+    },
+    "pal": {
+     "kind": "palanque",
+     "x": 250,
+     "y": 1650,
+     "scale": 1,
+     "z": 7
+    }
+   },
+   "beats": [
+    {
+     "at": "+0",
+     "do": "sfx",
+     "sound": "syn_whoosh",
+     "volume": 0.12
+    },
+    {
+     "at": "+0.05",
+     "do": "fx",
+     "fx": "flash2"
+    },
+    {
+     "at": "+0.05",
+     "do": "sfx",
+     "sound": "syn_pop",
+     "volume": 0.5
+    }
+   ],
+   "camera": [
+    {
+     "at": "+0",
+     "move": "cut",
+     "target": [
+      480,
+      1150
+     ],
+     "zoom": 1.7,
+     "lag": 0
+    }
+   ]
+  },
+  {
+   "id": "v19",
+   "start": "c16",
+   "end": "c17",
+   "set": "prefeituraV",
+   "pacing": false,
+   "actors": {
+    "prefeito": {
+     "x": 330,
+     "facing": "right",
+     "view": "front",
+     "emotion": "scared",
+     "scale": 1.0,
+     "life": true
+    }
+   },
+   "objects": {
+    "nose": {
+     "kind": "nariz",
+     "x": 338,
+     "y": 1160,
+     "scale": 1.0,
+     "z": 8,
+     "label": "620"
+    },
+    "porta": {
+     "kind": "portaTrinca",
+     "x": 860,
+     "y": 1600,
+     "scale": 0.95,
+     "z": -0.5
+    }
+   },
+   "beats": [
+    {
+     "at": "+0",
+     "do": "sfx",
+     "sound": "syn_whoosh",
+     "volume": 0.12
+    },
+    {
+     "at": "+0.3",
+     "do": "sfx",
+     "sound": "nariz_quebra",
+     "volume": 0.6
+    },
+    {
+     "at": "+0.3",
+     "do": "fx",
+     "fx": "flash2"
+    },
+    {
+     "at": "+0.05",
+     "do": "fx",
+     "fx": "flash2"
+    },
+    {
+     "at": "+0.05",
+     "do": "sfx",
+     "sound": "syn_pop",
+     "volume": 0.5
+    }
+   ],
+   "camera": [
+    {
+     "at": "+0",
+     "move": "cut",
+     "target": [
+      560,
+      1150
+     ],
+     "zoom": 1.75,
+     "lag": 0
+    }
+   ]
+  },
+  {
+   "id": "v20",
+   "start": "c17",
+   "end": "c17+1.6",
+   "set": "oficinaNoite",
+   "pacing": false,
+   "actors": {
+    "padeiro": {
+     "x": 540,
+     "facing": "right",
+     "view": "front",
+     "emotion": "surprised",
+     "scale": 1.0,
+     "life": true
+    }
+   },
+   "objects": {},
+   "beats": [
+    {
+     "at": "+0",
+     "do": "sfx",
+     "sound": "syn_whoosh",
+     "volume": 0.12
+    }
+   ],
+   "camera": [
+    {
+     "at": "+0",
+     "move": "cut",
+     "target": [
+      540,
+      1270
+     ],
+     "zoom": 1.85,
+     "lag": 0
+    }
+   ]
+  },
+  {
+   "id": "v21",
+   "start": "c17+1.6",
+   "end": "c18",
+   "set": "rua",
+   "pacing": false,
+   "actors": {
+    "prefeito": {
+     "x": 330,
+     "facing": "right",
+     "view": "front",
+     "emotion": "scared",
+     "scale": 1.0,
+     "life": true
+    }
+   },
+   "objects": {
+    "nose": {
+     "kind": "nariz",
+     "x": 338,
+     "y": 1160,
+     "scale": 1.0,
+     "z": 8,
+     "label": "600"
+    }
+   },
+   "beats": [
+    {
+     "at": "+0",
+     "do": "sfx",
+     "sound": "syn_whoosh",
+     "volume": 0.12
+    }
+   ],
+   "camera": [
+    {
+     "at": "+0",
+     "move": "cut",
+     "target": [
+      560,
+      1150
+     ],
+     "zoom": 1.8,
+     "lag": 0
+    }
+   ]
+  },
+  {
+   "id": "v22",
+   "start": "c18",
+   "end": "c19",
+   "set": "sala",
+   "pacing": false,
+   "actors": {
+    "prefeito": {
+     "x": 540,
+     "facing": "right",
+     "view": "front",
+     "emotion": "nervous",
+     "scale": 1.0,
+     "life": true
+    }
+   },
+   "objects": {
+    "nose": {
+     "kind": "nariz",
+     "x": 338,
+     "y": 1160,
+     "scale": 1.0,
+     "z": 8,
+     "label": "600"
+    }
+   },
+   "beats": [
+    {
+     "at": "+0",
+     "do": "sfx",
+     "sound": "syn_whoosh",
+     "volume": 0.12
+    },
+    {
+     "at": "+0.2",
+     "do": "fx",
+     "actor": "prefeito",
+     "fx": "sweat",
+     "frames": 40
+    }
+   ],
+   "camera": [
+    {
+     "at": "+0",
+     "move": "cut",
+     "target": "prefeito.head",
+     "zoom": 2.6,
+     "lag": 0
+    },
+    {
+     "at": "+0.1",
+     "move": "emotional",
+     "target": "prefeito.head",
+     "zoom": 2.76
+    }
+   ]
+  },
+  {
+   "id": "v23",
+   "start": "c19",
+   "end": "c20",
+   "set": "oficinaNoite",
+   "pacing": false,
+   "actors": {
+    "padeiro": {
+     "x": 540,
+     "facing": "right",
+     "view": "front",
+     "emotion": "scared",
+     "scale": 1.0,
+     "life": true
+    }
+   },
+   "objects": {
+    "sq": {
+     "kind": "serraQuebrada",
+     "x": 720,
+     "y": 1330,
+     "scale": 1,
+     "z": 6
+    },
+    "o": {
+     "kind": "onoma",
+     "x": 820,
+     "y": 760,
+     "scale": 0.9,
+     "z": 9,
+     "label": "CRAC!"
+    }
+   },
+   "beats": [
+    {
+     "at": "+0",
+     "do": "sfx",
+     "sound": "syn_whoosh",
+     "volume": 0.12
+    },
+    {
+     "at": "c19:3",
+     "do": "sfx",
+     "sound": "nariz_quebra",
+     "volume": 0.6
+    },
+    {
+     "at": "c19:3",
+     "do": "fx",
+     "fx": "flash2"
+    },
+    {
+     "at": "+0.05",
+     "do": "fx",
+     "fx": "flash2"
+    },
+    {
+     "at": "+0.05",
+     "do": "sfx",
+     "sound": "syn_pop",
+     "volume": 0.5
+    }
+   ],
+   "camera": [
+    {
+     "at": "+0",
+     "move": "cut",
+     "target": [
+      540,
+      1270
+     ],
+     "zoom": 1.85,
+     "lag": 0
+    }
+   ]
+  },
+  {
+   "id": "v24",
+   "start": "c20",
+   "end": "c21",
+   "set": "oficina",
+   "pacing": false,
+   "actors": {
+    "padeiro": {
+     "x": 540,
+     "facing": "right",
+     "view": "front",
+     "emotion": "scared",
+     "scale": 1.0,
+     "life": true
+    }
+   },
+   "objects": {
+    "ms": {
+     "kind": "motosserra",
+     "x": 760,
+     "y": 1330,
+     "scale": 0.9,
+     "z": 6
+    },
+    "sd": {
+     "kind": "serragem",
+     "x": 540,
+     "y": 1600,
+     "scale": 1,
+     "z": 7
+    }
+   },
+   "beats": [
+    {
+     "at": "+0",
+     "do": "sfx",
+     "sound": "syn_whoosh",
+     "volume": 0.12
+    },
+    {
+     "at": "c20:4",
+     "do": "sfx",
+     "sound": "nariz_quebra",
+     "volume": 0.6
+    },
+    {
+     "at": "c20:4",
+     "do": "fx",
+     "fx": "flash2"
+    },
+    {
+     "at": "+0.05",
+     "do": "fx",
+     "fx": "flash2"
+    },
+    {
+     "at": "+0.05",
+     "do": "sfx",
+     "sound": "syn_pop",
+     "volume": 0.5
+    }
+   ],
+   "camera": [
+    {
+     "at": "+0",
+     "move": "cut",
+     "target": [
+      540,
+      1270
+     ],
+     "zoom": 1.85,
+     "lag": 0
+    }
+   ]
+  },
+  {
+   "id": "v25",
+   "start": "c21",
+   "end": "c22",
+   "set": "oficinaNoite",
+   "pacing": false,
+   "actors": {
+    "padeiro": {
+     "x": 820,
+     "facing": "right",
+     "view": "front",
+     "emotion": "nervous",
+     "scale": 1.0,
+     "life": true
+    }
+   },
+   "objects": {
+    "nz": {
+     "kind": "nariz",
+     "x": 40,
+     "y": 900,
+     "scale": 1.3,
+     "z": 7,
+     "label": "700"
+    }
+   },
+   "beats": [
+    {
+     "at": "+0",
+     "do": "sfx",
+     "sound": "syn_whoosh",
+     "volume": 0.12
+    },
+    {
+     "at": "+0.2",
+     "do": "fx",
+     "actor": "padeiro",
+     "fx": "sweat",
+     "frames": 40
+    }
+   ],
+   "camera": [
+    {
+     "at": "+0",
+     "move": "cut",
+     "target": [
+      1050,
+      1270
+     ],
+     "zoom": 1.85,
+     "lag": 0
+    }
+   ]
+  },
+  {
+   "id": "v26",
+   "start": "c22",
+   "end": "c22+2.4",
+   "set": "rua",
+   "pacing": false,
+   "actors": {
+    "prefeito": {
+     "x": 300,
+     "facing": "right",
+     "view": "front",
+     "emotion": "sad",
+     "scale": 1.0,
+     "life": true
+    }
+   },
+   "objects": {
+    "car": {
+     "kind": "carrinho",
+     "x": 720,
+     "y": 1640,
+     "scale": 0.9,
+     "z": 6,
+     "label": "500"
+    }
+   },
+   "beats": [
+    {
+     "at": "+0",
+     "do": "sfx",
+     "sound": "syn_whoosh",
+     "volume": 0.12
+    }
+   ],
+   "camera": [
+    {
+     "at": "+0",
+     "move": "cut",
+     "target": [
+      530,
+      1150
+     ],
+     "zoom": 1.7,
+     "lag": 0
+    }
+   ]
+  },
+  {
+   "id": "v27",
+   "start": "c22+2.4",
+   "end": "c23",
+   "set": "rua",
+   "pacing": false,
+   "actors": {
+    "prefeito": {
+     "x": 540,
+     "facing": "right",
+     "view": "front",
+     "emotion": "sad",
+     "scale": 1.0,
+     "life": true
+    }
+   },
+   "objects": {},
+   "beats": [
+    {
+     "at": "+0",
+     "do": "sfx",
+     "sound": "syn_whoosh",
+     "volume": 0.12
+    }
+   ],
+   "camera": [
+    {
+     "at": "+0",
+     "move": "cut",
+     "target": "prefeito.head",
+     "zoom": 3.2,
+     "lag": 0
+    }
+   ]
+  },
+  {
+   "id": "v28",
+   "start": "c23",
+   "end": "c23+1.9",
+   "set": "praca",
+   "pacing": false,
+   "actors": {
+    "douglas": {
+     "x": 540,
+     "facing": "right",
+     "view": "front",
+     "emotion": "joy",
+     "scale": 1.0,
+     "life": true
+    }
+   },
+   "objects": {
+    "pz": {
+     "kind": "paozin",
+     "x": 930,
+     "y": 900,
+     "scale": 1,
+     "z": -0.5
+    }
+   },
+   "beats": [
+    {
+     "at": "+0",
+     "do": "sfx",
+     "sound": "syn_whoosh",
+     "volume": 0.12
+    },
+    {
+     "at": "+0.1",
+     "do": "sfx",
+     "sound": "nariz_risada",
+     "volume": 0.5
+    },
+    {
+     "at": "+0.05",
+     "do": "fx",
+     "fx": "flash2"
+    },
+    {
+     "at": "+0.05",
+     "do": "sfx",
+     "sound": "syn_pop",
+     "volume": 0.5
+    }
+   ],
+   "camera": [
+    {
+     "at": "+0",
+     "move": "cut",
+     "target": [
+      540,
+      1150
+     ],
+     "zoom": 2.4,
+     "lag": 0
+    }
+   ]
+  },
+  {
+   "id": "v29",
+   "start": "c23+1.9",
+   "end": "c24",
+   "set": "feira",
+   "pacing": false,
+   "actors": {
+    "senhora": {
+     "x": 540,
+     "facing": "right",
+     "view": "front",
+     "emotion": "joy",
+     "scale": 1.0,
+     "life": true
+    }
+   },
+   "objects": {},
+   "beats": [
+    {
+     "at": "+0",
+     "do": "sfx",
+     "sound": "syn_whoosh",
+     "volume": 0.12
+    }
+   ],
+   "camera": [
+    {
+     "at": "+0",
+     "move": "cut",
+     "target": "senhora.head",
+     "zoom": 3.2,
+     "lag": 0
+    }
+   ]
+  },
+  {
+   "id": "v30",
+   "start": "c24",
+   "end": "c25",
+   "set": "oficinaFria",
+   "pacing": false,
+   "actors": {
+    "padeiro": {
+     "x": 540,
+     "facing": "right",
+     "view": "front",
+     "emotion": "sad",
+     "scale": 1.0,
+     "life": true
+    }
+   },
+   "objects": {
+    "rel": {
+     "kind": "relogioP",
+     "x": 860,
+     "y": 820,
+     "scale": 1,
+     "z": -0.5,
+     "label": ""
+    }
+   },
+   "beats": [
+    {
+     "at": "+0",
+     "do": "sfx",
+     "sound": "syn_whoosh",
+     "volume": 0.12
+    }
+   ],
+   "camera": [
+    {
+     "at": "+0",
+     "move": "cut",
+     "target": [
+      540,
+      1270
+     ],
+     "zoom": 1.85,
+     "lag": 0
+    }
+   ]
+  },
+  {
+   "id": "v31",
+   "start": "c25",
+   "end": "c25+1.4",
+   "set": "rua",
+   "pacing": false,
+   "actors": {},
+   "objects": {
+    "jan": {
+     "kind": "janelas",
+     "x": 540,
+     "y": 1650,
+     "scale": 1,
+     "z": -0.5
+    }
+   },
+   "beats": [
+    {
+     "at": "+0",
+     "do": "sfx",
+     "sound": "syn_whoosh",
+     "volume": 0.12
+    }
+   ],
+   "camera": [
+    {
+     "at": "+0",
+     "move": "cut",
+     "target": [
+      540,
+      960
+     ],
+     "zoom": 1.0,
+     "lag": 0
+    }
+   ]
+  },
+  {
+   "id": "v32",
+   "start": "c25+1.4",
+   "end": "c26",
+   "set": "casa",
+   "pacing": false,
+   "actors": {
+    "maeMenino": {
+     "x": 540,
+     "facing": "right",
+     "view": "front",
+     "emotion": "happy",
+     "scale": 1.0,
+     "life": true
+    }
+   },
+   "objects": {},
+   "beats": [
+    {
+     "at": "+0",
+     "do": "sfx",
+     "sound": "syn_whoosh",
+     "volume": 0.12
+    }
+   ],
+   "camera": [
+    {
+     "at": "+0",
+     "move": "cut",
+     "target": [
+      540,
+      1150
+     ],
+     "zoom": 2.4,
+     "lag": 0
+    }
+   ]
+  },
+  {
+   "id": "v33",
+   "start": "c26",
+   "end": "c27",
+   "set": "oficina",
+   "pacing": false,
+   "actors": {
+    "padeiro": {
+     "x": 540,
+     "facing": "right",
+     "view": "front",
+     "emotion": "determined",
+     "scale": 1.0,
+     "life": true
+    }
+   },
+   "objects": {
+    "sn": {
+     "kind": "serraNova",
+     "x": 640,
+     "y": 900,
+     "scale": 1,
+     "z": -0.6
+    }
+   },
+   "beats": [
+    {
+     "at": "+0",
+     "do": "sfx",
+     "sound": "syn_whoosh",
+     "volume": 0.12
+    }
+   ],
+   "camera": [
+    {
+     "at": "+0",
+     "move": "cut",
+     "target": [
+      540,
+      1270
+     ],
+     "zoom": 1.85,
+     "lag": 0
+    }
+   ]
+  },
+  {
+   "id": "v34",
+   "start": "c27",
+   "end": "c27+2.0",
+   "set": "sala",
+   "pacing": false,
+   "actors": {},
+   "objects": {
+    "rt": {
+     "kind": "retratoTadeu",
+     "x": 540,
+     "y": 1500,
+     "scale": 0.9,
+     "z": 4
+    }
+   },
+   "beats": [
+    {
+     "at": "+0",
+     "do": "sfx",
+     "sound": "syn_whoosh",
+     "volume": 0.12
+    }
+   ],
+   "camera": [
+    {
+     "at": "+0",
+     "move": "cut",
+     "target": [
+      540,
+      1000
+     ],
+     "zoom": 1.6,
+     "lag": 0
+    }
+   ]
+  },
+  {
+   "id": "v35",
+   "start": "c27+2.0",
+   "end": "c28",
+   "set": "oficina",
+   "pacing": false,
+   "actors": {
+    "padeiro": {
+     "x": 540,
+     "facing": "right",
+     "view": "front",
+     "emotion": "happy",
+     "scale": 1.0,
+     "life": true
+    }
+   },
+   "objects": {},
+   "beats": [
+    {
+     "at": "+0",
+     "do": "sfx",
+     "sound": "syn_whoosh",
+     "volume": 0.12
+    }
+   ],
+   "camera": [
+    {
+     "at": "+0",
+     "move": "cut",
+     "target": "padeiro.head",
+     "zoom": 3.4,
+     "lag": 0
+    },
+    {
+     "at": "+0.1",
+     "move": "emotional",
+     "target": "padeiro.head",
+     "zoom": 3.6
+    }
+   ]
+  },
+  {
+   "id": "v36",
+   "start": "c28",
+   "end": "c29",
+   "set": "quarto",
+   "pacing": false,
+   "actors": {
+    "padeiro": {
+     "x": 380,
+     "facing": "right",
+     "view": "front",
+     "emotion": "sad",
+     "scale": 1.0,
+     "life": true
+    }
+   },
+   "objects": {
+    "cal": {
+     "kind": "calendario",
+     "x": 860,
+     "y": 1300,
+     "scale": 0.8,
+     "z": 6
+    }
+   },
+   "beats": [
+    {
+     "at": "+0",
+     "do": "grade",
+     "grade": "frio",
+     "until": "end",
+     "opacity": 0.45
+    },
+    {
+     "at": "+0",
+     "do": "sfx",
+     "sound": "syn_whoosh",
+     "volume": 0.12
+    }
+   ],
+   "camera": [
+    {
+     "at": "+0",
+     "move": "cut",
+     "target": [
+      610,
+      1270
+     ],
+     "zoom": 1.85,
+     "lag": 0
+    }
+   ]
+  },
+  {
+   "id": "v37",
+   "start": "c29",
+   "end": "c30",
+   "set": "oficinaFria",
+   "pacing": false,
+   "actors": {
+    "padeiro": {
+     "x": 540,
+     "facing": "right",
+     "view": "front",
+     "emotion": "sad",
+     "scale": 1.0,
+     "life": true
+    }
+   },
+   "objects": {},
+   "beats": [
+    {
+     "at": "+0",
+     "do": "grade",
+     "grade": "frio",
+     "until": "end",
+     "opacity": 0.45
+    },
+    {
+     "at": "+0",
+     "do": "sfx",
+     "sound": "syn_whoosh",
+     "volume": 0.12
+    }
+   ],
+   "camera": [
+    {
+     "at": "+0",
+     "move": "cut",
+     "target": [
+      540,
+      1150
+     ],
+     "zoom": 2.4,
+     "lag": 0
+    }
+   ]
+  },
+  {
+   "id": "v38",
+   "start": "c30",
+   "end": "c31",
+   "set": "casa",
+   "pacing": false,
+   "actors": {
+    "liaKid": {
+     "x": 540,
+     "facing": "right",
+     "view": "front",
+     "emotion": "sad",
+     "scale": 1.0,
+     "life": true
+    }
+   },
+   "objects": {},
+   "beats": [
+    {
+     "at": "+0",
+     "do": "grade",
+     "grade": "frio",
+     "until": "end",
+     "opacity": 0.35
+    },
+    {
+     "at": "+0",
+     "do": "sfx",
+     "sound": "syn_whoosh",
+     "volume": 0.12
+    }
+   ],
+   "camera": [
+    {
+     "at": "+0",
+     "move": "cut",
+     "target": [
+      540,
+      1300
+     ],
+     "zoom": 2.3,
+     "lag": 0
+    }
+   ]
+  },
+  {
+   "id": "v39",
+   "start": "c31",
+   "end": "c32",
+   "set": "oficinaFria",
+   "pacing": false,
+   "actors": {
+    "padeiro": {
+     "x": 540,
+     "facing": "right",
+     "view": "front",
+     "emotion": "happy",
+     "scale": 1.0,
+     "life": true
+    }
+   },
+   "objects": {},
+   "beats": [
+    {
+     "at": "+0",
+     "do": "grade",
+     "grade": "frio",
+     "until": "end",
+     "opacity": 0.35
+    },
+    {
+     "at": "+0",
+     "do": "sfx",
+     "sound": "syn_whoosh",
+     "volume": 0.12
+    },
+    {
+     "at": "+0.2",
+     "do": "fx",
+     "actor": "padeiro",
+     "fx": "sweat",
+     "frames": 40
+    }
+   ],
+   "camera": [
+    {
+     "at": "+0",
+     "move": "cut",
+     "target": [
+      540,
+      1150
+     ],
+     "zoom": 2.4,
+     "lag": 0
+    }
+   ]
+  },
+  {
+   "id": "v40",
+   "start": "c32",
+   "end": "c33",
+   "set": "oficina",
+   "pacing": false,
+   "actors": {
+    "padeiro": {
+     "x": 540,
+     "facing": "right",
+     "view": "front",
+     "emotion": "surprised",
+     "scale": 1.0,
+     "life": true
+    }
+   },
+   "objects": {
+    "nose": {
+     "kind": "nariz",
+     "x": 556,
+     "y": 1135,
+     "scale": 1.0,
+     "z": 8,
+     "label": "40"
+    }
+   },
+   "beats": [
+    {
+     "at": "+0",
+     "do": "grade",
+     "grade": "frio",
+     "until": "end",
+     "opacity": 0.35
+    },
+    {
+     "at": "+0",
+     "do": "sfx",
+     "sound": "syn_whoosh",
+     "volume": 0.12
+    },
+    {
+     "at": "+0.1",
+     "do": "sfx",
+     "sound": "nariz_toc",
+     "volume": 0.7
+    },
+    {
+     "at": "+0.05",
+     "do": "fx",
+     "fx": "flash2"
+    },
+    {
+     "at": "+0.05",
+     "do": "sfx",
+     "sound": "syn_pop",
+     "volume": 0.5
+    }
+   ],
+   "camera": [
+    {
+     "at": "+0",
+     "move": "cut",
+     "target": "padeiro.head",
+     "zoom": 4.4,
+     "lag": 0
+    },
+    {
+     "at": "+0.1",
+     "move": "emotional",
+     "target": "padeiro.head",
+     "zoom": 4.71
+    }
+   ]
+  },
+  {
+   "id": "v41",
+   "start": "c33",
+   "end": "c34",
+   "set": "oficinaFria",
+   "pacing": false,
+   "actors": {
+    "padeiro": {
+     "x": 540,
+     "facing": "right",
+     "view": "front",
+     "emotion": "embarrassed",
+     "scale": 1.0,
+     "life": true
+    }
+   },
+   "objects": {
+    "nose": {
+     "kind": "nariz",
+     "x": 556,
+     "y": 1135,
+     "scale": 1.0,
+     "z": 8,
+     "label": "90"
+    }
+   },
+   "beats": [
+    {
+     "at": "+0",
+     "do": "grade",
+     "grade": "frio",
+     "until": "end",
+     "opacity": 0.35
+    },
+    {
+     "at": "+0",
+     "do": "sfx",
+     "sound": "syn_whoosh",
+     "volume": 0.12
+    }
+   ],
+   "camera": [
+    {
+     "at": "+0",
+     "move": "cut",
+     "target": "padeiro.head",
+     "zoom": 3.2,
+     "lag": 0
+    }
+   ]
+  },
+  {
+   "id": "v42",
+   "start": "c34",
+   "end": "c35",
+   "set": "sala",
+   "pacing": false,
+   "actors": {
+    "liaKid": {
+     "x": 540,
+     "facing": "right",
+     "view": "front",
+     "emotion": "calm",
+     "scale": 1.0,
+     "life": true
+    }
+   },
+   "objects": {},
+   "beats": [
+    {
+     "at": "+0",
+     "do": "grade",
+     "grade": "frio",
+     "until": "end",
+     "opacity": 0.35
+    },
+    {
+     "at": "+0",
+     "do": "sfx",
+     "sound": "syn_whoosh",
+     "volume": 0.12
+    }
+   ],
+   "camera": [
+    {
+     "at": "+0",
+     "move": "cut",
+     "target": "liaKid.head",
+     "zoom": 3.2,
+     "lag": 0
+    },
+    {
+     "at": "+0.1",
+     "move": "emotional",
+     "target": "liaKid.head",
+     "zoom": 3.39
+    }
+   ]
+  },
+  {
+   "id": "v43",
+   "start": "c35",
+   "end": "c35+1.7",
+   "set": "oficina",
+   "pacing": false,
+   "actors": {
+    "liaKid": {
+     "x": 540,
+     "facing": "right",
+     "view": "front",
+     "emotion": "determined",
+     "scale": 1.0,
+     "life": true
+    }
+   },
+   "objects": {
+    "sr": {
+     "kind": "serraRosa",
+     "x": 680,
+     "y": 1430,
+     "scale": 0.7,
+     "z": 6
+    }
+   },
+   "beats": [
+    {
+     "at": "+0",
+     "do": "grade",
+     "grade": "suave",
+     "until": "end",
+     "opacity": 0.3
+    },
+    {
+     "at": "+0",
+     "do": "sfx",
+     "sound": "syn_whoosh",
+     "volume": 0.12
+    }
+   ],
+   "camera": [
+    {
+     "at": "+0",
+     "move": "cut",
+     "target": [
+      540,
+      1300
+     ],
+     "zoom": 2.2,
+     "lag": 0
+    }
+   ]
+  },
+  {
+   "id": "v44",
+   "start": "c35+1.7",
+   "end": "c36",
+   "set": "oficinaNoite",
+   "pacing": false,
+   "actors": {
+    "padeiro": {
+     "x": 540,
+     "facing": "right",
+     "view": "front",
+     "emotion": "surprised",
+     "scale": 1.0,
+     "life": true
+    }
+   },
+   "objects": {
+    "nose": {
+     "kind": "nariz",
+     "x": 556,
+     "y": 1135,
+     "scale": 1.0,
+     "z": 8,
+     "label": "90"
+    }
+   },
+   "beats": [
+    {
+     "at": "+0",
+     "do": "grade",
+     "grade": "suave",
+     "until": "end",
+     "opacity": 0.3
+    },
+    {
+     "at": "+0",
+     "do": "sfx",
+     "sound": "syn_whoosh",
+     "volume": 0.12
+    }
+   ],
+   "camera": [
+    {
+     "at": "+0",
+     "move": "cut",
+     "target": [
+      540,
+      1150
+     ],
+     "zoom": 2.4,
+     "lag": 0
+    }
+   ]
+  },
+  {
+   "id": "v45",
+   "start": "c36",
+   "end": "c37",
+   "set": "oficina",
+   "pacing": false,
+   "actors": {
+    "padeiro": {
+     "x": 540,
+     "facing": "right",
+     "view": "front",
+     "emotion": "calm",
+     "scale": 1.0,
+     "life": true
+    }
+   },
+   "objects": {
+    "nose": {
+     "kind": "nariz",
+     "x": 556,
+     "y": 1135,
+     "scale": 1.0,
+     "z": 8,
+     "label": "90"
+    },
+    "sr": {
+     "kind": "serraRosa",
+     "x": 720,
+     "y": 1170,
+     "scale": 0.6,
+     "z": 9
+    },
+    "sd": {
+     "kind": "serragem",
+     "x": 540,
+     "y": 1600,
+     "scale": 1,
+     "z": 7
+    }
+   },
+   "beats": [
+    {
+     "at": "+0",
+     "do": "grade",
+     "grade": "suave",
+     "until": "end",
+     "opacity": 0.3
+    },
+    {
+     "at": "+0",
+     "do": "sfx",
+     "sound": "syn_whoosh",
+     "volume": 0.12
+    },
+    {
+     "at": "+0.2",
+     "do": "sfx",
+     "sound": "nariz_serra",
+     "volume": 0.5
+    }
+   ],
+   "camera": [
+    {
+     "at": "+0",
+     "move": "cut",
+     "target": "padeiro.head",
+     "zoom": 3.4,
+     "lag": 0
+    },
+    {
+     "at": "+0.1",
+     "move": "emotional",
+     "target": "padeiro.head",
+     "zoom": 3.6
+    }
+   ]
+  },
+  {
+   "id": "v46",
+   "start": "c37",
+   "end": "c38",
+   "set": "sala",
+   "pacing": false,
+   "actors": {
+    "liaKid": {
+     "x": 540,
+     "facing": "right",
+     "view": "front",
+     "emotion": "happy",
+     "scale": 1.0,
+     "life": true
+    }
+   },
+   "objects": {},
+   "beats": [
+    {
+     "at": "+0",
+     "do": "grade",
+     "grade": "suave",
+     "until": "end",
+     "opacity": 0.3
+    },
+    {
+     "at": "+0",
+     "do": "sfx",
+     "sound": "syn_whoosh",
+     "volume": 0.12
+    }
+   ],
+   "camera": [
+    {
+     "at": "+0",
+     "move": "cut",
+     "target": "liaKid.head",
+     "zoom": 3.0,
+     "lag": 0
+    }
+   ]
+  },
+  {
+   "id": "v47",
+   "start": "c38",
+   "end": "c39",
+   "set": "oficina",
+   "pacing": false,
+   "actors": {
+    "padeiro": {
+     "x": 540,
+     "facing": "right",
+     "view": "front",
+     "emotion": "teary",
+     "scale": 1.0,
+     "life": true
+    }
+   },
+   "objects": {},
+   "beats": [
+    {
+     "at": "+0",
+     "do": "grade",
+     "grade": "suave",
+     "until": "end",
+     "opacity": 0.3
+    },
+    {
+     "at": "+0",
+     "do": "sfx",
+     "sound": "syn_whoosh",
+     "volume": 0.12
+    },
+    {
+     "at": "+0.1",
+     "do": "fx",
+     "actor": "padeiro",
+     "fx": "tears"
+    }
+   ],
+   "camera": [
+    {
+     "at": "+0",
+     "move": "cut",
+     "target": [
+      540,
+      1150
+     ],
+     "zoom": 2.4,
+     "lag": 0
+    },
+    {
+     "at": "+0.1",
+     "move": "emotional",
+     "target": [
+      540,
+      1150
+     ],
+     "zoom": 2.52
+    }
+   ]
+  },
+  {
+   "id": "v48",
+   "start": "c39",
+   "end": "c39+2.2",
+   "set": "praca",
+   "pacing": false,
+   "actors": {
+    "prefeito": {
+     "x": 540,
+     "facing": "right",
+     "view": "front",
+     "emotion": "sad",
+     "scale": 1.0,
+     "life": true
+    }
+   },
+   "objects": {
+    "nose": {
+     "kind": "nariz",
+     "x": 556,
+     "y": 1160,
+     "scale": 1.0,
+     "z": 8,
+     "label": "400"
+    }
+   },
+   "beats": [
+    {
+     "at": "+0",
+     "do": "grade",
+     "grade": "suave",
+     "until": "end",
+     "opacity": 0.3
+    },
+    {
+     "at": "+0",
+     "do": "sfx",
+     "sound": "syn_whoosh",
+     "volume": 0.12
+    }
+   ],
+   "camera": [
+    {
+     "at": "+0",
+     "move": "cut",
+     "target": [
+      540,
+      1150
+     ],
+     "zoom": 1.5,
+     "lag": 0
+    }
+   ]
+  },
+  {
+   "id": "v49",
+   "start": "c39+2.2",
+   "end": "c40",
+   "set": "parque",
+   "pacing": false,
+   "actors": {
+    "padeiro": {
+     "x": 540,
+     "facing": "right",
+     "view": "front",
+     "emotion": "calm",
+     "scale": 1.0,
+     "life": true
+    }
+   },
+   "objects": {},
+   "beats": [
+    {
+     "at": "+0",
+     "do": "grade",
+     "grade": "suave",
+     "until": "end",
+     "opacity": 0.3
+    },
+    {
+     "at": "+0",
+     "do": "sfx",
+     "sound": "syn_whoosh",
+     "volume": 0.12
+    }
+   ],
+   "camera": [
+    {
+     "at": "+0",
+     "move": "cut",
+     "target": [
+      540,
+      1270
+     ],
+     "zoom": 1.85,
+     "lag": 0
+    }
+   ]
+  },
+  {
+   "id": "v50",
+   "start": "c40",
+   "end": "c40+1.9",
+   "set": "casa",
+   "pacing": false,
+   "actors": {
+    "liaKid": {
+     "x": 540,
+     "facing": "right",
+     "view": "front",
+     "emotion": "happy",
+     "scale": 1.0,
+     "life": true
+    }
+   },
+   "objects": {},
+   "beats": [
+    {
+     "at": "+0",
+     "do": "grade",
+     "grade": "suave",
+     "until": "end",
+     "opacity": 0.3
+    },
+    {
+     "at": "+0",
+     "do": "sfx",
+     "sound": "syn_whoosh",
+     "volume": 0.12
+    }
+   ],
+   "camera": [
+    {
+     "at": "+0",
+     "move": "cut",
+     "target": [
+      540,
+      1300
+     ],
+     "zoom": 2.3,
+     "lag": 0
+    }
+   ]
+  },
+  {
+   "id": "v51",
+   "start": "c40+1.9",
+   "end": "c41",
+   "set": "sala",
+   "pacing": false,
+   "actors": {
+    "padeiro": {
+     "x": 540,
+     "facing": "right",
+     "view": "front",
+     "emotion": "happy",
+     "scale": 1.0,
+     "life": true
+    }
+   },
+   "objects": {},
+   "beats": [
+    {
+     "at": "+0",
+     "do": "grade",
+     "grade": "suave",
+     "until": "end",
+     "opacity": 0.3
+    },
+    {
+     "at": "+0",
+     "do": "sfx",
+     "sound": "syn_whoosh",
+     "volume": 0.12
+    }
+   ],
+   "camera": [
+    {
+     "at": "+0",
+     "move": "cut",
+     "target": [
+      540,
+      1150
+     ],
+     "zoom": 2.4,
+     "lag": 0
+    }
+   ]
+  },
+  {
+   "id": "v52",
+   "start": "c41",
+   "end": "end",
+   "set": "oficina",
+   "pacing": false,
+   "actors": {
+    "padeiro": {
+     "x": 540,
+     "facing": "right",
+     "view": "front",
+     "emotion": "joy",
+     "scale": 1.0,
+     "life": true
+    }
+   },
+   "objects": {
+    "nose": {
+     "kind": "nariz",
+     "x": 556,
+     "y": 1135,
+     "scale": 1.0,
+     "z": 8,
+     "label": "20"
+    },
+    "pz": {
+     "kind": "paozin",
+     "x": 700,
+     "y": 1290,
+     "scale": 0.8,
+     "z": 9
+    },
+    "o": {
+     "kind": "onoma",
+     "x": 540,
+     "y": 500,
+     "scale": 0.7,
+     "z": 9,
+     "label": "COMENTA AÍ!"
+    }
+   },
+   "beats": [
+    {
+     "at": "+0",
+     "do": "grade",
+     "grade": "suave",
+     "until": "end",
+     "opacity": 0.2
+    },
+    {
+     "at": "+0",
+     "do": "sfx",
+     "sound": "syn_whoosh",
+     "volume": 0.12
+    },
+    {
+     "at": "+0.05",
+     "do": "fx",
+     "fx": "flash2"
+    }
+   ],
+   "camera": [
+    {
+     "at": "+0",
+     "move": "cut",
+     "target": [
+      540,
+      1150
+     ],
+     "zoom": 2.4,
+     "lag": 0
+    }
+   ]
+  }
+ ]
+}
