@@ -24,6 +24,7 @@ import { panoramaD2 } from "../setD2";
 import { kitchen, wedding } from "../interiors";
 import { aisle, bank, gym, livingRoom } from "../interiors3";
 import { park, street } from "../exteriors";
+import { houseFront } from "../exteriors5";
 import { cafe, classroom, market, office, oldRoom } from "../interiors4";
 import { bakery, cinema, fantasy, pizzeria } from "../interiors5";
 import { plantSteps } from "../acting/walk";
@@ -90,6 +91,7 @@ export const SETS: Record<string, { floor: number; build: (o: Record<string, any
   sala: { floor: FLOOR, build: (o) => livingRoom(o) },
   mercado: { floor: FLOOR, build: (o) => aisle(o) },
   rua: { floor: FLOOR, build: (o) => street(o) },
+  casa: { floor: FLOOR, build: (o) => houseFront(o) },
   parque: { floor: FLOOR, build: (o) => park(o) },
   escola: { floor: FLOOR, build: (o) => classroom(o) },
   cafe: { floor: FLOOR, build: (o) => cafe(o) },

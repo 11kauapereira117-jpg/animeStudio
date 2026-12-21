@@ -168,34 +168,35 @@
    "setOptions": {
     "night": true
    },
-   "pacing": false,
-   "note": "o 1º quadro já é ação: vampiro foge, Lucas de bike atrás, alho balançando; o vampiro vira morcego; travelling lateral",
+   "note": "abre na ação: vampiro corre olhando pra trás, Lucas pedalando com alho; close da roda; o vampiro vira morcego; close do Lucas furioso",
    "actors": {
     "lucas": {
-     "x": -60,
+     "x": -200,
      "facing": "right",
      "view": "q24",
-     "emotion": "determined"
+     "emotion": "angry",
+     "scale": 1.3
     },
     "extra201": {
-     "x": 420,
+     "x": 380,
      "facing": "right",
      "view": "q24",
-     "emotion": "scared"
+     "emotion": "scared",
+     "scale": 1.3
     },
     "extra203": {
-     "x": 900,
+     "x": 1150,
      "y": 1420,
-     "scale": 0.7,
+     "scale": 0.91,
      "z": -3,
      "facing": "left",
      "view": "q24",
      "emotion": "surprised"
     },
     "extra12": {
-     "x": 1020,
+     "x": 1350,
      "y": 1420,
-     "scale": 0.7,
+     "scale": 0.91,
      "z": -3,
      "facing": "left",
      "view": "q24",
@@ -215,43 +216,43 @@
      "heldBy": "lucas",
      "anchor": "top",
      "label": "300",
-     "scale": 0.45,
+     "scale": 0.585,
      "z": 4
     },
     "bike": {
      "kind": "bike",
-     "x": -70,
-     "y": 1660,
-     "scale": 0.62,
+     "x": -210,
+     "y": 1678.0,
+     "scale": 0.806,
      "z": 5
     },
     "w1": {
      "kind": "wheel",
-     "x": -175,
-     "y": 1601,
-     "scale": 0.62,
+     "x": -347.02,
+     "y": 1601.43,
+     "scale": 0.806,
      "z": 5.1
     },
     "w2": {
      "kind": "wheel",
-     "x": 35,
-     "y": 1601,
-     "scale": 0.62,
+     "x": -72.97999999999999,
+     "y": 1601.43,
+     "scale": 0.806,
      "z": 5.1
     },
     "bat": {
      "kind": "bat",
-     "x": 600,
-     "y": 1150,
-     "scale": 0.7,
+     "x": 1250,
+     "y": 1100,
+     "scale": 0.8,
      "z": 6,
      "hidden": true
     },
     "puff": {
      "kind": "smoke",
-     "x": 600,
-     "y": 1250,
-     "scale": 0.8,
+     "x": 1250,
+     "y": 1200,
+     "scale": 1.0,
      "z": 6.5,
      "hidden": true
     }
@@ -261,19 +262,25 @@
      "at": "+0",
      "do": "sfx",
      "sound": "whoosh_short",
-     "volume": 0.7
+     "volume": 0.8
     },
     {
      "at": "+0",
      "do": "sfx",
      "sound": "bike_chain",
-     "volume": 0.7
+     "volume": 0.8
+    },
+    {
+     "at": "+1.4",
+     "do": "sfx",
+     "sound": "bike_chain",
+     "volume": 0.6
     },
     {
      "at": "+0",
      "do": "fx",
      "fx": "speedLines",
-     "frames": 60
+     "frames": 96
     },
     {
      "at": "+0",
@@ -286,7 +293,7 @@
      "at": "+0",
      "do": "walk",
      "actor": "lucas",
-     "to": 700,
+     "to": 1500,
      "dur": 3.2,
      "clip": "bikeRide"
     },
@@ -295,8 +302,8 @@
      "do": "obj",
      "object": "bike",
      "to": [
-      690,
-      1660
+      1490,
+      1678.0
      ],
      "dur": 3.2,
      "ease": "linear"
@@ -306,10 +313,10 @@
      "do": "obj",
      "object": "w1",
      "to": [
-      585,
-      1601
+      1352.98,
+      1601.43
      ],
-     "rotation": 1440,
+     "rotation": 2534.4,
      "dur": 3.2,
      "ease": "linear"
     },
@@ -318,10 +325,10 @@
      "do": "obj",
      "object": "w2",
      "to": [
-      795,
-      1601
+      1627.02,
+      1601.43
      ],
-     "rotation": 1440,
+     "rotation": 2534.4,
      "dur": 3.2,
      "ease": "linear"
     },
@@ -329,8 +336,8 @@
      "at": "+0",
      "do": "walk",
      "actor": "extra201",
-     "to": 640,
-     "dur": 1.2,
+     "to": 1250,
+     "dur": 1.6,
      "clip": "run"
     },
     {
@@ -340,74 +347,82 @@
      "target": "lucas"
     },
     {
-     "at": "+1.2",
+     "at": "+0.5",
+     "do": "fx",
+     "actor": "extra201",
+     "fx": "sweat",
+     "frames": 20
+    },
+    {
+     "at": "+1.7",
      "do": "vanish",
      "actor": "extra201"
     },
     {
-     "at": "+1.2",
+     "at": "+1.7",
      "do": "obj",
      "object": "puff",
      "opacity": 1,
      "dur": 0.05
     },
     {
-     "at": "+1.2",
+     "at": "+1.7",
      "do": "sfx",
      "sound": "teleport",
-     "volume": 0.7
+     "volume": 0.8
     },
     {
-     "at": "+1.2",
+     "at": "+1.7",
      "do": "obj",
      "object": "puff",
-     "scale": 1.4,
+     "scale": 1.6,
      "opacity": 0,
      "dur": 0.6
     },
     {
-     "at": "+1.25",
+     "at": "+1.75",
      "do": "obj",
      "object": "bat",
      "opacity": 1,
      "dur": 0.05
     },
     {
-     "at": "+1.25",
+     "at": "+1.75",
      "do": "sfx",
      "sound": "flap",
-     "volume": 0.8
+     "volume": 0.9
     },
     {
-     "at": "+1.25",
+     "at": "+1.75",
      "do": "obj",
      "object": "bat",
      "to": [
-      1300,
-      500
+      1900,
+      450
      ],
-     "dur": 1.6,
+     "dur": 1.4,
      "arc": -200,
      "ease": "easeIn"
     },
     {
-     "at": "+0.6",
+     "at": "+1.0",
      "do": "react",
      "actor": "extra203",
      "name": "susto"
     },
     {
-     "at": "+0.8",
+     "at": "+1.2",
      "do": "clip",
      "actor": "extra12",
      "clip": "point",
      "dur": 1.2
     },
     {
-     "at": "+1.6",
-     "do": "emotion",
+     "at": "+2.3",
+     "do": "fx",
      "actor": "lucas",
-     "value": "angry"
+     "fx": "anger",
+     "frames": 20
     }
    ],
    "camera": [
@@ -415,34 +430,75 @@
      "at": "+0",
      "move": "track",
      "target": "lucas.head",
-     "zoom": 1.45,
+     "zoom": 1.7,
      "offset": [
       0,
-      220
+      330
      ],
-     "lag": 6
+     "lag": 3
     },
     {
-     "at": "+1.2",
+     "at": "+0.55",
+     "move": "cut",
+     "target": "extra201.head",
+     "zoom": 2.1,
+     "hold": true,
+     "keepZoom": true,
+     "offset": [
+      0,
+      140
+     ]
+    },
+    {
+     "at": "+1.0",
+     "move": "cut",
+     "target": "lucas.head",
+     "zoom": 1.4,
+     "hold": true,
+     "keepZoom": true,
+     "offset": [
+      0,
+      380
+     ]
+    },
+    {
+     "at": "+1.7",
      "move": "cut",
      "target": [
-      620,
-      1150
+      1250,
+      1050
      ],
-     "zoom": 1.25,
+     "zoom": 1.6,
      "hold": true,
      "keepZoom": true
     },
     {
-     "at": "+1.9",
+     "at": "+1.7",
+     "shake": 10,
+     "frames": 8
+    },
+    {
+     "at": "+2.2",
+     "move": "cut",
+     "target": "lucas.head",
+     "zoom": 2.4,
+     "hold": true,
+     "keepZoom": true,
+     "offset": [
+      0,
+      120
+     ]
+    },
+    {
+     "at": "+2.7",
      "move": "track",
      "target": "lucas.head",
      "zoom": 1.5,
      "offset": [
       0,
-      200
+      300
      ],
-     "lag": 8,
+     "lag": 2,
      "hold": true
     }
    ],
@@ -456,32 +512,34 @@
    "setOptions": {
     "night": true
    },
-   "pacing": false,
    "note": "cidade: vampira saindo do mercado com sacola, vampiro no ponto passeando o cachorro, morcego pousa e vira gente; humanos convivendo normal",
    "actors": {
     "extra205": {
      "x": 180,
      "facing": "right",
      "view": "q24",
-     "emotion": "neutral"
+     "emotion": "neutral",
+     "scale": 1.3
     },
     "extra14": {
      "x": 420,
      "facing": "left",
      "view": "q24",
-     "emotion": "happy"
+     "emotion": "happy",
+     "scale": 1.3
     },
     "extra207": {
      "x": 860,
      "facing": "left",
      "view": "q24",
      "emotion": "neutral",
-     "hidden": true
+     "hidden": true,
+     "scale": 1.3
     },
     "extra16": {
      "x": 640,
      "y": 1420,
-     "scale": 0.7,
+     "scale": 0.91,
      "z": -3,
      "facing": "left",
      "view": "q24",
@@ -490,7 +548,7 @@
     "extra209": {
      "x": 980,
      "y": 1420,
-     "scale": 0.7,
+     "scale": 0.91,
      "z": -3,
      "facing": "left",
      "view": "q24",
@@ -508,7 +566,8 @@
     "bag": {
      "kind": "bags",
      "heldBy": "extra205",
-     "z": 4
+     "z": 4,
+     "scale": 1.3
     },
     "bat": {
      "kind": "bat",
@@ -644,65 +703,60 @@
    "id": "s02b",
    "start": "s02a.end",
    "end": "c4.end+0.15",
-   "set": "rua",
+   "set": "casa",
    "setOptions": {
-    "night": true
+    "dark": 0.45
    },
-   "pacing": false,
-   "note": "Lucas pose heroica no banco (muro), música épica; a mãe na janela aponta o relógio; música CORTA; Lucas murcha; nome dele",
+   "note": "Lucas chega de bike na frente de casa e faz pose heroica; a mãe abre a janela apontando o relógio 21:00 e grita LUCAS!; música corta; ele murcha e entra",
    "actors": {
     "lucas": {
-     "x": 540,
+     "x": -350,
      "facing": "right",
      "view": "q24",
-     "emotion": "smug"
+     "emotion": "smug",
+     "scale": 1.3
     },
     "mae5": {
-     "x": 880,
-     "y": 1180,
-     "scale": 0.55,
-     "z": -3.4,
+     "x": 860,
+     "z": -3.3,
+     "behindGround": true,
      "facing": "left",
      "view": "q24",
      "emotion": "angry",
-     "hidden": true
+     "hidden": true,
+     "scale": 1.3
     }
    },
    "objects": {
-    "moon": {
-     "kind": "moon",
-     "x": 300,
-     "y": 320,
-     "scale": 1.5,
-     "z": -4.6
-    },
     "g": {
      "kind": "garlic",
      "heldBy": "lucas",
      "anchor": "top",
      "label": "300",
-     "scale": 0.45,
+     "scale": 0.585,
      "z": 4
     },
     "broom": {
      "kind": "broom",
      "heldBy": "lucas",
-     "z": 4
+     "z": 4,
+     "scale": 1.3
     },
     "clock": {
      "kind": "clock",
-     "x": 880,
-     "y": 860,
-     "scale": 0.6,
-     "z": -3.3,
+     "x": 1180,
+     "y": 700,
+     "scale": 0.0,
+     "z": 6,
+     "label": "21:00",
      "hidden": true
     },
     "nome": {
      "kind": "word",
-     "label": "LUCAS|#f2c94c",
-     "x": 540,
-     "y": 520,
-     "scale": 1.3,
+     "label": "LUCAS!|#ffffff",
+     "x": 860,
+     "y": 720,
+     "scale": 0.8,
      "z": 9.4,
      "hidden": true
     }
@@ -710,137 +764,200 @@
    "beats": [
     {
      "at": "+0",
-     "do": "fx",
+     "do": "walk",
      "actor": "lucas",
-     "fx": "goldAura",
-     "frames": 60
+     "to": 420,
+     "dur": 0.9
     },
     {
-     "at": "+0.2",
+     "at": "+0",
+     "do": "sfx",
+     "sound": "bike_chain",
+     "volume": 0.6
+    },
+    {
+     "at": "+0",
+     "do": "fx",
+     "actor": "lucas",
+     "fx": "speedLines",
+     "frames": 14
+    },
+    {
+     "at": "+0.9",
+     "do": "fx",
+     "actor": "lucas",
+     "fx": "dust",
+     "frames": 12
+    },
+    {
+     "at": "+1.0",
      "do": "clip",
      "actor": "lucas",
      "clip": "pointUp",
      "dur": 1.6
     },
     {
-     "at": "+0",
+     "at": "+1.0",
+     "do": "fx",
+     "actor": "lucas",
+     "fx": "goldAura",
+     "frames": 50
+    },
+    {
+     "at": "+1.0",
      "do": "sfx",
      "sound": "whoosh_up",
      "volume": 0.6
     },
     {
-     "at": "+0.4",
+     "at": "+1.4",
      "do": "fx",
      "actor": "lucas",
      "fx": "shine",
      "frames": 12
     },
     {
-     "at": "c3+0.6",
+     "at": 9.0,
      "do": "appear",
      "actor": "mae5",
      "sound": false
     },
     {
-     "at": "c3+0.8",
-     "do": "obj",
-     "object": "clock",
-     "opacity": 1,
-     "dur": 0.08
-    },
-    {
-     "at": "c3+0.8",
-     "do": "obj",
-     "object": "clock",
-     "scale": 0.6,
-     "dur": 0.18,
-     "ease": "easeOut"
-    },
-    {
-     "at": "c3+0.8",
+     "at": 9.0,
      "do": "sfx",
-     "sound": "ding",
+     "sound": "door_creak",
      "volume": 0.6
     },
     {
-     "at": "c3+0.9",
+     "at": 9.1,
      "do": "clip",
      "actor": "mae5",
      "clip": "point",
      "dur": 1.6
     },
     {
-     "at": "c3+1.2",
+     "at": 9.1,
+     "do": "look",
+     "actor": "mae5",
+     "target": [
+      1180,
+      700
+     ]
+    },
+    {
+     "at": 9.5,
+     "do": "obj",
+     "object": "clock",
+     "opacity": 1,
+     "dur": 0.08
+    },
+    {
+     "at": 9.5,
+     "do": "obj",
+     "object": "clock",
+     "scale": 0.75,
+     "dur": 0.18,
+     "ease": "easeOut"
+    },
+    {
+     "at": 9.5,
+     "do": "sfx",
+     "sound": "ding",
+     "volume": 0.6
+    },
+    {
+     "at": 10.3,
      "do": "sfx",
      "sound": "record_scratch",
      "volume": 0.9
     },
     {
-     "at": "c3+1.25",
+     "at": 10.35,
      "do": "react",
      "actor": "lucas",
      "name": "vergonha"
     },
     {
-     "at": "c3+1.3",
+     "at": 10.4,
      "do": "fx",
      "actor": "lucas",
      "fx": "gloom",
-     "frames": 40
+     "frames": 30
     },
     {
-     "at": "c4+0.1",
+     "at": 11.9,
+     "do": "look",
+     "actor": "mae5",
+     "target": "lucas"
+    },
+    {
+     "at": 11.9,
+     "do": "talk",
+     "actor": "mae5",
+     "until": 12.4
+    },
+    {
+     "at": 11.9,
+     "do": "clip",
+     "actor": "mae5",
+     "clip": "handsHips",
+     "dur": 1.0
+    },
+    {
+     "at": 11.95,
      "do": "obj",
      "object": "nome",
      "opacity": 1,
      "dur": 0.08
     },
     {
-     "at": "c4+0.1",
+     "at": 11.95,
      "do": "obj",
      "object": "nome",
-     "scale": 1.3,
+     "scale": 0.8,
      "dur": 0.18,
      "ease": "easeOut"
     },
     {
-     "at": "c4+0.1",
+     "at": 11.95,
      "do": "sfx",
      "sound": "stamp",
      "volume": 0.6
     },
     {
-     "at": "c4+0.2",
+     "at": 11.95,
+     "do": "fx",
+     "actor": "mae5",
+     "fx": "anger",
+     "frames": 20
+    },
+    {
+     "at": 12.0,
      "do": "react",
      "actor": "lucas",
-     "name": "sorrisoSemGraca"
+     "name": "susto"
+    },
+    {
+     "at": 11.95,
+     "do": "fx",
+     "fx": "focusLines",
+     "frames": 10
     }
    ],
    "camera": [
     {
      "at": "+0",
-     "move": "emotional",
+     "move": "track",
      "target": "lucas.head",
      "zoom": 1.6,
      "offset": [
       0,
-      260
+      280
      ],
-     "frames": 30
+     "lag": 4
     },
     {
-     "at": "c3+0.6",
-     "move": "cut",
-     "target": [
-      880,
-      1000
-     ],
-     "zoom": 2.2,
-     "hold": true,
-     "keepZoom": true
-    },
-    {
-     "at": "c3+1.25",
+     "at": "+1.0",
      "move": "cut",
      "target": "lucas.head",
      "zoom": 1.9,
@@ -848,19 +965,88 @@
      "keepZoom": true,
      "offset": [
       0,
-      160
+      330
      ]
     },
     {
-     "at": "c4",
+     "at": 8.4,
+     "move": "cut",
+     "target": "lucas.head",
+     "zoom": 2.3,
+     "hold": true,
+     "keepZoom": true,
+     "offset": [
+      0,
+      140
+     ]
+    },
+    {
+     "at": 9.0,
      "move": "cut",
      "target": [
-      540,
-      1000
+      690,
+      1050
      ],
-     "zoom": 1.15,
+     "zoom": 1.3,
      "hold": true,
      "keepZoom": true
+    },
+    {
+     "at": 9.6,
+     "move": "cut",
+     "target": [
+      1000,
+      860
+     ],
+     "zoom": 2.0,
+     "hold": true,
+     "keepZoom": true
+    },
+    {
+     "at": 10.35,
+     "move": "cut",
+     "target": "lucas.head",
+     "zoom": 2.2,
+     "hold": true,
+     "keepZoom": true,
+     "offset": [
+      0,
+      130
+     ]
+    },
+    {
+     "at": 11.0,
+     "move": "cut",
+     "target": [
+      560,
+      1100
+     ],
+     "zoom": 1.25,
+     "hold": true,
+     "keepZoom": true
+    },
+    {
+     "at": 11.9,
+     "move": "punch",
+     "target": "mae5.head",
+     "zoom": 1.9,
+     "offset": [
+      0,
+      -30
+     ],
+     "hold": true
+    },
+    {
+     "at": 12.4,
+     "move": "cut",
+     "target": "lucas.head",
+     "zoom": 2.3,
+     "hold": true,
+     "keepZoom": true,
+     "offset": [
+      0,
+      120
+     ]
     }
    ],
    "focus": "lucas"
@@ -871,16 +1057,17 @@
    "end": "c6.end+0.2",
    "set": "quarto",
    "setOptions": {
-    "dark": 0.35
+    "dark": 0.35,
+    "clock": "21:00"
    },
-   "pacing": false,
-   "note": "quarto: cartas de raridade pipocam com som de inventário; Lucas guarda a garrafa na mochila dramaticamente",
+   "note": "quarto: crianças com figurinhas (álbum) vs Lucas com fileira de alhos; cartas de raridade pipocam; Lucas mostra cada item; cortes a cada 1-2 s",
    "actors": {
     "lucas": {
-     "x": 540,
-     "facing": "right",
+     "x": 760,
+     "facing": "left",
      "view": "q24",
-     "emotion": "determined"
+     "emotion": "determined",
+     "scale": 1.3
     }
    },
    "objects": {
@@ -889,14 +1076,69 @@
      "heldBy": "lucas",
      "anchor": "top",
      "label": "300",
-     "scale": 0.45,
+     "scale": 0.585,
      "z": 4
     },
     "bottle": {
      "kind": "bottle",
      "heldBy": "lucas",
      "z": 4,
-     "scale": 0.7
+     "scale": 0.91,
+     "hidden": true
+    },
+    "album": {
+     "kind": "card",
+     "x": 300,
+     "y": 800,
+     "scale": 0.0,
+     "z": 9.3,
+     "label": "FIGURINHAS|comum|photo::0.35:0",
+     "hidden": true
+    },
+    "ga0": {
+     "kind": "garlic",
+     "x": 170,
+     "y": 1180,
+     "scale": 0.0,
+     "z": 6,
+     "label": "0",
+     "hidden": true
+    },
+    "ga1": {
+     "kind": "garlic",
+     "x": 260,
+     "y": 1180,
+     "scale": 0.0,
+     "z": 6,
+     "label": "0",
+     "hidden": true
+    },
+    "ga2": {
+     "kind": "garlic",
+     "x": 350,
+     "y": 1180,
+     "scale": 0.0,
+     "z": 6,
+     "label": "0",
+     "hidden": true
+    },
+    "ga3": {
+     "kind": "garlic",
+     "x": 440,
+     "y": 1180,
+     "scale": 0.0,
+     "z": 6,
+     "label": "0",
+     "hidden": true
+    },
+    "ga4": {
+     "kind": "garlic",
+     "x": 530,
+     "y": 1180,
+     "scale": 0.0,
+     "z": 6,
+     "label": "0",
+     "hidden": true
     },
     "ca": {
      "kind": "card",
@@ -937,11 +1179,18 @@
    },
    "beats": [
     {
-     "at": "+0.1",
+     "at": "+0",
+     "do": "walk",
+     "actor": "lucas",
+     "to": 560,
+     "dur": 0.8
+    },
+    {
+     "at": "+0.8",
      "do": "clip",
      "actor": "lucas",
      "clip": "present",
-     "dur": 1.2
+     "dur": 1.0
     },
     {
      "at": "+0",
@@ -950,132 +1199,375 @@
      "volume": 0.6
     },
     {
-     "at": "c5+1.0",
+     "at": 14.3,
      "do": "obj",
-     "object": "ca",
+     "object": "album",
      "opacity": 1,
-     "dur": 0.06
+     "dur": 0.08
     },
     {
-     "at": "c5+1.0",
+     "at": 14.3,
      "do": "obj",
-     "object": "ca",
-     "scale": 0.85,
-     "dur": 0.22,
+     "object": "album",
+     "scale": 0.8,
+     "dur": 0.18,
      "ease": "easeOut"
     },
     {
-     "at": "c5+1.0",
+     "at": 14.3,
      "do": "sfx",
-     "sound": "equip",
+     "sound": "flip",
      "volume": 0.6
     },
     {
-     "at": "c5+1.0",
-     "do": "fx",
-     "fx": "focusLines",
-     "frames": 8
+     "at": 14.4,
+     "do": "react",
+     "actor": "lucas",
+     "name": "desconfianca"
     },
     {
-     "at": "c6+0.6",
+     "at": 15.6,
      "do": "obj",
-     "object": "cb",
-     "opacity": 1,
-     "dur": 0.06
+     "object": "album",
+     "opacity": 0,
+     "dur": 0.15
     },
     {
-     "at": "c6+0.6",
-     "do": "obj",
-     "object": "cb",
-     "scale": 0.85,
-     "dur": 0.22,
-     "ease": "easeOut"
-    },
-    {
-     "at": "c6+0.6",
-     "do": "sfx",
-     "sound": "equip",
-     "volume": 0.6
-    },
-    {
-     "at": "c6+0.6",
-     "do": "fx",
-     "fx": "focusLines",
-     "frames": 8
-    },
-    {
-     "at": "c6+1.5",
-     "do": "obj",
-     "object": "cc",
-     "opacity": 1,
-     "dur": 0.06
-    },
-    {
-     "at": "c6+1.5",
-     "do": "obj",
-     "object": "cc",
-     "scale": 0.85,
-     "dur": 0.22,
-     "ease": "easeOut"
-    },
-    {
-     "at": "c6+1.5",
-     "do": "sfx",
-     "sound": "equip",
-     "volume": 0.6
-    },
-    {
-     "at": "c6+1.5",
-     "do": "fx",
-     "fx": "focusLines",
-     "frames": 8
-    },
-    {
-     "at": "c6+2.4",
-     "do": "obj",
-     "object": "cd",
-     "opacity": 1,
-     "dur": 0.06
-    },
-    {
-     "at": "c6+2.4",
-     "do": "obj",
-     "object": "cd",
-     "scale": 0.85,
-     "dur": 0.22,
-     "ease": "easeOut"
-    },
-    {
-     "at": "c6+2.4",
-     "do": "sfx",
-     "sound": "equip",
-     "volume": 0.6
-    },
-    {
-     "at": "c6+2.4",
-     "do": "fx",
-     "fx": "focusLines",
-     "frames": 8
-    },
-    {
-     "at": "c6+2.5",
+     "at": 15.0,
      "do": "clip",
      "actor": "lucas",
-     "clip": "offerItem",
-     "dur": 1.2
+     "clip": "crouchDown",
+     "dur": 0.8
     },
     {
-     "at": "c6+2.6",
+     "at": 15.9,
+     "do": "clip",
+     "actor": "lucas",
+     "clip": "present",
+     "dur": 1.4
+    },
+    {
+     "at": 15.9,
+     "do": "emotion",
+     "actor": "lucas",
+     "value": "smug"
+    },
+    {
+     "at": 15.97,
+     "do": "obj",
+     "object": "ga0",
+     "opacity": 1,
+     "dur": 0.05
+    },
+    {
+     "at": 15.97,
+     "do": "obj",
+     "object": "ga0",
+     "scale": 0.55,
+     "dur": 0.15,
+     "ease": "easeOut"
+    },
+    {
+     "at": 15.97,
+     "do": "sfx",
+     "sound": "pop",
+     "volume": 0.5
+    },
+    {
+     "at": 16.19,
+     "do": "obj",
+     "object": "ga1",
+     "opacity": 1,
+     "dur": 0.05
+    },
+    {
+     "at": 16.19,
+     "do": "obj",
+     "object": "ga1",
+     "scale": 0.55,
+     "dur": 0.15,
+     "ease": "easeOut"
+    },
+    {
+     "at": 16.19,
+     "do": "sfx",
+     "sound": "pop",
+     "volume": 0.5
+    },
+    {
+     "at": 16.41,
+     "do": "obj",
+     "object": "ga2",
+     "opacity": 1,
+     "dur": 0.05
+    },
+    {
+     "at": 16.41,
+     "do": "obj",
+     "object": "ga2",
+     "scale": 0.55,
+     "dur": 0.15,
+     "ease": "easeOut"
+    },
+    {
+     "at": 16.41,
+     "do": "sfx",
+     "sound": "pop",
+     "volume": 0.5
+    },
+    {
+     "at": 16.63,
+     "do": "obj",
+     "object": "ga3",
+     "opacity": 1,
+     "dur": 0.05
+    },
+    {
+     "at": 16.63,
+     "do": "obj",
+     "object": "ga3",
+     "scale": 0.55,
+     "dur": 0.15,
+     "ease": "easeOut"
+    },
+    {
+     "at": 16.63,
+     "do": "sfx",
+     "sound": "pop",
+     "volume": 0.5
+    },
+    {
+     "at": 16.85,
+     "do": "obj",
+     "object": "ga4",
+     "opacity": 1,
+     "dur": 0.05
+    },
+    {
+     "at": 16.85,
+     "do": "obj",
+     "object": "ga4",
+     "scale": 0.55,
+     "dur": 0.15,
+     "ease": "easeOut"
+    },
+    {
+     "at": 16.85,
+     "do": "sfx",
+     "sound": "pop",
+     "volume": 0.5
+    },
+    {
+     "at": 17.0,
      "do": "fx",
      "actor": "lucas",
      "fx": "shine",
      "frames": 12
     },
     {
-     "at": "c6+2.9",
-     "do": "react",
+     "at": 18.5,
+     "do": "obj",
+     "object": "ga0",
+     "opacity": 0,
+     "dur": 0.15
+    },
+    {
+     "at": 18.5,
+     "do": "obj",
+     "object": "ga1",
+     "opacity": 0,
+     "dur": 0.15
+    },
+    {
+     "at": 18.5,
+     "do": "obj",
+     "object": "ga2",
+     "opacity": 0,
+     "dur": 0.15
+    },
+    {
+     "at": 18.5,
+     "do": "obj",
+     "object": "ga3",
+     "opacity": 0,
+     "dur": 0.15
+    },
+    {
+     "at": 18.5,
+     "do": "obj",
+     "object": "ga4",
+     "opacity": 0,
+     "dur": 0.15
+    },
+    {
+     "at": 18.64,
+     "do": "clip",
      "actor": "lucas",
-     "name": "comemoracao"
+     "clip": "handsHips",
+     "dur": 1.4
+    },
+    {
+     "at": 18.7,
+     "do": "fx",
+     "actor": "lucas",
+     "fx": "goldAura",
+     "frames": 40
+    },
+    {
+     "at": 18.64,
+     "do": "sfx",
+     "sound": "whoosh_up",
+     "volume": 0.6
+    },
+    {
+     "at": 19.9,
+     "do": "clip",
+     "actor": "lucas",
+     "clip": "lookAround",
+     "dur": 1.2
+    },
+    {
+     "at": 17.0,
+     "do": "obj",
+     "object": "ca",
+     "opacity": 1,
+     "dur": 0.06
+    },
+    {
+     "at": 17.0,
+     "do": "obj",
+     "object": "ca",
+     "scale": 0.85,
+     "dur": 0.22,
+     "ease": "easeOut"
+    },
+    {
+     "at": 17.0,
+     "do": "sfx",
+     "sound": "equip",
+     "volume": 0.6
+    },
+    {
+     "at": 17.0,
+     "do": "fx",
+     "fx": "focusLines",
+     "frames": 8
+    },
+    {
+     "at": 21.05,
+     "do": "obj",
+     "object": "cb",
+     "opacity": 1,
+     "dur": 0.06
+    },
+    {
+     "at": 21.05,
+     "do": "obj",
+     "object": "cb",
+     "scale": 0.85,
+     "dur": 0.22,
+     "ease": "easeOut"
+    },
+    {
+     "at": 21.05,
+     "do": "sfx",
+     "sound": "equip",
+     "volume": 0.6
+    },
+    {
+     "at": 21.05,
+     "do": "fx",
+     "fx": "focusLines",
+     "frames": 8
+    },
+    {
+     "at": 22.87,
+     "do": "obj",
+     "object": "cc",
+     "opacity": 1,
+     "dur": 0.06
+    },
+    {
+     "at": 22.87,
+     "do": "obj",
+     "object": "cc",
+     "scale": 0.85,
+     "dur": 0.22,
+     "ease": "easeOut"
+    },
+    {
+     "at": 22.87,
+     "do": "sfx",
+     "sound": "equip",
+     "volume": 0.6
+    },
+    {
+     "at": 22.87,
+     "do": "fx",
+     "fx": "focusLines",
+     "frames": 8
+    },
+    {
+     "at": 24.6,
+     "do": "obj",
+     "object": "cd",
+     "opacity": 1,
+     "dur": 0.06
+    },
+    {
+     "at": 24.6,
+     "do": "obj",
+     "object": "cd",
+     "scale": 0.85,
+     "dur": 0.22,
+     "ease": "easeOut"
+    },
+    {
+     "at": 24.6,
+     "do": "sfx",
+     "sound": "equip",
+     "volume": 0.6
+    },
+    {
+     "at": 24.6,
+     "do": "fx",
+     "fx": "focusLines",
+     "frames": 8
+    },
+    {
+     "at": 21.2,
+     "do": "clip",
+     "actor": "lucas",
+     "clip": "pointUp",
+     "dur": 1.2
+    },
+    {
+     "at": 22.9,
+     "do": "clip",
+     "actor": "lucas",
+     "clip": "cheer",
+     "dur": 1.0
+    },
+    {
+     "at": 24.5,
+     "do": "obj",
+     "object": "bottle",
+     "opacity": 1,
+     "dur": 0.1
+    },
+    {
+     "at": 24.6,
+     "do": "clip",
+     "actor": "lucas",
+     "clip": "offerItem",
+     "dur": 1.0
+    },
+    {
+     "at": 24.7,
+     "do": "fx",
+     "actor": "lucas",
+     "fx": "shine",
+     "frames": 12
     }
    ],
    "camera": [
@@ -1083,41 +1575,122 @@
      "at": "+0",
      "move": "cut",
      "target": [
-      540,
-      950
+      560,
+      1000
      ],
-     "zoom": 1.1,
+     "zoom": 1.3,
      "hold": true,
      "keepZoom": true
     },
     {
-     "at": "c5+0.4",
+     "at": 13.0,
      "move": "cut",
      "target": "lucas.head",
-     "zoom": 1.7,
+     "zoom": 2.0,
      "hold": true,
      "keepZoom": true,
      "offset": [
       0,
-      220
+      200
      ]
     },
     {
-     "at": "c5+0.9",
+     "at": 14.3,
+     "move": "cut",
+     "target": [
+      430,
+      950
+     ],
+     "zoom": 1.4,
+     "hold": true,
+     "keepZoom": true
+    },
+    {
+     "at": 15.9,
+     "move": "cut",
+     "target": "lucas.head",
+     "zoom": 1.9,
+     "hold": true,
+     "keepZoom": true,
+     "offset": [
+      0,
+      260
+     ]
+    },
+    {
+     "at": 16.9,
+     "move": "cut",
+     "target": [
+      400,
+      1100
+     ],
+     "zoom": 1.5,
+     "hold": true,
+     "keepZoom": true
+    },
+    {
+     "at": 18.64,
+     "move": "cut",
+     "target": "lucas.head",
+     "zoom": 1.6,
+     "hold": true,
+     "keepZoom": true,
+     "offset": [
+      0,
+      330
+     ]
+    },
+    {
+     "at": 19.9,
      "move": "cut",
      "target": [
       540,
       950
      ],
-     "zoom": 1.1,
+     "zoom": 1.15,
      "hold": true,
      "keepZoom": true
     },
     {
-     "at": "c6+2.4",
+     "at": 21.6,
+     "move": "cut",
+     "target": "lucas.head",
+     "zoom": 2.1,
+     "hold": true,
+     "keepZoom": true,
+     "offset": [
+      0,
+      180
+     ]
+    },
+    {
+     "at": 22.87,
+     "move": "cut",
+     "target": [
+      540,
+      950
+     ],
+     "zoom": 1.15,
+     "hold": true,
+     "keepZoom": true
+    },
+    {
+     "at": 23.8,
+     "move": "cut",
+     "target": "lucas.head",
+     "zoom": 1.8,
+     "hold": true,
+     "keepZoom": true,
+     "offset": [
+      0,
+      260
+     ]
+    },
+    {
+     "at": 24.6,
      "move": "cut",
      "target": "lucas.hand",
-     "zoom": 2.0,
+     "zoom": 2.2,
      "hold": true,
      "keepZoom": true
     }
@@ -1132,14 +1705,14 @@
    "setOptions": {
     "dark": 0.45
    },
-   "pacing": false,
-   "note": "corte seco: a mãe enchendo a MESMA garrafa na torneira, cara de tédio",
+   "note": "corte seco: a mãe enchendo a MESMA garrafa na torneira, revira os olhos e balança a cabeça",
    "actors": {
     "mae5": {
      "x": 620,
      "facing": "left",
      "view": "q24",
-     "emotion": "neutral"
+     "emotion": "annoyed",
+     "scale": 1.3
     }
    },
    "objects": {
@@ -1147,7 +1720,7 @@
      "kind": "bottle",
      "heldBy": "mae5",
      "z": 4,
-     "scale": 0.7
+     "scale": 0.91
     }
    },
    "beats": [
@@ -1170,7 +1743,14 @@
      "volume": 0.6
     },
     {
-     "at": "+0.8",
+     "at": "+0",
+     "do": "clip",
+     "actor": "mae5",
+     "clip": "drink",
+     "dur": 0.9
+    },
+    {
+     "at": 26.6,
      "do": "look",
      "actor": "mae5",
      "target": [
@@ -1179,11 +1759,25 @@
      ]
     },
     {
-     "at": "c7+1.2",
+     "at": 26.8,
      "do": "clip",
      "actor": "mae5",
      "clip": "shrug",
      "dur": 1.0
+    },
+    {
+     "at": 27.6,
+     "do": "clip",
+     "actor": "mae5",
+     "clip": "facepalm",
+     "dur": 1.0
+    },
+    {
+     "at": 27.6,
+     "do": "fx",
+     "actor": "mae5",
+     "fx": "sweat",
+     "frames": 20
     }
    ],
    "camera": [
@@ -1191,21 +1785,32 @@
      "at": "+0",
      "move": "cut",
      "target": "mae5.hand",
-     "zoom": 1.9,
+     "zoom": 2.1,
      "hold": true,
      "keepZoom": true
     },
     {
-     "at": "c7+0.9",
+     "at": 26.6,
      "move": "cut",
      "target": "mae5.head",
-     "zoom": 1.7,
+     "zoom": 1.9,
      "hold": true,
      "keepZoom": true,
      "offset": [
       0,
-      160
+      180
      ]
+    },
+    {
+     "at": 27.6,
+     "move": "cut",
+     "target": [
+      620,
+      1000
+     ],
+     "zoom": 1.4,
+     "hold": true,
+     "keepZoom": true
     }
    ],
    "focus": "mae5"
@@ -1218,20 +1823,21 @@
    "setOptions": {
     "dark": 0.45
    },
-   "pacing": false,
    "note": "Lucas invade como numa fortaleza; padeiro organiza pães; água: garrafa inclina, respingo no rosto; grito com zoom; silêncio; pano, caderno R$ 8,00; Lucas sai de fininho",
    "actors": {
     "padeiro5": {
      "x": 720,
      "facing": "left",
      "view": "q24",
-     "emotion": "annoyed"
+     "emotion": "annoyed",
+     "scale": 1.3
     },
     "lucas": {
      "x": -150,
      "facing": "right",
      "view": "q24",
-     "emotion": "determined"
+     "emotion": "determined",
+     "scale": 1.3
     }
    },
    "objects": {
@@ -1240,14 +1846,14 @@
      "heldBy": "lucas",
      "anchor": "top",
      "label": "300",
-     "scale": 0.45,
+     "scale": 0.585,
      "z": 4
     },
     "bottle": {
      "kind": "bottle",
      "heldBy": "lucas",
      "z": 4,
-     "scale": 0.7
+     "scale": 0.91
     },
     "splash": {
      "kind": "splash",
@@ -1261,7 +1867,7 @@
      "kind": "ledger",
      "heldBy": "padeiro5",
      "z": 4,
-     "scale": 0.5,
+     "scale": 0.65,
      "hidden": true
     },
     "r8": {
@@ -1554,77 +2160,97 @@
    "id": "s05",
    "start": "s04.end",
    "end": "c18.end+0.3",
-   "set": "sala",
+   "set": "casa",
    "setOptions": {
-    "dark": 0.55
+    "dark": 0.45
    },
-   "pacing": false,
-   "note": "porta aberta: seu Antônio tenta pôr o pé e a barreira acende; Lucas provoca pela janela com alho e caretas; time-lapse (relógio + lua); a mãe chega com caneca e convida; barreira some; Lucas dispara",
+   "note": "seu Antônio chega na porta (fora); a barreira acende; Lucas provoca de dentro da janela; time-lapse 21:00 -> 23:00; a mãe surge atrás do Lucas e convida; barreira some; Lucas dispara casa adentro",
    "actors": {
     "antonio": {
-     "x": -220,
+     "x": -450,
      "facing": "right",
      "view": "q24",
-     "emotion": "neutral",
-     "z": -1
+     "emotion": "happy",
+     "z": 0.5,
+     "scale": 1.3
     },
     "lucas": {
-     "x": 700,
+     "x": 860,
+     "z": -3.3,
+     "behindGround": true,
      "facing": "left",
      "view": "q24",
-     "emotion": "smug"
+     "emotion": "smug",
+     "scale": 1.3
     },
     "mae5": {
-     "x": 1250,
+     "x": 1010,
+     "z": -3.4,
+     "behindGround": true,
      "facing": "left",
      "view": "q24",
-     "emotion": "happy"
+     "emotion": "happy",
+     "hidden": true,
+     "scale": 1.3
     }
    },
    "objects": {
     "barrier": {
      "kind": "barrier",
-     "x": 290,
-     "y": 1660,
-     "scale": 0.9,
-     "z": 2,
+     "x": 330,
+     "y": 1680,
+     "scale": 1.15,
+     "z": 6,
      "hidden": true
     },
     "g": {
      "kind": "garlic",
      "heldBy": "lucas",
-     "z": 4,
-     "scale": 0.7
+     "anchor": "top",
+     "label": "300",
+     "scale": 0.585,
+     "z": 4
     },
-    "clock": {
+    "c21": {
      "kind": "clock",
      "x": 540,
-     "y": 620,
-     "scale": 0.6,
+     "y": 560,
+     "scale": 0.0,
      "z": 9.2,
+     "label": "21:00",
      "hidden": true
     },
-    "moon": {
-     "kind": "moon",
+    "c23": {
+     "kind": "clock",
      "x": 540,
-     "y": 620,
-     "scale": 0.5,
-     "z": 9.1,
+     "y": 560,
+     "scale": 0.0,
+     "z": 9.25,
+     "label": "23:00",
      "hidden": true
     },
     "t2h": {
      "kind": "word",
      "label": "2 HORAS DEPOIS|#f2c94c",
      "x": 540,
-     "y": 400,
+     "y": 380,
      "scale": 1.0,
      "z": 9.4,
      "hidden": true
     },
+    "moon": {
+     "kind": "moon",
+     "x": 200,
+     "y": 330,
+     "scale": 1.2,
+     "z": -4.55
+    },
     "cup": {
      "kind": "cup",
      "heldBy": "mae5",
-     "z": 4
+     "z": 4,
+     "hidden": true,
+     "scale": 1.3
     }
    },
    "beats": [
@@ -1632,190 +2258,212 @@
      "at": "+0",
      "do": "walk",
      "actor": "antonio",
-     "to": 170,
-     "dur": 1.2
+     "to": 250,
+     "dur": 2.4
     },
     {
-     "at": "+0",
+     "at": "+0.0",
      "do": "sfx",
      "sound": "step",
-     "volume": 0.5
+     "volume": 0.45
     },
     {
-     "at": "+0.6",
+     "at": "+0.4",
      "do": "sfx",
      "sound": "step",
-     "volume": 0.5
+     "volume": 0.45
+    },
+    {
+     "at": "+0.8",
+     "do": "sfx",
+     "sound": "step",
+     "volume": 0.45
     },
     {
      "at": "+1.2",
      "do": "sfx",
-     "sound": "doorbell",
-     "volume": 0.7
+     "sound": "step",
+     "volume": 0.45
     },
     {
-     "at": "+1.3",
+     "at": "+1.6",
+     "do": "sfx",
+     "sound": "step",
+     "volume": 0.45
+    },
+    {
+     "at": "+2.0",
+     "do": "sfx",
+     "sound": "step",
+     "volume": 0.45
+    },
+    {
+     "at": 44.6,
+     "do": "clip",
+     "actor": "antonio",
+     "clip": "wave",
+     "dur": 0.8
+    },
+    {
+     "at": 45.8,
+     "do": "sfx",
+     "sound": "doorbell",
+     "volume": 0.8
+    },
+    {
+     "at": 45.9,
      "do": "look",
      "actor": "antonio",
-     "target": [
-      700,
-      900
-     ]
+     "target": "lucas"
     },
     {
-     "at": "c13+1.4",
+     "at": 46.7,
      "do": "look",
      "actor": "lucas",
      "target": "antonio"
     },
     {
-     "at": "c13+1.5",
+     "at": 46.8,
      "do": "react",
      "actor": "lucas",
      "name": "desconfianca"
     },
     {
-     "at": "c13+2.2",
+     "at": 47.8,
      "do": "walk",
      "actor": "antonio",
-     "to": 260,
-     "dur": 0.4
+     "to": 330,
+     "dur": 0.3
     },
     {
-     "at": "c13+2.55",
+     "at": 48.05,
      "do": "obj",
      "object": "barrier",
      "opacity": 1,
      "dur": 0.05
     },
     {
-     "at": "c13+2.55",
-     "do": "sfx",
-     "sound": "barrier",
-     "volume": 0.8
-    },
-    {
-     "at": "c13+2.6",
-     "do": "react",
-     "actor": "antonio",
-     "name": "indignado"
-    },
-    {
-     "at": "c13+2.7",
-     "do": "walk",
-     "actor": "antonio",
-     "to": 180,
-     "dur": 0.25
-    },
-    {
-     "at": "c13+3.1",
-     "do": "obj",
-     "object": "barrier",
-     "opacity": 0,
-     "dur": 0.25
-    },
-    {
-     "at": "c13+3.4",
-     "do": "clip",
-     "actor": "antonio",
-     "clip": "offerItem",
-     "dur": 1.0
-    },
-    {
-     "at": "c13+3.6",
-     "do": "obj",
-     "object": "barrier",
-     "opacity": 1,
-     "dur": 0.05
-    },
-    {
-     "at": "c13+3.6",
+     "at": 48.05,
      "do": "sfx",
      "sound": "barrier",
      "volume": 0.9
     },
     {
-     "at": "c13+3.65",
+     "at": 48.1,
      "do": "fx",
      "actor": "antonio",
      "fx": "shock",
      "frames": 12
     },
     {
-     "at": "c13+4.1",
+     "at": 48.15,
+     "do": "react",
+     "actor": "antonio",
+     "name": "indignado"
+    },
+    {
+     "at": 48.4,
+     "do": "walk",
+     "actor": "antonio",
+     "to": 230,
+     "dur": 0.25
+    },
+    {
+     "at": 48.6,
+     "do": "obj",
+     "object": "barrier",
+     "opacity": 0,
+     "dur": 0.25
+    },
+    {
+     "at": 49.0,
+     "do": "clip",
+     "actor": "antonio",
+     "clip": "offerItem",
+     "dur": 0.8
+    },
+    {
+     "at": 49.3,
+     "do": "obj",
+     "object": "barrier",
+     "opacity": 1,
+     "dur": 0.05
+    },
+    {
+     "at": 49.3,
+     "do": "sfx",
+     "sound": "barrier",
+     "volume": 0.9
+    },
+    {
+     "at": 49.35,
+     "do": "fx",
+     "actor": "antonio",
+     "fx": "shock",
+     "frames": 12
+    },
+    {
+     "at": 49.8,
      "do": "obj",
      "object": "barrier",
      "opacity": 0,
      "dur": 0.3
     },
     {
-     "at": "c14",
+     "at": 50.0,
      "do": "clip",
      "actor": "lucas",
      "clip": "handsHips",
-     "dur": 2.0
+     "dur": 1.6
     },
     {
-     "at": "c14",
+     "at": 50.0,
      "do": "emotion",
      "actor": "lucas",
      "value": "smug"
     },
     {
-     "at": "c14+0.4",
-     "do": "react",
-     "actor": "antonio",
-     "name": "desconfianca"
-    },
-    {
-     "at": "c14+0.8",
-     "do": "obj",
-     "object": "barrier",
-     "opacity": 1,
-     "dur": 0.1
-    },
-    {
-     "at": "c14+0.8",
-     "do": "sfx",
-     "sound": "barrier",
-     "volume": 0.4
-    },
-    {
-     "at": "c14+1.4",
-     "do": "obj",
-     "object": "barrier",
-     "opacity": 0,
-     "dur": 0.3
-    },
-    {
-     "at": "c14+1.3",
+     "at": 50.3,
      "do": "clip",
      "actor": "antonio",
      "clip": "crossArms",
-     "until": "c16"
+     "until": 55.0
     },
     {
-     "at": "c15",
+     "at": 50.3,
+     "do": "emotion",
+     "actor": "antonio",
+     "value": "annoyed"
+    },
+    {
+     "at": 51.3,
      "do": "clip",
      "actor": "lucas",
      "clip": "pointLaugh",
-     "dur": 1.6
+     "dur": 1.4
     },
     {
-     "at": "c15+0.3",
+     "at": 51.5,
      "do": "sfx",
      "sound": "kids_laugh",
      "volume": 0.5
     },
     {
-     "at": "c15+1.8",
+     "at": 51.9,
+     "do": "fx",
+     "actor": "antonio",
+     "fx": "vein",
+     "frames": 20
+    },
+    {
+     "at": 52.7,
      "do": "obj",
      "object": "t2h",
      "opacity": 1,
      "dur": 0.08
     },
     {
-     "at": "c15+1.8",
+     "at": 52.7,
      "do": "obj",
      "object": "t2h",
      "scale": 1.0,
@@ -1823,184 +2471,261 @@
      "ease": "easeOut"
     },
     {
-     "at": "c15+1.8",
+     "at": 52.7,
      "do": "sfx",
      "sound": "whoosh_up",
      "volume": 0.6
     },
     {
-     "at": "c15+1.8",
+     "at": 52.7,
      "do": "obj",
-     "object": "clock",
+     "object": "c21",
      "opacity": 1,
      "dur": 0.08
     },
     {
-     "at": "c15+1.8",
+     "at": 52.7,
      "do": "obj",
-     "object": "clock",
-     "scale": 0.6,
+     "object": "c21",
+     "scale": 0.7,
      "dur": 0.18,
      "ease": "easeOut"
     },
     {
-     "at": "c15+1.8",
+     "at": 52.7,
      "do": "obj",
      "object": "moon",
+     "to": [
+      880,
+      300
+     ],
+     "dur": 1.3,
+     "arc": -160,
+     "ease": "easeInOut"
+    },
+    {
+     "at": 53.3,
+     "do": "obj",
+     "object": "c21",
+     "opacity": 0,
+     "dur": 0.05
+    },
+    {
+     "at": 53.3,
+     "do": "obj",
+     "object": "c23",
      "opacity": 1,
      "dur": 0.05
     },
     {
-     "at": "c15+1.8",
-     "do": "obj",
-     "object": "moon",
-     "to": [
-      800,
-      380
-     ],
-     "dur": 1.2,
-     "arc": -120,
-     "ease": "easeInOut"
+     "at": 53.3,
+     "do": "sfx",
+     "sound": "ding",
+     "volume": 0.6
     },
     {
-     "at": "c15.end",
+     "at": 54.0,
      "do": "obj",
      "object": "t2h",
      "opacity": 0,
      "dur": 0.2
     },
     {
-     "at": "c15.end",
+     "at": 54.0,
      "do": "obj",
-     "object": "clock",
+     "object": "c23",
      "opacity": 0,
      "dur": 0.2
     },
     {
-     "at": "c15.end",
-     "do": "obj",
-     "object": "moon",
-     "opacity": 0,
-     "dur": 0.2
-    },
-    {
-     "at": "c16",
-     "do": "walk",
-     "actor": "mae5",
-     "to": 880,
+     "at": 54.0,
+     "do": "clip",
+     "actor": "lucas",
+     "clip": "pointLaugh",
      "dur": 1.2
     },
     {
-     "at": "c17",
-     "do": "look",
-     "actor": "mae5",
-     "target": "antonio"
+     "at": 54.0,
+     "do": "emotion",
+     "actor": "antonio",
+     "value": "sad"
     },
     {
-     "at": "c17",
+     "at": 54.2,
+     "do": "fx",
+     "actor": "antonio",
+     "fx": "gloom",
+     "frames": 30
+    },
+    {
+     "at": 56.2,
+     "do": "appear",
+     "actor": "mae5",
+     "sound": false
+    },
+    {
+     "at": 56.2,
+     "do": "obj",
+     "object": "cup",
+     "opacity": 1,
+     "dur": 0.05
+    },
+    {
+     "at": 56.3,
+     "do": "sfx",
+     "sound": "step",
+     "volume": 0.5
+    },
+    {
+     "at": 57.74,
      "do": "talk",
      "actor": "mae5",
-     "until": "c17.end"
+     "until": 63.06
     },
     {
-     "at": "c17",
+     "at": 57.8,
      "do": "clip",
      "actor": "mae5",
      "clip": "wave",
      "dur": 1.4
     },
     {
-     "at": "c17+0.1",
-     "do": "obj",
-     "object": "barrier",
-     "opacity": 1,
-     "dur": 0.05
+     "at": 57.8,
+     "do": "look",
+     "actor": "mae5",
+     "target": "antonio"
     },
     {
-     "at": "c17.end-0.1",
-     "do": "obj",
-     "object": "barrier",
-     "opacity": 0,
-     "scale": 1.3,
-     "dur": 0.3
+     "at": 58.0,
+     "do": "look",
+     "actor": "lucas",
+     "target": "mae5"
     },
     {
-     "at": "c17.end-0.1",
-     "do": "sfx",
-     "sound": "magic",
-     "volume": 0.7
-    },
-    {
-     "at": "c17.end",
-     "do": "emotion",
-     "actor": "antonio",
-     "value": "happy"
-    },
-    {
-     "at": "c17.end+0.2",
-     "do": "walk",
-     "actor": "antonio",
-     "to": 480,
-     "dur": 1.4
-    },
-    {
-     "at": "c17.end+0.2",
-     "do": "sfx",
-     "sound": "door_creak",
-     "volume": 0.5
-    },
-    {
-     "at": "c17.end",
+     "at": 58.1,
      "do": "react",
      "actor": "lucas",
      "name": "susto"
     },
     {
-     "at": "c17.end",
+     "at": 58.1,
      "do": "fx",
      "actor": "lucas",
      "fx": "wideEyes",
      "frames": 20
     },
     {
-     "at": "c17.end",
-     "do": "sfx",
-     "sound": "gasp_crowd",
-     "volume": 0.4
+     "at": 59.6,
+     "do": "emotion",
+     "actor": "antonio",
+     "value": "joy"
     },
     {
-     "at": "c18",
+     "at": 59.7,
+     "do": "fx",
+     "actor": "antonio",
+     "fx": "hearts",
+     "frames": 30
+    },
+    {
+     "at": 61.0,
+     "do": "obj",
+     "object": "barrier",
+     "opacity": 1,
+     "dur": 0.05
+    },
+    {
+     "at": 61.1,
+     "do": "obj",
+     "object": "barrier",
+     "opacity": 0,
+     "scale": 1.6,
+     "dur": 0.35
+    },
+    {
+     "at": 61.1,
+     "do": "sfx",
+     "sound": "magic",
+     "volume": 0.8
+    },
+    {
+     "at": 61.3,
+     "do": "clip",
+     "actor": "mae5",
+     "clip": "present",
+     "dur": 1.2
+    },
+    {
+     "at": 61.5,
+     "do": "walk",
+     "actor": "antonio",
+     "to": 330,
+     "dur": 0.9
+    },
+    {
+     "at": 61.6,
+     "do": "sfx",
+     "sound": "door_creak",
+     "volume": 0.6
+    },
+    {
+     "at": 62.4,
+     "do": "vanish",
+     "actor": "antonio"
+    },
+    {
+     "at": 62.3,
+     "do": "react",
+     "actor": "lucas",
+     "name": "desespero"
+    },
+    {
+     "at": 62.3,
+     "do": "fx",
+     "actor": "lucas",
+     "fx": "sweat",
+     "frames": 30
+    },
+    {
+     "at": 63.7,
      "do": "face",
      "actor": "lucas",
      "dir": "right"
     },
     {
-     "at": "c18+0.1",
+     "at": 63.8,
      "do": "walk",
      "actor": "lucas",
-     "to": 1400,
+     "to": 1900,
      "dur": 0.9,
      "clip": "run"
     },
     {
-     "at": "c18+0.1",
+     "at": 63.8,
      "do": "fx",
      "actor": "lucas",
      "fx": "dust",
      "frames": 12
     },
     {
-     "at": "c18+0.15",
+     "at": 63.85,
      "do": "fx",
      "actor": "lucas",
      "fx": "speedLines",
      "frames": 12
     },
     {
-     "at": "c18+0.1",
+     "at": 63.8,
      "do": "sfx",
      "sound": "whoosh_short",
      "volume": 0.8
+    },
+    {
+     "at": 64.6,
+     "do": "clip",
+     "actor": "mae5",
+     "clip": "shrug",
+     "dur": 1.0
     }
    ],
    "camera": [
@@ -2011,15 +2736,27 @@
      "zoom": 1.5,
      "offset": [
       0,
-      220
+      320
      ],
-     "lag": 6
+     "lag": 5
     },
     {
-     "at": "c13+1.4",
+     "at": 45.8,
+     "move": "cut",
+     "target": "antonio.head",
+     "zoom": 2.2,
+     "hold": true,
+     "keepZoom": true,
+     "offset": [
+      0,
+      120
+     ]
+    },
+    {
+     "at": 46.7,
      "move": "cut",
      "target": "lucas.head",
-     "zoom": 1.9,
+     "zoom": 2.1,
      "hold": true,
      "keepZoom": true,
      "offset": [
@@ -2028,87 +2765,199 @@
      ]
     },
     {
-     "at": "c13+2.2",
+     "at": 47.7,
      "move": "cut",
      "target": [
-      260,
+      560,
       1100
      ],
-     "zoom": 1.45,
+     "zoom": 1.2,
      "hold": true,
      "keepZoom": true
     },
     {
-     "at": "c13+3.6",
+     "at": 48.05,
      "shake": 10,
      "frames": 8
     },
     {
-     "at": "c14",
+     "at": 48.6,
      "move": "cut",
-     "target": [
-      450,
-      1080
-     ],
-     "zoom": 1.1,
-     "hold": true,
-     "keepZoom": true
-    },
-    {
-     "at": "c15",
-     "move": "cut",
-     "target": "lucas.head",
-     "zoom": 1.6,
+     "target": "antonio.head",
+     "zoom": 2.3,
      "hold": true,
      "keepZoom": true,
      "offset": [
       0,
-      200
+      120
      ]
     },
     {
-     "at": "c15+1.8",
+     "at": 49.2,
+     "move": "cut",
+     "target": [
+      330,
+      1150
+     ],
+     "zoom": 1.5,
+     "hold": true,
+     "keepZoom": true
+    },
+    {
+     "at": 49.3,
+     "shake": 12,
+     "frames": 8
+    },
+    {
+     "at": 50.0,
+     "move": "cut",
+     "target": [
+      600,
+      1100
+     ],
+     "zoom": 1.2,
+     "hold": true,
+     "keepZoom": true
+    },
+    {
+     "at": 51.3,
+     "move": "cut",
+     "target": "lucas.head",
+     "zoom": 2.1,
+     "hold": true,
+     "keepZoom": true,
+     "offset": [
+      0,
+      150
+     ]
+    },
+    {
+     "at": 51.9,
+     "move": "cut",
+     "target": "antonio.head",
+     "zoom": 2.2,
+     "hold": true,
+     "keepZoom": true,
+     "offset": [
+      0,
+      130
+     ]
+    },
+    {
+     "at": 52.7,
      "move": "cut",
      "target": [
       540,
       1000
      ],
-     "zoom": 1.05,
-     "hold": true,
-     "keepZoom": true
-    },
-    {
-     "at": "c17",
-     "move": "cut",
-     "target": [
-      600,
-      1080
-     ],
-     "zoom": 1.12,
-     "hold": true,
-     "keepZoom": true
-    },
-    {
-     "at": "c17.end",
-     "move": "punch",
-     "target": "lucas.head",
-     "zoom": 2.8,
-     "offset": [
-      0,
-      -30
-     ],
-     "hold": true
-    },
-    {
-     "at": "c18",
-     "move": "cut",
-     "target": [
-      700,
-      1050
-     ],
      "zoom": 1.1,
      "hold": true,
      "keepZoom": true
+    },
+    {
+     "at": 54.0,
+     "move": "cut",
+     "target": "lucas.head",
+     "zoom": 2.0,
+     "hold": true,
+     "keepZoom": true,
+     "offset": [
+      0,
+      170
+     ]
+    },
+    {
+     "at": 54.8,
+     "move": "cut",
+     "target": "antonio.head",
+     "zoom": 2.0,
+     "hold": true,
+     "keepZoom": true,
+     "offset": [
+      0,
+      150
+     ]
+    },
+    {
+     "at": 56.2,
+     "move": "cut",
+     "target": [
+      930,
+      1050
+     ],
+     "zoom": 1.6,
+     "hold": true,
+     "keepZoom": true
+    },
+    {
+     "at": 57.74,
+     "move": "cut",
+     "target": "mae5.head",
+     "zoom": 2.2,
+     "hold": true,
+     "keepZoom": true,
+     "offset": [
+      0,
+      120
+     ]
+    },
+    {
+     "at": 59.5,
+     "move": "cut",
+     "target": "antonio.head",
+     "zoom": 2.2,
+     "hold": true,
+     "keepZoom": true,
+     "offset": [
+      0,
+      130
+     ]
+    },
+    {
+     "at": 60.6,
+     "move": "cut",
+     "target": [
+      600,
+      1100
+     ],
+     "zoom": 1.2,
+     "hold": true,
+     "keepZoom": true
+    },
+    {
+     "at": 62.3,
+     "move": "cut",
+     "target": "lucas.head",
+     "zoom": 2.3,
+     "hold": true,
+     "keepZoom": true,
+     "offset": [
+      0,
+      110
+     ]
+    },
+    {
+     "at": 63.7,
+     "move": "cut",
+     "target": [
+      900,
+      1100
+     ],
+     "zoom": 1.3,
+     "hold": true,
+     "keepZoom": true
+    },
+    {
+     "at": 64.6,
+     "move": "cut",
+     "target": "mae5.head",
+     "zoom": 1.9,
+     "hold": true,
+     "keepZoom": true,
+     "offset": [
+      0,
+      180
+     ]
     }
    ],
    "focus": "lucas"
@@ -2118,20 +2967,21 @@
    "start": "s05.end",
    "end": "c20.end+0.2",
    "set": "escola",
-   "pacing": false,
    "note": "espelho do banheiro da escola: a mochila e a pia aparecem, a professora NÃO; Lucas espia e sorri vitorioso",
    "actors": {
     "professora5": {
      "x": 300,
      "facing": "right",
      "view": "q24",
-     "emotion": "neutral"
+     "emotion": "neutral",
+     "scale": 1.3
     },
     "lucas": {
      "x": 880,
      "facing": "left",
      "view": "q24",
-     "emotion": "neutral"
+     "emotion": "neutral",
+     "scale": 1.3
     }
    },
    "objects": {
@@ -2154,7 +3004,7 @@
      "heldBy": "lucas",
      "anchor": "top",
      "label": "300",
-     "scale": 0.45,
+     "scale": 0.585,
      "z": 4
     }
    },
@@ -2247,27 +3097,28 @@
    "start": "s06a.end",
    "end": "c21.end+0.4",
    "set": "escola",
-   "pacing": false,
    "note": "reunião de pais: a professora mostra a prova com 3 vermelho; a mãe cruza os braços; Lucas suando, olhando pra baixo",
    "actors": {
     "professora5": {
      "x": 250,
      "facing": "right",
      "view": "q24",
-     "emotion": "neutral"
+     "emotion": "neutral",
+     "scale": 1.3
     },
     "mae5": {
      "x": 640,
      "facing": "left",
      "view": "q24",
-     "emotion": "angry"
+     "emotion": "angry",
+     "scale": 1.3
     },
     "lucas": {
      "x": 880,
      "facing": "left",
      "view": "q24",
      "emotion": "embarrassed",
-     "scale": 0.92
+     "scale": 1.196
     }
    },
    "objects": {
@@ -2275,7 +3126,7 @@
      "kind": "test",
      "heldBy": "professora5",
      "z": 4,
-     "scale": 0.42
+     "scale": 0.546
     },
     "g3": {
      "kind": "word",
@@ -2376,7 +3227,6 @@
     "dark": 0.85,
     "frontBushes": []
    },
-   "pacing": false,
    "note": "o prefeito anuncia na praça; o cartaz com o rosto coberto; R$ 50.000 + dinheiro; olhos do Lucas brilham; fantasia PC gamer (rosa/dourado); a foto revela a Júlia; PC some",
    "actors": {
     "extra30": {
@@ -2385,7 +3235,7 @@
      "facing": "right",
      "view": "q24",
      "emotion": "happy",
-     "scale": 0.85,
+     "scale": 1.105,
      "z": -1
     },
     "lucas": {
@@ -2393,12 +3243,13 @@
      "facing": "left",
      "view": "q24",
      "emotion": "surprised",
-     "z": 1
+     "z": 1,
+     "scale": 1.3
     },
     "extra210": {
      "x": 150,
      "y": 1530,
-     "scale": 0.8,
+     "scale": 1.04,
      "z": 0.5,
      "facing": "right",
      "view": "q24",
@@ -2407,7 +3258,7 @@
     "extra31": {
      "x": 300,
      "y": 1530,
-     "scale": 0.8,
+     "scale": 1.04,
      "z": 0.5,
      "facing": "right",
      "view": "q24",
@@ -2416,7 +3267,7 @@
     "extra212": {
      "x": 690,
      "y": 1530,
-     "scale": 0.8,
+     "scale": 1.04,
      "z": 0.5,
      "facing": "right",
      "view": "q24",
@@ -2675,20 +3526,21 @@
    "start": "s07.end",
    "end": "c25.end+0.3",
    "set": "escola",
-   "pacing": false,
    "note": "flashback (grade memória): Júlia passa; Lucas acena, tropeça na mochila e cai sentado; Júlia ri baixinho",
    "actors": {
     "julia5": {
      "x": -120,
      "facing": "right",
      "view": "q24",
-     "emotion": "neutral"
+     "emotion": "neutral",
+     "scale": 1.3
     },
     "lucas": {
      "x": 700,
      "facing": "left",
      "view": "q24",
-     "emotion": "starry"
+     "emotion": "starry",
+     "scale": 1.3
     }
    },
    "objects": {
@@ -2804,25 +3656,26 @@
     "dark": 0.85,
     "frontBushes": []
    },
-   "pacing": false,
    "note": "praça noturna; Júlia no banco; Lucas chega com a vassoura atrás; ela tapa o nariz; ele joga o alho longe e um vampiro desvia; pedido; corações",
    "actors": {
     "julia5": {
      "x": 700,
      "facing": "left",
      "view": "q24",
-     "emotion": "neutral"
+     "emotion": "neutral",
+     "scale": 1.3
     },
     "lucas": {
      "x": -150,
      "facing": "right",
      "view": "q24",
-     "emotion": "embarrassed"
+     "emotion": "embarrassed",
+     "scale": 1.3
     },
     "extra214": {
      "x": 1000,
      "y": 1430,
-     "scale": 0.72,
+     "scale": 0.936,
      "z": -3,
      "facing": "left",
      "view": "q24",
@@ -2849,7 +3702,7 @@
      "heldBy": "lucas",
      "anchor": "top",
      "label": "300",
-     "scale": 0.45,
+     "scale": 0.585,
      "z": 4
     },
     "hearts": {
@@ -3087,20 +3940,21 @@
     "dark": 0.85,
     "frontBushes": []
    },
-   "pacing": false,
    "note": "Lucas comemora; contagem 4-3-2-1 discreta no canto; trovão corta tudo; corações somem",
    "actors": {
     "lucas": {
      "x": 380,
      "facing": "right",
      "view": "q24",
-     "emotion": "happy"
+     "emotion": "happy",
+     "scale": 1.3
     },
     "julia5": {
      "x": 720,
      "facing": "left",
      "view": "q24",
-     "emotion": "happy"
+     "emotion": "happy",
+     "scale": 1.3
     }
    },
    "objects": {
@@ -3374,7 +4228,6 @@
     "dark": 1,
     "frontBushes": []
    },
-   "pacing": false,
    "note": "luz muda; morcegos de todos os tamanhos e profundidades cruzam; viram fumaça; o REI surge com capa ao vento e vampiros atrás; Lucas recua dois passos, treme, ergue a vassoura",
    "actors": {
     "rei": {
@@ -3383,26 +4236,29 @@
      "view": "front",
      "emotion": "angry",
      "hidden": true,
-     "z": -0.6
+     "z": -0.6,
+     "scale": 1.3
     },
     "lucas": {
      "x": 300,
      "facing": "right",
      "view": "q24",
      "emotion": "scared",
-     "z": 1
+     "z": 1,
+     "scale": 1.3
     },
     "julia5": {
      "x": 120,
      "facing": "right",
      "view": "q24",
      "emotion": "nervous",
-     "z": 0.8
+     "z": 0.8,
+     "scale": 1.3
     },
     "extra216": {
      "x": 330,
      "y": 1400,
-     "scale": 0.72,
+     "scale": 0.936,
      "z": -2.5,
      "facing": "right",
      "view": "q24",
@@ -3411,7 +4267,7 @@
     "extra218": {
      "x": 760,
      "y": 1400,
-     "scale": 0.72,
+     "scale": 0.936,
      "z": -2.5,
      "facing": "left",
      "view": "q24",
@@ -3420,7 +4276,7 @@
     "extra220": {
      "x": 900,
      "y": 1400,
-     "scale": 0.72,
+     "scale": 0.936,
      "z": -2.5,
      "facing": "left",
      "view": "q24",
@@ -3447,13 +4303,14 @@
      "kind": "crown",
      "heldBy": "rei",
      "anchor": "top",
-     "scale": 0.6,
+     "scale": 0.78,
      "z": 4
     },
     "broom": {
      "kind": "broom",
      "heldBy": "lucas",
-     "z": 4
+     "z": 4,
+     "scale": 1.3
     },
     "b0": {
      "kind": "bat",
@@ -3846,7 +4703,6 @@
     "dark": 1,
     "frontBushes": []
    },
-   "pacing": false,
    "note": "o grito da mãe fora de quadro corta a música; todos viram a cabeça; entrada cinematográfica (câmera lenta, aura) com a sacola do mercado; vampiros se ajoelham em sequência, o rei por último; a vassoura cai",
    "actors": {
     "rei": {
@@ -3854,32 +4710,36 @@
      "facing": "left",
      "view": "q24",
      "emotion": "angry",
-     "z": -0.6
+     "z": -0.6,
+     "scale": 1.3
     },
     "lucas": {
      "x": 200,
      "facing": "right",
      "view": "q24",
      "emotion": "determined",
-     "z": 1
+     "z": 1,
+     "scale": 1.3
     },
     "julia5": {
      "x": 70,
      "facing": "right",
      "view": "q24",
      "emotion": "nervous",
-     "z": 0.8
+     "z": 0.8,
+     "scale": 1.3
     },
     "mae5": {
      "x": 1350,
      "facing": "left",
      "view": "q24",
-     "emotion": "angry"
+     "emotion": "angry",
+     "scale": 1.3
     },
     "extra216": {
      "x": 330,
      "y": 1400,
-     "scale": 0.72,
+     "scale": 0.936,
      "z": -2.5,
      "facing": "right",
      "view": "q24",
@@ -3888,7 +4748,7 @@
     "extra218": {
      "x": 760,
      "y": 1400,
-     "scale": 0.72,
+     "scale": 0.936,
      "z": -2.5,
      "facing": "left",
      "view": "q24",
@@ -3897,7 +4757,7 @@
     "extra220": {
      "x": 900,
      "y": 1400,
-     "scale": 0.72,
+     "scale": 0.936,
      "z": -2.5,
      "facing": "left",
      "view": "q24",
@@ -3916,18 +4776,20 @@
      "kind": "crown",
      "heldBy": "rei",
      "anchor": "top",
-     "scale": 0.6,
+     "scale": 0.78,
      "z": 4
     },
     "broom": {
      "kind": "broom",
      "heldBy": "lucas",
-     "z": 4
+     "z": 4,
+     "scale": 1.3
     },
     "bag": {
      "kind": "bags",
      "heldBy": "mae5",
-     "z": 4
+     "z": 4,
+     "scale": 1.3
     }
    },
    "beats": [
@@ -4220,20 +5082,21 @@
     "dark": 1,
     "frontBushes": []
    },
-   "pacing": false,
    "note": "close na mãe: presas, olhos brilham vermelho; Lucas pergunta; fotos antigas da mãe em 4 épocas pipocam; zoom rápido na indignação; mãe incrédula",
    "actors": {
     "maeVamp": {
      "x": 700,
      "facing": "left",
      "view": "q24",
-     "emotion": "neutral"
+     "emotion": "neutral",
+     "scale": 1.3
     },
     "lucas": {
      "x": 330,
      "facing": "right",
      "view": "q24",
-     "emotion": "gape"
+     "emotion": "gape",
+     "scale": 1.3
     }
    },
    "objects": {
@@ -4247,7 +5110,8 @@
     "bag": {
      "kind": "bags",
      "heldBy": "maeVamp",
-     "z": 4
+     "z": 4,
+     "scale": 1.3
     },
     "eyes": {
      "kind": "eyesGlow",
@@ -4552,33 +5416,36 @@
     "dark": 1,
     "frontBushes": []
    },
-   "pacing": false,
    "note": "Lucas olha Júlia, depois a mãe; pergunta; 'Não.'; 0,4 s de silêncio; 'POR QUÊ?!'; a mãe tira a prova da sacola: 3 vermelho; o rei ajoelhado balança a cabeça; Júlia segura o riso; Lucas olha pra câmera; wah-wah; FIM",
    "actors": {
     "maeVamp": {
      "x": 780,
      "facing": "left",
      "view": "q24",
-     "emotion": "neutral"
+     "emotion": "neutral",
+     "scale": 1.3
     },
     "lucas": {
      "x": 420,
      "facing": "right",
      "view": "q24",
-     "emotion": "neutral"
+     "emotion": "neutral",
+     "scale": 1.3
     },
     "julia5": {
      "x": 140,
      "facing": "right",
      "view": "q24",
-     "emotion": "neutral"
+     "emotion": "neutral",
+     "scale": 1.3
     },
     "rei": {
      "x": 1000,
      "facing": "left",
      "view": "q24",
      "emotion": "sad",
-     "z": -0.6
+     "z": -0.6,
+     "scale": 1.3
     }
    },
    "objects": {
@@ -4593,14 +5460,14 @@
      "kind": "crown",
      "heldBy": "rei",
      "anchor": "top",
-     "scale": 0.6,
+     "scale": 0.78,
      "z": 4
     },
     "test": {
      "kind": "test",
      "heldBy": "maeVamp",
      "z": 4,
-     "scale": 0.42,
+     "scale": 0.546,
      "hidden": true
     },
     "g3": {

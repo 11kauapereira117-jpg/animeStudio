@@ -42,24 +42,6 @@ NIGHT_SQ={"dark":0.85,"frontBushes":[]}
 
 # ================= CENA 01 — GANCHO: perseguição de bicicleta sob a lua (c1)
 # Lucas on the bike (seated, the bike in front of the legs), a vampire runs ahead and POOF: a bat.
-s01={"id":"s01","start":"start","end":"c1.end+0.1","set":"rua","setOptions":{"night":True},"pacing":False,
- "note":"o 1º quadro já é ação: vampiro foge, Lucas de bike atrás, alho balançando; o vampiro vira morcego; travelling lateral",
- "actors":{"lucas":{"x":-60,"facing":"right","view":"q24","emotion":"determined"},
-  "extra201":{"x":420,"facing":"right","view":"q24","emotion":"scared"},
-  **crowd({"extra203":900,"extra12":1020},y=1420,s=0.7,z=-3,emo="surprised")},
- "objects":{"moon":obj("moon",820,330,1.6,-4.6),"g":garlic("lucas"),
-  "bike":obj("bike",-70,1660,0.62,5),"w1":obj("wheel",-175,1601,0.62,5.1),"w2":obj("wheel",35,1601,0.62,5.1),
-  "bat":obj("bat",600,1150,0.7,6,hidden=True),"puff":obj("smoke",600,1250,0.8,6.5,hidden=True)},
- "beats":[sfx("+0","whoosh_short",0.7), sfx("+0","bike_chain",0.7), SFX_("+0","speedLines",60),
-  B("+0","clip","lucas",clip="bikeRide",until="end"), B("+0","walk","lucas",to=700,dur=3.2,clip="bikeRide"),
-  B("+0","obj",object="bike",to=[690,1660],dur=3.2,ease="linear"),
-  B("+0","obj",object="w1",to=[585,1601],rotation=1440,dur=3.2,ease="linear"), B("+0","obj",object="w2",to=[795,1601],rotation=1440,dur=3.2,ease="linear"),
-  run("extra201","+0",640,1.2), B("+0.1","look","extra201",target="lucas"),
-  B("+1.2","vanish","extra201"), show("puff","+1.2",0.05), sfx("+1.2","teleport",0.7), B("+1.2","obj",object="puff",scale=1.4,opacity=0,dur=0.6),
-  show("bat","+1.25"), sfx("+1.25","flap",0.8), B("+1.25","obj",object="bat",to=[1300,500],dur=1.6,arc=-200,ease="easeIn"),
-  B("+0.6","react","extra203",name="susto"), B("+0.8","clip","extra12",clip="point",dur=1.2), B("+1.6","emotion","lucas",value="angry")],
- "camera":[cam("+0","track","lucas.head",1.45,offset=[0,220],lag=6), cutk("+1.2",[620,1150],1.25), keep(cam("+1.9","track","lucas.head",1.5,offset=[0,200],lag=8))]}
-
 # ================= CENA 02 — A REGRA DA CIDADE (c2-c4)
 s02a={"id":"s02a","start":"s01.end","end":"c2.end+0.1","set":"rua","setOptions":{"night":True},"pacing":False,
  "note":"cidade: vampira saindo do mercado com sacola, vampiro no ponto passeando o cachorro, morcego pousa e vira gente; humanos convivendo normal",
@@ -74,37 +56,8 @@ s02a={"id":"s02a","start":"s01.end","end":"c2.end+0.1","set":"rua","setOptions":
   B("+1.25","appear","extra207",x=860), B("+1.5","clip","extra207",clip="shrug",dur=1.0), B("+1.4","react","extra16",name="alegria")],
  "camera":[cutk("+0",[540,1150],1.2), cutk("+1.2","extra207.head",1.9,offset=[0,170])]}
 
-s02b={"id":"s02b","start":"s02a.end","end":"c4.end+0.15","set":"rua","setOptions":{"night":True},"pacing":False,
- "note":"Lucas pose heroica no banco (muro), música épica; a mãe na janela aponta o relógio; música CORTA; Lucas murcha; nome dele",
- "actors":{"lucas":{"x":540,"facing":"right","view":"q24","emotion":"smug"},
-  "mae5":{"x":880,"y":1180,"scale":0.55,"z":-3.4,"facing":"left","view":"q24","emotion":"angry","hidden":True}},
- "objects":{"moon":obj("moon",300,320,1.5,-4.6),"g":garlic("lucas"),
-  "broom":{"kind":"broom","heldBy":"lucas","z":4},"clock":obj("clock",880,860,0.6,-3.3,hidden=True),"nome":word("LUCAS",540,520,1.3)},
- "beats":[FX("lucas","+0","goldAura",60), B("+0.2","clip","lucas",clip="pointUp",dur=1.6), sfx("+0","whoosh_up",0.6), FX("lucas","+0.4","shine"),
-  B("c3+0.6","appear","mae5",sound=False), *pop("clock","c3+0.8",0.6,"ding"), B("c3+0.9","clip","mae5",clip="point",dur=1.6),
-  sfx("c3+1.2","record_scratch",0.9), B("c3+1.25","react","lucas",name="vergonha"), FX("lucas","c3+1.3","gloom",40),
-  *pop("nome","c4+0.1",1.3,"stamp"), B("c4+0.2","react","lucas",name="sorrisoSemGraca")],
- "camera":[cam("+0","emotional","lucas.head",1.6,offset=[0,260],frames=30), cutk("c3+0.6",[880,1000],2.2), cutk("c3+1.25","lucas.head",1.9,offset=[0,160]), cutk("c4",[540,1000],1.15)]}
-
 # ================= CENA 03 — EQUIPAMENTOS (c5-c7): inventário de videogame
 CARDS=[("ca","ALHO|epica|garlic::0.75:-30","c5+1.0"),("cb","BICICLETA|comum|wheel::0.55:0","c6+0.6"),("cc","VASSOURA|rara|broom::0.35:0","c6+1.5"),("cd","ÁGUA BENTA|lendaria|bottle::0.6:0","c6+2.4")]
-s03={"id":"s03","start":"s02b.end","end":"c6.end+0.2","set":"quarto","setOptions":{"dark":0.35},"pacing":False,
- "note":"quarto: cartas de raridade pipocam com som de inventário; Lucas guarda a garrafa na mochila dramaticamente",
- "actors":{"lucas":{"x":540,"facing":"right","view":"q24","emotion":"determined"}},
- "objects":{"g":garlic("lucas"),"bottle":{"kind":"bottle","heldBy":"lucas","z":4,"scale":0.7},
-  **{k:obj("card",[290,790,290,790][i],[640,640,1080,1080][i],0.0,9.3,label=l,hidden=True) for i,(k,l,_) in enumerate(CARDS)}},
- "beats":[B("+0.1","clip","lucas",clip="present",dur=1.2), sfx("+0","game_blips",0.6),
-  *sum([[show(k,t,0.06), B(t,"obj",object=k,scale=0.85,dur=0.22,ease="easeOut"), sfx(t,"equip",0.6), SFX_(t,"focusLines",8)] for k,_,t in CARDS],[]),
-  B("c6+2.5","clip","lucas",clip="offerItem",dur=1.2), FX("lucas","c6+2.6","shine"), B("c6+2.9","react","lucas",name="comemoracao")],
- "camera":[cutk("+0",[540,950],1.1), cutk("c5+0.4","lucas.head",1.7,offset=[0,220]), cutk("c5+0.9",[540,950],1.1), cutk("c6+2.4","lucas.hand",2.0)]}
-
-s03b={"id":"s03b","start":"s03.end","end":"c7.end+0.2","set":"cozinha","setOptions":{"dark":0.45},"pacing":False,
- "note":"corte seco: a mãe enchendo a MESMA garrafa na torneira, cara de tédio",
- "actors":{"mae5":{"x":620,"facing":"left","view":"q24","emotion":"neutral"}},
- "objects":{"bottle":{"kind":"bottle","heldBy":"mae5","z":4,"scale":0.7}},
- "beats":[sfx("+0","plip",0.7), sfx("+0.3","plip",0.6), sfx("+0.6","plip",0.6), B("+0.8","look","mae5",target=[540,700]), B("c7+1.2","clip","mae5",clip="shrug",dur=1.0)],
- "camera":[cutk("+0","mae5.hand",1.9), cutk("c7+0.9","mae5.head",1.7,offset=[0,160])]}
-
 # ================= CENA 04 — PADARIA (c8-c12)
 s04={"id":"s04","start":"s03b.end","end":"c12.end+0.3","set":"padaria","setOptions":{"dark":0.45},"pacing":False,
  "note":"Lucas invade como numa fortaleza; padeiro organiza pães; água: garrafa inclina, respingo no rosto; grito com zoom; silêncio; pano, caderno R$ 8,00; Lucas sai de fininho",
@@ -124,32 +77,6 @@ s04={"id":"s04","start":"s03b.end","end":"c12.end+0.3","set":"padaria","setOptio
   cutk("c11",[720,980],1.9), cutk("c12+0.6",[700,1050],1.8), cutk("c12+1.6","lucas.head",1.7,offset=[0,170])]}
 
 # ================= CENA 05 — O VAMPIRO NA PORTA (c13-c18)
-s05={"id":"s05","start":"s04.end","end":"c18.end+0.3","set":"sala","setOptions":{"dark":0.55},"pacing":False,
- "note":"porta aberta: seu Antônio tenta pôr o pé e a barreira acende; Lucas provoca pela janela com alho e caretas; time-lapse (relógio + lua); a mãe chega com caneca e convida; barreira some; Lucas dispara",
- "actors":{"antonio":{"x":-220,"facing":"right","view":"q24","emotion":"neutral","z":-1},"lucas":{"x":700,"facing":"left","view":"q24","emotion":"smug"},
-  "mae5":{"x":1250,"facing":"left","view":"q24","emotion":"happy"}},
- "objects":{"barrier":obj("barrier",290,1660,0.9,2,hidden=True),"g":{"kind":"garlic","heldBy":"lucas","z":4,"scale":0.7},
-  "clock":obj("clock",540,620,0.6,9.2,hidden=True),"moon":obj("moon",540,620,0.5,9.1,hidden=True),"t2h":word("2 HORAS DEPOIS",540,400,1.0),
-  "cup":{"kind":"cup","heldBy":"mae5","z":4}},
- "beats":[walk("antonio","+0",170,1.2), sfx("+0","step",0.5), sfx("+0.6","step",0.5), sfx("+1.2","doorbell",0.7), B("+1.3","look","antonio",target=[700,900]),
-  B("c13+1.4","look","lucas",target="antonio"), B("c13+1.5","react","lucas",name="desconfianca"),
-  walk("antonio","c13+2.2",260,0.4), show("barrier","c13+2.55",0.05), sfx("c13+2.55","barrier",0.8), B("c13+2.6","react","antonio",name="indignado"),
-  walk("antonio","c13+2.7",180,0.25), hide("barrier","c13+3.1",0.25),
-  B("c13+3.4","clip","antonio",clip="offerItem",dur=1.0), show("barrier","c13+3.6",0.05), sfx("c13+3.6","barrier",0.9), FX("antonio","c13+3.65","shock",12), hide("barrier","c13+4.1",0.3),
-  B("c14","clip","lucas",clip="handsHips",dur=2.0), B("c14","emotion","lucas",value="smug"), B("c14+0.4","react","antonio",name="desconfianca"),
-  show("barrier","c14+0.8",0.1), sfx("c14+0.8","barrier",0.4), hide("barrier","c14+1.4",0.3), B("c14+1.3","clip","antonio",clip="crossArms",until="c16"),
-  B("c15","clip","lucas",clip="pointLaugh",dur=1.6), sfx("c15+0.3","kids_laugh",0.5), 
-  *pop("t2h","c15+1.8",1.0,"whoosh_up"), *pop("clock","c15+1.8",0.6,None), show("moon","c15+1.8"), B("c15+1.8","obj",object="moon",to=[800,380],dur=1.2,arc=-120,ease="easeInOut"),
-  hide("t2h","c15.end",0.2), hide("clock","c15.end",0.2), hide("moon","c15.end",0.2),
-  walk("mae5","c16",880,1.2), B("c17","look","mae5",target="antonio"), say("mae5","c17","c17.end"), B("c17","clip","mae5",clip="wave",dur=1.4),
-  show("barrier","c17+0.1"), B("c17.end-0.1","obj",object="barrier",opacity=0,scale=1.3,dur=0.3), sfx("c17.end-0.1","magic",0.7),
-  B("c17.end","emotion","antonio",value="happy"), walk("antonio","c17.end+0.2",480,1.4), sfx("c17.end+0.2","door_creak",0.5),
-  B("c17.end","react","lucas",name="susto"), FX("lucas","c17.end","wideEyes",20), sfx("c17.end","gasp_crowd",0.4),
-  B("c18","face","lucas",dir="right"), run("lucas","c18+0.1",1400,0.9), FX("lucas","c18+0.1","dust"), FX("lucas","c18+0.15","speedLines",12), sfx("c18+0.1","whoosh_short",0.8)],
- "camera":[cam("+0","track","antonio.head",1.5,offset=[0,220],lag=6), cutk("c13+1.4","lucas.head",1.9,offset=[0,160]), cutk("c13+2.2",[260,1100],1.45),
-  {"at":"c13+3.6","shake":10,"frames":8}, cutk("c14",[450,1080],1.1), cutk("c15","lucas.head",1.6,offset=[0,200]), cutk("c15+1.8",[540,1000],1.05),
-  cutk("c17",[600,1080],1.12), keep(cam("c17.end","punch","lucas.head",2.8,offset=[0,-30])), cutk("c18",[700,1050],1.1)]}
-
 # ================= CENA 06 — PROFESSORA (c19-c21)
 s06a={"id":"s06a","start":"s05.end","end":"c20.end+0.2","set":"escola","pacing":False,
  "note":"espelho do banheiro da escola: a mochila e a pia aparecem, a professora NÃO; Lucas espia e sorri vitorioso",
@@ -292,11 +219,16 @@ s14={"id":"s14","start":"s13.end","end":"end","set":"praca","setOptions":{"dark"
  "camera":[cutk("+0","lucas.head",1.8,offset=[0,190]), cutk("c48",[600,1100],1.15), cutk("c50","maeVamp.head",2.3,offset=[0,120]),
   keep(cam("c51","punch","lucas.head",2.4,offset=[0,-20])), cutk("c52","maeVamp.hand",1.8), cutk("c52+1.2",[640,1150],1.15), keep(cam("c52.end","punch","lucas.head",2.2,offset=[0,40]))]}
 
+exec(open(os.path.join(here,"gen_v2.py")).read())
 SC=[s01,s02a,s02b,s03,s03b,s04,s05,s06a,s06b,s07,s08,s09,s10,s11,s12,s13,s14]
 for sc in SC:
     sc.setdefault("focus","lucas" if "lucas" in sc["actors"] else next(iter(sc["actors"])))
     for b in sc["beats"]:
         if b.get("until") == "end" and b["do"] != "grade": b["until"] = sc["id"] + ".end"
+    sc.pop("pacing", None)  # v2: auto-pacing (cine grammar) on everywhere
+    for a in sc["actors"].values(): a["scale"] = round(a.get("scale", 1) * K, 3)
+    for o in sc.get("objects", {}).values():
+        if "heldBy" in o: o["scale"] = round(o.get("scale", 1) * K, 3)
 d={"episode":"ep05-cacador-vampiros","title":"O Último Caçador de Vampiros","fps":30,"acting":"v5",
  "narration":"narracao.mp3","subtitles":"narracao.srt","words":"palavras.json",
  "captions":{"enabled":True,"prefer":"low","zones":[{"from":0,"to":"end","zone":"bottom"}],"style":{"size":84,"minSize":84,"maxWords":3,"pop":1.1,"upper":False}},
