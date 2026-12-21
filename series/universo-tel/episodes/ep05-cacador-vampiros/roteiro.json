@@ -1562,7 +1562,7 @@
    "note": "porta aberta: seu Antônio tenta pôr o pé e a barreira acende; Lucas provoca pela janela com alho e caretas; time-lapse (relógio + lua); a mãe chega com caneca e convida; barreira some; Lucas dispara",
    "actors": {
     "antonio": {
-     "x": 170,
+     "x": -220,
      "facing": "right",
      "view": "q24",
      "emotion": "neutral",
@@ -1630,82 +1630,169 @@
    "beats": [
     {
      "at": "+0",
-     "do": "sfx",
-     "sound": "doorbell",
-     "volume": 0.6
-    },
-    {
-     "at": "+0.3",
      "do": "walk",
      "actor": "antonio",
-     "to": 250,
-     "dur": 0.6
+     "to": 170,
+     "dur": 1.2
     },
     {
-     "at": "+0.9",
-     "do": "obj",
-     "object": "barrier",
-     "opacity": 1,
-     "dur": 0.08
-    },
-    {
-     "at": "+0.9",
+     "at": "+0",
      "do": "sfx",
-     "sound": "barrier",
-     "volume": 0.8
-    },
-    {
-     "at": "+0.9",
-     "do": "obj",
-     "object": "barrier",
-     "opacity": 0.9,
-     "dur": 0.1
-    },
-    {
-     "at": "+1.0",
-     "do": "walk",
-     "actor": "antonio",
-     "to": 180,
-     "dur": 0.3
-    },
-    {
-     "at": "+1.1",
-     "do": "react",
-     "actor": "antonio",
-     "name": "indignado"
-    },
-    {
-     "at": "+1.6",
-     "do": "obj",
-     "object": "barrier",
-     "opacity": 0,
-     "dur": 0.3
-    },
-    {
-     "at": "c14+0.2",
-     "do": "react",
-     "actor": "antonio",
-     "name": "desconfianca"
-    },
-    {
-     "at": "c14+0.6",
-     "do": "sfx",
-     "sound": "barrier",
+     "sound": "step",
      "volume": 0.5
     },
     {
-     "at": "c14+0.6",
+     "at": "+0.6",
+     "do": "sfx",
+     "sound": "step",
+     "volume": 0.5
+    },
+    {
+     "at": "+1.2",
+     "do": "sfx",
+     "sound": "doorbell",
+     "volume": 0.7
+    },
+    {
+     "at": "+1.3",
+     "do": "look",
+     "actor": "antonio",
+     "target": [
+      700,
+      900
+     ]
+    },
+    {
+     "at": "c13+1.4",
+     "do": "look",
+     "actor": "lucas",
+     "target": "antonio"
+    },
+    {
+     "at": "c13+1.5",
+     "do": "react",
+     "actor": "lucas",
+     "name": "desconfianca"
+    },
+    {
+     "at": "c13+2.2",
+     "do": "walk",
+     "actor": "antonio",
+     "to": 260,
+     "dur": 0.4
+    },
+    {
+     "at": "c13+2.55",
      "do": "obj",
      "object": "barrier",
      "opacity": 1,
      "dur": 0.05
     },
     {
-     "at": "c14+1.2",
+     "at": "c13+2.55",
+     "do": "sfx",
+     "sound": "barrier",
+     "volume": 0.8
+    },
+    {
+     "at": "c13+2.6",
+     "do": "react",
+     "actor": "antonio",
+     "name": "indignado"
+    },
+    {
+     "at": "c13+2.7",
+     "do": "walk",
+     "actor": "antonio",
+     "to": 180,
+     "dur": 0.25
+    },
+    {
+     "at": "c13+3.1",
+     "do": "obj",
+     "object": "barrier",
+     "opacity": 0,
+     "dur": 0.25
+    },
+    {
+     "at": "c13+3.4",
+     "do": "clip",
+     "actor": "antonio",
+     "clip": "offerItem",
+     "dur": 1.0
+    },
+    {
+     "at": "c13+3.6",
+     "do": "obj",
+     "object": "barrier",
+     "opacity": 1,
+     "dur": 0.05
+    },
+    {
+     "at": "c13+3.6",
+     "do": "sfx",
+     "sound": "barrier",
+     "volume": 0.9
+    },
+    {
+     "at": "c13+3.65",
+     "do": "fx",
+     "actor": "antonio",
+     "fx": "shock",
+     "frames": 12
+    },
+    {
+     "at": "c13+4.1",
      "do": "obj",
      "object": "barrier",
      "opacity": 0,
      "dur": 0.3
+    },
+    {
+     "at": "c14",
+     "do": "clip",
+     "actor": "lucas",
+     "clip": "handsHips",
+     "dur": 2.0
+    },
+    {
+     "at": "c14",
+     "do": "emotion",
+     "actor": "lucas",
+     "value": "smug"
+    },
+    {
+     "at": "c14+0.4",
+     "do": "react",
+     "actor": "antonio",
+     "name": "desconfianca"
+    },
+    {
+     "at": "c14+0.8",
+     "do": "obj",
+     "object": "barrier",
+     "opacity": 1,
+     "dur": 0.1
+    },
+    {
+     "at": "c14+0.8",
+     "do": "sfx",
+     "sound": "barrier",
+     "volume": 0.4
+    },
+    {
+     "at": "c14+1.4",
+     "do": "obj",
+     "object": "barrier",
+     "opacity": 0,
+     "dur": 0.3
+    },
+    {
+     "at": "c14+1.3",
+     "do": "clip",
+     "actor": "antonio",
+     "clip": "crossArms",
+     "until": "c16"
     },
     {
      "at": "c15",
@@ -1719,13 +1806,6 @@
      "do": "sfx",
      "sound": "kids_laugh",
      "volume": 0.5
-    },
-    {
-     "at": "c15+1.0",
-     "do": "clip",
-     "actor": "antonio",
-     "clip": "crossArms",
-     "until": "c16"
     },
     {
      "at": "c15+1.8",
@@ -1926,23 +2006,51 @@
    "camera": [
     {
      "at": "+0",
+     "move": "track",
+     "target": "antonio.head",
+     "zoom": 1.5,
+     "offset": [
+      0,
+      220
+     ],
+     "lag": 6
+    },
+    {
+     "at": "c13+1.4",
+     "move": "cut",
+     "target": "lucas.head",
+     "zoom": 1.9,
+     "hold": true,
+     "keepZoom": true,
+     "offset": [
+      0,
+      160
+     ]
+    },
+    {
+     "at": "c13+2.2",
      "move": "cut",
      "target": [
-      300,
-      1050
+      260,
+      1100
      ],
-     "zoom": 1.6,
+     "zoom": 1.45,
      "hold": true,
      "keepZoom": true
+    },
+    {
+     "at": "c13+3.6",
+     "shake": 10,
+     "frames": 8
     },
     {
      "at": "c14",
      "move": "cut",
      "target": [
-      290,
-      1100
+      450,
+      1080
      ],
-     "zoom": 1.35,
+     "zoom": 1.1,
      "hold": true,
      "keepZoom": true
     },
