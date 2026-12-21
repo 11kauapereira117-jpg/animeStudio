@@ -85,3 +85,16 @@
 - Characters are simpler than the set behind them, but share its line.
 - Depth: big near / small far, haze on far planes, foreground pieces crossing the frame.
 - Keep text-safe areas; captions are word-by-word with a highlight colour (to be designed in the editing stage).
+
+
+## Permanent rules (approved by the director)
+- Pacote 1 ON by default: depth of field; full sets with foreground props moving in parallax; an object-gag close
+  every ~8 s with its own colour per gag type; gaze goes to whoever speaks; camera never repeats type+angle twice
+  in a row; palette per scene (warm at the start, cold on sadness).
+- Flags `EP_DOF`, `EP_DRESS`, `EP_GAGS`, `EP_FACES`, `EP_VARIETY` (=0 turns one off) — only for previews.
+- Hook in the first 3 s; every video at least 1 min long.
+- Every script hides easter eggs in the background, listed in `episodes/<id>/easter_eggs.md`.
+- Workflow: the director sends only the script and the narration. Read the rules, then choose sets, characters,
+  camera and gags yourself; test 10 s in `--mode fast`, show the contact sheet, and render the full episode only
+  after the director says "aprovado".
+- Cost: ~26 min render per video minute (fast, 2 cores).
