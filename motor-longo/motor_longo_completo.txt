@@ -12,7 +12,7 @@ Motor de vídeo longo 16:9, 1920x1080, 24 fps. Responder ao diretor em portuguê
 9. Assinatura do Aren: mecha branca na testa (cicatriz no queixo a partir dos 17). Adulto tem corpo e rosto de adulto.
 10. Teste em 960x540; 1080p só no fim, por capítulo.
 11. `library/` é travada: `npx tsx src/qa/trava.ts` tem que passar antes de todo commit.
-Estado: E1, Bram, aldeia (noite), caçador e Curupira APROVADOS e em `library/`. E2 (Aren) aguardando aprovação. Vídeo longo do Curupira: passo 1 concluído; próximo passo só com OK do diretor. `src/rig/membros.tsx`, `hands.tsx` e `face.tsx` são usados pelos aprovados: não mudar sem comparar as fichas.
+Estado: E1, Bram, aldeia (noite), caçador e Curupira APROVADOS e em `library/`. E2 (Aren) aguardando aprovação. Vídeo longo do Curupira: criança (`src/rig/crianca.tsx`) e Anchieta (`src/rig/anchieta.tsx`) na 2ª e última rodada, aguardando aprovação. `src/rig/membros.tsx`, `hands.tsx` e `face.tsx` são usados pelos aprovados: não mudar sem comparar as fichas.
 
 ===== MANUAL.md =====
 # Manual do motor-longo (até o E1)
@@ -170,6 +170,31 @@ export function FolhaIdades() {
     {IDADES.map((id, i) => { const x = [230, 610, 1010, 1470, 2040][i]!; return <g key={id}><Boneco id={id} pose={id ? "parado" : "sentado"} x={x} y={1160} s={1.36} /><T x={x} y={1260} s={34}>{nomeIdade(id)}</T></g>; })}</svg></>;
 }
 
+===== src/FolhaCurtas.tsx =====
+/** Fichas curtas (3 poses): Curupira criança e padre Anchieta, com comparação de altura ao lado de quem já está aprovado. */
+import { useEffect, useState } from "react";
+import { cancelRender, continueRender, delayRender, staticFile } from "remotion";
+import { FONT } from "./engine/ui";
+import { Actor, type CharacterDef } from "./rig/Actor";
+import type { FaceState } from "./rig/face";
+import { anchieta, DefsVela, posesAnchieta } from "./rig/anchieta";
+import { crianca, posesCrianca } from "./rig/crianca";
+import { cacador, posesCacador } from "../library/characters/cacador";
+import { curupira, DefsFogo, posesCurupira } from "../library/characters/curupira";
+function Fonte() { const [h] = useState(() => delayRender("fonte")); useEffect(() => { new FontFace(FONT, `url(${staticFile("fonts/luckiest-guy-latin-400-normal.woff2")})`).load().then((x) => { document.fonts.add(x); continueRender(h); }).catch(cancelRender); }, [h]); return null; }
+const T = ({ x, y, s = 32, children }: { x: number; y: number; s?: number; children: string }) => <text x={x} y={y} fontSize={s} fill="#e6f2ee" textAnchor="middle" fontFamily="DejaVu Sans" fontWeight={700}>{children}</text>;
+type Ps = Record<string, { rosto: FaceState }>;
+const B = ({ def, ps, pose, x, y, s, sh }: { def: CharacterDef; ps: Ps; pose: string; x: number; y: number; s: number; sh: number }) => <Actor def={def} keys={[{ f: 0, pose }]} f={0} blink={false} face={ps[pose]!.rosto} x={x} y={y} s={s} shadow={sh} />;
+export function FichaCurta({ quem }: { quem: "crianca" | "anchieta" }) {
+  const k = quem === "crianca", def = k ? crianca : anchieta, ps = (k ? posesCrianca : posesAnchieta) as Ps, xs = k ? [250, 750, 1510] : [400, 995, 1460];
+  return <><Fonte /><svg viewBox="0 0 2400 1350" width={2400} height={1350}><DefsFogo /><DefsVela /><rect width={2400} height={1350} fill="#41686a" /><rect x={1750} width={650} height={1350} fill="#355659" />
+    <text x={50} y={90} fontFamily={FONT} fontSize={66} fill="#e6f2ee">{k ? "CURUPIRA CRIANÇA" : "PADRE ANCHIETA"}</text>
+    {Object.keys(ps).map((p, i) => <g key={p}><B def={def} ps={ps} pose={p} x={xs[i]!} y={1160} s={k ? 1.9 : 1.55} sh={k ? 75 : p === "escrevendo" ? 200 : 115} /><T x={xs[i]!} y={1255}>{p}</T></g>)}
+    <T x={2075} y={90} s={36}>mesma escala</T>
+    {k ? <><B def={crianca} ps={ps} pose="parado" x={1900} y={1160} s={1.35} sh={75} /><B def={curupira} ps={posesCurupira as Ps} pose="de frente" x={2215} y={1160} s={1.35} sh={100} /><T x={1900} y={1255} s={28}>criança</T><T x={2215} y={1255} s={28}>aprovado</T></>
+      : <><B def={cacador} ps={posesCacador as Ps} pose="cabeça baixa" x={1910} y={1160} s={1.1} sh={130} /><B def={anchieta} ps={ps} pose="olhando para cima" x={2225} y={1160} s={1.1} sh={115} /><T x={1910} y={1255} s={28}>caçador</T><T x={2225} y={1255} s={28}>Anchieta</T></>}</svg></>;
+}
+
 ===== src/FolhaCurupira.tsx =====
 /** Fichas do Short do Curupira: 8 poses e 6 expressões de cada um, e a folha de detalhes (escala e pés). */
 import { useEffect, useState } from "react";
@@ -207,6 +232,7 @@ import { Rua, Casario, Ceu, Vulcao, Frente, BrilhoForja } from "../library/backg
 import { Layer } from "./engine/camera";
 import { FolhaAren, FolhaIdades } from "./FolhaAren";
 import { DetalheShort, FichaShort } from "./FolhaCurupira";
+import { FichaCurta } from "./FolhaCurtas";
 import { DUR, E1, Folha, FPS } from "./E1";
 const CAM = { x: 960, y: 540, z: 1 };
 const FolhaAldeia = () => <svg viewBox="0 0 1920 1080" width={1920} height={1080}><Layer cam={CAM} depth={0.1}><Ceu /></Layer><Layer cam={CAM} depth={0.26}><Vulcao f={60} /></Layer><Layer cam={CAM} depth={0.55}><Casario /></Layer><Layer cam={CAM} depth={0.92}><Rua /><BrilhoForja f={60} /></Layer><Layer cam={CAM} depth={1.4}><Frente /></Layer></svg>;
@@ -219,6 +245,8 @@ export const Root = () => (<>
   <Still id="FichaCurupira" component={FichaShort} width={2400} height={1350} defaultProps={{ quem: "curupira" as const }} />
   <Still id="FichaCacador" component={FichaShort} width={2400} height={1350} defaultProps={{ quem: "cacador" as const }} />
   <Still id="DetalheShort" component={DetalheShort} width={2400} height={1350} />
+  <Still id="FichaCrianca" component={FichaCurta} width={2400} height={1350} defaultProps={{ quem: "crianca" as const }} />
+  <Still id="FichaAnchieta" component={FichaCurta} width={2400} height={1350} defaultProps={{ quem: "anchieta" as const }} />
 </>);
 
 ===== src/engine/camera.tsx =====
@@ -359,6 +387,22 @@ for (const id of IDADES) {
 }
 console.log(bad.length ? bad.join("\n") : "QA Aren: nada a acusar"); process.exit(bad.length ? 1 : 0);
 
+===== src/qa/checkCurtas.ts =====
+/** QA das fichas curtas: 3 poses, todas as âncoras finitas, íris dentro do olho. */
+import { anchieta, posesAnchieta } from "../rig/anchieta";
+import { crianca, posesCrianca } from "../rig/crianca";
+import { ANCHORS } from "../rig/anchors";
+const err: string[] = [];
+for (const [id, ps] of [["criança", posesCrianca], ["anchieta", posesAnchieta]] as const) {
+  if (Object.keys(ps).length !== 3) err.push(`${id}: ${Object.keys(ps).length} poses, esperava 3`);
+  for (const p of Object.values(ps)) {
+    for (const a of ANCHORS) { const v = p.anchors[a]; if (!v || ![v.x, v.y, v.rot, v.s].every(Number.isFinite)) err.push(`${id}/${p.id}: âncora ${a} ausente ou inválida`); }
+    if ((p.rosto.look ?? []).some((v) => Math.abs(v) > 1)) err.push(`${id}/${p.id}: olhar fora do olho`);
+  }
+}
+void anchieta; void crianca;
+console.log(err.length ? err.join("\n") : "QA criança e Anchieta: nada a acusar"); if (err.length) process.exit(1);
+
 ===== src/qa/checkCurupira.ts =====
 /** Curupira e caçador: 8 poses, 6 caras, âncoras finitas e os DOIS olhos dentro do rosto em toda pose e cara. */
 import { ANCHORS } from "../rig/anchors";
@@ -426,6 +470,70 @@ export function Actor({ def, keys, f, x, y, s = 1, face, bob = 0, blink = true, 
     </g>
   );
 }
+
+===== src/rig/anchieta.tsx =====
+/** Padre Anchieta (cap. V): desenho original. Jovem (26 anos em 1560), sem barba, batina escura. Não segue nenhum retrato existente. 3 poses. */
+import type { JSX } from "react";
+import { Line, Part, Tube } from "../engine/draw";
+import { an, Attach, type Pose } from "./anchors";
+import type { CharacterDef } from "./Actor";
+import { Features, MouthLayer, type FaceSkin, type FaceState } from "./face";
+import { Fist } from "./hands";
+import { angMao, Membro, type Pt } from "./membros";
+const PELE = { c: "#dcb092", sh: "#a97863" }, BAT = "#45435a", BATS = "#2c2a3c", DOB = "#1f1d2b", CAB = "#4b382f", CABS = "#30231f", LUZ = "#a9d6cf", PERG = "#e6d8b4", PERGS = "#b7a57e", MAD = "#6d5142", MADS = "#483429";
+const sk: FaceSkin = { skin: PELE.c, skinSh: PELE.sh, iris: "#7a5a3c", brow: CAB, browW: 0.95, eyeR: 25, eyeY: -4, gap: 34, mouthY: 86, mouthS: 0.76 };
+interface RostoA extends FaceState { ergue?: number }
+
+function Cabeca({ st }: { st: RostoA }) {
+  const t = st.turn ?? 0, e = -(st.ergue ?? 0);
+  return <g>
+    {[-1, 1].map((s) => <g key={s} transform={`translate(${s * 86 - t * 12} ${10 - e * 0.8}) scale(${s} 1)`}><Part d="M-8,-20 C12,-30 24,-14 18,6 C14,20 4,24 -8,18Z" fill={PELE.c} shade={PELE.sh} sx={5} /></g>)}
+    <Part d="M-84,-40 C-88,-106 -48,-122 0,-122 C48,-122 88,-106 84,-40 C86,24 78,70 52,102 C36,124 16,130 0,130 C-16,130 -36,124 -52,102 C-78,70 -86,24 -84,-40Z" fill={PELE.c} shade={PELE.sh} rim={LUZ} sx={16} sy={9} />
+    <g transform={`translate(0 ${e})`}>
+      <Line d={`M${-52 + t * 18},56 Q${-46 + t * 18},68 ${-38 + t * 18},74 M${52 + t * 18},56 Q${46 + t * 18},68 ${38 + t * 18},74`} w={3.5} c={PELE.sh} />
+      <Features st={st} sk={sk} />
+      <g transform={`translate(${t * 25} 0)`}><Line d="M-2,-6 C4,14 14,34 14,42 Q10,54 -8,49" w={4.5} /></g><MouthLayer st={st} sk={sk} /></g>
+    <g transform={`translate(${t * 6} ${e * 0.7})`}><Part d="M-90,-6 C-108,-84 -82,-146 -8,-150 C76,-152 108,-92 90,-6 L79,-22 C82,-50 78,-66 68,-78 C40,-72 8,-80 -20,-100 C-28,-84 -48,-74 -68,-72 C-77,-60 -82,-48 -79,-22Z" fill={CAB} shade={CABS} sx={13} sy={-4} /><Line d="M-20,-102 C-24,-114 -22,-124 -14,-132 M10,-122 C34,-118 54,-108 68,-94 M-40,-104 C-54,-100 -64,-92 -72,-82" w={4} c="#6d5546" /></g></g>;
+}
+const Gola = ({ x, y, r = 0 }: { x: number; y: number; r?: number }) => <g transform={`translate(${x} ${y}) rotate(${r})`}><Tube d="M0,12 V-34" w={38} fill={PELE.sh} shade={PELE.sh} cap="butt" /><Part d="M-34,-12 Q0,6 34,-12 L38,8 Q0,28 -38,8Z" fill="#e9e6df" shade="#b3b1b8" sx={6} sy={3} w={4} /></g>;
+const FRENTE = "M-32,-334 C-62,-332 -84,-320 -84,-290 C-84,-232 -64,-204 -64,-178 C-74,-110 -94,-50 -100,-14 Q0,6 100,-14 C94,-50 74,-110 64,-178 C64,-204 84,-232 84,-290 C84,-320 62,-332 32,-334Z";
+const LADO = "M-26,-334 C-60,-326 -66,-290 -62,-240 C-58,-204 -50,-192 -50,-178 C-60,-110 -78,-50 -86,-14 Q0,6 82,-14 C72,-60 56,-120 50,-178 C58,-220 62,-270 52,-308 C46,-326 36,-334 22,-334Z";
+const Batina = ({ lado }: { lado?: boolean }) => { const c = lado ? 26 : 0, w = lado ? 51 : 65; return <g>
+  {(lado ? [-26, 40] : [-44, 44]).map((x) => <Part key={x} d={lado ? `M${x - 26},-22 H${x + 18} C${x + 40},-18 ${x + 48},-6 ${x + 44},2 H${x - 28}Z` : `M${x - 26},-22 H${x + 26} C${x + 36},-8 ${x + 34},2 ${x + 30},4 H${x - 30} C${x - 34},2 ${x - 36},-8 ${x - 26},-22Z`} fill="#3a2f2e" shade="#241d1d" sx={6} />)}
+  <Part d={lado ? LADO : FRENTE} fill={BAT} shade={BATS} rim={LUZ} sx={18} sy={6} />
+  <Line d={lado ? `M${c},-318 C${c + 14},-260 ${c + 6},-200 ${c},-176 M-30,-150 C-38,-100 -48,-60 -52,-22 M6,-150 C8,-100 10,-60 12,-14` : "M0,-306 V-176 M-34,-148 C-44,-100 -52,-60 -56,-20 M0,-148 V-10 M34,-148 C44,-100 52,-60 56,-20"} w={3.5} c={DOB} />
+  {[-290, -262, -234, -206].map((y) => <circle key={y} cx={c + (lado ? 14 : 9)} cy={y} r={4.5} fill={DOB} />)}
+  <Part d={`M${-w},-186 Q0,-174 ${w},-186 V-162 Q0,-150 ${-w},-162Z`} fill="#33314a" shade={DOB} sx={8} sy={3} w={4} /><Part d={lado ? "M-22,-162 h20 l4,72 l-26,4Z" : "M-40,-162 h20 l4,76 l-28,4Z"} fill="#33314a" shade={DOB} sx={5} w={4} /></g>; };
+/** Objetos de mão, no espaço da âncora já desgirado. */
+const Pena = () => <g><Line d="M-46,15 L34,-60" w={5} c="#efe9dc" /><Part d="M14,-22 C2,-60 22,-110 66,-134 C76,-92 62,-44 22,-16Z" fill="#efe9dc" shade="#bcb6b0" sx={8} sy={2} w={4} /><Line d="M20,-32 C30,-64 44,-94 60,-122 M28,-54 l-12,-10 M36,-72 l-12,-12 M34,-60 l18,-4 M44,-82 l16,-4" w={3} c="#a39d98" /></g>;
+const Rolo = () => <g><Tube d="M0,-58 V58" w={27} fill={PERG} shade={PERGS} cap="butt" /><ellipse cy={-60} rx={17} ry={7} fill={PERGS} stroke="#231a22" strokeWidth={4} /><Line d="M-7,-60 q7,-5 12,1 q-4,5 -8,1" w={2.5} /><Tube d="M-13,24 H13" w={6} fill="#8d4238" shade="#5f2b28" cap="butt" /></g>;
+/** Rabiscos ilegíveis de propósito: nenhuma letra real. */
+const rab = (x: number, y: number, w: number, k: number) => { let d = `M${x},${y}`; for (let i = 0; i * 7 < w; i++) d += ` q3.5,${(i * k) % 3 ? -5 : 4} 7,0`; return d; };
+const Mesa = () => <g><Part d="M-216,-112 H216 V6 H-216Z" fill={MADS} shade="#33251f" sx={16} sy={0} /><Line d="M-110,-104 V2 M0,-104 V2 M110,-104 V2" w={4} c="#2a1e1a" />
+  <Part d="M-196,-184 H196 L232,-126 V-106 H-232 V-126Z" fill={MAD} shade={MADS} sx={8} sy={16} /><Line d="M-232,-126 H232" w={4} /><Line d="M-190,-160 H-120 M120,-170 H176 M130,-140 H200" w={3} c={MADS} />
+  <Part d="M-62,-176 L66,-178 L84,-134 L-80,-132Z" fill={PERG} shade={PERGS} sx={5} sy={4} w={4} /><Line d={[rab(-50, -166, 96, 5), rab(-54, -157, 84, 7), rab(-58, -148, 58, 4)].join(" ")} w={2.5} c="#6b5744" /></g>;
+const Vela = () => <g transform="translate(-152 -146)"><circle cy={-86} r={150} fill="url(#velaGlow)" /><Part d="M-30,-2 Q0,-12 30,-2 Q26,14 0,15 Q-26,14 -30,-2Z" fill="#8a8792" shade="#5b5966" sx={6} sy={3} w={4} /><Part d="M-12,-2 V-58 Q0,-64 12,-58 V-2 Q0,4 -12,-2Z" fill="#efe6cf" shade="#bfb396" sx={6} w={4} /><Line d="M0,-60 V-68" w={3.5} /><path d="M0,-106 C14,-86 13,-66 0,-65 C-13,-66 -14,-86 0,-106Z" fill="#ffd98a" stroke="#c98a3e" strokeWidth={3} /><path d="M0,-88 C6,-78 6,-69 0,-68 C-6,-69 -6,-78 0,-88Z" fill="#fff7df" /></g>;
+export const DefsVela = () => <defs><radialGradient id="velaGlow"><stop offset="0" stopColor="#ffe0a0" stopOpacity={0.6} /><stop offset="1" stopColor="#ffe0a0" stopOpacity={0} /></radialGradient></defs>;
+
+export interface PoseA extends Pose { rosto: RostoA }
+function pose(id: string, sp: { lado?: boolean; desce?: number; cab: [number, number, number]; bE: [Pt, Pt]; bD: [Pt, Pt]; naD?: JSX.Element; mesa?: boolean; rosto: RostoA }): PoseA {
+  const dy = sp.desce ?? 0, oy = -334 + dy, sx = sp.lado ? 4 : 62;
+  const p: PoseA = { id, rosto: sp.rosto, body: null, anchors: { cabeca: an((sp.lado ? 8 : 0) + sp.cab[0], oy - 98 + sp.cab[1], sp.cab[2], 0.78), pescoco: an(sp.lado ? 4 : 0, oy), peito: an(0, oy + 80), maoE: an(...sp.bE[1], angMao(...sp.bE), 0.76), maoD: an(...sp.bD[1], angMao(...sp.bD), 0.76), peE: an(-44, -4), peD: an(44, -4) } };
+  const Braco = ({ s, far }: { s: -1 | 1; far?: boolean }) => { const [c, m] = s < 0 ? sp.bE : sp.bD, r = angMao(c, m); const k = 26 / Math.hypot(m[0] - c[0], m[1] - c[1]), pu: Pt = [m[0] - (m[0] - c[0]) * k, m[1] - (m[1] - c[1]) * k];
+    return <g><Tube d={`M${pu} L${m}`} w={26} fill={PELE.c} shade={PELE.sh} /><Membro p={[[s * sx, oy + 30], c, pu]} w={44} c={far ? BATS : BAT} sh={BATS} /><g transform={`translate(${pu[0]} ${pu[1]}) rotate(${r})`}><Tube d="M12,-18 V18" w={9} fill="#e9e6df" shade="#b3b1b8" /></g>
+      {s > 0 && sp.naD && <Attach pose={p} to="maoD"><g transform={`rotate(${-r}) scale(${1 / 0.76})`}>{sp.naD}</g></Attach>}
+      <Attach pose={p} to={s < 0 ? "maoE" : "maoD"}><g transform={!sp.lado && s < 0 ? "scale(1 -1)" : undefined}><Fist k={PELE} /></g></Attach></g>; };
+  const corpo = <g transform={dy ? `translate(0 ${dy})` : undefined}><Batina lado={sp.lado} /></g>;
+  if (sp.mesa) { p.body = <g><clipPath id="atrasMesa"><rect x={-300} y={-600} width={600} height={470} /></clipPath><g clipPath="url(#atrasMesa)">{corpo}</g><Gola x={0} y={oy} /></g>; p.front = <g><Mesa /><Vela /><Braco s={-1} /><Braco s={1} /></g>; }
+  else p.body = <g>{sp.lado && <Braco s={-1} far />}{corpo}<Gola x={sp.lado ? 4 : 0} y={oy} />{!sp.lado && <Braco s={-1} />}<Braco s={1} /></g>;
+  return p;
+}
+export const posesAnchieta: Record<string, PoseA> = {
+  "escrevendo": pose("escrevendo", { mesa: true, desce: 34, cab: [6, 6, 5], bE: [[-116, -206], [-56, -152]], bD: [[118, -206], [48, -158]], naD: <Pena />, rosto: { eyes: "aberto", brows: "neutra", mouth: "X", turn: 0.1, look: [0.2, 0.85] } }),
+  "olhando para cima": pose("olhando para cima", { cab: [-4, 2, -6], bE: [[-104, -232], [-24, -252]], bD: [[106, -236], [98, -168]], naD: <g transform="rotate(12)"><Rolo /></g>, rosto: { eyes: "aberto", brows: "alta", mouth: "X", turn: 0.2, look: [0.2, -1], ergue: 13 } }),
+  "de perfil": pose("de perfil", { lado: true, cab: [0, 0, 2], bE: [[24, -236], [20, -172]], bD: [[-14, -236], [66, -204]], naD: <g transform="rotate(16)"><Rolo /></g>, rosto: { eyes: "aberto", brows: "neutra", mouth: "X", turn: 0.8, look: [0.5, 0] } }),
+};
+export const anchieta: CharacterDef = { id: "anchieta", poses: posesAnchieta, headBack: () => null, head: (st) => <Cabeca st={st as RostoA} /> };
 
 ===== src/rig/anchors.tsx =====
 /** ÂNCORAS: toda pose declara onde estão cabeça, pescoço, peito, mãos e pés. Nada é preso "no olho". */
@@ -756,6 +864,63 @@ export const BebeCabeca = ({ st, sway = 0 }: { st: FaceState; sway?: number }) =
     </g>
   </g>
 );
+
+===== src/rig/crianca.tsx =====
+/** Curupira criança (cap. I): o mesmo desenho do Curupira aprovado, menor, cabeça maior em proporção e chama curta. 3 poses. */
+import type { JSX } from "react";
+import { Line, Part, Tube } from "../engine/draw";
+import { PELE, PeFrente, Tronco, type PoseC, type Rosto } from "../../library/characters/curupira";
+import { an, Attach } from "./anchors";
+import type { CharacterDef } from "./Actor";
+import { Features, MouthLayer, type FaceSkin } from "./face";
+import { Fist } from "./hands";
+import { angMao, formaTronco, Membro, Tronco2, type Pt } from "./membros";
+const sk: FaceSkin = { skin: PELE.c, skinSh: PELE.sh, iris: "#7ccf46", brow: "#7d2114", browW: 0.8, eyeR: 39, eyeY: 12, gap: 45, lidless: true, mouthY: 80, mouthS: 0.72 };
+const V = ["#4f8f4a", "#3d7a48", "#69a552"], VS = "#285238";
+
+function Chama({ t }: { t: number }) {
+  const b = (i: number, k = 5) => +(k * Math.sin(t / 3.4 + i * 1.9)).toFixed(1), y = (i: number) => +(4 * Math.sin(t / 2.7 + i * 2.6)).toFixed(1);
+  return <g>
+    <Part d={`M-110,-16 C-126,-60 -124,-92 ${-108 + b(1)},${-128 + y(1)} C-102,-112 -92,-110 -80,-116 C-80,-140 -70,-160 ${-52 + b(2)},${-176 + y(2)} C-50,-156 -42,-146 -30,-144 C-28,-172 -10,-198 ${16 + b(3, 7)},${-222 + y(3)} C14,-192 26,-168 42,-146 C54,-152 64,-164 ${70 + b(4)},${-180 + y(4)} C84,-156 88,-134 84,-114 C96,-114 106,-122 ${112 + b(5)},${-136 + y(5)} C126,-96 126,-60 110,-16 C100,-40 92,-52 80,-60 L70,-46 C60,-68 44,-80 24,-84 L10,-64 C-4,-82 -24,-86 -40,-82 L-52,-54 C-66,-64 -78,-64 -88,-56 C-98,-46 -106,-32 -110,-16Z`} fill="#d8391f" />
+    <path d={`M-84,-74 C-88,-96 -72,-124 ${-54 + b(2, 4)},${-138 + y(2)} C-52,-122 -40,-114 -26,-114 C-24,-138 -8,-160 ${13 + b(3, 5)},${-180 + y(3)} C12,-154 26,-132 44,-116 C54,-122 62,-134 ${66 + b(4, 4)},${-146 + y(4)} C80,-120 86,-96 82,-74 C66,-92 38,-102 0,-103 C-38,-102 -68,-92 -84,-74Z`} fill="#f4761f" />
+    <path d={`M-34,-108 C-20,-122 -4,-134 ${10 + b(3, 4)},${-156 + y(3)} C12,-136 24,-122 40,-108 C18,-114 -14,-114 -34,-108Z`} fill="#ffc93d" /></g>;
+}
+/** `ergue` sobe os traços do rosto: cabeça inclinada para trás. */
+interface RostoK extends Rosto { ergue?: number }
+function Cabeca({ st }: { st: RostoK }) {
+  const t = st.turn ?? 0, e = -(st.ergue ?? 0);
+  return <g>
+    {[-1, 1].map((s) => <g key={s} transform={`translate(${s * 104 - t * 10} ${26 - e * 0.8}) scale(${s * 0.62} .7)`}><Part d="M-10,-26 C14,-34 40,-46 58,-62 C56,-26 40,18 10,30 L-10,24Z" fill={PELE.c} shade={PELE.sh} sx={6} /><Line d="M6,-10 Q24,-16 36,-34" w={3} c={PELE.sh} /></g>)}
+    <Part d="M-108,0 C-112,-88 -60,-118 0,-118 C60,-118 112,-88 108,0 C116,50 84,98 40,112 Q0,120 -40,112 C-84,98 -116,50 -108,0Z" fill={PELE.c} shade={PELE.sh} rim="#ffb14a" sx={18} sy={9}>
+      {[-1, 1].map((s) => <ellipse key={s} cx={s * 72 + t * 16} cy={58 + e} rx={18} ry={11} fill="#d9694a" opacity={0.45} />)}
+      {([[-80, 58], [-68, 66], [-56, 70], [56, 70], [68, 66], [80, 58]] as Pt[]).map(([x, y]) => <circle key={x} cx={x + t * 16} cy={y + e} r={3.4} fill="#ff9d4a" />)}
+    </Part>
+    <g transform={`translate(0 ${e})`}><Features st={st} sk={sk} /><g transform={`translate(${t * 24} 0)`}><Line d="M-11,52 Q0,61 11,52" w={4.5} /></g><MouthLayer st={st} sk={sk} /></g>
+    <g transform={`translate(0 ${e * 0.7})`}><Chama t={st.t ?? 0} /></g></g>;
+}
+const Folha = ({ x, y, r, s = 1, i = 0 }: { x: number; y: number; r: number; s?: number; i?: number }) => <g transform={`translate(${x} ${y}) rotate(${r}) scale(${s})`}><Part d="M0,-8 C20,4 22,34 0,62 C-22,34 -20,4 0,-8Z" fill={V[i % 3]!} shade={VS} sx={7} sy={3} w={5} /><Line d="M0,0 V48 M0,18 L9,10 M0,18 L-9,10" w={3} c={VS} /></g>;
+/** Mão espalmada vista pelas costas: encosta de verdade na casca. */
+const MaoCostas = () => <g>{["M22,-20 L56,-36", "M30,-7 L68,-13", "M30,8 L67,11", "M22,20 L54,32"].map((d) => <Tube key={d} d={d} w={16} fill={PELE.c} shade={PELE.sh} />)}<Tube d="M2,-14 Q8,-36 22,-46" w={16} fill={PELE.c} shade={PELE.sh} /><Part d="M-14,-20 C4,-30 32,-28 40,-12 C45,4 40,24 24,28 C4,32 -14,26 -16,16Z" fill={PELE.c} shade={PELE.sh} sx={5} sy={6} /><path d="M20,-22 L46,-30 L56,-14 L56,10 L46,26 L24,22Z" fill={PELE.c} /><Line d="M36,-19 l7,-3 M41,-8 l8,-1 M41,7 l8,0 M36,18 l6,3" w={3} c={PELE.sh} /></g>;
+
+export interface PoseK extends PoseC { rosto: RostoK }
+function pose(id: string, sp: { o?: Pt; cab: [number, number, number]; bE: [Pt, Pt]; bD: [Pt, Pt]; palma?: boolean; atras?: JSX.Element; rosto: RostoK }): PoseK {
+  const o = sp.o ?? [0, -132], q: Pt = [0, -76], sw = 40, pes: [Pt, Pt] = [[-22, -18], [22, -18]];
+  const p: PoseK = { id, rosto: sp.rosto, body: null, anchors: { cabeca: an(o[0] + sp.cab[0], o[1] - 70 + sp.cab[1], sp.cab[2], 0.76), pescoco: an(...o), peito: an(o[0] / 2, -104), maoE: an(...sp.bE[1], angMao(...sp.bE), 0.46), maoD: an(...sp.bD[1], angMao(...sp.bD), sp.palma ? 0.52 : 0.46), peE: an(...pes[0], 0, 0.8), peD: an(...pes[1], 0, 0.8) } };
+  const Perna = ({ s }: { s: -1 | 1 }) => { const a = s < 0 ? pes[0] : pes[1]; return <g><Tube d={`M${s * 18},${q[1]} C${s * 18},-64 ${a[0]},-66 ${a[0]},-54 V${a[1] - 6}`} w={25} fill={PELE.c} shade={PELE.sh} /><Attach pose={p} to={s < 0 ? "peE" : "peD"}><PeFrente s={s} /></Attach></g>; };
+  const Braco = ({ s }: { s: -1 | 1 }) => { const [c, m] = s < 0 ? sp.bE : sp.bD; return <g><Membro p={[[o[0] + s * sw * 0.8, o[1] + 13], c, m]} w={22} c={PELE.c} sh={PELE.sh} /><Attach pose={p} to={s < 0 ? "maoE" : "maoD"}><g transform={s < 0 ? "scale(1 -1)" : undefined}>{s > 0 && sp.palma ? <MaoCostas /> : <Fist k={PELE} />}</g></Attach></g>; };
+  p.body = <g>{sp.atras}<Braco s={-1} />{!sp.palma && <Braco s={1} />}<Perna s={-1} /><Perna s={1} />
+    <Tronco2 o={o} q={q}>{(T) => <g><Part d={formaTronco(T, sw, sw * 0.92, sw * 0.96, 8)} fill={PELE.c} shade={PELE.sh} rim="#ffb14a" sx={10} /><Line d="M-3,-16 q3,4 6,0" w={3.5} />
+      {[-36, -18, 0, 18, 36].map((x, i) => <Folha key={x} x={x} y={-4} r={-x * 0.5} s={0.6} i={i + 1} />)}{[-27, -9, 9, 27].map((x, i) => <Folha key={x} x={x} y={-6} r={-x * 0.4} s={0.42} i={i} />)}
+      <Part d={`M${-sw * 0.98},-11 Q0,-2 ${sw * 0.98},-11 V-2 Q0,7 ${-sw * 0.98},-2Z`} fill="#8b6a3c" shade="#5e4427" sx={5} sy={2} w={4} />
+      {[-38, -20, 0, 20, 38].map((x, i) => <Folha key={x} x={x} y={-T - 1 + Math.abs(x) * 0.12} r={-x} s={0.46} i={i} />)}</g>}</Tronco2>{sp.palma && <Braco s={1} />}</g>;
+  return p;
+}
+export const posesCrianca: Record<string, PoseK> = {
+  "parado": pose("parado", { cab: [0, 0, 0], bE: [[-52, -94], [-58, -66]], bD: [[52, -94], [58, -66]], rosto: { eyes: "aberto", brows: "neutra", mouth: "X" } }),
+  "tocando a árvore": pose("tocando a árvore", { o: [4, -132], cab: [0, 0, 4], palma: true, bE: [[-50, -96], [-58, -68]], bD: [[62, -112], [100, -128]], atras: <g transform="translate(160 -4)"><Tronco w={124} h={360} /></g>, rosto: { eyes: "aberto", brows: "neutra", mouth: "sorriso", turn: 0.45, look: [0.5, 0.1] } }),
+  "olhando o céu": pose("olhando o céu", { o: [-3, -132], cab: [-5, 2, -7], bE: [[-54, -96], [-62, -70]], bD: [[52, -96], [60, -70]], rosto: { eyes: "aberto", brows: "neutra", mouth: "O", turn: 0.15, look: [0.15, -1], ergue: 13 } }),
+};
+export const crianca: CharacterDef = { id: "crianca", poses: posesCrianca, headBack: () => <circle cy={-50} r={230} fill="url(#fogoGlow)" />, head: (st) => <Cabeca st={st as RostoK} /> };
 
 ===== src/rig/face.tsx =====
 /** Rosto por camadas trocáveis, no espaço da cabeça (centro 0,0; meia-largura ~98). */

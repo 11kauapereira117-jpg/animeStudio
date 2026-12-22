@@ -3,6 +3,7 @@ import { Rua, Casario, Ceu, Vulcao, Frente, BrilhoForja } from "../library/backg
 import { Layer } from "./engine/camera";
 import { FolhaAren, FolhaIdades } from "./FolhaAren";
 import { DetalheShort, FichaShort } from "./FolhaCurupira";
+import { FichaCurta } from "./FolhaCurtas";
 import { DUR, E1, Folha, FPS } from "./E1";
 const CAM = { x: 960, y: 540, z: 1 };
 const FolhaAldeia = () => <svg viewBox="0 0 1920 1080" width={1920} height={1080}><Layer cam={CAM} depth={0.1}><Ceu /></Layer><Layer cam={CAM} depth={0.26}><Vulcao f={60} /></Layer><Layer cam={CAM} depth={0.55}><Casario /></Layer><Layer cam={CAM} depth={0.92}><Rua /><BrilhoForja f={60} /></Layer><Layer cam={CAM} depth={1.4}><Frente /></Layer></svg>;
@@ -15,4 +16,6 @@ export const Root = () => (<>
   <Still id="FichaCurupira" component={FichaShort} width={2400} height={1350} defaultProps={{ quem: "curupira" as const }} />
   <Still id="FichaCacador" component={FichaShort} width={2400} height={1350} defaultProps={{ quem: "cacador" as const }} />
   <Still id="DetalheShort" component={DetalheShort} width={2400} height={1350} />
+  <Still id="FichaCrianca" component={FichaCurta} width={2400} height={1350} defaultProps={{ quem: "crianca" as const }} />
+  <Still id="FichaAnchieta" component={FichaCurta} width={2400} height={1350} defaultProps={{ quem: "anchieta" as const }} />
 </>);
