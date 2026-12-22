@@ -105,3 +105,7 @@
 4. Check before showing: open every frame and list problems (overlap, edge cuts, labels inside art, covered characters). Show only when the list is empty, or when the director asks.
 5. Never touch approved work while fixing something else. One change at a time.
 6. Before any full render, show the 10 s hook and wait for "aprovado".
+
+## Reactions (approved rule)
+Do not author body poses for "scared" / "strong". Reactions come from the engine's faces (`src/acting/takes.ts`):
+a close on the face, sweat drops, shake and shine (`react` take + fx). Bodies keep neutral/idle poses.

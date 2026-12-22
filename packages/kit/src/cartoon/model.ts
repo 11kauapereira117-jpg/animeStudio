@@ -362,10 +362,9 @@ export function model(look: CartoonLook, mirror = false, a: CartoonAnatomy = car
     }
     case "sprout": {
       // Early baldness: the bald ring at the back and sides, plus 4 thin hairs growing from the top of the scalp.
-      // (the sides: a thin band hugging the skull just behind the ears, nothing on the crown)
-      const ring = intersect(shell(u * 0.06), ellipsoid([0, hy - u * 0.02, -u * 0.6], [u * 1.15, u * 0.16, u * 0.55]), (x, yy, z) => z + u * 0.25);
+      // (no side band: early baldness reads as the 4 hairs alone)
       const hairs = [-0.2, -0.06, 0.08, 0.22].map((x, i) => capsule([x * u, hy - u * 0.98, u * 0.12], [x * u * 1.3 + (i % 2 ? 1 : -1) * u * 0.05, hy - u * 1.22, u * 0.18], u * 0.03, u * 0.015));
-      hair = union(ring, ...hairs);
+      hair = union(...hairs);
       break;
     }
     case "tuft": {
