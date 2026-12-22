@@ -20,6 +20,9 @@ importers:
       '@remotion/fonts':
         specifier: 4.0.551
         version: 4.0.551(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@remotion/motion-blur':
+        specifier: 4.0.551
+        version: 4.0.551(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@remotion/renderer':
         specifier: 4.0.551
         version: 4.0.551(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -413,6 +416,12 @@ packages:
 
   '@remotion/media@4.0.551':
     resolution: {integrity: sha512-aGFX1GKiqHI8cS1VICK9BE2LuYpMEY6/XGVOoLrBozDKQJ4t3aOD5dyia0XHOAwFXaWKdGWuSnQK7gmB/qEPjA==}
+    peerDependencies:
+      react: '>=16.8.0'
+      react-dom: '>=16.8.0'
+
+  '@remotion/motion-blur@4.0.551':
+    resolution: {integrity: sha512-rSbgVMJJ8yQQ4D5XWdF1coxnOrCxIaymkgHMD6pNuq5fjJSfLmc2xQR1IIgLXzW4EzI916Ctpbb/FHNSIgLWTw==}
     peerDependencies:
       react: '>=16.8.0'
       react-dom: '>=16.8.0'
@@ -1884,6 +1893,12 @@ snapshots:
       react-dom: 19.3.1(react@19.3.1)
       remotion: 4.0.551(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       zod: 4.6.7
+
+  '@remotion/motion-blur@4.0.551(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+    dependencies:
+      react: 19.3.1
+      react-dom: 19.3.1(react@19.3.1)
+      remotion: 4.0.551(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
 
   '@remotion/openai-whisper@4.0.551':
     dependencies:

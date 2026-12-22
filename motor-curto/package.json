@@ -13,6 +13,7 @@
     "@remotion/bundler": "4.0.551",
     "@remotion/cli": "4.0.551",
     "@remotion/fonts": "4.0.551",
+    "@remotion/motion-blur": "4.0.551",
     "@remotion/renderer": "4.0.551",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",

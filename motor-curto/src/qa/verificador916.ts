@@ -6,7 +6,7 @@ import { FAIXA_BARRA, FPS, H, SEGURA, W, type Caixa } from "../formato";
 import type { MedidasCabeca } from "../rig/Actor";
 import { ANCHORS, type Anchor, type Pose } from "../rig/anchors";
 
-export const REGRAS = ["ancora", "rosto-fora-da-area-segura", "legenda-sobre-rosto", "legenda-sobre-corpo", "barra-tapada", "legenda-fora-da-area-segura", "personagem-cortado", "plano-parado", "planos-iguais", "dois-olhos", "fundo-pobre"] as const;
+export const REGRAS = ["ancora", "rosto-fora-da-area-segura", "legenda-sobre-rosto", "legenda-sobre-corpo", "barra-tapada", "legenda-fora-da-area-segura", "personagem-cortado", "plano-parado", "planos-iguais", "dois-olhos", "fundo-pobre", "camera-agitada"] as const;
 export type Regra = (typeof REGRAS)[number];
 export interface Problema { regra: Regra; plano: string; f0: number; f1: number; detalhe: string }
 export const PARADO_S = 2.5;
@@ -69,6 +69,15 @@ export function verificar(c: Cena): Problema[] {
   }
   if (out.length) return out; // sem âncora não há o que medir
 
+  if (c.calma) {
+    const anda = c.planos.map((p, i) => { const fim = (c.planos[i + 1]?.f0 ?? c.dur) - 1, a = camDoPlano(p, p.f0), b = camDoPlano(p, fim), s = (fim - p.f0) / FPS; return { zoom: (Math.abs(b.z / a.z - 1) * 100) / s, pan: Math.hypot(b.x - a.x, b.y - a.y) }; });
+    anda.forEach((m, i) => {
+      const p = c.planos[i]!;
+      if (m.zoom > 0.05 && (m.zoom < 2.9 || m.zoom > 6.1)) acusa("camera-agitada", p.id, p.f0, `zoom de ${m.zoom.toFixed(1)}% por segundo (o certo é 3 a 6)`);
+      if (m.pan > W * 0.08) acusa("camera-agitada", p.id, p.f0, "pan longo demais");
+      if ((m.zoom > 0.05 || m.pan > 1) && anda.slice(Math.max(0, i - 3), i).some((q) => q.zoom > 0.05 || q.pan > 1)) acusa("camera-agitada", p.id, p.f0, "mais de 1 plano com câmera andando em 4");
+    });
+  }
   c.planos.forEach((p, i) => {
     const fim = c.planos[i + 1]?.f0 ?? c.dur, jan = Math.round(PARADO_S * FPS);
     const quadros = Array.from({ length: Math.max(0, fim - p.f0) }, (_, j) => { const f = p.f0 + j, cam = camDoPlano(p, f); return { f, cam, at: p.atores.map((a) => medir(a, f, cam, p.incl)) }; });
