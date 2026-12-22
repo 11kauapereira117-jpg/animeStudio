@@ -1,12 +1,12 @@
 /** VERIFICADOR 9:16. Lê a descrição da cena e mede todo quadro, sem renderizar. Só geometria: não enxerga pixel. */
-import { camAt, project, type Cam } from "../engine/camera";
-import { poseKeyEm, type AtorCena, type Cena, type Plano } from "../engine/cena";
+import { project, type Cam } from "../engine/camera";
+import { camDoPlano, inclina, poseKeyEm, type AtorCena, type Cena, type Plano } from "../engine/cena";
 import { caixaLegenda } from "../engine/legenda";
 import { FAIXA_BARRA, FPS, H, SEGURA, W, type Caixa } from "../formato";
 import type { MedidasCabeca } from "../rig/Actor";
 import { ANCHORS, type Anchor, type Pose } from "../rig/anchors";
 
-export const REGRAS = ["ancora", "rosto-fora-da-area-segura", "legenda-sobre-rosto", "legenda-sobre-corpo", "barra-tapada", "legenda-fora-da-area-segura", "personagem-cortado", "plano-parado", "planos-iguais", "dois-olhos"] as const;
+export const REGRAS = ["ancora", "rosto-fora-da-area-segura", "legenda-sobre-rosto", "legenda-sobre-corpo", "barra-tapada", "legenda-fora-da-area-segura", "personagem-cortado", "plano-parado", "planos-iguais", "dois-olhos", "fundo-pobre"] as const;
 export type Regra = (typeof REGRAS)[number];
 export interface Problema { regra: Regra; plano: string; f0: number; f1: number; detalhe: string }
 export const PARADO_S = 2.5;
@@ -35,11 +35,11 @@ export function olhosEscondidos(pose: Pose, m: MedidasCabeca, turn = 0): string 
   return null;
 }
 
-function medir(a: AtorCena, f: number, cam: Cam) {
+function medir(a: AtorCena, f: number, cam: Cam, incl = 0) {
   const k = poseKeyEm(a, f), pose = a.def.poses[k.pose];
   if (!pose) throw new Error(`${a.def.id}: pose "${k.pose}" não existe`);
   const m = a.def.medidas ?? MEDIDAS, s = a.s ?? 1, turn = a.face(f).turn ?? 0;
-  const tela = ([x, y]: P): P => project(cam, a.x + s * x, a.y + s * y);
+  const tela = ([x, y]: P): P => inclina(project(cam, a.x + s * x, a.y + s * y), incl);
   const cab = pose.anchors.cabeca, mundo = (c: Caixa) => caixaDe(cantos(c).map(([x, y]) => tela(daAncora(cab, x, y))));
   const olhos = olhosDe(pose, m, turn).map(tela) as [P, P];
   const pt = (n: (typeof ANCHORS)[number], folga: number) => { const [x, y] = tela([pose.anchors[n].x, pose.anchors[n].y]), g = folga * s * cam.z; return { x0: x - g, y0: y - g, x1: x + g, y1: y + g }; };
@@ -71,7 +71,11 @@ export function verificar(c: Cena): Problema[] {
 
   c.planos.forEach((p, i) => {
     const fim = c.planos[i + 1]?.f0 ?? c.dur, jan = Math.round(PARADO_S * FPS);
-    const quadros = Array.from({ length: Math.max(0, fim - p.f0) }, (_, j) => { const f = p.f0 + j, cam = camAt(p.cam, f); return { f, cam, at: p.atores.map((a) => medir(a, f, cam)) }; });
+    const quadros = Array.from({ length: Math.max(0, fim - p.f0) }, (_, j) => { const f = p.f0 + j, cam = camDoPlano(p, f); return { f, cam, at: p.atores.map((a) => medir(a, f, cam, p.incl)) }; });
+    if (p.objetos) {
+      if (p.objetos.length < 6 || p.objetos.length > 10) acusa("fundo-pobre", p.id, p.f0, `${p.objetos.length} elementos (o certo é 6 a 10)`);
+      if (!p.objetos.some((o) => o.entra !== undefined && o.entra >= p.f0 && o.entra < fim)) acusa("fundo-pobre", p.id, p.f0, "sem novidade entrando no plano");
+    }
     for (const q of quadros) {
       const legs = c.legendas.filter((l) => q.f >= l.f0 && q.f < l.f1).map(caixaLegenda);
       for (const l of legs) if (!dentro(l, SEGURA)) acusa("legenda-fora-da-area-segura", p.id, q.f, "legenda");
@@ -103,7 +107,7 @@ export function verificar(c: Cena): Problema[] {
     if (ant && quadros.length) {
       const elenco = (x: Plano) => x.atores.map((a) => a.def.id).sort().join("+");
       if (elenco(ant) === elenco(p) && ant.fundo === p.fundo) {
-        const camA = camAt(ant.cam, p.f0 - 1), A = ant.atores.map((a) => medir(a, p.f0 - 1, camA)), B = quadros[0]!.at;
+        const camA = camDoPlano(ant, p.f0 - 1), A = ant.atores.map((a) => medir(a, p.f0 - 1, camA, ant.incl)), B = quadros[0]!.at;
         const igual = p.atores.length > 0 && p.atores.every((x, n) => {
           const o = ant.atores.findIndex((y) => y.def.id === x.def.id), u = A[o]!.rosto, v = B[n]!.rosto, hu = u.y1 - u.y0, hv = v.y1 - v.y0;
           return Math.abs(hu / hv - 1) < 0.15 && Math.hypot(u.x0 + u.x1 - v.x0 - v.x1, u.y0 + u.y1 - v.y0 - v.y1) / 2 < W * 0.12;

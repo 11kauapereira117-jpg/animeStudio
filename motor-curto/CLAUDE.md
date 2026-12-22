@@ -12,4 +12,4 @@ Motor de vídeo curto vertical 9:16, 1080x1920, 24 fps. Nasceu de uma cópia do 
 10. Assinaturas: Nilo = fones coral no pescoço; Dália = flor no cabelo e pinta; os dois = fio vermelho no pulso.
 11. Teste em 540x960; 1080x1920 só no fim.
 12. Antes de todo render e todo commit: `pnpm typecheck && pnpm qa` (trava, elenco, prova do verificador e verificador 9:16). Cena que vai a render tem que estar em `src/cenas/index.ts`.
-Estado: itens 1 a 3 prontos. Nilo e Dália APROVADOS e travados em `library/characters/`. Teste de 10 s `confia` (1ª versão da barra de confiança, faíscas, vinheta e sala) AGUARDANDO APROVAÇÃO. Chuva e os outros efeitos do item 6 não começados.
+Estado: itens 1 a 3 prontos. Nilo e Dália APROVADOS e travados em `library/characters/`. Testes de 10 s `confia` (simples) e `confia2` (7 planos, cenário rico, barra que racha, glitch, chuva, legenda por palavra) AGUARDANDO APROVAÇÃO: barra, cenários e objetos ainda fora da trava.

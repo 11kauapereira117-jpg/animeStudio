@@ -20,6 +20,7 @@ const casos: [string, Regra[], Cena][] = [
   ["cabeça de lado", ["dois-olhos"], cena((c) => { const p = c.planos[P.close]!; p.atores = p.atores.map((a) => soPose(a, () => ({ cabecaDeLado: true }))); })],
   ["mão na frente do olho", ["dois-olhos"], cena((c) => { const p = c.planos[P.close]!; p.atores = p.atores.map((a) => soPose(a, (q) => ({ anchors: { ...q.anchors, maoD: { ...q.anchors.cabeca, x: q.anchors.cabeca.x + 10 } } }))); })],
   ["um personagem tapa o outro", ["dois-olhos"], cena((c) => { const p = c.planos[P.aberto]!; p.atores[1]!.x = p.atores[0]!.x + 20; })],
+  ["plano com 3 objetos e sem novidade", ["fundo-pobre"], cena((c) => { c.planos[P.close]!.objetos = [1, 2, 3].map((x) => ({ t: "vela", x, y: 0, d: 0.5 })); })],
   ["pose sem âncora", ["ancora"], cena((c) => { const p = c.planos[P.close]!; p.atores = p.atores.map((a) => soPose(a, (q) => ({ anchors: { ...q.anchors, peito: undefined } }))); })],
 ];
 let ruim = 0; const vistas = new Set<Regra>();

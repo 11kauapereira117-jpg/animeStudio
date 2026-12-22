@@ -12,6 +12,8 @@
 - **Trava:** `npx tsx src/qa/trava.ts`. `trava.ts aprovar <arquivo>` só depois do "aprovado" do diretor.
 - **Voz de teste:** `tools/voz_teste.py` (local e gratuita). Sons e mix: `tools/sons_confia.py`.
 - **Teste de 10 s:** `src/cenas/confia.ts`. Fundos: `src/scenes/sala.tsx`.
+- **Versão com edição:** `src/cenas/confia2.ts`. Objetos em `src/scenes/objetos.tsx`, montagem e coisas voando em `src/scenes/noite.tsx`, sons em `tools/sons_confia2.py`.
+- **Plano rico:** `objetos` (6 a 10, com profundidade `d` e `entra` para o pop), `luz`, `voa`, `tremor`, `incl` (de baixo ou de cima).
 - **Barra de confiança:** `src/engine/barra.tsx`. Na cena: `barra: [{ f: 0, v: 60 }, { f: 138, v: 40 }]`.
 
 ## Verificador 9:16 (`src/qa/verificador916.ts`)
@@ -26,6 +28,7 @@
 | plano-parado | mais de 2,5 s sem trocar pose e com a câmera andando menos de 2% da largura |
 | planos-iguais | corte com mesmo elenco e fundo, e o mesmo tipo ou o mesmo enquadramento |
 | dois-olhos | cabeça de lado, mão ou outro personagem na frente do olho, olho fora do quadro |
+| fundo-pobre | plano com `objetos` fora de 6 a 10, ou sem novidade entrando |
 | ancora | pose sem alguma das 7 âncoras |
 
 Ele mede geometria, não pixel: cabelo ou objeto cobrindo o olho só aparece olhando o quadro.
