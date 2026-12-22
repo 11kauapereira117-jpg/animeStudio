@@ -105,74 +105,34 @@
    "pacing": false,
    "actors": {
     "cab": {
-     "x": 380,
+     "x": 540,
      "facing": "right",
      "view": "q24",
-     "emotion": "determined",
+     "emotion": "happy",
      "life": true,
      "character": "cabeluda"
     }
    },
-   "objects": {
-    "cam": {
-     "kind": "caminhao",
-     "x": 560,
-     "y": 930,
-     "scale": 0.62,
-     "z": 0.4
-    }
-   },
+   "objects": {},
    "beats": [
     {
-     "at": "+0",
-     "do": "clip",
-     "clip": "cheer",
-     "until": "end",
-     "actor": "cab"
-    },
-    {
-     "at": "+0",
-     "do": "fx",
-     "fx": "speedLines",
-     "frames": 16,
-     "actor": "cab"
-    },
-    {
-     "at": "+0",
-     "do": "sfx",
-     "sound": "syn_boom",
-     "volume": 0.5
-    },
-    {
-     "at": "+0.6",
-     "do": "obj",
-     "object": "cam",
-     "to": [
-      560,
-      905
-     ],
-     "dur": 0.4,
-     "ease": "inOut"
-    },
-    {
-     "at": "+0.3",
+     "at": "+0.2",
      "do": "fx",
      "fx": "shine",
      "frames": 20,
      "actor": "cab"
     },
     {
-     "at": "+0.6",
+     "at": "+0",
      "do": "sfx",
-     "sound": "syn_boom",
-     "volume": 0.35
+     "sound": "syn_whoosh",
+     "volume": 0.3
     },
     {
-     "at": "+1.05",
-     "do": "emotion",
-     "value": "calm",
-     "dur": 0.1,
-     "actor": "cab"
+     "at": "+1.4",
+     "do": "sfx",
+     "sound": "syn_pop",
+     "volume": 0.35
     }
    ],
    "camera": [
@@ -180,46 +140,39 @@
      "at": "+0",
      "move": "cut",
      "target": [
-      460,
-      1180
+      540,
+      1242
      ],
      "zoom": 2.3,
-     "offset": [
-      0,
-      140
-     ],
      "lag": 0
     },
     {
      "at": "+0.05",
      "move": "track",
      "target": [
-      480,
-      1120
+      540,
+      1242
      ],
-     "zoom": 2.45,
-     "offset": [
-      0,
-      140
-     ]
+     "zoom": 2.46
     },
     {
-     "at": "+1.05",
+     "at": "+1.4",
      "move": "cut",
-     "target": "cab.head",
-     "zoom": 2.8,
+     "target": [
+      540,
+      1250
+     ],
+     "zoom": 1.25,
      "lag": 0
     },
     {
-     "at": "+1.1",
+     "at": "+1.45",
      "move": "track",
-     "target": "cab.head",
-     "zoom": 2.95
-    },
-    {
-     "at": "+0",
-     "shake": 5,
-     "frames": 8
+     "target": [
+      540,
+      1250
+     ],
+     "zoom": 1.34
     }
    ],
    "captions": "low"
@@ -228,11 +181,11 @@
    "id": "s02",
    "start": "c2",
    "end": "c3",
-   "set": "rua",
+   "set": "praca_d",
    "pacing": false,
    "actors": {
     "barbeiro": {
-     "x": 560,
+     "x": 540,
      "facing": "left",
      "view": "q24",
      "emotion": "scared",
@@ -240,16 +193,9 @@
     }
    },
    "objects": {
-    "cela": {
-     "kind": "cela",
-     "x": 560,
-     "y": 1600,
-     "scale": 1.15,
-     "z": 0.6
-    },
     "ano": {
      "kind": "onomaF",
-     "x": 560,
+     "x": 540,
      "y": 900,
      "scale": 0.4,
      "z": 9,
@@ -265,28 +211,23 @@
      "actor": "barbeiro"
     },
     {
-     "at": "+0.3",
-     "do": "obj",
-     "object": "cela",
-     "to": [
-      -700,
-      1600
-     ],
-     "scale": 1.6,
-     "dur": 0.7,
-     "ease": "in"
-    },
-    {
      "at": "+0.1",
      "do": "sfx",
      "sound": "stamp",
-     "volume": 0.5
+     "volume": 0.45
     },
     {
-     "at": "+0.2",
+     "at": "+1.5",
+     "do": "fx",
+     "fx": "flash2",
+     "frames": 2,
+     "actor": "barbeiro"
+    },
+    {
+     "at": "+1.5",
      "do": "sfx",
-     "sound": "syn_whoosh",
-     "volume": 0.35
+     "sound": "syn_pop",
+     "volume": 0.4
     }
    ],
    "camera": [
@@ -294,74 +235,39 @@
      "at": "+0",
      "move": "cut",
      "target": [
-      560,
-      1220
+      540,
+      1250
      ],
-     "zoom": 1.6,
+     "zoom": 1.4,
      "lag": 0
     },
     {
      "at": "+0.05",
      "move": "track",
      "target": [
-      560,
-      1200
+      540,
+      1250
      ],
-     "zoom": 2.2
+     "zoom": 1.5
     },
     {
-     "at": "+1.2",
+     "at": "+1.5",
      "move": "cut",
      "target": [
-      600,
-      1180
+      540,
+      1230
      ],
-     "zoom": 2.7,
-     "offset": [
-      0,
-      120
-     ],
+     "zoom": 2.5,
      "lag": 0
     },
     {
-     "at": "+1.25",
+     "at": "+1.55",
      "move": "track",
      "target": [
-      580,
-      1170
+      540,
+      1324
      ],
-     "zoom": 2.85,
-     "offset": [
-      0,
-      120
-     ]
-    },
-    {
-     "at": "+2.3",
-     "move": "cut",
-     "target": [
-      480,
-      1300
-     ],
-     "zoom": 1.9,
-     "offset": [
-      0,
-      -110
-     ],
-     "lag": 0
-    },
-    {
-     "at": "+2.35",
-     "move": "track",
-     "target": [
-      500,
-      1280
-     ],
-     "zoom": 2.0,
-     "offset": [
-      0,
-      -110
-     ]
+     "zoom": 2.68
     }
    ],
    "captions": "low"
@@ -370,22 +276,21 @@
    "id": "s03",
    "start": "c3",
    "end": "c4",
-   "set": "rua",
+   "set": "praca_d",
    "pacing": false,
    "actors": {
-    "cli": {
+    "paiK": {
      "x": 540,
      "facing": "right",
-     "view": "q50",
+     "view": "q24",
      "emotion": "fuming",
-     "life": true,
-     "character": "extra40"
+     "life": true
     }
    },
    "objects": {
     "rg": {
      "kind": "onomaF",
-     "x": 560,
+     "x": 600,
      "y": 1000,
      "scale": 0.4,
      "z": 9,
@@ -398,83 +303,55 @@
      "do": "emotion",
      "value": "fuming",
      "dur": 0.08,
-     "actor": "cli"
+     "actor": "paiK"
     },
     {
-     "at": "+0.5",
+     "at": "+0.4",
      "do": "emotion",
      "value": "gape",
      "dur": 0.08,
-     "actor": "cli"
+     "actor": "paiK"
     },
     {
-     "at": "+1.0",
+     "at": "+0.8",
      "do": "emotion",
      "value": "surprised",
      "dur": 0.08,
-     "actor": "cli"
+     "actor": "paiK"
     },
     {
-     "at": "+1.5",
+     "at": "+1.2",
      "do": "emotion",
      "value": "angry",
      "dur": 0.08,
-     "actor": "cli"
-    },
-    {
-     "at": "+2.0",
-     "do": "emotion",
-     "value": "scared",
-     "dur": 0.08,
-     "actor": "cli"
-    },
-    {
-     "at": "+2.5",
-     "do": "emotion",
-     "value": "fuming",
-     "dur": 0.08,
-     "actor": "cli"
+     "actor": "paiK"
     },
     {
      "at": "+0",
      "do": "fx",
      "fx": "flash2",
      "frames": 2,
-     "actor": "cli"
+     "actor": "paiK"
     },
     {
-     "at": "+0.5",
+     "at": "+0.4",
      "do": "fx",
      "fx": "wideEyes",
      "frames": 10,
-     "actor": "cli"
+     "actor": "paiK"
     },
     {
-     "at": "+1.0",
+     "at": "+0.8",
      "do": "fx",
      "fx": "sweat",
      "frames": 12,
-     "actor": "cli"
-    },
-    {
-     "at": "+1.5",
-     "do": "fx",
-     "fx": "vein",
-     "frames": 14,
-     "actor": "cli"
-    },
-    {
-     "at": "+2.0",
-     "do": "fx",
-     "fx": "faceSweat",
-     "frames": 14,
-     "actor": "cli"
+     "actor": "paiK"
     },
     {
      "at": "+0.05",
      "do": "sfx",
      "sound": "syn_pop",
-     "volume": 0.5
+     "volume": 0.45
     }
    ],
    "camera": [
@@ -482,60 +359,39 @@
      "at": "+0",
      "move": "cut",
      "target": [
-      560,
-      1180
+      600,
+      1264
      ],
-     "zoom": 3.0,
+     "zoom": 1.9,
      "lag": 0
     },
     {
-     "at": "+0.5",
-     "move": "punch",
-     "target": "cli.head",
-     "zoom": 3.25
-    },
-    {
-     "at": "+1.0",
-     "move": "punch",
-     "target": "cli.head",
-     "zoom": 3.4
-    },
-    {
-     "at": "+1.5",
-     "move": "punch",
-     "target": "cli.head",
-     "zoom": 3.1
-    },
-    {
-     "at": "+2.0",
-     "move": "punch",
-     "target": "cli.head",
-     "zoom": 3.25
-    },
-    {
-     "at": "+2.5",
-     "move": "punch",
-     "target": "cli.head",
-     "zoom": 3.4
+     "at": "+0.05",
+     "move": "track",
+     "target": [
+      600,
+      1264
+     ],
+     "zoom": 2.0
     },
     {
      "at": "+1.20",
      "move": "cut",
      "target": [
-      630,
-      1140
+      670,
+      1224
      ],
-     "zoom": 3.9,
+     "zoom": 2.47,
      "lag": 0
     },
     {
      "at": "+1.25",
      "move": "track",
      "target": [
-      595,
-      1180
+      635,
+      1264
      ],
-     "zoom": 4.17
+     "zoom": 2.64
     }
    ],
    "captions": "low"
@@ -548,79 +404,43 @@
    "pacing": false,
    "actors": {
     "cab": {
-     "x": 430,
+     "x": 470,
      "facing": "right",
      "view": "q24",
-     "emotion": "happy",
+     "emotion": "determined",
      "life": true,
      "character": "cabeluda"
-    },
-    "cac": {
-     "x": 820,
-     "facing": "left",
-     "view": "q24",
-     "emotion": "excited",
-     "life": true,
-     "character": "cacheada"
-    },
-    "fan": {
-     "x": 640,
-     "facing": "left",
-     "view": "q24",
-     "emotion": "excited",
-     "life": true,
-     "character": "extra22"
     }
    },
    "objects": {
-    "cam": {
-     "kind": "caminhao",
-     "x": 440,
-     "y": 860,
-     "scale": 0.6,
-     "z": 0.4
-    },
-    "tz": {
-     "kind": "shihtzu",
-     "x": 1000,
-     "y": 1600,
-     "scale": 0.45,
-     "z": -0.4
+    "tk": {
+     "kind": "truckP",
+     "x": 760,
+     "y": 1560,
+     "scale": 0.48,
+     "z": -0.3
     }
    },
    "beats": [
     {
-     "at": "+0",
+     "at": "+0.3",
      "do": "clip",
      "clip": "pointUp",
      "until": "end",
      "actor": "cab"
     },
     {
-     "at": "+0",
-     "do": "clip",
-     "clip": "cheer",
-     "until": "end",
-     "actor": "cac"
+     "at": "+0.3",
+     "do": "fx",
+     "fx": "shine",
+     "frames": 16,
+     "actor": "cab"
     },
     {
-     "at": "+0",
+     "at": "+0.3",
      "do": "sfx",
-     "sound": "whoosh_up",
-     "volume": 0.35
-    },
-    {
-     "at": "+0.4",
-     "do": "clip",
-     "clip": "slipFaceplant",
-     "until": "end",
-     "actor": "fan"
-    },
-    {
-     "at": "+0.6",
-     "do": "sfx",
-     "sound": "syn_pop",
-     "volume": 0.4
+     "sound": "syn_boom",
+     "volume": 0.3
     }
    ],
    "camera": [
@@ -628,52 +448,39 @@
      "at": "+0",
      "move": "cut",
      "target": [
-      540,
-      1150
+      620,
+      1280
      ],
-     "zoom": 1.05,
-     "offset": [
-      0,
-      -100
-     ],
+     "zoom": 1.3,
      "lag": 0
     },
     {
      "at": "+0.05",
      "move": "track",
      "target": [
-      600,
-      1170
+      620,
+      1280
      ],
-     "zoom": 1.15,
-     "offset": [
-      0,
-      -100
-     ]
+     "zoom": 1.39
     },
     {
-     "at": "+1.15",
+     "at": "+1.5",
      "move": "cut",
      "target": [
-      640,
-      1300
+      410,
+      1246
      ],
-     "zoom": 1.9,
+     "zoom": 2.2,
      "lag": 0
     },
     {
-     "at": "+2.0",
-     "move": "cut",
+     "at": "+1.55",
+     "move": "track",
      "target": [
-      440,
-      1100
+      410,
+      1246
      ],
-     "zoom": 1.5,
-     "offset": [
-      0,
-      120
-     ],
-     "lag": 0
+     "zoom": 2.35
     }
    ],
    "captions": "low"

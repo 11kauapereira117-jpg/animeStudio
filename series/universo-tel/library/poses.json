@@ -1,0 +1,12 @@
+{
+  "_doc": "Approved poses per library character (from its approved sheet). walk/talk/blink/head turns are always allowed. A new pose needs an isolated sheet first.",
+  "_always": ["walk", "talk", "idle", "blink"],
+  "kevin": ["wave", "cheer", "scared"],
+  "kevinU": ["wave", "cheer", "scared"],
+  "juliaC": ["wave", "cheer"],
+  "juliaS": ["wave", "cheer"],
+  "juliaB": ["wave", "cheer"],
+  "enzo": ["wave", "cheer"],
+  "cabeluda": ["pointUp"],
+  "paiK": [], "maeK": [], "barbeiro": [], "presidente": [], "presCareca": [], "locutor": []
+}

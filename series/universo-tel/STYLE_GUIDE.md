@@ -110,3 +110,14 @@
 Do not author body poses for "scared" / "strong". Reactions come from the engine's faces (`src/acting/takes.ts`):
 a close on the face, sweat drops, shake and shine (`react` take + fx). Bodies keep neutral/idle poses.
 7. At most 2 new elements per episode; everything else comes from `library/`. If more than 2 are needed, ask the director first.
+## 4d. ZERO BUG (director, applies to every episode from now on)
+Goal: clean videos with no visual error; if a scene is not clean, CUT or SIMPLIFY it, never force it.
+1. Only the approved library (characters, sets). Nothing new mid-episode.
+2. At most 2 characters per scene. No crowds.
+3. Allowed motion: walk, turn head, talk, blink, simple arm gesture, slow camera push/pull.
+4. Forbidden: lifting/carrying big objects, fights, sitting down/standing up, objects held in hands without a test.
+5. Both eyes always visible (hair never covers an eye).
+6. Nothing cut at the frame edge; characters always big enough to read the face.
+7. Captions never over a face.
+8. Before showing: check every frame, list problems, fix 1 round; if still wrong, cut the scene.
+9. 10 s test of the episode first; full render only after approval. 10. Never touch approved work.

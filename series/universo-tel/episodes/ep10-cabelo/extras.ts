@@ -184,7 +184,7 @@ export const ASSETS = { hairMass, hairFrontMass, hairPool, braidRope, kevinHairs
 export const objects = {
   tranca: () => wrap(tranca(900)), trancaLonga: () => wrap(enzoTranca()), cascata: () => wrap(cascata(700)), cascataJulia: () => wrap(cascata(760, "#24161c")), cascataEnzo: () => wrap(cascata(700, "#3a2418")),
   peruca: () => held(peruca()), perucaPres: () => wrap(peruca()), tresFios: () => wrap(tresFios()), pelos: () => wrap(pelos(200, 180)), pernaPeluda: () => wrap(pernaPeluda()), bigode: () => wrap(bigode()),
-  caminhao: () => wrap(caminhao()), parede: () => wrap(parede()), paredeQuebrada: () => wrap(parede(1)), garrafa: () => held(garrafa()), ventilador: () => wrap(ventilador()), frasco: () => held(frasco()),
+  caminhao: () => wrap(caminhao()), truckP: () => wrap(truckSide()), parede: () => wrap(parede()), paredeQuebrada: () => wrap(parede(1)), garrafa: () => held(garrafa()), ventilador: () => wrap(ventilador()), frasco: () => held(frasco()),
   farmacia: () => wrap(farmacia()), cela: () => wrap(cela()), regua: () => wrap(regua()), cartaz: (_i: string, _l: number, l: string) => wrap(cartaz(l)), cadeira: () => wrap(cadeira()), premio: () => wrap(premio()),
   shihtzu: () => wrap(shihtzu()), predio: () => wrap(predio()), onomaF: (_i: string, _l: number, l: string) => wrap(onoma(l)), ringue: () => wrap(ringue()),
 };

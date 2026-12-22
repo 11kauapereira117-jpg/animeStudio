@@ -33,26 +33,20 @@ LIFT = lambda obj, at, dy=-520, dur=0.5: B(at, "obj", object=obj, to=None, dy=dy
 def lift(obj, x, y, at="+0.3", dur=0.5): return B(at, "obj", object=obj, to=[x, y], dur=dur, ease="outBack")
 # ═════ 01 GANCHO — payoff first: one hand under a truck, low close, hair flying (narration from frame 1)
 HAIR = lambda at, n=4: [B(f"+{at + k * 0.3:.2f}", "obj", object="cas", rotation=(4 if k % 2 else -4), dur=0.3, ease="inOut") for k in range(n)]
-shot("c1", "praca", {"cab": A(380, "right", "q24", "determined", character="cabeluda")}, {"cam": O("caminhao", 560, 930, 0.62, z=0.4)},
-     [B("+0", "clip", "cab", clip="cheer", until="end"), B("+0", "fx", "cab", fx="speedLines", frames=16), sfx("+0", "syn_boom", 0.5), B("+0.6", "obj", object="cam", to=[560, 905], dur=0.4, ease="inOut")] + [B("+0.3", "fx", "cab", fx="shine", frames=20), sfx("+0.6", "syn_boom", 0.35), B("+1.05", "emotion", "cab", value="calm", dur=0.1)],
-     [{"at": "+0", "move": "cut", "target": [460, 1180], "zoom": 2.3, "offset": [0, 140], "lag": 0}, {"at": "+0.05", "move": "track", "target": [480, 1120], "zoom": 2.45, "offset": [0, 140]},
-      {"at": "+1.05", "move": "cut", "target": "cab.head", "zoom": 2.8, "lag": 0}, {"at": "+1.1", "move": "track", "target": "cab.head", "zoom": 2.95}] + [shake("+0", 5)])
-# barber: the camera passes through the bars (they slide off the face in < 1 s)
-shot("c2", "rua", {BA: A(560, "left", "q24", "scared")}, {"cela": O("cela", 560, 1600, 1.15, z=0.6), "ano": O("onomaF", 560, 900, 0.4, z=9, label="45 ANOS")},
-     [B("+0.1", "clip", BA, clip="handsOnHead", until="end"), B("+0.3", "obj", object="cela", to=[-700, 1600], scale=1.6, dur=0.7, ease="in"), sfx("+0.1", "stamp", 0.5), sfx("+0.2", "syn_whoosh", 0.35)],
-     [{"at": "+0", "move": "cut", "target": [560, 1220], "zoom": 1.6, "lag": 0}, {"at": "+0.05", "move": "track", "target": [560, 1200], "zoom": 2.2},
-      {"at": "+1.2", "move": "cut", "target": [600, 1180], "zoom": 2.7, "offset": [0, 120], "lag": 0}, {"at": "+1.25", "move": "track", "target": [580, 1170], "zoom": 2.85, "offset": [0, 120]},
-      {"at": "+2.3", "move": "cut", "target": [480, 1300], "zoom": 1.9, "offset": [0, -110], "lag": 0}, {"at": "+2.35", "move": "track", "target": [500, 1280], "zoom": 2.0, "offset": [0, -110]}])
-# the "RÉGUA?!" close: a new face every 0.5 s
-FACES = ["fuming", "gape", "surprised", "angry", "scared", "fuming"]
-shot("c3", "rua", {"cli": A(540, "right", "q50", "fuming", character="extra40")}, {"rg": O("onomaF", 560, 1000, 0.4, z=9, label="RÉGUA?!")},
-     [B(f"+{k * 0.5:.1f}", "emotion", "cli", value=e, dur=0.08) for k, e in enumerate(FACES)] +
-     [B("+0", "fx", "cli", fx="flash2", frames=2), B("+0.5", "fx", "cli", fx="wideEyes", frames=10), B("+1.0", "fx", "cli", fx="sweat", frames=12), B("+1.5", "fx", "cli", fx="vein", frames=14), B("+2.0", "fx", "cli", fx="faceSweat", frames=14), sfx("+0.05", "syn_pop", 0.5)],
-     [{"at": "+0", "move": "cut", "target": [560, 1180], "zoom": 3.0, "lag": 0}] + [{"at": f"+{k * 0.5:.1f}", "move": "punch", "target": "cli.head", "zoom": round(3.1 + 0.15 * (k % 3), 2)} for k in range(1, 6)])
-shot("c4", "praca", {"cab": A(430, "right", "q24", "happy", character="cabeluda"), "cac": A(820, "left", "q24", "excited", character="cacheada"), "fan": A(640, "left", "q24", "excited", character="extra22")}, {"cam": O("caminhao", 440, 860, 0.6, z=0.4), "tz": O("shihtzu", 1000, 1600, 0.45, z=-0.4)},
-     [B("+0", "clip", "cab", clip="pointUp", until="end"), B("+0", "clip", "cac", clip="cheer", until="end"), sfx("+0", "whoosh_up", 0.35)] + [B("+0.4", "clip", "fan", clip="slipFaceplant", until="end"), sfx("+0.6", "syn_pop", 0.4)],
-     [{"at": "+0", "move": "cut", "target": [540, 1150], "zoom": 1.05, "offset": [0, -100], "lag": 0}, {"at": "+0.05", "move": "track", "target": [600, 1170], "zoom": 1.15, "offset": [0, -100]},
-      {"at": "+1.15", "move": "cut", "target": [640, 1300], "zoom": 1.9, "lag": 0}, {"at": "+2.0", "move": "cut", "target": [440, 1100], "zoom": 1.5, "offset": [0, 120], "lag": 0}])
+# ═════ 01 GANCHO (ZERO BUG): library cast only, max 2 per shot, no lifting; slow push-ins
+shot("c1", "praca", {"cab": A(540, "right", "q24", "happy", character="cabeluda")}, None,
+     [B("+0.2", "fx", "cab", fx="shine", frames=20), sfx("+0", "syn_whoosh", 0.3), sfx("+1.4", "syn_pop", 0.35)],
+     [{"at": "+0", "move": "cut", "target": [540, 1242], "zoom": 2.3, "lag": 0}, {"at": "+0.05", "move": "track", "target": [540, 1242], "zoom": 2.46}, {"at": "+1.4", "move": "cut", "target": [540, 1250], "zoom": 1.25, "lag": 0}, {"at": "+1.45", "move": "track", "target": [540, 1250], "zoom": 1.34}])
+shot("c2", "praca_d", {BA: A(540, "left", "q24", "scared")}, {"ano": O("onomaF", 540, 900, 0.4, z=9, label="45 ANOS")},
+     [B("+0.1", "clip", BA, clip="handsOnHead", until="end"), sfx("+0.1", "stamp", 0.45), B("+1.5", "fx", BA, fx="flash2", frames=2), sfx("+1.5", "syn_pop", 0.4)],
+     [{"at": "+0", "move": "cut", "target": [540, 1250], "zoom": 1.4, "lag": 0}, {"at": "+0.05", "move": "track", "target": [540, 1250], "zoom": 1.5}, {"at": "+1.5", "move": "cut", "target": [540, 1230], "zoom": 2.5, "lag": 0}, {"at": "+1.55", "move": "track", "target": [540, 1324], "zoom": 2.68}])
+FACES = ["fuming", "gape", "surprised", "angry"]
+shot("c3", "praca_d", {PA: A(540, "right", "q24", "fuming")}, {"rg": O("onomaF", 600, 1000, 0.4, z=9, label="RÉGUA?!")},
+     [B(f"+{k * 0.4:.1f}", "emotion", PA, value=e, dur=0.08) for k, e in enumerate(FACES)] + [B("+0", "fx", PA, fx="flash2", frames=2), B("+0.4", "fx", PA, fx="wideEyes", frames=10), B("+0.8", "fx", PA, fx="sweat", frames=12), sfx("+0.05", "syn_pop", 0.45)],
+     [{"at": "+0", "move": "cut", "target": [600, 1264], "zoom": 1.9, "lag": 0}, {"at": "+0.05", "move": "track", "target": [600, 1264], "zoom": 2.0}])
+shot("c4", "praca", {"cab": A(470, "right", "q24", "determined", character="cabeluda")}, {"tk": O("truckP", 760, 1560, 0.48, z=-0.3)},
+     [B("+0.3", "clip", "cab", clip="pointUp", until="end"), B("+0.3", "fx", "cab", fx="shine", frames=16), sfx("+0.3", "syn_boom", 0.3)],
+     [{"at": "+0", "move": "cut", "target": [620, 1280], "zoom": 1.3, "lag": 0}, {"at": "+0.05", "move": "track", "target": [620, 1280], "zoom": 1.39}, {"at": "+1.5", "move": "cut", "target": [410, 1246], "zoom": 2.2, "lag": 0}, {"at": "+1.55", "move": "track", "target": [410, 1246], "zoom": 2.35}])
 shot("c5", "escola", {"cac": A(420, "right", "q24", "excited", character="cacheada")}, {"par": O("parede", 720, 1600, 1.0, z=0.2), "pq": O("paredeQuebrada", 720, 1600, 1.0, z=0.2, hidden=True)},
      [B("+0.4", "clip", "cac", clip="push", until="end"), B("+0.75", "obj", object="par", opacity=0, dur=0.02), B("+0.75", "obj", object="pq", opacity=1, dur=0.02), sfx("+0.75", "box_thud", 0.6), B("+0.75", "fx", "cac", fx="dust", frames=18)],
      cut([560, 1330], 1.7) + [shake("+0.75", 7)])
