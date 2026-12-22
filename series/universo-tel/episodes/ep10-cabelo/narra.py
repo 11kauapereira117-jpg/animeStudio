@@ -6,10 +6,10 @@ K = Kokoro(sys.argv[1] + "/kokoro-v1.0.onnx", sys.argv[1] + "/voices-v1.0.bin")
 N, A, P, S = 1.38, 1.5, 1.15, 1.08   # normal, action, punchline set-up, suspense (713 words: Shorts pace)
 # (text, speed, pause after s, voice, pitch semitones)
 L = [
-("Uma mulher com o cabelo na cintura conseguia levantar um caminhão.", A, .2),
 ("Nessa cidade, quanto mais cabelo você tinha, mais forte você era.", N, .25),
 ("E um único barbeiro já tinha sido condenado a quarenta e cinco anos de prisão...", N, .2),
 ("por deixar um homem na régua.", P, .45),
+("Pra você entender, uma mulher com o cabelo na cintura conseguia levantar um caminhão.", A, .2),
 ("Uma criança com cabelo cacheado conseguia derrubar uma parede.", A, .3),
 ("E um calvo precisava pedir ajuda pra abrir uma garrafa de Coca-Cola.", P, .45),
 ("Inclusive, nessa cidade, a coisa mais assustadora que um homem podia encontrar no travesseiro não era uma aranha.", N, .35),
@@ -90,7 +90,7 @@ L = [
 ("Um homem que nunca se depilou na vida...", N, .35),
 ("Ou um cachorro da raça Shih-tzu?", P, .8),
 ]
-sr0, out, cues, t = 24000, [], [], 0.0  # the voice starts on frame 1
+sr0, out, cues, t = 24000, [], [], 0.0
 out.append(np.zeros(int(sr0 * t), np.float32))
 for i, row in enumerate(L):
     txt, sp, pause = row[:3]; sp = sp * 1.25 if sp < 1 else sp; pause *= 0.7; v = row[3] if len(row) > 3 else "pm_alex"; pt = row[4] if len(row) > 4 else 0

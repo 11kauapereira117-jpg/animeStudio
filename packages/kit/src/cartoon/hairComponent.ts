@@ -5,7 +5,7 @@
  * shine band; a spring on the hair bone gives it a light swing when the character moves.
  */
 export type HairLength = "ombro" | "cintura" | "chao" | number;
-export interface HairSpec { type: "liso" | "cacheado" | "tranca" | "coque"; length?: HairLength; color: string; /** liso: also the crown volume and two front locks (default true) */ full?: boolean; /** trança: over the shoulder, in front, in front views */ overShoulder?: boolean }
+export interface HairSpec { type: "liso" | "cacheado" | "tranca" | "coque"; length?: HairLength; color: string; /** liso: also the crown volume and two front locks (default true) */ full?: boolean; /** trança: over the shoulder, in front, in front views */ overShoulder?: boolean; /** liso: the locks start hidden behind the head (no square top) */ tuck?: boolean }
 
 const OL = "#262234";
 const tone = (c: string, k: number) => { const n = parseInt(c.slice(1), 16), f = (v: number) => Math.max(0, Math.min(255, Math.round(k > 1 ? v + (255 - v) * (k - 1) : v * k))); return `#${[(n >> 16) & 255, (n >> 8) & 255, n & 255].map((v) => f(v).toString(16).padStart(2, "0")).join("")}`; };
@@ -44,7 +44,7 @@ export function hairArt(spec: HairSpec, h: HeadFrame, a: number, mirror: boolean
   if (spec.type === "liso") {
     if (spec.full !== false) back += `<ellipse cx="${bx}" cy="${h.top + h.r * 0.95}" rx="${h.r * 1.02}" ry="${h.r * 0.8}" fill="${c}" stroke="${OL}" stroke-width="${sw}"/>`;
     const n = Math.abs(s) > 0.8 ? 3 : 4;
-    for (let k = 0; k < n; k++) { const f = n === 1 ? 0 : -0.5 + k / (n - 1); const y0 = h.top + h.r * 0.9; back += lock(bx + f * W * 0.7, y0, W * 0.48, endY - y0 - (k % 2) * h.r * 0.25, h.r * 0.22 * (k % 2 ? -1 : 1), k * 0.8, k % 2 ? tone(c, 0.86) : c, sw); }
+    for (let k = 0; k < n; k++) { const f = n === 1 ? 0 : -0.5 + k / (n - 1); const y0 = h.top + h.r * (spec.tuck ? 0.45 : 0.9); back += lock(bx + f * W * (spec.tuck ? 0.55 : 0.7), y0, W * 0.48, endY - y0 - (k % 2) * h.r * 0.25, h.r * 0.22 * (k % 2 ? -1 : 1), k * 0.8, k % 2 ? tone(c, 0.86) : c, sw); }
     if (co > 0.35 && spec.full !== false) { const fy = h.top + h.r * 1.25, fl = Math.min(endY - fy, h.shoulder - fy + h.r * 1.4);
       front = lock(h.cx - h.r * 1.0, fy, h.r * 0.34, fl, h.r * 0.08, 0.5, tone(c, 1.05), sw) + lock(h.cx + h.r * 1.0, fy, h.r * 0.34, fl * 0.95, -h.r * 0.08, 1.3, tone(c, 1.05), sw); }
   } else if (spec.type === "cacheado") {

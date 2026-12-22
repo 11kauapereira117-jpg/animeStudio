@@ -58,3 +58,4 @@ maeBanho maeEmp maeMenino maeNamorado maeNoiva cachorro gato + 72 extras (extraN
 4. Check before showing: open every frame and list problems (overlap, edge cuts, labels inside art, covered characters). Show only when the list is empty, or when the director asks.
 5. Never touch approved work while fixing something else. One change at a time.
 6. Before any full render, show the 10 s hook and wait for "aprovado".
+7. At most 2 new elements per episode; everything else comes from `library/`. If more than 2 are needed, ask the director first.

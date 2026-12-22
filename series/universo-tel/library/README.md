@@ -16,3 +16,5 @@ Sheets: `sheets/kevin.png`. Not yet approved: juliaS (bun released, hair "floorL
 - Enzo: `addHair(doc, { type: "tranca", length: "chao", color: "#3a2418", overShoulder: true })`
 - Júlia solta: cast `juliaB` (hair "slick" base) + `addHair(doc, { type: "liso", length: "chao", color: "#24161c", full: false })`
 Sheet: `sheets/enzo-julia-hair.png`.
+- Protagonista (cabeluda): base hair "slick" + `addHair(doc, { type: "liso", length: "chao", color: "#6e3f24", full: false, tuck: true })`; shown in low close-ups (no full-body lift pose). Sheet: `sheets/protagonista.png`.
+Episode cast entries may carry `hair: HairSpec`; `src/episode/build.ts` applies it with `addHair`.

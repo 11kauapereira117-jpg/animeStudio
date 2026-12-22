@@ -30,6 +30,7 @@ import { bakery, cinema, fantasy, pizzeria } from "../interiors5";
 import { plantSteps } from "../acting/walk";
 import { nightTint } from "../night";
 import { authorClip, type ActSpec } from "../acting/author";
+import { addHair } from "@anime-studio/kit";
 import { ninaGasp, ninaLaugh, ninaWave, telLookUp, telNotice, telPhone, telWave } from "../acting/clips";
 import { telShame, telWaveHigh } from "../acting/clips3";
 import { SNEEZE_HIT, sneeze } from "../acting/sneeze";
@@ -208,13 +209,16 @@ export const isAnimal = (c: string) => c in ANIMALS;
 function buildOne(id: string): ToonDoc {
   // (cached on disk between runs: src/perf/charcache.ts)
   const m0 = id.match(/^extra(\d+)$/);
-  return cachedBuild(`char-${id}`, m0 ? extraLook(+m0[1]!) : null, () => buildOneFresh(id));
+  const hair = (CAST as any)[id]?.hair; // episode cast can carry a hair component (kit addHair)
+  return cachedBuild(hair ? `char-${id}-hair` : `char-${id}`, m0 ? extraLook(+m0[1]!) : hair ? { hair, look: (CAST as any)[id].look } : null, () => buildOneFresh(id));
 }
 function buildOneFresh(id: string): ToonDoc {
   if (isAnimal(id)) return buildAnimal(id).doc;
   const m = id.match(/^extra(\d+)$/);
   const b = m ? buildFromLook(extraLook(+m[1]!), "D") : buildCharacter(id as CastId, "D");
   const d = b.doc as Doc;
+  const hair = (CAST as any)[id]?.hair;
+  if (hair) addHair(d as any, hair);
   d.clips.walk = plantSteps(b.doc).clips!.walk;
   // Stage 3: looser ponytail springs (secondary motion)
   if (id === "nina") for (const ph of (d.physics ?? []) as Doc[]) if (ph.type === "spring" && ph.bones?.includes("tail")) Object.assign(ph, { stiffness: 0.2, damping: 0.14, inertia: 1.0 });

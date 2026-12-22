@@ -1,331 +1,331 @@
 1
-00:00:00,000 --> 00:00:02,329
-Uma mulher com o cabelo na cintura conseguia levantar um caminhão.
-
-2
-00:00:02,469 --> 00:00:05,054
+00:00:00,000 --> 00:00:02,585
 Nessa cidade, quanto mais cabelo você tinha, mais forte você era.
 
-3
-00:00:05,229 --> 00:00:08,289
+2
+00:00:02,760 --> 00:00:05,820
 E um único barbeiro já tinha sido condenado a quarenta e cinco anos de prisão...
 
-4
-00:00:08,429 --> 00:00:10,025
+3
+00:00:05,960 --> 00:00:07,556
 por deixar um homem na régua.
 
+4
+00:00:07,871 --> 00:00:10,957
+Pra você entender, uma mulher com o cabelo na cintura conseguia levantar um caminhão.
+
 5
-00:00:10,340 --> 00:00:12,724
+00:00:11,097 --> 00:00:13,480
 Uma criança com cabelo cacheado conseguia derrubar uma parede.
 
 6
-00:00:12,934 --> 00:00:16,661
+00:00:13,690 --> 00:00:17,418
 E um calvo precisava pedir ajuda pra abrir uma garrafa de Coca-Cola.
 
 7
-00:00:16,976 --> 00:00:21,514
+00:00:17,733 --> 00:00:22,270
 Inclusive, nessa cidade, a coisa mais assustadora que um homem podia encontrar no travesseiro não era uma aranha.
 
 8
-00:00:21,759 --> 00:00:23,368
+00:00:22,515 --> 00:00:24,124
 Eram três fios de cabelo.
 
 9
-00:00:23,718 --> 00:00:25,702
+00:00:24,474 --> 00:00:26,459
 Só que existia um pequeno problema.
 
 10
-00:00:25,912 --> 00:00:28,696
+00:00:26,669 --> 00:00:29,452
 O nosso amigo Kevin tinha dezessete anos e já estava ficando calvo.
 
 11
-00:00:28,941 --> 00:00:30,377
+00:00:29,697 --> 00:00:31,133
 O pai dele tentou consolar o menino.
 
 12
-00:00:30,517 --> 00:00:33,139
+00:00:31,273 --> 00:00:33,895
 Relaxa, filho. Na tua idade eu também era assim.
 
 13
-00:00:33,384 --> 00:00:35,285
+00:00:34,140 --> 00:00:36,041
 O Kevin olhou pra cabeça do pai.
 
 14
-00:00:35,530 --> 00:00:36,772
+00:00:36,286 --> 00:00:37,529
 E começou a chorar mais ainda.
 
 15
-00:00:37,087 --> 00:00:38,533
+00:00:37,844 --> 00:00:39,289
 Na escola, a situação era pior.
 
 16
-00:00:38,673 --> 00:00:42,087
+00:00:39,429 --> 00:00:42,843
 O aluno mais forte da sala era o Enzo, um miserável que não cortava o cabelo desde que nasceu.
 
 17
-00:00:42,227 --> 00:00:45,538
+00:00:42,983 --> 00:00:46,294
 Ele tinha uma trança de quatro metros e usava ela pra reservar lugar na fila da merenda.
 
 18
-00:00:45,748 --> 00:00:49,380
+00:00:46,504 --> 00:00:50,136
 E sempre que o Kevin tentava passar, o Enzo levantava ele pela mochila e pendurava no ventilador.
 
 19
-00:00:49,660 --> 00:00:52,014
+00:00:50,416 --> 00:00:52,770
 Um dia, uma menina chamada Júlia resolveu defender o Kevin.
 
 20
-00:00:52,154 --> 00:00:53,175
+00:00:52,910 --> 00:00:53,932
 O Enzo começou a rir.
 
 21
-00:00:53,420 --> 00:00:54,907
+00:00:54,177 --> 00:00:55,663
 Até ela tirar o coque.
 
 22
-00:00:55,257 --> 00:00:56,455
+00:00:56,013 --> 00:00:57,211
 O cabelo da menina chegou no chão.
 
 23
-00:00:56,665 --> 00:00:59,374
+00:00:57,421 --> 00:01:00,131
 O Enzo pediu desculpa até por coisas que ele ainda pretendia fazer.
 
 24
-00:00:59,724 --> 00:01:02,583
+00:01:00,481 --> 00:01:03,340
 Só que naquele mesmo dia, o governo anunciou o campeonato nacional de força.
 
 25
-00:01:02,723 --> 00:01:04,620
+00:01:03,480 --> 00:01:05,376
 O vencedor receberia dez milhões de reais.
 
 26
-00:01:04,830 --> 00:01:06,765
+00:01:05,586 --> 00:01:07,521
 E o Kevin resolveu participar.
 
 27
-00:01:07,010 --> 00:01:09,081
+00:01:07,766 --> 00:01:09,837
 A mãe dele perguntou se ele tinha perdido a cabeça.
 
 28
-00:01:09,291 --> 00:01:11,674
+00:01:10,047 --> 00:01:12,430
 O pai respondeu que, pelo menos, o cabelo ele já tinha perdido.
 
 29
-00:01:12,024 --> 00:01:13,476
+00:01:12,780 --> 00:01:14,232
 Mas o Kevin tinha um plano.
 
 30
-00:01:13,686 --> 00:01:15,445
+00:01:14,442 --> 00:01:16,201
 Primeiro, comprou uma peruca de três metros.
 
 31
-00:01:15,620 --> 00:01:16,879
+00:01:16,376 --> 00:01:17,635
 Tentou levantar uma cadeira.
 
 32
-00:01:17,089 --> 00:01:18,023
+00:01:17,845 --> 00:01:18,779
 Não conseguiu.
 
 33
-00:01:18,338 --> 00:01:20,859
+00:01:19,094 --> 00:01:21,615
 Depois, passou cinco litros de produto pra crescimento capilar.
 
 34
-00:01:21,069 --> 00:01:22,478
+00:01:21,825 --> 00:01:23,234
 Cresceu uma sobrancelha.
 
 35
-00:01:22,723 --> 00:01:23,830
+00:01:23,479 --> 00:01:24,586
 E só de um lado.
 
 36
-00:01:24,180 --> 00:01:26,739
+00:01:24,936 --> 00:01:27,495
 Desesperado, ele procurou o único barbeiro clandestino da cidade.
 
 37
-00:01:26,879 --> 00:01:29,912
+00:01:27,635 --> 00:01:30,668
 Um velho completamente careca, que morava escondido embaixo de uma farmácia.
 
 38
-00:01:30,122 --> 00:01:32,060
+00:01:30,878 --> 00:01:32,816
 O velho ouviu a história do Kevin e começou a rir.
 
 39
-00:01:32,235 --> 00:01:35,595
+00:01:32,991 --> 00:01:36,352
 Quem foi que te disse que o cabelo precisava estar na cabeça?
 
 40
-00:01:35,875 --> 00:01:37,509
+00:01:36,632 --> 00:01:38,265
 O Kevin ficou olhando pra ele.
 
 41
-00:01:37,754 --> 00:01:39,588
+00:01:38,510 --> 00:01:40,344
 Até que o velho levantou a calça.
 
 42
-00:01:39,868 --> 00:01:41,837
+00:01:40,624 --> 00:01:42,593
 A perna daquele homem parecia a Floresta Amazônica.
 
 43
-00:01:42,047 --> 00:01:44,061
+00:01:42,803 --> 00:01:44,817
 E com apenas um dedo, ele levantou a farmácia inteira.
 
 44
-00:01:44,376 --> 00:01:48,854
+00:01:45,132 --> 00:01:49,610
 Foi aí que o Kevin descobriu que o governo escondia uma informação da população.
 
 45
-00:01:49,064 --> 00:01:51,006
+00:01:49,820 --> 00:01:51,762
 Qualquer pelo do corpo dava força.
 
 46
-00:01:51,286 --> 00:01:54,807
+00:01:52,042 --> 00:01:55,564
 E sabe quem era o dono da maior empresa de depilação do país?
 
 47
-00:01:55,122 --> 00:01:56,495
+00:01:55,879 --> 00:01:57,251
 O próprio presidente.
 
 48
-00:01:56,845 --> 00:01:59,320
+00:01:57,601 --> 00:02:00,077
 No dia do campeonato, o Enzo apareceu com sete metros de cabelo.
 
 49
-00:01:59,460 --> 00:02:00,494
+00:02:00,217 --> 00:02:01,250
 A Júlia apareceu com nove.
 
 50
-00:02:00,669 --> 00:02:04,648
+00:02:01,425 --> 00:02:05,405
 E o Kevin apareceu de chinelo, bermuda e uma entrada na cabeça que já dava pra estacionar uma moto.
 
 51
-00:02:04,928 --> 00:02:05,985
+00:02:05,685 --> 00:02:06,741
 Todo mundo começou a rir.
 
 52
-00:02:06,195 --> 00:02:08,028
+00:02:06,951 --> 00:02:08,784
 Até o Kevin tirar a camiseta.
 
 53
-00:02:08,343 --> 00:02:11,488
+00:02:09,099 --> 00:02:12,244
 O narrador do campeonato perguntou quem tinha autorizado a entrada de um urso.
 
 54
-00:02:11,838 --> 00:02:12,566
+00:02:12,594 --> 00:02:13,322
 A luta começou.
 
 55
-00:02:12,706 --> 00:02:14,038
+00:02:13,462 --> 00:02:14,794
 O Enzo tentou levantar o Kevin.
 
 56
-00:02:14,143 --> 00:02:14,784
+00:02:14,899 --> 00:02:15,540
 Não conseguiu.
 
 57
-00:02:14,924 --> 00:02:15,694
+00:02:15,680 --> 00:02:16,450
 Tentou empurrar.
 
 58
-00:02:15,799 --> 00:02:16,440
+00:02:16,555 --> 00:02:17,196
 Não conseguiu.
 
 59
-00:02:16,650 --> 00:02:19,854
+00:02:17,406 --> 00:02:20,610
 O Kevin simplesmente pegou o Enzo pela trança e começou a usar ele de corda de pular.
 
 60
-00:02:20,064 --> 00:02:21,224
+00:02:20,820 --> 00:02:21,980
 A arquibancada foi à loucura.
 
 61
-00:02:21,504 --> 00:02:25,125
+00:02:22,260 --> 00:02:25,882
 Mas antes que o Kevin recebesse o prêmio, o presidente apareceu e mandou desclassificar o menino.
 
 62
-00:02:25,265 --> 00:02:27,111
+00:02:26,022 --> 00:02:27,867
 Segundo ele, aquilo era uma vantagem injusta.
 
 63
-00:02:27,321 --> 00:02:29,423
+00:02:28,077 --> 00:02:30,179
 Foi quando o velho barbeiro entrou na arena e perguntou:
 
 64
-00:02:29,563 --> 00:02:32,831
+00:02:30,319 --> 00:02:33,587
 Então explica pra todo mundo por que você usa essa peruca.
 
 65
-00:02:33,146 --> 00:02:34,813
+00:02:33,902 --> 00:02:35,570
 O presidente ficou branco.
 
 66
-00:02:35,023 --> 00:02:36,107
+00:02:35,780 --> 00:02:36,863
 O velho puxou a peruca dele.
 
 67
-00:02:36,317 --> 00:02:37,747
+00:02:37,073 --> 00:02:38,503
 Completamente careca.
 
 68
-00:02:38,097 --> 00:02:39,880
+00:02:38,853 --> 00:02:40,637
 A população ficou em silêncio.
 
 69
-00:02:40,300 --> 00:02:42,137
+00:02:41,057 --> 00:02:42,893
 O Kevin começou a rir e foi pra cima do presidente.
 
 70
-00:02:42,277 --> 00:02:44,162
+00:02:43,033 --> 00:02:44,918
 Só que o presidente segurou o garoto com dois dedos.
 
 71
-00:02:44,302 --> 00:02:45,663
+00:02:45,058 --> 00:02:46,419
 E arrancou metade da arena do chão.
 
 72
-00:02:45,978 --> 00:02:47,437
+00:02:46,734 --> 00:02:48,193
 O velho barbeiro arregalou os olhos.
 
 73
-00:02:47,577 --> 00:02:49,768
+00:02:48,333 --> 00:02:50,524
 Não é possível. De onde vem tanta força?
 
 74
-00:02:50,083 --> 00:02:51,590
+00:02:50,839 --> 00:02:52,347
 O presidente sorriu.
 
 75
-00:02:51,835 --> 00:02:53,781
+00:02:52,592 --> 00:02:54,537
 E começou a desabotoar a camisa.
 
 76
-00:02:54,201 --> 00:02:58,866
+00:02:54,957 --> 00:02:59,623
 Foi nesse momento que todo mundo descobriu que o presidente era, na verdade, o pai do Kevin usando um bigode falso.
 
 77
-00:02:59,181 --> 00:03:02,210
+00:02:59,938 --> 00:03:02,967
 Pai?! Mas você não conseguia nem abrir uma garrafa de Coca-Cola!
 
 78
-00:03:02,490 --> 00:03:05,784
+00:03:03,247 --> 00:03:06,540
 Filho, eu conseguia. Eu só queria que você levantasse do sofá.
 
 79
-00:03:06,204 --> 00:03:07,514
+00:03:06,960 --> 00:03:08,270
 E agora me responde uma coisa.
 
 80
-00:03:07,724 --> 00:03:09,784
+00:03:08,480 --> 00:03:10,540
 Se qualquer pelo do corpo dá força...
 
 81
-00:03:10,029 --> 00:03:12,209
+00:03:10,785 --> 00:03:12,965
 Quem seria mais forte nessa cidade?
 
 82
-00:03:12,489 --> 00:03:13,986
+00:03:13,245 --> 00:03:14,742
 Um homem que nunca se depilou na vida...
 
 83
-00:03:14,231 --> 00:03:15,939
+00:03:14,987 --> 00:03:16,696
 Ou um cachorro da raça Shih-tzu?

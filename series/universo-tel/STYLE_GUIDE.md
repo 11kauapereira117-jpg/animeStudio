@@ -109,3 +109,4 @@
 ## Reactions (approved rule)
 Do not author body poses for "scared" / "strong". Reactions come from the engine's faces (`src/acting/takes.ts`):
 a close on the face, sweat drops, shake and shine (`react` take + fx). Bodies keep neutral/idle poses.
+7. At most 2 new elements per episode; everything else comes from `library/`. If more than 2 are needed, ask the director first.
