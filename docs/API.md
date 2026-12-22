@@ -117,6 +117,11 @@ targets along the step drawn this many times as far from the middle of their tra
 `walkTo` seen at an angle), `BlendMode`, `PhysicsSample`. A 2.5D leg's side-plane IK is soft near
 full reach (the last 1.2% of the leg's length: no knee pop as a planted leg straightens).
 
+### Pose anchors — `anchors.ts`
+
+- `poseAnchors(rig, pose, names?)` — the real position of body points in a posed character (character space): `{ x, y, scale, rotation }` for a rig anchor, a bone id or one of `BODY_POINTS` (`head`, `neck`, `chest`, `handF`, `handB`, `footF`, `footB`).
+- `BODY_POINTS` — the default body points and the anchors/bones each one is read from.
+
 ### 2.5D rigs — `pose3d.ts`
 
 | Function | Description |
