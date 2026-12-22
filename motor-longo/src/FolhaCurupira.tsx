@@ -5,7 +5,7 @@ import { FONT } from "./engine/ui";
 import { Actor, type CharacterDef } from "./rig/Actor";
 import type { FaceState } from "./rig/face";
 import { cacador, EXPR_CACADOR, posesCacador } from "../library/characters/cacador";
-import { curupira, DefsFogo, EXPR_CURUPIRA, PeCostas, PeFrente, PeLado, PELE, posesCurupira } from "./rig/curupira";
+import { curupira, DefsFogo, EXPR_CURUPIRA, PeCostas, PeFrente, PeLado, PELE, posesCurupira } from "../library/characters/curupira";
 import { Tube } from "./engine/draw";
 function Fonte() { const [h] = useState(() => delayRender("fonte")); useEffect(() => { new FontFace(FONT, `url(${staticFile("fonts/luckiest-guy-latin-400-normal.woff2")})`).load().then((x) => { document.fonts.add(x); continueRender(h); }).catch(cancelRender); }, [h]); return null; }
 const T = ({ x, y, s = 28, children }: { x: number; y: number; s?: number; children: string }) => <text x={x} y={y} fontSize={s} fill="#e6f2ee" textAnchor="middle" fontFamily="DejaVu Sans" fontWeight={700}>{children}</text>;

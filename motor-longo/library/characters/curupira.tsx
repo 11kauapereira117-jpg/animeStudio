@@ -1,10 +1,10 @@
-/** Curupira: cabelo de fogo, folhas e PÉS VIRADOS PARA TRÁS em todas as vistas (de frente vê-se o calcanhar; de costas, os dedos). */
-import { Line, Part } from "../engine/draw";
-import { an, Attach, type Pose } from "./anchors";
-import type { CharacterDef } from "./Actor";
-import { Features, MouthLayer, type FaceSkin, type FaceState } from "./face";
-import { Fist, OpenHand } from "./hands";
-import { angMao, formaTronco, Membro, Tronco2, type Pt } from "./membros";
+/** Curupira (APROVADO: nunca redesenhar): cabelo de fogo, folhas e PÉS VIRADOS PARA TRÁS em todas as vistas (de frente vê-se o calcanhar; de costas, os dedos). */
+import { Line, Part, Tube } from "../../src/engine/draw";
+import { an, Attach, type Pose } from "../../src/rig/anchors";
+import type { CharacterDef } from "../../src/rig/Actor";
+import { Features, MouthLayer, type FaceSkin, type FaceState } from "../../src/rig/face";
+import { Fist, OpenHand } from "../../src/rig/hands";
+import { angMao, formaTronco, Membro, Tronco2, type Pt } from "../../src/rig/membros";
 
 export interface Rosto extends FaceState { boca?: "canto" | "assobio"; vista?: "costas"; t?: number }
 export const PELE = { c: "#a9673f", sh: "#74412b" };
@@ -75,7 +75,7 @@ function pose(id: string, sp: Sp): PoseC {
     cabeca: an(o[0] + cab[0], o[1] - 74 + cab[1], cab[2], S), pescoco: an(o[0], o[1]), peito: an((o[0] + q[0]) / 2, (o[1] + q[1]) / 2),
     maoE: an(...sp.bE[1], angMao(...sp.bE), 0.6), maoD: an(...sp.bD[1], angMao(...sp.bD), 0.6), peE: an(...pE[1]), peD: an(...pD[1]) } };
   const Pe = ({ s }: { s: -1 | 1 }) => <Attach pose={p} to={s < 0 ? "peE" : "peD"}>{lado ? <PeLado /> : sp.vista === "costas" ? <PeCostas s={s} /> : <PeFrente s={s} />}</Attach>;
-  const Perna = ({ s, far }: { s: -1 | 1; far?: boolean }) => { const [k, a] = s < 0 ? pE : pD; const leg = <Membro p={[[q[0] + s * (lado ? 6 : 22), q[1]], k, [a[0], a[1] - 8]]} w={32} c={far ? PELE.sh : PELE.c} sh={PELE.sh} />; return sp.vista === "frente" ? <g>{leg}<Pe s={s} /></g> : <g>{leg}<Pe s={s} /></g>; };
+  const Perna = ({ s, far }: { s: -1 | 1; far?: boolean }) => { const [, a] = s < 0 ? pE : pD, hx = q[0] + s * (lado ? 6 : 22); /* chega reta no tornozelo: o contorno encaixa no do pé */ const leg = <Tube d={`M${hx},${q[1]} C${hx},${q[1] + 18} ${a[0]},${a[1] - 62} ${a[0]},${a[1] - 44} V${a[1] - 8}`} w={32} fill={far ? PELE.sh : PELE.c} shade={PELE.sh} />; return sp.vista === "frente" ? <g>{leg}<Pe s={s} /></g> : <g>{leg}<Pe s={s} /></g>; };
   const Braco = ({ s, far }: { s: -1 | 1; far?: boolean }) => { const [c, m] = s < 0 ? sp.bE : sp.bD, k = s < 0 ? sp.mE : sp.mD, flip = !lado && s < 0; return <g><Membro p={[s < 0 ? oE : oD, c, m]} w={28} c={far ? PELE.sh : PELE.c} sh={PELE.sh} /><Attach pose={p} to={s < 0 ? "maoE" : "maoD"}><g transform={flip ? "scale(1 -1)" : undefined}>{k === "aberta" ? <OpenHand k={PELE} /> : <Fist k={PELE} />}</g></Attach></g>; };
   const saia = lado ? [-34, -14, 8, 28] : [-46, -24, 0, 24, 46];
   p.body = <g>{sp.atras}

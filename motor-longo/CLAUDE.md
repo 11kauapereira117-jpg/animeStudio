@@ -11,4 +11,4 @@ Motor de vídeo longo 16:9, 1920x1080, 24 fps. Responder ao diretor em portuguê
 9. Assinatura do Aren: mecha branca na testa (cicatriz no queixo a partir dos 17). Adulto tem corpo e rosto de adulto.
 10. Teste em 960x540; 1080p só no fim, por capítulo.
 11. `library/` é travada: `npx tsx src/qa/trava.ts` tem que passar antes de todo commit.
-Estado: E1, Bram, aldeia (noite) e caçador APROVADOS e em `library/`. E2 (Aren) aguardando aprovação. Vídeo longo do Curupira, passo 1: Curupira na 3ª rodada (autorizada, já gasta), aguardando aprovação; pendência: degrau no contorno do tornozelo. `src/rig/membros.tsx`, `hands.tsx` e `face.tsx` são usados pelos aprovados: não mudar sem comparar as fichas.
+Estado: E1, Bram, aldeia (noite), caçador e Curupira APROVADOS e em `library/`. E2 (Aren) aguardando aprovação. Vídeo longo do Curupira: passo 1 concluído; próximo passo só com OK do diretor. `src/rig/membros.tsx`, `hands.tsx` e `face.tsx` são usados pelos aprovados: não mudar sem comparar as fichas.
