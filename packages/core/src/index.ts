@@ -31,3 +31,4 @@ export * from "./preview";
 export * from "./sanitize";
 export * from "./bounds";
 export * from "./anime";
+export * from "./anchors";

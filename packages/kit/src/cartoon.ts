@@ -19,3 +19,4 @@ export { type PieceOpts, piece } from "./cartoon/piece";
 export { CHIBI_HEADS, FACE_FX, GAPE_FULL, JAW_TURN, SHOULDER_UNDER } from "./cartoon/expressions";
 export { cartoonCharacter } from "./cartoon/build";
 export { boxFit, cartoonInfo, HOLD, holdBoth, holdFit } from "./cartoon/info";
+export { addHair, hairArt, type HairSpec, type HairLength } from "./cartoon/hairComponent";
