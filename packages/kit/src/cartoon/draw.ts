@@ -84,3 +84,9 @@ export function withTones(palette: Record<string, string>, o: { ink?: string } =
   }
   return out;
 }
+
+/** SVG patterns for `look.limbFur` (put them once in any layer of the frame): skin with short dark hairs. */
+export function limbFurDefs(skin: string, fur = "#3a2214", shade = "#c98a6a"): string {
+  const tile = (bg: string, id: string) => `<pattern id="${id}" width="14" height="14" patternUnits="userSpaceOnUse"><rect width="14" height="14" fill="${bg}"/><path d="M3 11 q1 -4 -1 -7 M10 6 q1 -4 -1 -6 M8 14 q1 -3 0 -5" stroke="${fur}" stroke-width="1.6" fill="none" stroke-linecap="round"/></pattern>`;
+  return tile(skin, "limbFur") + tile(shade, "limbFurS");
+}

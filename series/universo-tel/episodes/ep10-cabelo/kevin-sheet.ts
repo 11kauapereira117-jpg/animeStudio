@@ -5,15 +5,21 @@ import { buildCharacter } from "../../src/build";
 import { ALL_CAST_IDS, CAST } from "../../src/looks";
 import { renderStill } from "../../src/render";
 import { authorClip } from "../../src/acting/author";
-import { handsHips, handsOnHead } from "../../src/acting/clips6";
+import { limbFurDefs } from "@anime-studio/kit";
+import { bodyMeasures } from "../../src/acting/hands";
 const X = await import(resolve(import.meta.dirname, "extras.ts"));
 for (const [k, c] of Object.entries(X.cast)) { (CAST as any)[k] = c; if (!(ALL_CAST_IDS as string[]).includes(k)) (ALL_CAST_IDS as string[]).push(k); }
 const S = 560 / buildCharacter("tel" as any, "D").height;
 const W = 2000, H = 1640;
 const T = (x: number, y: number, t: string, s = 30, c = "#262234") => `<text x="${x}" y="${y}" font-family="DejaVu Sans" font-weight="bold" font-size="${s}" text-anchor="middle" fill="${c}">${t}</text>`;
 // strong: hands on hips with fists, chest pushed out (body leans back), chin up
-const strong = (d: any) => { const a = handsHips(d); a.keys = { "bones.body.rotation": [[0, 0], [10, -9, "easeOut"], [14, -9]], "bones.head.rotation": [[0, 0], [10, -8, "easeOut"], [14, -8]] }; return a; };
-const COLS: [string, string, string, ((d: any) => any) | null][] = [["frente", "front", "neutral", null], ["lado", "side", "neutral", null], ["neutra", "q24", "neutral", null], ["assustado", "q24", "scared", handsOnHead], ["forte", "q24", "determined", strong]];
+const strong = (d: any) => { const { T } = bodyMeasures(d) as any; const k = { pose: "relaxed" as const, dx: [T * 0.22, -T * 0.05, T * 0.05] as [number, number, number], hand: "fist" as const };
+  return { frames: 12, keys: { "bones.body.rotation": [[0, 0], [10, -7, "easeOut"], [12, -7]], "bones.head.rotation": [[0, 0], [10, -6], [12, -6]], "bones.legF1.rotation": [[0, 0], [10, 9], [12, 9]], "bones.legB1.rotation": [[0, 0], [10, -9], [12, -9]] },
+    F: [{ f: 0, pose: "relaxed" }, { f: 10, ...k, ease: "easeOut" }, { f: 12, ...k }], B: [{ f: 0, pose: "relaxed" }, { f: 10, ...k, ease: "easeOut" }, { f: 12, ...k }] } as any; };
+const scared = (d: any) => { const k = { pose: "mouth" as const, dx: [0, 10, 14] as [number, number, number], hand: "open" as const };
+  return { frames: 12, keys: { "bones.body.rotation": [[0, 0], [8, 5], [12, 5]], "bones.head.rotation": [[0, 0], [8, 6], [12, 6]] },
+    F: [{ f: 0, pose: "relaxed" }, { f: 8, ...k, ease: "easeOut" }, { f: 12, ...k }], B: [{ f: 0, pose: "relaxed" }, { f: 9, pose: "chest" as const, hand: "open" as const, ease: "easeOut" }, { f: 12, pose: "chest" as const, hand: "open" as const }] } as any; };
+const COLS: [string, string, string, ((d: any) => any) | null][] = [["frente", "front", "neutral", null], ["lado", "side", "neutral", null], ["neutra", "q24", "neutral", null], ["assustado", "q24", "scared", scared], ["forte", "q24", "determined", strong]];
 const characters: Record<string, ToonDoc> = {}, actors: any[] = [], script: any[] = [];
 let labels = "", floors = "";
 (["kevin", "kevinU"] as const).forEach((id, r) => {
@@ -30,5 +36,5 @@ let labels = "", floors = "";
 });
 const scene = { format: "toon-scene", version: 1, width: W, height: H, fps: 30, duration: 1, background: "#efe6d2",
   characters: Object.fromEntries(Object.keys(characters).map((k) => [k, `${k}.json`])),
-  layers: [{ id: "floor", z: -2, parallax: 1, art: floors + labels }], actors, script } as unknown as SceneDoc;
-console.log(await renderStill(scene, characters, 0.45, resolve(import.meta.dirname, "../../out/previews/ep10-kevin.png"), W));
+  layers: [{ id: "floor", z: -2, parallax: 1, art: `<defs>${limbFurDefs("#e8b28a", "#3a2214", "#c98a6a")}</defs>` + floors + labels }], actors, script } as unknown as SceneDoc;
+console.log(await renderStill(scene, characters, 0.36, resolve(import.meta.dirname, "../../out/previews/ep10-kevin.png"), W));

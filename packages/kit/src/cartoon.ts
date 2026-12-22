@@ -12,7 +12,7 @@
  * The code lives in `cartoon/` (one module per responsibility); this file re-exports its public API.
  */
 export { type AnimeRegister, type CartoonBottom, type CartoonBuild, type CartoonHair, type CartoonHat, type CartoonJaw, type CartoonLook, type CartoonNose, type CartoonOptions, type CartoonPattern, type CartoonShoes, type CartoonStyle, type CartoonTop } from "./cartoon/look";
-export { withTones } from "./cartoon/draw";
+export { withTones, limbFurDefs } from "./cartoon/draw";
 export { type AnatomyIssue, type CartoonAnatomy, animeStyle, armLength, cartoonAnatomy, checkAnatomy, styledAnatomy, THIGH_R } from "./cartoon/anatomy";
 export { ANIME_REGISTERS } from "./cartoon/registers";
 export { type PieceOpts, piece } from "./cartoon/piece";

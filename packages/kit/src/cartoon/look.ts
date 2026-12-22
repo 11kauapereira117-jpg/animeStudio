@@ -64,6 +64,8 @@ export interface CartoonLook {
   suspenders?: string;
   /** A wristwatch on the near arm. */
   watch?: string;
+  /** Body hair printed on bare arms and legs: fills them with `url(#limbFur)` / `url(#limbFurS)`; the scene supplies the patterns (`limbFurDefs`). */
+  limbFur?: boolean;
   moustache?: boolean;
   goatee?: boolean;
   freckles?: boolean;

@@ -89,7 +89,7 @@ export function legsSolid(m: Model, look: CartoonLook, j: Record<string, P>, cal
   // (Under a skirt the cloth is the hips; otherwise no line where they come out of the torso.)
   if (!skirted && !organic) bodies.push({ ...paint(hipsKey), blend: 6, seamless, shapes: [{ from: pt("legF1", 0, [0, -4, -6]), to: pt("legB1", 0, [0, -4, -6]), r: r(b.H * 0.5 * (1 + heavy * 0.15)) }] });
   for (const side of ["B", "F"] as const) {
-    const legKey = bare ? "skin" : "bottom";
+    const legKey = bare ? (look.limbFur ? "skinFur" : "skin") : "bottom";
     const withSeat = organic && !bare;
     bodies.push({ ...paint(legKey), blend: withSeat ? seatBlend : 5, ...(withSeat ? { seamless } : {}), shapes: [
       ...(withSeat ? [seat] : []),

@@ -215,7 +215,7 @@ function buildCartoon(look: CartoonLook, opts: CartoonOptions, style: Required<C
     // mouth, under a dropped jaw) is drawn over the chin, not hidden behind it.
     const mid = r((rs + elbow) / 2);
     const bodies: Record<string, unknown>[] = [
-      { ...key(longSleeves ? "top2" : "skin"), blend: 3, shapes: [
+      { ...key(longSleeves ? "top2" : look.limbFur ? "skinFur" : "skin"), blend: 3, shapes: [
         { from: pt(up), to: pt(up, SHOULDER_UNDER), r: [rs, mid], under: true },
         { from: pt(up, SHOULDER_UNDER), to: pt(up, 1), r: [mid, elbow] },
         { from: pt(lo), to: pt(lo, 0.96), r: [elbow, rw] },
@@ -533,6 +533,7 @@ function buildCartoon(look: CartoonLook, opts: CartoonOptions, style: Required<C
     }),
   };
   (doc as { palette: Record<string, string> }).palette = registerTones(withTones(registerPalette(doc.palette, style), style.ink ? { ink: style.ink } : {}), style);
+  if (look.limbFur) { const P = (doc as { palette: Record<string, string> }).palette; Object.assign(P, { skinFur: "url(#limbFur)", skinFurShade: "url(#limbFurS)", skinFurLine: P.skinLine!, skinFurShadeLine: P.skinLine! }); }
   gestures3d(doc as never, { u, sh: j3.shoulderF[1], sx: -j3.shoulderF[0], T: b.T, W: b.W, hip: m.y.hip, D: b.D, arm: armLen, ...(style.eyes === "anime" ? { lookDown: m.eye.ry * 0.2 } : {}) });
   const turned = withTurnaround(doc, views, sx, hx, !!tail, headPoints);
   // (Anime eyes: the chibi switch grows each eye about its middle.)
