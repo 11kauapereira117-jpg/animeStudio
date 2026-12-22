@@ -1,5 +1,5 @@
 /** Vídeo longo "Você nasceu como o Curupira": junta planos, cartões de capítulo, vinheta e som. */
-import { useEffect, useState } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { AbsoluteFill, Audio, cancelRender, continueRender, delayRender, staticFile, useCurrentFrame } from "remotion";
 import dados from "../../public/curupira/frases.json";
 import { DefsFogo } from "../../library/characters/curupira";
@@ -25,8 +25,11 @@ export function Quadro({ f }: { f: number }) {
   const preto = Math.max(f < 10 ? 1 - f / 10 : 0, /^cap\d/.test(p.id) && n < 5 ? 1 - n / 5 : 0, f > FIM - 60 ? clamp((f - FIM + 60) / 14) : 0);
   return <svg viewBox="0 0 1920 1080" width={1920} height={1080}><DefsFogo /><DefsVela /><Defs />{p.r(n, d)}<rect width={1920} height={1080} fill="url(#vin)" opacity={semVin.has(p.id) ? 0.35 : 0.62} />{preto > 0 && <rect width={1920} height={1080} fill="#000" opacity={preto} />}</svg>;
 }
-export function Curupira({ som = true }: { som?: boolean }) {
-  const f = useCurrentFrame(), [h] = useState(() => delayRender("fonte"));
+export function Fonte({ children }: { children: ReactNode }) {
+  const [h] = useState(() => delayRender("fonte"));
   useEffect(() => { new FontFace(FONT, `url(${staticFile("fonts/luckiest-guy-latin-400-normal.woff2")})`).load().then((x) => { document.fonts.add(x); continueRender(h); }).catch(cancelRender); }, [h]);
-  return <AbsoluteFill style={{ background: "#000" }}>{som && <Audio src={staticFile("curupira/mix.wav")} />}<Quadro f={f} /></AbsoluteFill>;
+  return <AbsoluteFill style={{ background: "#000" }}>{children}</AbsoluteFill>;
+}
+export function Curupira({ som = true }: { som?: boolean }) {
+  return <Fonte>{som && <Audio src={staticFile("curupira/mix.wav")} />}<Quadro f={useCurrentFrame()} /></Fonte>;
 }

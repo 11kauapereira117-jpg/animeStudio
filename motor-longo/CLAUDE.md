@@ -11,4 +11,6 @@ Motor de vídeo longo 16:9, 1920x1080, 24 fps. Responder ao diretor em portuguê
 9. Assinatura do Aren: mecha branca na testa (cicatriz no queixo a partir dos 17). Adulto tem corpo e rosto de adulto.
 10. Teste em 960x540; 1080p só no fim, por capítulo.
 11. `library/` é travada: `npx tsx src/qa/trava.ts` tem que passar antes de todo commit.
-Estado: E1, Bram, aldeia (noite), caçador e Curupira APROVADOS e em `library/`. E2 (Aren) aguardando aprovação. Vídeo longo do Curupira: criança (`src/rig/crianca.tsx`) e Anchieta (`src/rig/anchieta.tsx`) na 2ª e última rodada, aguardando aprovação. `src/rig/membros.tsx`, `hands.tsx` e `face.tsx` são usados pelos aprovados: não mudar sem comparar as fichas.
+Estado: tudo em `library/` está APROVADO (Bram, aldeia, caçador, Curupira, criança, Anchieta, Aren em 5 idades). Vídeo longo do Curupira pronto em `src/curupira/`. Próximo tema: "Você nasceu como o Saci".
+Receita do vídeo longo: `python tools/narra.py` (voz + frases.json) → `src/curupira/planos.tsx` (cada plano começa numa FRASE) → `npx tsx tools/tempos.ts` → `npx tsx tools/folha_planos.ts <pasta> <cap|ids|todos> <0..1>` (olhar) → `python tools/sons_curupira.py public/curupira` → `npx tsx tools/longo.ts out/final 1` (um MP4 por capítulo, ~20 min) → juntar com ffmpeg → `python3 tools/entrega.py out/entrega`. Os .wav não vão para o git: são refeitos por esses comandos.
+Trocou a voz? Só regravar voz.wav + frases.json; os planos e os sons se reajustam. `src/rig/membros.tsx`, `hands.tsx` e `face.tsx` são usados pelos aprovados: não mudar sem comparar as fichas.

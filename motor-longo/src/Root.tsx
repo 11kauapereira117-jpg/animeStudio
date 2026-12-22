@@ -5,6 +5,7 @@ import { FolhaAren, FolhaIdades } from "./FolhaAren";
 import { DetalheShort, FichaShort } from "./FolhaCurupira";
 import { FichaCurta } from "./FolhaCurtas";
 import { FolhaCen, FolhaFig } from "./curupira/Folhas";
+import { Capa } from "./curupira/Capa";
 import { Curupira, FIM } from "./curupira/Video";
 import { DUR, E1, Folha, FPS } from "./E1";
 const CAM = { x: 960, y: 540, z: 1 };
@@ -22,5 +23,6 @@ export const Root = () => (<>
   <Still id="FichaAnchieta" component={FichaCurta} width={2400} height={1350} defaultProps={{ quem: "anchieta" as const }} />
   <Still id="CurCenarios" component={FolhaCen} width={2400} height={1350} />
   <Still id="CurFigurantes" component={FolhaFig} width={2400} height={1350} />
+  <Still id="CurCapa" component={Capa} width={1920} height={1080} />
   <Composition id="Curupira" component={Curupira} width={1920} height={1080} fps={FPS} durationInFrames={FIM} defaultProps={{ som: true }} />
 </>);
