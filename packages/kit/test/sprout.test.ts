@@ -1,0 +1,15 @@
+import { describe, expect, it } from "vitest";
+import { validateToon } from "@anime-studio/core";
+import { type CartoonLook, cartoonCharacter } from "../src";
+
+// "sprout": early baldness, a bald ring plus a few thin hairs on top — far less hair than "tuft".
+const base: CartoonLook = { name: "k", build: "teen", skin: "#e8b28a", hair: "tuft", hairColor: "#5a3418", top: "tee", topColor: "#ff8a2a", bottom: "bermuda", bottomColor: "#3c5a86" };
+describe("sprout hair", () => {
+  it("builds a valid character that differs from both bald and tuft", () => {
+    const j = (h: any) => JSON.stringify(cartoonCharacter({ ...base, hair: h }));
+    expect(validateToon(cartoonCharacter({ ...base, hair: "sprout" }) as any).ok).toBe(true);
+    expect(j("sprout")).not.toBe(j("bald"));
+    expect(j("sprout")).not.toBe(j("tuft"));
+    expect(j("sprout").length).toBeLessThan(j("tuft").length * 1.2);
+  }, 60000);
+});
