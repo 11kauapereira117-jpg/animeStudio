@@ -1,6 +1,6 @@
-/** Aldeia de Corvanda, noite da chuva de cinza (RASCUNHO do E1). Camadas: céu, vulcão, casario, rua, frente. */
+/** Aldeia de Corvanda, noite da chuva de cinza (APROVADA no E1: nunca redesenhar). Camadas: céu, vulcão, casario, rua, frente. */
 import { memo } from "react";
-import { INK, Line, Part, rnd, useUid } from "../engine/draw";
+import { INK, Line, Part, rnd, useUid } from "../../src/engine/draw";
 
 export const Ceu = memo(() => (
   <g>

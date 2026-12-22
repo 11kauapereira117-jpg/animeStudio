@@ -5,10 +5,10 @@ import timingJson from "../public/e1/timing.json";
 import { camAt, Layer, project, shake, type Cam, type CamKey } from "./engine/camera";
 import { Etiqueta, FONT } from "./engine/ui";
 import { Actor, type PoseKey } from "./rig/Actor";
-import { bram, Marreta } from "./rig/bram";
+import { bram, Marreta } from "../library/characters/bram";
 import type { FaceState } from "./rig/face";
 import { visemeAt, type Timing } from "./rig/lipsync";
-import { BrilhoForja, Casario, Ceu, Cinza, Frente, Rua, Vulcao } from "./scenes/aldeia";
+import { BrilhoForja, Casario, Ceu, Cinza, Frente, Rua, Vulcao } from "../library/backgrounds/aldeia";
 import { CartaoIdade } from "./scenes/cartao";
 
 export const FPS = 24, DUR = 240, timing = timingJson as Timing;

@@ -10,3 +10,9 @@
 - **Rosto:** `src/rig/face.tsx`: 6 olhos, 4 sobrancelhas, 8 bocas de fala, 4 de emoção.
 - **Voz de teste:** `tools/voz_teste.py` (Kokoro pt-BR e Whisper, locais e gratuitos). **Sons:** `tools/sons_e1.py` (sintetizados).
 - **Cenário:** `src/scenes/aldeia.tsx`: céu, vulcão, casario, rua, frente, mais cinza por profundidade.
+
+## Aren e biblioteca (E2)
+- `npx tsx tools/render.ts folhas Aren0,Aren7,Aren12,Aren17,Aren25,ArenIdades out/aren2`: folhas do Aren, todas de uma vez.
+- `npx tsx src/qa/checkAren.ts`: poses, âncoras e proporção por idade.
+- `npx tsx src/qa/trava.ts`: confere se algo aprovado mudou. `trava.ts aprovar <arquivo>` registra um item novo, só depois do "aprovado" do diretor.
+- `src/rig/arenCabeca.tsx` (rostos e cabelo) e `src/rig/aren.tsx` (corpo, roupa e poses).

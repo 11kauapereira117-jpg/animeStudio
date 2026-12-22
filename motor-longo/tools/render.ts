@@ -9,6 +9,11 @@ const cand = d ? readdirSync(`${root}/${d}`).map((x) => [`${root}/${d}/${x}/head
 const browserExecutable = cand ?? null;
 if (!browserExecutable) await ensureBrowser();
 const serveUrl = await bundle({ entryPoint: resolve("src/index.ts"), publicDir: resolve("public") });
+if (cmd === "folhas") { // folhas <Comp1,Comp2> <pasta>
+  mkdirSync(a, { recursive: true });
+  await Promise.all(id.split(",").map(async (c) => { const composition = await selectComposition({ serveUrl, id: c, browserExecutable }); await renderStill({ composition, serveUrl, browserExecutable, output: `${a}/${c}.png` }); }));
+  process.exit(0);
+}
 const inputProps = { dof: dof === "1" };
 const composition = await selectComposition({ serveUrl, id, inputProps, browserExecutable });
 if (cmd === "still") {

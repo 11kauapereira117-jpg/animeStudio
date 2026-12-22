@@ -10,4 +10,5 @@ Motor de vídeo longo 16:9, 1920x1080, 24 fps. Responder ao diretor em portuguê
 8. Animação limitada: poses inteiras seguradas (0,5 a 3 s), troca com pop de 4 quadros, rosto por camadas. Sem esqueleto.
 9. Assinatura do Aren: mecha branca na testa (cicatriz no queixo a partir dos 17). Adulto tem corpo e rosto de adulto.
 10. Teste em 960x540; 1080p só no fim, por capítulo.
-Estado: E1 entregue. Bram, bebê e aldeia são RASCUNHOS do E1, ainda não aprovados.
+11. `library/` é travada: `npx tsx src/qa/trava.ts` tem que passar antes de todo commit.
+Estado: E1, Bram e aldeia (noite) APROVADOS e em `library/`. E2 (Aren 0, 7, 12, 17, adulto) entregue, aguardando aprovação; bebê do E1 será trocado pelo Aren 0 só depois disso.

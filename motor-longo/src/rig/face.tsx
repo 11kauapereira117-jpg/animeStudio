@@ -13,7 +13,7 @@ const LID: Record<Eyes, { cover: number; ang: number; s: number; pupil: number }
   fechado: { cover: 1.1, ang: 0, s: 1, pupil: 1 }, bravo: { cover: 0.3, ang: 17, s: 1, pupil: 0.9 },
   triste: { cover: 0.28, ang: -16, s: 1, pupil: 1.05 }, surpreso: { cover: 0, ang: 0, s: 1.14, pupil: 0.62 },
 };
-function Eye({ side, st, sk }: { side: -1 | 1; st: FaceState; sk: FaceSkin }) {
+export function Eye({ side, st, sk }: { side: -1 | 1; st: FaceState; sk: FaceSkin }) {
   const id = useUid(), L = sk.lidless && st.eyes === "aberto" ? { ...LID.aberto, cover: 0 } : LID[st.eyes], turn = st.turn ?? 0, R = (sk.eyeR ?? 35) * L.s;
   const far = Math.sign(turn) === side ? 1 - 0.16 * Math.abs(turn) : 1, rx = R * far, ry = R * 1.1;
   const x = side * (sk.gap ?? 36) + turn * 20, y = sk.eyeY ?? -14, [lx, ly] = st.look ?? [0, 0];
@@ -21,7 +21,7 @@ function Eye({ side, st, sk }: { side: -1 | 1; st: FaceState; sk: FaceSkin }) {
   return (
     <g transform={`translate(${x} ${y})`}>
       <clipPath id={id}><ellipse rx={rx} ry={ry} /></clipPath>
-      <ellipse rx={rx} ry={ry} fill={shut ? sk.skinSh : "#fffaf0"} />
+      <ellipse rx={rx} ry={ry} fill={shut ? sk.skin : "#fffaf0"} />
       {!shut && <g clipPath={`url(#${id})`}>
         <ellipse rx={rx} ry={ry * 0.5} cy={-ry * 0.95} fill="#cfc4d0" />
         <g transform={`translate(${px} ${py}) scale(${L.pupil})`}>
@@ -30,13 +30,13 @@ function Eye({ side, st, sk }: { side: -1 | 1; st: FaceState; sk: FaceSkin }) {
         </g>
         {L.cover > 0 && <g transform={`rotate(${-side * L.ang})`}><rect x={-90} y={-120} width={180} height={120 + lidY} fill={sk.skinSh} /><path d={`M-90,${lidY}H90`} stroke={INK} strokeWidth={5} /></g>}
       </g>}
-      <ellipse rx={rx} ry={ry} fill="none" stroke={INK} strokeWidth={4} />
-      {shut && <Line d={`M${-rx * 0.86},${ry * 0.3} Q0,${ry * 0.85} ${rx * 0.86},${ry * 0.3}`} w={5.5} />}
+      {shut ? <Line d={`M${-rx * 0.8},${-ry * 0.5} Q0,${-ry * 1.15} ${rx * 0.8},${-ry * 0.5}`} w={4} c={sk.skinSh} /> : <ellipse rx={rx} ry={ry} fill="none" stroke={INK} strokeWidth={4} />}
+      {shut && <Line d={`M${-rx * 0.92},${ry * 0.18} Q0,${ry * 0.78} ${rx * 0.92},${ry * 0.18}`} w={7} />}
     </g>
   );
 }
-const BROW: Record<Brows, [number, number]> = { neutra: [0, 3], brava: [13, -21], triste: [-5, 17], alta: [-12, -4] };
-function MouthShape({ m }: { m: Mouth }) {
+export const BROW: Record<Brows, [number, number]> = { neutra: [0, 3], brava: [13, -21], triste: [-5, 17], alta: [-12, -4] };
+export function MouthShape({ m }: { m: Mouth }) {
   const id = useUid();
   const open = (w: number, h: number, teeth = 0.34, tongue = true) => {
     const d = `M${-w},${-h * 0.55} Q0,${-h * 0.95} ${w},${-h * 0.55} C${w * 1.08},${h * 0.5} ${w * 0.5},${h} 0,${h} C${-w * 0.5},${h} ${-w * 1.08},${h * 0.5} ${-w},${-h * 0.55}Z`;

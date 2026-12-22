@@ -1,9 +1,9 @@
-/** Bram, o ferreiro (RASCUNHO do E1, ainda não aprovado). Pés em 0,0; para cima é negativo. */
-import { INK, Line, Part, Tube } from "../engine/draw";
-import { an, Attach, type Pose } from "./anchors";
-import type { CharacterDef } from "./Actor";
-import { Features, HeadShape, MouthLayer, type FaceSkin } from "./face";
-import { Fist, OpenHand, PointHand } from "./hands";
+/** Bram, o ferreiro (APROVADO no E1: nunca redesenhar). Pés em 0,0; para cima é negativo. */
+import { INK, Line, Part, Tube } from "../../src/engine/draw";
+import { an, Attach, type Pose } from "../../src/rig/anchors";
+import type { CharacterDef } from "../../src/rig/Actor";
+import { Features, HeadShape, MouthLayer, type FaceSkin } from "../../src/rig/face";
+import { Fist, OpenHand, PointHand } from "../../src/rig/hands";
 
 const RIM = "#ffb066";
 const SK: FaceSkin = { skin: "#e3a477", skinSh: "#bd7655", iris: "#5f8a5a", brow: "#7a2f18", browW: 1.35, mouthY: 72 };

@@ -4,7 +4,7 @@ import { INK, Line, mix, Part, Tube } from "../engine/draw";
 import { Titulo } from "../engine/ui";
 import { BebeCabeca } from "../rig/bebe";
 import { blinkAt } from "../rig/Actor";
-import { Cinza } from "./aldeia";
+import { Cinza } from "../../library/backgrounds/aldeia";
 const Fundo = memo(() => (
   <g>
     <defs>

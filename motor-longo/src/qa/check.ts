@@ -1,7 +1,7 @@
 /** Verificador do E1: plano parado, plano repetido, rosto e etiqueta dentro do quadro, poses com âncoras. */
 import { camera, DUR, FPS, POS, POSES, SHOTS, shotAt, TAG } from "../E1";
 import { project } from "../engine/camera";
-import { bram } from "../rig/bram";
+import { bram } from "../../library/characters/bram";
 import { ANCHORS } from "../rig/anchors";
 const bad: string[] = [];
 SHOTS.forEach((s, i) => {
