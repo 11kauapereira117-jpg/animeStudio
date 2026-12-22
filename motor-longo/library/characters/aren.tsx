@@ -1,11 +1,11 @@
 /** Aren: corpo em 5 idades e 8 poses. Cada pose é um desenho fixo, montado uma vez a partir das medidas da idade e das âncoras. */
 import type { ReactNode } from "react";
-import { Line, Part, Tube } from "../engine/draw";
-import { an, Attach, type Anchor, type Pose } from "./anchors";
-import type { CharacterDef } from "./Actor";
+import { Line, Part, Tube } from "../../src/engine/draw";
+import { an, Attach, type Anchor, type Pose } from "../../src/rig/anchors";
+import type { CharacterDef } from "../../src/rig/Actor";
 import { CabecaFrente, CabecaLado, CabelosTras, Lagrimas, PELE, RIM, type Idade } from "./arenCabeca";
-import type { FaceState } from "./face";
-import { Fist, OpenHand, PointHand } from "./hands";
+import type { FaceState } from "../../src/rig/face";
+import { Fist, OpenHand, PointHand } from "../../src/rig/hands";
 
 export interface ArenPose extends Pose { view: "frente" | "lado"; face: FaceState; tears?: boolean }
 interface Med { head: number; neck: number; T: number; sw: number; ww: number; hw: number; hem: number; U: number; F: number; aw: number; thigh: number; shin: number; lw: number; foot: number; hand: number }

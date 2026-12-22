@@ -3,9 +3,9 @@ import { useEffect, useState } from "react";
 import { cancelRender, continueRender, delayRender, staticFile } from "remotion";
 import { FONT } from "./engine/ui";
 import { Actor } from "./rig/Actor";
-import { aren, arenPoses, IDADES, Lagrimas } from "./rig/aren";
+import { aren, arenPoses, IDADES, Lagrimas } from "../library/characters/aren";
 import { Attach } from "./rig/anchors";
-import { CabecaFrente, CabelosTras, type Idade } from "./rig/arenCabeca";
+import { CabecaFrente, CabelosTras, type Idade } from "../library/characters/arenCabeca";
 import type { FaceState } from "./rig/face";
 function Fonte() { const [h] = useState(() => delayRender("fonte")); useEffect(() => { new FontFace(FONT, `url(${staticFile("fonts/luckiest-guy-latin-400-normal.woff2")})`).load().then((x) => { document.fonts.add(x); continueRender(h); }).catch(cancelRender); }, [h]); return null; }
 const T = ({ x, y, s, children, c = "#33222e", a = "middle" }: { x: number; y: number; s: number; children: string; c?: string; a?: "middle" | "start" }) => <text x={x} y={y} fontSize={s} fill={c} textAnchor={a} fontFamily="DejaVu Sans" fontWeight={700}>{children}</text>;

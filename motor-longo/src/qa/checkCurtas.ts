@@ -1,6 +1,6 @@
 /** QA das fichas curtas: 3 poses, todas as âncoras finitas, íris dentro do olho. */
-import { anchieta, posesAnchieta } from "../rig/anchieta";
-import { crianca, posesCrianca } from "../rig/crianca";
+import { anchieta, posesAnchieta } from "../../library/characters/anchieta";
+import { crianca, posesCrianca } from "../../library/characters/crianca";
 import { ANCHORS } from "../rig/anchors";
 const err: string[] = [];
 for (const [id, ps] of [["criança", posesCrianca], ["anchieta", posesAnchieta]] as const) {

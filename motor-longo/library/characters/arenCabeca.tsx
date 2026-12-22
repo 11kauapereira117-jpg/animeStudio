@@ -1,6 +1,6 @@
 /** Aren: cabeça em 5 idades (frente e lado). Assinatura: mecha branca na testa, olhos cor de brasa. Cicatriz no queixo a partir dos 17. */
-import { INK, Line, Part } from "../engine/draw";
-import { BROW, Eye, Features, MouthLayer, MouthShape, type FaceSkin, type FaceState } from "./face";
+import { INK, Line, Part } from "../../src/engine/draw";
+import { BROW, Eye, Features, MouthLayer, MouthShape, type FaceSkin, type FaceState } from "../../src/rig/face";
 export type Idade = 0 | 7 | 12 | 17 | 25;
 export const PELE = { c: "#efb78f", sh: "#cb8767" };
 export const RIM = "#ffb066";

@@ -2,5 +2,9 @@
   "library/characters/bram.tsx": "2ba1e553d88c8b6f73931d26e458ffbf746fd3b659fedca830fc186281b1d689",
   "library/backgrounds/aldeia.tsx": "a77059ab35902dcef5cd481fd93a06738aa847b73af580cc66c50a0ff6e019c1",
   "library/characters/cacador.tsx": "54f841eb23d3717337c33e2f6582bbad069c08849f54bc96d1abe60cf68ee68e",
-  "library/characters/curupira.tsx": "c0174c2e77774794e851f6b1b8b2aecc9f55e436a492cb79e90a043e241b426f"
+  "library/characters/curupira.tsx": "c0174c2e77774794e851f6b1b8b2aecc9f55e436a492cb79e90a043e241b426f",
+  "library/characters/crianca.tsx": "28007e5c21fdd4a4ed39a7f7f48d426b32649b86bb4a4cee0109f2fff57d0934",
+  "library/characters/anchieta.tsx": "13993159ec8da10ecf587501f79ec104ee67afd2ad823b2f2187a282b1080971",
+  "library/characters/aren.tsx": "45afe374f39b003737093ee7dc03295ca68d4b813aa8115c19bb62d49baadf3b",
+  "library/characters/arenCabeca.tsx": "a52ad8491d5f07285b7b58b886c1a08dd34d4192663c3f7a5487ac6edc987262"
 }

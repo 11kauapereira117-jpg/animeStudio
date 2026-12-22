@@ -4,8 +4,8 @@ import { cancelRender, continueRender, delayRender, staticFile } from "remotion"
 import { FONT } from "./engine/ui";
 import { Actor, type CharacterDef } from "./rig/Actor";
 import type { FaceState } from "./rig/face";
-import { anchieta, DefsVela, posesAnchieta } from "./rig/anchieta";
-import { crianca, posesCrianca } from "./rig/crianca";
+import { anchieta, DefsVela, posesAnchieta } from "../library/characters/anchieta";
+import { crianca, posesCrianca } from "../library/characters/crianca";
 import { cacador, posesCacador } from "../library/characters/cacador";
 import { curupira, DefsFogo, posesCurupira } from "../library/characters/curupira";
 function Fonte() { const [h] = useState(() => delayRender("fonte")); useEffect(() => { new FontFace(FONT, `url(${staticFile("fonts/luckiest-guy-latin-400-normal.woff2")})`).load().then((x) => { document.fonts.add(x); continueRender(h); }).catch(cancelRender); }, [h]); return null; }

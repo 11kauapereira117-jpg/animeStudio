@@ -1,11 +1,11 @@
 /** Padre Anchieta (cap. V): desenho original. Jovem (26 anos em 1560), sem barba, batina escura. Não segue nenhum retrato existente. 3 poses. */
 import type { JSX } from "react";
-import { Line, Part, Tube } from "../engine/draw";
-import { an, Attach, type Pose } from "./anchors";
-import type { CharacterDef } from "./Actor";
-import { Features, MouthLayer, type FaceSkin, type FaceState } from "./face";
-import { Fist } from "./hands";
-import { angMao, Membro, type Pt } from "./membros";
+import { Line, Part, Tube } from "../../src/engine/draw";
+import { an, Attach, type Pose } from "../../src/rig/anchors";
+import type { CharacterDef } from "../../src/rig/Actor";
+import { Features, MouthLayer, type FaceSkin, type FaceState } from "../../src/rig/face";
+import { Fist } from "../../src/rig/hands";
+import { angMao, Membro, type Pt } from "../../src/rig/membros";
 const PELE = { c: "#dcb092", sh: "#a97863" }, BAT = "#45435a", BATS = "#2c2a3c", DOB = "#1f1d2b", CAB = "#4b382f", CABS = "#30231f", LUZ = "#a9d6cf", PERG = "#e6d8b4", PERGS = "#b7a57e", MAD = "#6d5142", MADS = "#483429";
 const sk: FaceSkin = { skin: PELE.c, skinSh: PELE.sh, iris: "#7a5a3c", brow: CAB, browW: 0.95, eyeR: 25, eyeY: -4, gap: 34, mouthY: 86, mouthS: 0.76 };
 interface RostoA extends FaceState { ergue?: number }
@@ -31,7 +31,7 @@ const Batina = ({ lado }: { lado?: boolean }) => { const c = lado ? 26 : 0, w = 
   {[-290, -262, -234, -206].map((y) => <circle key={y} cx={c + (lado ? 14 : 9)} cy={y} r={4.5} fill={DOB} />)}
   <Part d={`M${-w},-186 Q0,-174 ${w},-186 V-162 Q0,-150 ${-w},-162Z`} fill="#33314a" shade={DOB} sx={8} sy={3} w={4} /><Part d={lado ? "M-22,-162 h20 l4,72 l-26,4Z" : "M-40,-162 h20 l4,76 l-28,4Z"} fill="#33314a" shade={DOB} sx={5} w={4} /></g>; };
 /** Objetos de mão, no espaço da âncora já desgirado. */
-const Pena = () => <g><Line d="M-46,15 L34,-60" w={5} c="#efe9dc" /><Part d="M14,-22 C2,-60 22,-110 66,-134 C76,-92 62,-44 22,-16Z" fill="#efe9dc" shade="#bcb6b0" sx={8} sy={2} w={4} /><Line d="M20,-32 C30,-64 44,-94 60,-122 M28,-54 l-12,-10 M36,-72 l-12,-12 M34,-60 l18,-4 M44,-82 l16,-4" w={3} c="#a39d98" /></g>;
+const Pena = () => <g><Line d="M-46,15 L34,-60" w={5} c="#efe9dc" /><Line d="M-46,15 L-28,-2" w={6} c="#231a22" /><Part d="M14,-22 C2,-60 22,-110 66,-134 C76,-92 62,-44 22,-16Z" fill="#efe9dc" shade="#bcb6b0" sx={8} sy={2} w={4} /><Line d="M20,-32 C30,-64 44,-94 60,-122 M28,-54 l-12,-10 M36,-72 l-12,-12 M34,-60 l18,-4 M44,-82 l16,-4" w={3} c="#a39d98" /></g>;
 const Rolo = () => <g><Tube d="M0,-58 V58" w={27} fill={PERG} shade={PERGS} cap="butt" /><ellipse cy={-60} rx={17} ry={7} fill={PERGS} stroke="#231a22" strokeWidth={4} /><Line d="M-7,-60 q7,-5 12,1 q-4,5 -8,1" w={2.5} /><Tube d="M-13,24 H13" w={6} fill="#8d4238" shade="#5f2b28" cap="butt" /></g>;
 /** Rabiscos ilegíveis de propósito: nenhuma letra real. */
 const rab = (x: number, y: number, w: number, k: number) => { let d = `M${x},${y}`; for (let i = 0; i * 7 < w; i++) d += ` q3.5,${(i * k) % 3 ? -5 : 4} 7,0`; return d; };

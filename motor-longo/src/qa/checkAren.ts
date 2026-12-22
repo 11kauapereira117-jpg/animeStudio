@@ -1,6 +1,6 @@
 /** Verificador do Aren: 8 poses por idade, 7 âncoras finitas, pés no chão, ninguém afundado, cabeça menor em proporção a cada idade. */
 import { ANCHORS } from "../rig/anchors";
-import { arenPoses, IDADES } from "../rig/aren";
+import { arenPoses, IDADES } from "../../library/characters/aren";
 const bad: string[] = []; let ant = 9;
 for (const id of IDADES) {
   const ps = Object.values(arenPoses[id]);

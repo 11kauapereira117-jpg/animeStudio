@@ -1,12 +1,12 @@
 /** Curupira criança (cap. I): o mesmo desenho do Curupira aprovado, menor, cabeça maior em proporção e chama curta. 3 poses. */
 import type { JSX } from "react";
-import { Line, Part, Tube } from "../engine/draw";
-import { PELE, PeFrente, Tronco, type PoseC, type Rosto } from "../../library/characters/curupira";
-import { an, Attach } from "./anchors";
-import type { CharacterDef } from "./Actor";
-import { Features, MouthLayer, type FaceSkin } from "./face";
-import { Fist } from "./hands";
-import { angMao, formaTronco, Membro, Tronco2, type Pt } from "./membros";
+import { Line, Part, Tube } from "../../src/engine/draw";
+import { PELE, PeFrente, Tronco, type PoseC, type Rosto } from "./curupira";
+import { an, Attach } from "../../src/rig/anchors";
+import type { CharacterDef } from "../../src/rig/Actor";
+import { Features, MouthLayer, type FaceSkin } from "../../src/rig/face";
+import { Fist } from "../../src/rig/hands";
+import { angMao, formaTronco, Membro, Tronco2, type Pt } from "../../src/rig/membros";
 const sk: FaceSkin = { skin: PELE.c, skinSh: PELE.sh, iris: "#7ccf46", brow: "#7d2114", browW: 0.8, eyeR: 39, eyeY: 12, gap: 45, lidless: true, mouthY: 80, mouthS: 0.72 };
 const V = ["#4f8f4a", "#3d7a48", "#69a552"], VS = "#285238";
 
