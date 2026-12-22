@@ -1,11 +1,11 @@
-/** Caçador: adulto, chapéu de palha, camisa suja, espingarda de cano longo e sacola na cintura. Cores frias e apagadas: o fogo do Curupira é a única cor quente. */
+/** Caçador (APROVADO: nunca redesenhar): adulto, chapéu de palha, camisa suja, espingarda de cano longo e sacola na cintura. Cores frias e apagadas: o fogo do Curupira é a única cor quente. */
 import type { JSX } from "react";
-import { Line, Part, Tube } from "../engine/draw";
-import { an, Attach, type Pose } from "./anchors";
-import type { CharacterDef } from "./Actor";
-import { Features, MouthLayer, type FaceSkin, type FaceState } from "./face";
-import { Fist, OpenHand } from "./hands";
-import { angMao, formaTronco, Membro, Tronco2, type Pt } from "./membros";
+import { Line, Part, Tube } from "../../src/engine/draw";
+import { an, Attach, type Pose } from "../../src/rig/anchors";
+import type { CharacterDef } from "../../src/rig/Actor";
+import { Features, MouthLayer, type FaceSkin, type FaceState } from "../../src/rig/face";
+import { Fist, OpenHand } from "../../src/rig/hands";
+import { angMao, formaTronco, Membro, Tronco2, type Pt } from "../../src/rig/membros";
 const PELE = { c: "#c69a7c", sh: "#8f6757" }, CAM = "#8d9488", CAMS = "#626a66", CAL = "#4b4c55", CALS = "#33343e", BOT = "#3f3634", BOTS = "#29211f", PAL = "#b9ad82", PALS = "#827a5e", CAB = "#33292a", LUZ = "#a9d6cf";
 const sk: FaceSkin = { skin: PELE.c, skinSh: PELE.sh, iris: "#5f7f8c", brow: CAB, browW: 1.25, eyeR: 25, eyeY: -5, gap: 34, mouthY: 80, mouthS: 0.82 };
 

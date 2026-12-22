@@ -1,4 +1,5 @@
 {
   "library/characters/bram.tsx": "2ba1e553d88c8b6f73931d26e458ffbf746fd3b659fedca830fc186281b1d689",
-  "library/backgrounds/aldeia.tsx": "a77059ab35902dcef5cd481fd93a06738aa847b73af580cc66c50a0ff6e019c1"
+  "library/backgrounds/aldeia.tsx": "a77059ab35902dcef5cd481fd93a06738aa847b73af580cc66c50a0ff6e019c1",
+  "library/characters/cacador.tsx": "54f841eb23d3717337c33e2f6582bbad069c08849f54bc96d1abe60cf68ee68e"
 }

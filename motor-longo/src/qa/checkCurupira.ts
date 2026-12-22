@@ -1,6 +1,6 @@
 /** Curupira e caçador: 8 poses, 6 caras, âncoras finitas e os DOIS olhos dentro do rosto em toda pose e cara. */
 import { ANCHORS } from "../rig/anchors";
-import { EXPR_CACADOR, posesCacador } from "../rig/cacador";
+import { EXPR_CACADOR, posesCacador } from "../../library/characters/cacador";
 import { EXPR_CURUPIRA, posesCurupira } from "../rig/curupira";
 import type { FaceState } from "../rig/face";
 const bad: string[] = [];
