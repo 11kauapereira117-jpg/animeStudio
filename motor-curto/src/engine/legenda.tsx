@@ -2,7 +2,7 @@
 import { H, SEGURA, W, type Caixa } from "../formato";
 import { largura } from "./larguras";
 import { FONT, Titulo } from "./ui";
-export interface Legenda { f0: number; f1: number; texto: string; /** centro vertical; padrão: pé da área segura */ y?: number; /** Palavra por palavra: `l` = linha, `forte` = destaque. */ palavras?: Palavra[] }
+export interface Legenda { f0: number; f1: number; texto: string; /** centro vertical; padrão: pé da área segura */ y?: number; /** centro horizontal */ x?: number; /** Palavra por palavra: `l` = linha, `forte` = destaque. */ palavras?: Palavra[] }
 export interface Palavra { f: number; t: string; l: number; forte?: boolean }
 const TAM = 84, LINHA = 96, MAX = 15, LARG = 0.64;
 /** `\n` no texto força a quebra. */
@@ -15,7 +15,7 @@ const quebra = (t: string): string[] => t.trim().split(/\s+/).reduce<string[]>((
 /** Posição fixa de cada palavra: a linha já nasce centrada e as palavras só aparecem no lugar. */
 const GRANDE = 122, VAO = 36, ALT = 118;
 function arruma(l: Legenda) {
-  const ps = l.palavras!, nl = Math.max(...ps.map((p) => p.l)) + 1, cx = (SEGURA.x0 + SEGURA.x1) / 2, y0 = (l.y ?? SEGURA.y1 - (nl * ALT) / 2) - (nl * ALT) / 2;
+  const ps = l.palavras!, nl = Math.max(...ps.map((p) => p.l)) + 1, cx = l.x ?? (SEGURA.x0 + SEGURA.x1) / 2, y0 = (l.y ?? SEGURA.y1 - (nl * ALT) / 2) - (nl * ALT) / 2;
   return ps.map((p) => { const lin = ps.filter((q) => q.l === p.l), w = (q: Palavra) => largura(q.t, q.forte ? GRANDE : TAM), tot = lin.reduce((s, q) => s + w(q), 0) + VAO * (lin.length - 1);
     const x = cx - tot / 2 + lin.slice(0, lin.indexOf(p)).reduce((s, q) => s + w(q) + VAO, 0); return { p, x, w: w(p), tam: p.forte ? GRANDE : TAM, y0: y0 + p.l * ALT }; });
 }
