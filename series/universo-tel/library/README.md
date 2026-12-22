@@ -11,3 +11,8 @@ motoMini, pernaPeluda (perna Amazônia), urso (urso com crachá), aranha (aranha
 Overlays used by approved characters: sashMedals (presidente), headset (narrador)
 
 Sheets: `sheets/kevin.png`. Not yet approved: juliaS (bun released, hair "floorLocks").
+
+## Hair component (approved)
+- Enzo: `addHair(doc, { type: "tranca", length: "chao", color: "#3a2418", overShoulder: true })`
+- Júlia solta: cast `juliaB` (hair "slick" base) + `addHair(doc, { type: "liso", length: "chao", color: "#24161c", full: false })`
+Sheet: `sheets/enzo-julia-hair.png`.
