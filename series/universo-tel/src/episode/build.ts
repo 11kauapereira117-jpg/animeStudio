@@ -445,7 +445,7 @@ export async function buildScene(ep: Episode, index: number): Promise<BuiltScene
   // Pacote 1 item 2: background people, big foreground props and a light per set (cine/dressing.ts); `dress: false` turns it off
   const built0 = set.build(s.setOptions ?? {});
   const dress = ((s as any).dress ?? (ep.script as any).dress ?? DRESS_ON) !== false;
-  const setArt0 = nightTint(s.setOptions ?? {}, dress ? { ...built0, layers: [...built0.layers, ...dressLayers(s.set)] } : built0);
+  const setArt0 = nightTint(s.setOptions ?? {}, dress ? { ...built0, layers: [...built0.layers, ...dressLayers(s.set).filter((l) => l.id !== "dressBack" || ((s as any).crowd ?? (ep.script as any).crowd) !== false)] } : built0);
   // night look on a set without its own night re-grade: a light blue night first (cine/look.ts)
   const setArt = look ? gradeSet(look.night && !(s.setOptions as any)?.dark ? nightTint({ dark: 0.35 }, setArt0) : setArt0, look) : setArt0;
   const groundZ = ((setArt.layers as { id: string; z: number }[]).find((l) => l.id === "ground")?.z ?? -Infinity);

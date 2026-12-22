@@ -31,17 +31,28 @@ def shake(at="+0", n=6): return {"at": at, "shake": n, "frames": 8}
 def talk(n, who): return B(f"c{n}", "talk", who, until=f"c{n}.end")
 LIFT = lambda obj, at, dy=-520, dur=0.5: B(at, "obj", object=obj, to=None, dy=dy, dur=dur, ease="outBack")
 def lift(obj, x, y, at="+0.3", dur=0.5): return B(at, "obj", object=obj, to=[x, y], dur=dur, ease="outBack")
-# ═════ 01 GANCHO — a city where hair is strength
-shot("c1-0.25", "praca", {"cab": A(460, "right", "q24", "determined", character="cabeluda")}, {"cam": O("caminhao", 560, 1600, 1.0, z=0.4)},
-     [B("+0", "clip", "cab", clip="cheer", until="end"), lift("cam", 560, 1080, "+0", 0.6), sfx("+0", "syn_boom", 0.5), B("+0.1", "fx", "cab", fx="speedLines", frames=18)], cut([520, 1250], 2.4, 2.5) + [shake("+0.1", 6)])
-shot("c1+1.2", "praca", {"cab": A(260, "right", "q24", "happy", character="cabeluda"), "cac": A(820, "left", "q24", "excited", character="cacheada")}, {"cam": O("caminhao", 280, 1080, 0.8, z=0.4), "tz": O("shihtzu", 1000, 1600, 0.45, z=-0.4)},
-     [B("+0", "clip", "cac", clip="cheer", until="end"), sfx("+0", "whoosh_up", 0.35)], cut([540, 1150], 1.05, 1.15), extras=[X(21, 90, clip="pointUp"), X(33, 1000, "left", clip="cheer")])
-shot("c2", "rua", {BA: A(560, "left", "q24", "scared")}, {"cela": O("cela", 560, 1600, 1.0, z=0.6)},
-     [B("+0.1", "clip", BA, clip="handsOnHead", until="end"), sfx("+0.1", "stamp", 0.5)], cut([560, 1200], 1.9))
-shot("c3", "rua", {"cli": A(540, "right", "front", "fuming", character="extra40")}, {"rg": O("onomaF", 560, 860, 0.45, z=9, label="RÉGUA?!")},
-     [B("+0.05", "fx", "cli", fx="vein", frames=30), B("+0.1", "fx", "cli", fx="flash2", frames=2), sfx("+0.05", "syn_pop", 0.5)], close(540, 2.7) + [punch("cli", 3.0, "+0.05")])
-shot("c4", "praca", {"cab": A(420, "right", "q24", "determined", character="cabeluda")}, {"cas": O("cascata", 400, 1600, 0.55, z=-0.1), "cam": O("caminhao", 660, 1600, 0.9, z=0.4)},
-     [B("+0.6", "clip", "cab", clip="cheer", until="end"), lift("cam", 640, 1000, "+0.6"), sfx("+0.6", "syn_boom", 0.45)], cut([520, 1300], 1.5, 1.6), extras=[X(13, 980, "left", "surprised", "handsOnHead")])
+# ═════ 01 GANCHO — payoff first: one hand under a truck, low close, hair flying (narration from frame 1)
+HAIR = lambda at, n=4: [B(f"+{at + k * 0.3:.2f}", "obj", object="cas", rotation=(4 if k % 2 else -4), dur=0.3, ease="inOut") for k in range(n)]
+shot("c4", "praca", {"cab": A(380, "right", "q24", "determined", character="cabeluda")}, {"cas": O("cascata", 370, 1600, 0.6, z=-0.1), "cam": O("caminhao", 545, 1125, 0.62, z=0.4)},
+     [B("+0", "clip", "cab", clip="cheer", until="end"), B("+0", "fx", "cab", fx="speedLines", frames=16), sfx("+0", "syn_boom", 0.5), B("+0.6", "obj", object="cam", to=[545, 1105], dur=0.4, ease="inOut")] + HAIR(0.1, 6),
+     [{"at": "+0", "move": "cut", "target": [460, 1180], "zoom": 2.3, "offset": [0, 140], "lag": 0}, {"at": "+0.05", "move": "track", "target": [480, 1120], "zoom": 2.45, "offset": [0, 140]},
+      {"at": "+1.05", "move": "cut", "target": [540, 1120], "zoom": 1.35, "offset": [0, 160], "lag": 0}, {"at": "+1.1", "move": "track", "target": [560, 1100], "zoom": 1.45, "offset": [0, 160]}] + [shake("+0", 5)])
+shot("c1", "praca", {"cab": A(200, "right", "q24", "happy", character="cabeluda"), "cac": A(820, "left", "q24", "excited", character="cacheada")}, {"cas": O("cascata", 190, 1600, 0.55, z=-0.1), "cam": O("caminhao", 290, 1000, 0.6, z=0.4), "tz": O("shihtzu", 1000, 1600, 0.45, z=-0.4)},
+     [B("+0", "clip", "cab", clip="pointUp", until="end"), B("+0", "clip", "cac", clip="cheer", until="end"), sfx("+0", "whoosh_up", 0.35)] + HAIR(0, 8),
+     [{"at": "+0", "move": "cut", "target": [540, 1150], "zoom": 1.05, "offset": [0, -100], "lag": 0}, {"at": "+0.05", "move": "track", "target": [600, 1170], "zoom": 1.15, "offset": [0, -100]},
+      {"at": "+1.15", "move": "cut", "target": [820, 1230], "zoom": 2.0, "lag": 0}, {"at": "+1.2", "move": "track", "target": [800, 1210], "zoom": 2.1}, {"at": "+2.0", "move": "cut", "target": [300, 1150], "zoom": 1.7, "offset": [0, 120], "lag": 0}])
+# barber: the camera passes through the bars (they slide off the face in < 1 s)
+shot("c2", "rua", {BA: A(560, "left", "q24", "scared")}, {"cela": O("cela", 560, 1600, 1.15, z=0.6)},
+     [B("+0.1", "clip", BA, clip="handsOnHead", until="end"), B("+0", "obj", object="cela", to=[-700, 1600], scale=1.6, dur=0.9, ease="in"), sfx("+0.1", "stamp", 0.5), sfx("+0.2", "syn_whoosh", 0.35)],
+     [{"at": "+0", "move": "cut", "target": [560, 1220], "zoom": 1.6, "lag": 0}, {"at": "+0.05", "move": "track", "target": [560, 1200], "zoom": 2.2},
+      {"at": "+1.2", "move": "cut", "target": [600, 1180], "zoom": 2.7, "offset": [0, 120], "lag": 0}, {"at": "+1.25", "move": "track", "target": [580, 1170], "zoom": 2.85, "offset": [0, 120]},
+      {"at": "+2.3", "move": "cut", "target": [480, 1300], "zoom": 1.9, "offset": [0, -110], "lag": 0}, {"at": "+2.35", "move": "track", "target": [500, 1280], "zoom": 2.0, "offset": [0, -110]}])
+# the "RÉGUA?!" close: a new face every 0.5 s
+FACES = ["fuming", "gape", "surprised", "angry", "scared", "fuming"]
+shot("c3", "rua", {"cli": A(540, "right", "q50", "fuming", character="extra40")}, {"rg": O("onomaF", 560, 1000, 0.4, z=9, label="RÉGUA?!")},
+     [B(f"+{k * 0.5:.1f}", "emotion", "cli", value=e, dur=0.08) for k, e in enumerate(FACES)] +
+     [B("+0", "fx", "cli", fx="flash2", frames=2), B("+0.5", "fx", "cli", fx="wideEyes", frames=10), B("+1.0", "fx", "cli", fx="sweat", frames=12), B("+1.5", "fx", "cli", fx="vein", frames=14), B("+2.0", "fx", "cli", fx="faceSweat", frames=14), sfx("+0.05", "syn_pop", 0.5)],
+     [{"at": "+0", "move": "cut", "target": [560, 1180], "zoom": 3.0, "lag": 0}] + [{"at": f"+{k * 0.5:.1f}", "move": "punch", "target": "cli.head", "zoom": round(3.1 + 0.15 * (k % 3), 2)} for k in range(1, 6)])
 shot("c5", "escola", {"cac": A(420, "right", "q24", "excited", character="cacheada")}, {"par": O("parede", 720, 1600, 1.0, z=0.2), "pq": O("paredeQuebrada", 720, 1600, 1.0, z=0.2, hidden=True)},
      [B("+0.4", "clip", "cac", clip="push", until="end"), B("+0.75", "obj", object="par", opacity=0, dur=0.02), B("+0.75", "obj", object="pq", opacity=1, dur=0.02), sfx("+0.75", "box_thud", 0.6), B("+0.75", "fx", "cac", fx="dust", frames=18)],
      cut([560, 1330], 1.7) + [shake("+0.75", 7)])
@@ -151,31 +162,41 @@ shot("c82", "praca", {"hom": A(540, "right", "q24", "smug", character="extra15")
 shot("c83", "praca", {}, {"tz": O("shihtzu", 540, 1600, 0.7, z=0.5), "pd": O("predio", 600, 1500, 0.7, z=-0.2)},
      [lift("pd", 600, 900, "c83.end", 0.6), sfx("c83.end", "syn_boom", 0.6), sfx("c83.end+0.5", "audience_laugh", 0.4)], cut([540, 1250], 1.05, 1.15) + [shake("c83.end", 8)], extras=[X(21, 120, "right", "scared", "handsOnHead"), X(33, 980, "left", "gape", "handsOnHead")])
 # ---- timing and assembly
-CUE = {}
+CUE0 = {}
 for blk in open("narracao.srt").read().strip().split("\n\n"):
     n, tl = blk.split("\n")[:2]; a, b = [sum(float(x) * m for x, m in zip(p.replace(",", ".").split(":"), (3600, 60, 1))) for p in tl.split(" --> ")]
-    CUE[int(n)] = (a, b)
+    CUE0[int(n)] = (a, b)
+ORDER = [4, 1, 2, 3] + list(range(5, len(CUE0) + 1))
+CUE = {o: CUE0[k] for k, o in enumerate(ORDER, 1)}
+NEW = {o: k for k, o in enumerate(ORDER, 1)}  # the engine reads cN as the N-th SRT cue: rename every reference
+def remap(v): return re.sub(r"\bc(\d+)", lambda m: f"c{NEW[int(m.group(1))]}", v) if isinstance(v, str) else v
+def walk(o):
+    if isinstance(o, dict): return {k: walk(v) if k != "label" else v for k, v in o.items()}
+    if isinstance(o, list): return [walk(x) for x in o]
+    return remap(o)
 def tnum(v):
     if v == "start": return 0.0
     m = re.match(r"c(\d+)(\.end)?([+-][\d.]+)?$", v); a, b = CUE[int(m.group(1))]
     return (b if m.group(2) else a) + float(m.group(3) or 0)
 S.sort(key=lambda sc: tnum(sc["start"]))
-S[0]["start"] = "start"
+S[0]["start"] = "start"  # the payoff shot opens on frame 1
 for i, sc in enumerate(S):
     sc["id"] = f"s{i+1:02d}"
-    t0 = tnum(sc["start"]); t1 = tnum(S[i + 1]["start"]) if i + 1 < len(S) else CUE[len(CUE)][1] + 1.2
+    t0 = tnum(sc["start"]); t1 = tnum(S[i + 1]["start"]) if i + 1 < len(S) else max(v[1] for v in CUE.values()) + 1.2
     cam = sc["camera"] or []; z = next((c.get("zoom", 1) for c in cam if c.get("move") == "cut"), 1.2); tg = next((c["target"] for c in cam if c.get("move") == "cut"), [540, 1200])
-    k, t = 0, 1.9  # shots longer than ~2.5 s get a re-cut (alternate close / wide) so the picture never rests
-    while t1 - t0 - t > 0.8:
+    sc.update(walk({k: sc[k] for k in ("start", "beats", "camera")}))
+    k, t = 0, (99 if sum(1 for c in cam if c.get("move") == "cut") > 1 else 1.2)  # hand-cut shots keep their own cuts  # shots longer than ~2.5 s get a re-cut (alternate close / wide) so the picture never rests
+    while t1 - t0 - t > 0.5:
         zz = round(z * (1.3 if k % 2 == 0 else 0.82), 2); dx = 70 if k % 2 == 0 else -70
         cam += [{"at": f"+{t:.2f}", "move": "cut", "target": [tg[0] + dx, tg[1] - (40 if k % 2 == 0 else 0)], "zoom": zz, "lag": 0},
                 {"at": f"+{t + 0.05:.2f}", "move": "track", "target": [tg[0] + dx // 2, tg[1]], "zoom": round(zz * 1.07, 2)}]
-        k += 1; t += 1.9
+        k += 1; t += 1.2
     sc["camera"] = cam
+
 for i, sc in enumerate(S): sc["end"] = S[i + 1]["start"] if i + 1 < len(S) else "end"
 MUS = [("comica.wav", "start", "c15", 0.22), ("montagem.wav", "c15", "c24", 0.2), ("festa.wav", "c24", "c29", 0.2), ("comica.wav", "c29", "c36", 0.2),
        ("suspense.wav", "c36", "c48", 0.24), ("epica.wav", "c48", "c61", 0.28), ("drama.wav", "c61", "c74", 0.24), ("suspense.wav", "c74", "c77", 0.26), ("comica.wav", "c77", "end", 0.22)]
 d = {"episode": "ep10-cabelo", "title": "Cabelo é Força", "fps": 30, "narration": "narracao.mp3", "subtitles": "narracao.srt",
-     "music": [{"file": f"../../assets/music/{f}", "from": a, "to": b, "volume": v, "duck": 0.25, "fadeIn": 0.15, "fadeOut": 0.2} for f, a, b, v in MUS],
-     "captions": {"enabled": True, "prefer": "low", "style": {"maxWords": 4, "minWords": 2}}, "scenes": S}
+     "music": [{"file": f"../../assets/music/{f}", "from": a, "to": b, "volume": v, "duck": 0.25, "fadeIn": 0.15, "fadeOut": 0.2} for f, a, b, v in [tuple(remap(x) for x in m) for m in MUS]],
+     "crowd": False, "captions": {"enabled": True, "prefer": "low", "style": {"maxWords": 4, "minWords": 2}}, "scenes": S}
 json.dump(d, open("roteiro.json", "w"), ensure_ascii=False, indent=1); print(len(S), "shots")
