@@ -16,3 +16,7 @@
 - `npx tsx src/qa/checkAren.ts`: poses, âncoras e proporção por idade.
 - `npx tsx src/qa/trava.ts`: confere se algo aprovado mudou. `trava.ts aprovar <arquivo>` registra um item novo, só depois do "aprovado" do diretor.
 - `src/rig/arenCabeca.tsx` (rostos e cabelo) e `src/rig/aren.tsx` (corpo, roupa e poses).
+
+## Curupira e caçador (vídeo longo, passo 1)
+- `npx tsx tools/render.ts folhas FichaCurupira,FichaCacador,DetalheShort out/cur2`: as duas fichas e a folha de escala e pés.
+- `npx tsx src/qa/checkCurupira.ts`: poses, caras, âncoras e olhos dentro do rosto. NÃO vê cabelo por cima do olho: isso só se confere olhando a imagem.

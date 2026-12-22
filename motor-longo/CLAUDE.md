@@ -11,4 +11,4 @@ Motor de vídeo longo 16:9, 1920x1080, 24 fps. Responder ao diretor em portuguê
 9. Assinatura do Aren: mecha branca na testa (cicatriz no queixo a partir dos 17). Adulto tem corpo e rosto de adulto.
 10. Teste em 960x540; 1080p só no fim, por capítulo.
 11. `library/` é travada: `npx tsx src/qa/trava.ts` tem que passar antes de todo commit.
-Estado: E1, Bram e aldeia (noite) APROVADOS e em `library/`. E2 (Aren 0, 7, 12, 17, adulto) entregue, aguardando aprovação; bebê do E1 será trocado pelo Aren 0 só depois disso.
+Estado: E1, Bram e aldeia (noite) APROVADOS e em `library/`. E2 (Aren) aguardando aprovação. Vídeo longo do Curupira, passo 1: fichas do Curupira e do caçador entregues com as 2 rodadas gastas, aguardando aprovação. Curupira tem pendência: a chama lateral cobre um olho na pose de perfil.

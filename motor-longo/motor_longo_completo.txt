@@ -12,7 +12,7 @@ Motor de vídeo longo 16:9, 1920x1080, 24 fps. Responder ao diretor em portuguê
 9. Assinatura do Aren: mecha branca na testa (cicatriz no queixo a partir dos 17). Adulto tem corpo e rosto de adulto.
 10. Teste em 960x540; 1080p só no fim, por capítulo.
 11. `library/` é travada: `npx tsx src/qa/trava.ts` tem que passar antes de todo commit.
-Estado: E1, Bram e aldeia (noite) APROVADOS e em `library/`. E2 (Aren 0, 7, 12, 17, adulto) entregue, aguardando aprovação; bebê do E1 será trocado pelo Aren 0 só depois disso.
+Estado: E1, Bram e aldeia (noite) APROVADOS e em `library/`. E2 (Aren) aguardando aprovação. Vídeo longo do Curupira, passo 1: fichas do Curupira e do caçador entregues com as 2 rodadas gastas, aguardando aprovação. Curupira tem pendência: a chama lateral cobre um olho na pose de perfil.
 
 ===== MANUAL.md =====
 # Manual do motor-longo (até o E1)
@@ -33,6 +33,10 @@ Estado: E1, Bram e aldeia (noite) APROVADOS e em `library/`. E2 (Aren 0, 7, 12, 
 - `npx tsx src/qa/checkAren.ts`: poses, âncoras e proporção por idade.
 - `npx tsx src/qa/trava.ts`: confere se algo aprovado mudou. `trava.ts aprovar <arquivo>` registra um item novo, só depois do "aprovado" do diretor.
 - `src/rig/arenCabeca.tsx` (rostos e cabelo) e `src/rig/aren.tsx` (corpo, roupa e poses).
+
+## Curupira e caçador (vídeo longo, passo 1)
+- `npx tsx tools/render.ts folhas FichaCurupira,FichaCacador,DetalheShort out/cur2`: as duas fichas e a folha de escala e pés.
+- `npx tsx src/qa/checkCurupira.ts`: poses, caras, âncoras e olhos dentro do rosto. NÃO vê cabelo por cima do olho: isso só se confere olhando a imagem.
 
 ===== package.json =====
 {
@@ -166,11 +170,43 @@ export function FolhaIdades() {
     {IDADES.map((id, i) => { const x = [230, 610, 1010, 1470, 2040][i]!; return <g key={id}><Boneco id={id} pose={id ? "parado" : "sentado"} x={x} y={1160} s={1.36} /><T x={x} y={1260} s={34}>{nomeIdade(id)}</T></g>; })}</svg></>;
 }
 
+===== src/FolhaCurupira.tsx =====
+/** Fichas do Short do Curupira: 8 poses e 6 expressões de cada um, e a folha de detalhes (escala e pés). */
+import { useEffect, useState } from "react";
+import { cancelRender, continueRender, delayRender, staticFile } from "remotion";
+import { FONT } from "./engine/ui";
+import { Actor, type CharacterDef } from "./rig/Actor";
+import type { FaceState } from "./rig/face";
+import { cacador, EXPR_CACADOR, posesCacador } from "./rig/cacador";
+import { curupira, DefsFogo, EXPR_CURUPIRA, PeCostas, PeFrente, PeLado, PELE, posesCurupira } from "./rig/curupira";
+import { Tube } from "./engine/draw";
+function Fonte() { const [h] = useState(() => delayRender("fonte")); useEffect(() => { new FontFace(FONT, `url(${staticFile("fonts/luckiest-guy-latin-400-normal.woff2")})`).load().then((x) => { document.fonts.add(x); continueRender(h); }).catch(cancelRender); }, [h]); return null; }
+const T = ({ x, y, s = 28, children }: { x: number; y: number; s?: number; children: string }) => <text x={x} y={y} fontSize={s} fill="#e6f2ee" textAnchor="middle" fontFamily="DejaVu Sans" fontWeight={700}>{children}</text>;
+const P = { curupira: { nome: "CURUPIRA", def: curupira, poses: posesCurupira as Record<string, { rosto: FaceState }>, ex: EXPR_CURUPIRA as [string, FaceState][], s: 1.04, sh: 100, fs: 0.8, fy: 40 }, cacador: { nome: "CAÇADOR", def: cacador, poses: posesCacador as Record<string, { rosto: FaceState }>, ex: EXPR_CACADOR, s: 0.84, sh: 130, fs: 0.74, fy: 42 } };
+const B = ({ def, pose, r, x, y, s, sh }: { def: CharacterDef; pose: string; r: FaceState; x: number; y: number; s: number; sh: number }) => <Actor def={def} keys={[{ f: 0, pose }]} f={0} blink={false} face={r} x={x} y={y} s={s} shadow={sh} />;
+export function FichaShort({ quem }: { quem: "curupira" | "cacador" }) {
+  const c = P[quem];
+  return <><Fonte /><svg viewBox="0 0 2400 1350" width={2400} height={1350}><DefsFogo /><rect width={2400} height={1350} fill="#41686a" /><rect x={1800} width={600} height={1350} fill="#355659" />
+    <text x={50} y={80} fontFamily={FONT} fontSize={62} fill="#e6f2ee">{c.nome}</text>
+    {Object.entries(c.poses).map(([p, v], i) => { const x = 235 + (i % 4) * 440, y = i < 4 ? 640 : 1265; return <g key={p}><B def={c.def} pose={p} r={v.rosto} x={x - (p === "mão no tronco" ? 50 : p === "escondido" ? 30 : p === "andando" || p === "agachado" ? 25 : 0)} y={y} s={c.s} sh={c.sh} /><T x={x} y={y + 52}>{p}</T></g>; })}
+    {c.ex.map(([n, st], i) => { const x = 1950 + (i % 2) * 300, y = 235 + Math.floor(i / 2) * 435; return <g key={n}><g transform={`translate(${x} ${y + c.fy}) scale(${c.fs})`}>{c.def.headBack(st, 0)}{c.def.head(st, 0)}</g><T x={x} y={y + 185} s={25}>{n}</T></g>; })}</svg></>;
+}
+export function DetalheShort() {
+  const perna = <Tube d="M0,-120 V-14" w={32} fill={PELE.c} shade={PELE.sh} />;
+  return <><Fonte /><svg viewBox="0 0 2400 1350" width={2400} height={1350}><DefsFogo /><rect width={2400} height={1350} fill="#41686a" /><rect y={1120} width={1300} height={230} fill="#2f4d4e" /><rect x={1300} width={1100} height={1350} fill="#355659" />
+    <text x={50} y={80} fontFamily={FONT} fontSize={62} fill="#e6f2ee">MESMA ESCALA</text><text x={1350} y={80} fontFamily={FONT} fontSize={62} fill="#e6f2ee">PÉS PARA TRÁS</text>
+    <B def={curupira} pose="olhando pra câmera" r={posesCurupira["olhando pra câmera"]!.rosto} x={360} y={1180} s={1.75} sh={100} /><B def={cacador} pose="espingarda no ombro" r={posesCacador["espingarda no ombro"]!.rosto} x={900} y={1180} s={1.75} sh={130} />
+    <g transform="translate(1850 470) scale(2.6)">{[-1, 1].map((s) => <g key={s} transform={`translate(${s * 58} 0)`}>{perna}<PeFrente s={s as 1} /></g>)}</g><T x={1850} y={590}>de frente: calcanhar na frente, dedos lá atrás</T>
+    <g transform="translate(1660 1130) scale(2.3)">{perna}<PeLado /></g><T x={1600} y={1250}>de lado (corpo olha para a direita)</T>
+    <g transform="translate(2150 1130) scale(2.1)">{[-1, 1].map((s) => <g key={s} transform={`translate(${s * 46} 0)`}>{perna}<PeCostas s={s as 1} /></g>)}</g><T x={2150} y={1250}>de costas</T></svg></>;
+}
+
 ===== src/Root.tsx =====
 import { Composition, Still } from "remotion";
 import { Rua, Casario, Ceu, Vulcao, Frente, BrilhoForja } from "../library/backgrounds/aldeia";
 import { Layer } from "./engine/camera";
 import { FolhaAren, FolhaIdades } from "./FolhaAren";
+import { DetalheShort, FichaShort } from "./FolhaCurupira";
 import { DUR, E1, Folha, FPS } from "./E1";
 const CAM = { x: 960, y: 540, z: 1 };
 const FolhaAldeia = () => <svg viewBox="0 0 1920 1080" width={1920} height={1080}><Layer cam={CAM} depth={0.1}><Ceu /></Layer><Layer cam={CAM} depth={0.26}><Vulcao f={60} /></Layer><Layer cam={CAM} depth={0.55}><Casario /></Layer><Layer cam={CAM} depth={0.92}><Rua /><BrilhoForja f={60} /></Layer><Layer cam={CAM} depth={1.4}><Frente /></Layer></svg>;
@@ -180,6 +216,9 @@ export const Root = () => (<>
   <Still id="FolhaAldeia" component={FolhaAldeia} width={1920} height={1080} />
   {([0, 7, 12, 17, 25] as const).map((idade) => <Still key={idade} id={`Aren${idade}`} component={FolhaAren} width={2400} height={1350} defaultProps={{ idade }} />)}
   <Still id="ArenIdades" component={FolhaIdades} width={2400} height={1350} />
+  <Still id="FichaCurupira" component={FichaShort} width={2400} height={1350} defaultProps={{ quem: "curupira" as const }} />
+  <Still id="FichaCacador" component={FichaShort} width={2400} height={1350} defaultProps={{ quem: "cacador" as const }} />
+  <Still id="DetalheShort" component={DetalheShort} width={2400} height={1350} />
 </>);
 
 ===== src/engine/camera.tsx =====
@@ -319,6 +358,20 @@ for (const id of IDADES) {
   console.log(`idade ${id}: altura ${(alt / cab).toFixed(1)} cabeças`); if (r >= ant) bad.push(`${id}: cabeça não diminuiu`); ant = r;
 }
 console.log(bad.length ? bad.join("\n") : "QA Aren: nada a acusar"); process.exit(bad.length ? 1 : 0);
+
+===== src/qa/checkCurupira.ts =====
+/** Curupira e caçador: 8 poses, 6 caras, âncoras finitas e os DOIS olhos dentro do rosto em toda pose e cara. */
+import { ANCHORS } from "../rig/anchors";
+import { EXPR_CACADOR, posesCacador } from "../rig/cacador";
+import { EXPR_CURUPIRA, posesCurupira } from "../rig/curupira";
+import type { FaceState } from "../rig/face";
+const bad: string[] = [];
+for (const [n, ps, ex, gap, R, meia] of [["curupira", posesCurupira, EXPR_CURUPIRA, 43, 36, 110], ["cacador", posesCacador, EXPR_CACADOR, 34, 25, 92]] as const) {
+  const l = Object.values(ps); if (l.length !== 8 || ex.length !== 6) bad.push(`${n}: ${l.length} poses, ${ex.length} caras`);
+  for (const p of l) for (const a of ANCHORS) { const q = p.anchors[a]; if (!q || ![q.x, q.y, q.rot].every(Number.isFinite)) bad.push(`${n}/${p.id}: âncora ${a}`); }
+  for (const [id, r] of [...l.map((p) => [p.id, p.rosto] as [string, FaceState]), ...ex]) if (gap + Math.abs(r.turn ?? 0) * 20 + R * 0.84 > meia + 4) bad.push(`${n}/${id}: olho sai do rosto`);
+}
+console.log(bad.length ? bad.join("\n") : "QA Curupira e caçador: nada a acusar"); process.exit(bad.length ? 1 : 0);
 
 ===== src/qa/trava.ts =====
 /** Trava da biblioteca. `tsx src/qa/trava.ts` confere; com `aprovar <arquivo>` registra um item APROVADO PELO DIRETOR. */
@@ -704,6 +757,214 @@ export const BebeCabeca = ({ st, sway = 0 }: { st: FaceState; sway?: number }) =
   </g>
 );
 
+===== src/rig/cacador.tsx =====
+/** Caçador: adulto, chapéu de palha, camisa suja, espingarda de cano longo e sacola na cintura. Cores frias e apagadas: o fogo do Curupira é a única cor quente. */
+import type { JSX } from "react";
+import { Line, Part, Tube } from "../engine/draw";
+import { an, Attach, type Pose } from "./anchors";
+import type { CharacterDef } from "./Actor";
+import { Features, MouthLayer, type FaceSkin, type FaceState } from "./face";
+import { Fist, OpenHand } from "./hands";
+import { angMao, formaTronco, Membro, Tronco2, type Pt } from "./membros";
+const PELE = { c: "#c69a7c", sh: "#8f6757" }, CAM = "#8d9488", CAMS = "#626a66", CAL = "#4b4c55", CALS = "#33343e", BOT = "#3f3634", BOTS = "#29211f", PAL = "#b9ad82", PALS = "#827a5e", CAB = "#33292a", LUZ = "#a9d6cf";
+const sk: FaceSkin = { skin: PELE.c, skinSh: PELE.sh, iris: "#5f7f8c", brow: CAB, browW: 1.25, eyeR: 25, eyeY: -5, gap: 34, mouthY: 80, mouthS: 0.82 };
+
+function Cabeca({ st }: { st: FaceState }) {
+  const t = st.turn ?? 0;
+  return <g>
+    {[-1, 1].map((s) => <g key={s} transform={`translate(${s * 92 - t * 12} 8) scale(${s} 1)`}><Part d="M-8,-22 C12,-32 26,-16 20,6 C16,20 6,26 -8,20Z" fill={PELE.c} shade={PELE.sh} sx={5} /></g>)}
+    <Part d="M-90,-40 C-94,-108 -50,-124 0,-124 C50,-124 94,-108 90,-40 C92,20 88,58 72,90 C56,122 26,138 0,138 C-26,138 -56,122 -72,90 C-88,58 -92,20 -90,-40Z" fill={PELE.c} shade={PELE.sh} rim={LUZ} sx={17} sy={9}>
+      <path d="M-96,30 C-76,50 -56,48 -38,44 C-16,38 16,38 38,44 C56,48 76,50 96,30 V150 H-96Z" fill="#4e4644" opacity={0.42} transform={`translate(${t * 10} 0)`} />
+      <path d="M-100,-130 H100 V-66 Q0,-46 -100,-66Z" fill="#3a2f3a" opacity={0.3} />
+    </Part>
+    <Line d={`M${-58 + t * 18},24 Q${-46 + t * 18},33 ${-32 + t * 18},28 M${58 + t * 18},24 Q${46 + t * 18},33 ${32 + t * 18},28`} w={3.5} c={PELE.sh} />
+    <Features st={st} sk={sk} />
+    <g transform={`translate(${t * 26} 0)`}><Part d="M-7,-12 C-12,8 -24,24 -22,36 C-20,46 -8,44 0,48 C10,46 22,46 24,34 C24,22 10,14 12,-2" fill={PELE.c} shade={PELE.sh} sx={6} sy={3} w={4.5} /></g>
+    <MouthLayer st={st} sk={sk} />
+    <g transform={`translate(${t * 20} 0)`}><Part d="M0,54 C14,46 34,52 50,72 C34,70 16,70 0,64 C-16,70 -34,70 -50,72 C-34,52 -14,46 0,54Z" fill={CAB} shade="#211a1c" sx={5} sy={3} w={4} /></g>
+    {[-1, 1].filter((s) => s * t < 0.5).map((s) => <Part key={s} d={`M${s * 94},-74 C${s * 98},-20 ${s * 94},6 ${s * 84},30 L${s * 80},-4 L${s * 78},-74Z`} fill={CAB} shade="#211a1c" sx={4} w={4} />)}
+    {/* chapéu */}
+    <g transform={`translate(${t * 8} -20) rotate(-3)`}>
+      <Part d="M-172,-74 C-120,-104 120,-104 172,-74 C184,-64 150,-54 96,-54 C40,-48 -40,-48 -96,-54 C-150,-54 -184,-64 -172,-74Z" fill={PAL} shade={PALS} sx={0} sy={9} />
+      <Part d="M-92,-80 C-92,-138 -76,-178 -40,-184 C-18,-188 -8,-172 4,-174 C20,-186 54,-188 70,-166 C88,-142 92,-110 92,-80 Q0,-62 -92,-80Z" fill={PAL} shade={PALS} rim={LUZ} sx={16} sy={6} />
+      <Part d="M-93,-104 Q0,-84 93,-104 L92,-80 Q0,-60 -92,-80Z" fill="#4a4640" shade="#322f2c" sx={8} sy={2} w={4} />
+      <Line d="M-60,-160 L-46,-116 M-26,-176 L-20,-112 M16,-170 L14,-112 M52,-168 L46,-116 M-74,-128 Q0,-112 74,-128 M-66,-148 Q0,-134 68,-150 M-140,-70 L-120,-62 M-96,-68 L-84,-58 M96,-68 L86,-58 M140,-70 L122,-62" w={2.5} c={PALS} />
+      <Line d="M170,-70 l18,-8 M172,-66 l20,2 M-172,-70 l-16,-8 M-60,-52 l-6,12" w={4} c={PAL} />
+    </g></g>;
+}
+/** Espingarda: punho em 0,0, cano para +x. */
+export const Espingarda = () => <g><Tube d="M22,-7 H268" w={9} fill="#7f8c98" shade="#4d5864" cap="butt" /><Tube d="M24,2 H150" w={9} fill="#6e5a4a" shade="#483a31" /><Part d="M34,-14 L30,10 L-4,14 C-34,26 -66,38 -96,42 L-104,8 C-70,2 -40,-8 -12,-14Z" fill="#6e5a4a" shade="#483a31" sx={5} sy={7} /><Line d="M4,14 q8,18 22,2 M13,14 v9" w={4} /><Part d="M260,-16 h8 v-8 h5 v24 h-13Z" fill="#4d5864" w={3} /></g>;
+const Sacola = ({ cheia }: { cheia?: boolean }) => <g><Part d={cheia ? "M-24,-4 C-50,22 -46,78 -8,82 C36,84 50,44 26,-2Z" : "M-22,-4 C-38,20 -36,58 -6,62 C28,62 38,34 22,-2Z"} fill="#77725f" shade="#524e44" sx={9} /><Part d="M-26,-8 Q0,6 26,-8 L24,8 Q0,18 -24,8Z" fill="#524e44" shade="#3a3731" sx={5} w={4} /><Line d="M-14,30 l12,10 m0,-10 l-12,10" w={3} c="#3a3731" /></g>;
+const BotaF = ({ s }: { s: -1 | 1 }) => <g transform={`scale(${s} 1)`}><Part d="M-25,-50 H25 L25,-4 C42,0 46,12 42,26 H-27 C-30,10 -25,-10 -25,-50Z" fill={BOT} shade={BOTS} sx={9} /><Line d="M-26,16 H42" w={5} /><Line d="M-22,-36 H22" w={4} c={BOTS} /></g>;
+const BotaL = () => <g><Part d="M-25,-50 H25 L25,-6 C42,0 64,4 60,26 H-27Z" fill={BOT} shade={BOTS} sx={9} /><Line d="M-26,16 H60" w={5} /><Line d="M-22,-36 H22" w={4} c={BOTS} /></g>;
+
+export interface PoseH extends Pose { rosto: FaceState }
+interface Arma { em: "maoE" | "maoD"; rot: number; /** Distância da mão ao ombro: dali em diante o cano passa por trás do corpo. */ ombro?: number }
+interface Sp { lado?: boolean; o: Pt; q: Pt; cab?: [number, number, number]; bE: [Pt, Pt]; bD: [Pt, Pt]; mE?: "aberta"; mD?: "aberta"; pE: [Pt, Pt, number?]; pD: [Pt, Pt, number?]; arma?: Arma; rosto: FaceState; atras?: JSX.Element; pernaFrente?: boolean }
+function pose(id: string, sp: Sp): PoseH {
+  const { o, q, lado } = sp, cab = sp.cab ?? [0, 0, 0], sw = lado ? 62 : 84;
+  const oE: Pt = [o[0] - sw * (lado ? 0.1 : 0.78), o[1] + 28], oD: Pt = [o[0] + sw * (lado ? 0.05 : 0.78), o[1] + 28];
+  const p: PoseH = { id, rosto: sp.rosto, body: null, anchors: {
+    cabeca: an(o[0] + cab[0], o[1] - 98 + cab[1], cab[2], 0.78), pescoco: an(...o), peito: an((o[0] + q[0]) / 2, (o[1] + q[1]) / 2),
+    maoE: an(...sp.bE[1], angMao(...sp.bE), 0.82), maoD: an(...sp.bD[1], angMao(...sp.bD), 0.82), peE: an(...sp.pE[1], sp.pE[2] ?? 0), peD: an(...sp.pD[1], sp.pD[2] ?? 0) } };
+  const Perna = ({ s, far }: { s: -1 | 1; far?: boolean }) => { const [k, a] = s < 0 ? sp.pE : sp.pD; return <g><Membro p={[[q[0] + s * (lado ? 8 : 34), q[1]], k, [a[0], a[1] - 22]]} w={48} c={far ? CALS : CAL} sh={CALS} /><Attach pose={p} to={s < 0 ? "peE" : "peD"}>{lado ? <BotaL /> : <BotaF s={s} />}</Attach></g>; };
+  const Braco = ({ s, far }: { s: -1 | 1; far?: boolean }) => {
+    const [c, m] = s < 0 ? sp.bE : sp.bD, a = s < 0 ? oE : oD, nome = s < 0 ? "maoE" : "maoD", k = s < 0 ? sp.mE : sp.mD, flip = !lado && s < 0;
+    const meio: Pt = [c[0] * 0.72 + m[0] * 0.28, c[1] * 0.72 + m[1] * 0.28];
+    return <g><Tube d={`M${meio} L${m}`} w={30} fill={far ? PELE.sh : PELE.c} shade={PELE.sh} /><Membro p={[a, c, meio]} w={42} c={far ? CAMS : CAM} sh={CAMS} />
+      {sp.arma?.em === nome && <g transform={`translate(${m[0]} ${m[1]}) rotate(${sp.arma.rot})`}>{sp.arma.ombro ? <><clipPath id="armaOmbro"><rect x={-200} y={-100} width={200 + sp.arma.ombro} height={200} /></clipPath><g clipPath="url(#armaOmbro)"><Espingarda /></g></> : <Espingarda />}</g>}
+      <Attach pose={p} to={nome}><g transform={flip ? "scale(1 -1)" : undefined}>{k ? <OpenHand k={PELE} /> : <Fist k={PELE} />}</g></Attach></g>; };
+  const Corpo = <Tronco2 o={o} q={q}>{(T) => <g>
+    <Tube d={`M0,${-T + 6} V${-T - 30}`} w={42} fill={PELE.sh} shade={PELE.sh} cap="butt" />
+    <Part d={formaTronco(T, sw, sw * 0.84, sw * 0.9, 34)} fill={CAM} shade={CAMS} rim={LUZ} sx={17}>
+      <ellipse cx={-sw * 0.4} cy={-T * 0.4} rx={24} ry={15} fill="#5d5a4e" opacity={0.55} /><ellipse cx={sw * 0.45} cy={-T * 0.68} rx={15} ry={20} fill="#5d5a4e" opacity={0.45} /><ellipse cx={sw * 0.1} cy={14} rx={30} ry={12} fill="#5d5a4e" opacity={0.5} />
+    </Part>
+    <Part d={`M${lado ? -6 : -26},${-T - 6} L${lado ? 20 : 0},${-T + 34} L${lado ? 36 : 26},${-T - 6}Z`} fill={PELE.c} shade={PELE.sh} sx={5} w={4} />
+    <Line d={`M${lado ? 20 : 0},${-T + 34} V26`} w={3.5} />{[0.6, 0.38].map((k) => <circle key={k} cx={(lado ? 20 : 0) + 8} cy={-T * k} r={4.5} fill="#33343e" />)}
+    <Part d={`M${-sw * 0.88},-20 Q0,-8 ${sw * 0.88},-20 V-2 Q0,10 ${-sw * 0.88},-2Z`} fill={BOT} shade={BOTS} sx={8} sy={3} w={4} />
+    <g transform={`translate(${lado ? -30 : -sw * 0.62} 4)`}><Sacola cheia /></g></g>}</Tronco2>;
+  p.body = <g>{sp.atras}{sp.arma?.ombro && <g transform={`translate(${sp.bD[1][0]} ${sp.bD[1][1]}) rotate(${sp.arma.rot})`}><Espingarda /></g>}{lado && <Braco s={-1} far />}{!sp.pernaFrente && <><Perna s={-1} far={lado} /><Perna s={1} /></>}{Corpo}{sp.pernaFrente && <><Perna s={-1} /><Perna s={1} /></>}{!lado && <Braco s={-1} />}<Braco s={1} /></g>;
+  return p;
+}
+const R = (eyes: FaceState["eyes"], brows: FaceState["brows"], mouth: FaceState["mouth"], turn = 0, look: [number, number] = [0, 0]): FaceState => ({ eyes, brows, mouth, turn, look });
+const Raiz = () => <g><Part d="M-230,8 C-190,-30 -150,-92 -70,-98 C0,-104 70,-104 120,-84 C170,-60 200,-20 240,8Z" fill="#4b5a54" shade="#303f42" rim="#7fb0a4" sx={10} sy={16} /><Line d="M-170,-24 C-120,-60 -60,-72 0,-74 M40,-74 C110,-66 150,-36 180,-8" w={4} c="#2b383b" /></g>;
+const Pegada = () => <g transform="translate(206 8) scale(1.35 .75)" fill="#1c2f33"><ellipse rx={15} ry={34} transform="rotate(80)" />{[0, 1, 2, 3].map((i) => <circle key={i} cx={-44 - Math.abs(i - 1) * -3} cy={-18 + i * 12} r={6.5} />)}</g>;
+const pe: { pE: [Pt, Pt]; pD: [Pt, Pt] } = { pE: [[-44, -98], [-50, -26]], pD: [[44, -98], [50, -26]] };
+export const posesCacador: Record<string, PoseH> = {
+  "andando": pose("andando", { lado: true, o: [14, -330], q: [0, -176], bE: [[74, -236], [112, -170]], bD: [[-26, -238], [22, -196]], pE: [[34, -100], [66, -28]], pD: [[-14, -98], [-62, -34], 16], arma: { em: "maoD", rot: 18 }, rosto: R("aberto", "neutra", "X", 0.8, [0.5, 0]) }),
+  "agachado": pose("agachado", { lado: true, o: [30, -232], q: [-22, -96], cab: [26, 14, 16], bE: [[74, -150], [128, -76]], bD: [[24, -130], [70, -122]], mE: "aberta", pE: [[76, -118], [78, -26]], pD: [[4, -34], [-86, -26], 12], rosto: R("aberto", "alta", "X", 0.8, [0.6, 0.8]), atras: <Pegada /> }),
+  "espingarda no ombro": pose("espingarda no ombro", { o: [0, -330], q: [0, -176], bE: [[-104, -232], [-92, -172]], bD: [[104, -226], [8, -236]], ...pe, arma: { em: "maoD", rot: -55, ombro: 106 }, rosto: R("meio", "neutra", "sorriso", 0.15) }),
+  "vira pra esquerda": pose("vira pra esquerda", { o: [0, -330], q: [0, -176], cab: [-8, 0, -4], bE: [[-114, -226], [-62, -238]], bD: [[104, -240], [44, -210]], ...pe, arma: { em: "maoD", rot: 196 }, rosto: R("aberto", "alta", "X", -0.8, [-0.7, 0]) }),
+  "vira pra direita": pose("vira pra direita", { o: [0, -330], q: [0, -176], cab: [8, 0, 4], bE: [[-104, -240], [-44, -210]], bD: [[114, -226], [62, -238]], ...pe, arma: { em: "maoE", rot: -16 }, rosto: R("surpreso", "alta", "O", 0.8, [0.7, 0]) }),
+  "sentado na raiz": pose("sentado na raiz", { o: [0, -256], q: [0, -112], pernaFrente: true, bE: [[-98, -168], [-66, -138]], bD: [[98, -168], [66, -138]], pE: [[-74, -124], [-72, -26]], pD: [[74, -124], [72, -26]], atras: <Raiz />, rosto: R("triste", "triste", "X", -0.3, [-0.4, 0]) }),
+  "cabeça baixa": pose("cabeça baixa", { o: [0, -318], q: [0, -176], cab: [0, 26, 8], bE: [[-92, -226], [-84, -158]], bD: [[92, -226], [84, -158]], ...pe, rosto: R("meio", "triste", "tristeza", 0.1, [0, 0.8]) }),
+  "de frente com medo": pose("de frente com medo", { o: [0, -322], q: [0, -174], cab: [0, 6, -3], bE: [[-112, -254], [-104, -318]], bD: [[112, -254], [104, -318]], mE: "aberta", mD: "aberta", pE: [[-34, -98], [-54, -26]], pD: [[34, -98], [54, -26]], rosto: R("surpreso", "triste", "susto") }),
+};
+export const EXPR_CACADOR: [string, FaceState][] = [["confiante", R("meio", "neutra", "sorriso")], ["curioso", R("aberto", "alta", "X", 0.4, [0.5, 0])], ["assustado", R("surpreso", "alta", "susto")], ["perdido", R("aberto", "triste", "O", 0, [-0.7, -0.2])], ["cansado", R("meio", "triste", "X")], ["arrependido", R("triste", "triste", "tristeza", 0, [0, 0.6])]];
+export const cacador: CharacterDef = { id: "cacador", poses: posesCacador, headBack: () => null, head: (st) => <Cabeca st={st} /> };
+
+===== src/rig/curupira.tsx =====
+/** Curupira: cabelo de fogo, folhas e PÉS VIRADOS PARA TRÁS em todas as vistas (de frente vê-se o calcanhar; de costas, os dedos). */
+import { Line, Part } from "../engine/draw";
+import { an, Attach, type Pose } from "./anchors";
+import type { CharacterDef } from "./Actor";
+import { Features, MouthLayer, type FaceSkin, type FaceState } from "./face";
+import { Fist, OpenHand } from "./hands";
+import { angMao, formaTronco, Membro, Tronco2, type Pt } from "./membros";
+
+export interface Rosto extends FaceState { boca?: "canto" | "assobio"; vista?: "costas"; t?: number }
+export const PELE = { c: "#a9673f", sh: "#74412b" };
+const FOGO = "#ffb14a", V = ["#4f8f4a", "#3d7a48", "#69a552"], VS = "#285238";
+const sk: FaceSkin = { skin: PELE.c, skinSh: PELE.sh, iris: "#7ccf46", brow: "#7d2114", browW: 1.15, eyeR: 36, eyeY: 2, gap: 43, lidless: true, mouthY: 74, mouthS: 0.9 };
+
+/* ---- fogo: línguas em volta de um centro; três camadas; `t` faz tremular ---- */
+function linguas(tips: [number, number][], rIn: number, k: number, t: number, sobe: number) {
+  const pol = (deg: number, r: number): Pt => [Math.sin((deg * Math.PI) / 180) * r, -Math.cos((deg * Math.PI) / 180) * r];
+  const f = (p: Pt) => `${p[0].toFixed(1)},${p[1].toFixed(1)}`;
+  const val = tips.map(([a], i) => (i ? (a + tips[i - 1]![0]) / 2 : a - 15)); val.push(tips[tips.length - 1]![0] + 15);
+  let d = `M${f(pol(val[0]!, rIn))}`;
+  tips.forEach(([a, l], i) => {
+    const L = rIn + (l + 9 * Math.sin(t / 3.1 + i * 2.3)) * k, tip = pol(a, L); tip[1] -= sobe * k; tip[0] += 7 * Math.sin(t / 4 + i * 1.7);
+    const c1 = pol(val[i]! - 7, rIn + (L - rIn) * 0.6), c2 = pol(val[i + 1]! - 9, rIn + (L - rIn) * 0.34);
+    d += ` Q${f(c1)} ${f(tip)} Q${f(c2)} ${f(pol(val[i + 1]!, rIn))}`;
+  });
+  return d + "Z";
+}
+const TIPS: [number, number][] = [[-104, 34], [-78, 58], [-52, 74], [-28, 92], [-4, 116], [20, 98], [44, 84], [70, 62], [98, 36]];
+/** Língua solta (gota): raiz redonda dentro do cabelo, ponta para fora. Sem contorno: dá o miolo quente. */
+const Gota = ({ a, r, l, w, c, t }: { a: number; r: number; l: number; w: number; c: string; t: number }) => { const L = l + 6 * Math.sin(t / 3 + a), k = a * 0.08; return <path transform={`rotate(${a}) translate(0 ${-r})`} fill={c} d={`M0,${w} C${-w * 1.3},${w} ${-w * 1.1},${-L * 0.3} ${-w * 0.35 - k},${-L * 0.55} Q${-k},${-L * 0.8} ${k + 4},${-L} C${w * 0.5},${-L * 0.6} ${w * 1.3},${w} 0,${w}Z`} />; };
+const Miolo = ({ t }: { t: number }) => <g>
+  {[-86, -62, -38, -14, 10, 34, 58, 82].map((a, i) => <Gota key={a} a={a} r={96} l={72 + (i % 2) * 22 + 20 * Math.cos((a * Math.PI) / 180)} w={21} c="#f4761f" t={t + i} />)}
+  {[-70, -46, -24, -2, 20, 44, 68].map((a, i) => <Gota key={a} a={a} r={94} l={42 + (i % 2) * 18 + 14 * Math.cos((a * Math.PI) / 180)} w={14} c="#ffb52e" t={t + i * 2} />)}
+  {[-34, -12, 10, 32].map((a, i) => <Gota key={a} a={a} r={96} l={30 + (i % 2) * 10} w={8} c="#ffe27a" t={t + i} />)}</g>;
+const FogoTras = ({ t }: { t: number }) => <g><circle cy={-60} r={270} fill="url(#fogoGlow)" /><Part d={linguas(TIPS, 100, 1, t, 26)} fill="#d8391f" shade="#a42418" sx={10} sy={-6} /></g>;
+const NUCA = "C-116,40 -96,80 -74,112 L-54,84 L-36,126 L-12,92 L8,132 L28,92 L52,122 L68,82 L88,104 C106,70 116,30 104,-20";
+const FogoCostas = ({ t }: { t: number }) => <g><path d={`M-104,-20 ${NUCA} C104,-130 -104,-130 -104,-20Z`} fill="#d8391f" /><Line d={`M-104,-20 ${NUCA}`} w={4.5} /><Miolo t={t} />
+  <path d="M-82,-90 C-96,-10 -78,44 -58,76 L-44,44 L-24,90 L-6,50 L14,92 L30,48 L54,78 C76,44 92,-10 82,-90 C50,-120 -50,-120 -82,-90Z" fill="#f4761f" /><path d="M-54,-96 C-60,-30 -44,10 -28,42 L-12,10 L4,50 L18,10 L36,36 C52,6 58,-40 54,-96 C30,-112 -30,-112 -54,-96Z" fill="#ffb52e" /><path d="M-26,-96 C-28,-50 -18,-26 -8,-4 L4,-24 L16,-2 C26,-26 30,-56 26,-96Z" fill="#ffe27a" /></g>;
+export const DefsFogo = () => <defs><radialGradient id="fogoGlow"><stop offset="0" stopColor="#ff9a3c" stopOpacity={0.5} /><stop offset="1" stopColor="#ff9a3c" stopOpacity={0} /></radialGradient></defs>;
+
+function Cabeca({ st }: { st: Rosto }) {
+  const t = st.turn ?? 0;
+  if (st.vista === "costas") return <FogoCostas t={st.t ?? 0} />;
+  return <g>
+    {[-1, 1].map((s) => <g key={s} transform={`translate(${s * 102 + t * -10} 14) scale(${s * (Math.sign(t) === s && Math.abs(t) > 0.6 ? 0.35 : 0.72)} 0.8)`}><Part d="M-10,-26 C14,-34 40,-46 58,-62 C56,-26 40,18 10,30 L-10,24Z" fill={PELE.c} shade={PELE.sh} sx={6} /><Line d="M6,-10 Q24,-16 36,-34 M8,0 Q16,4 12,14" w={3} c={PELE.sh} /></g>)}
+    <Part d="M-108,-6 C-112,-92 -60,-122 0,-122 C60,-122 112,-92 108,-6 C112,46 84,92 40,110 Q0,120 -40,110 C-84,92 -112,46 -108,-6Z" fill={PELE.c} shade={PELE.sh} rim={FOGO} sx={18} sy={9}>
+      {([[-78, 46], [-66, 40], [-70, 54], [66, 40], [78, 46], [70, 54]] as Pt[]).map(([x, y]) => <circle key={`${x}${y}`} cx={x + t * 16} cy={y} r={3.6} fill="#ff9d4a" />)}
+    </Part>
+    <Features st={st} sk={sk} />
+    <g transform={`translate(${t * 24} 0)`}><Line d="M-15,42 Q-17,50 -8,50 Q0,56 8,50 Q17,50 15,42" w={4.5} /></g>
+    {st.boca === "canto" ? <g transform={`translate(${t * 18} 76)`}><Line d="M-22,4 Q6,12 30,-10" w={5.5} /><Line d="M26,-16 Q34,-12 34,-4" w={4} /></g>
+      : st.boca === "assobio" ? <g transform={`translate(${t * 18} 78)`}><Part d="M-15,0 C-15,-15 15,-15 15,0 C15,15 -15,15 -15,0Z" fill="#c4694f" shade="#94463a" sx={4} sy={3} w={4} /><ellipse rx={5.5} ry={6.5} fill="#3d1118" /><Line d="M-34,-10 Q-28,2 -34,14 M34,-10 Q28,2 34,14" w={3.5} c={PELE.sh} /></g>
+        : <MouthLayer st={st} sk={sk} />}
+    {/* franja de fogo */}
+    <path d="M-112,-8 C-116,-40 -112,-70 -100,-92 H100 C114,-68 116,-38 112,-8 C106,-30 98,-46 88,-58 L80,-44 C74,-64 62,-78 48,-84 L36,-68 C26,-84 10,-92 -6,-93 L-18,-72 C-28,-84 -42,-88 -54,-84 L-66,-54 C-72,-64 -80,-66 -88,-62 C-100,-46 -108,-28 -112,-8Z" fill="#d8391f" /><path d="M-100,-88 C-70,-134 -30,-140 0,-140 C30,-140 70,-134 100,-88Z" fill="#d8391f" />
+    <Line d="M-112,-8 C-108,-28 -100,-46 -88,-62 C-80,-66 -72,-64 -66,-54 L-54,-84 C-42,-88 -28,-84 -18,-72 L-6,-93 C10,-92 26,-84 36,-68 L48,-84 C62,-78 74,-64 80,-44 L88,-58 C98,-46 106,-30 112,-8" w={4.5} /><Line d="M-112,-8 C-116,-34 -113,-54 -106,-72 M112,-8 C116,-34 113,-54 106,-72" w={4.5} />
+    <Miolo t={st.t ?? 0} />
+  </g>;
+}
+/* ---- pés para trás. Tornozelo em 0,0; chão em +22 ---- */
+const Dedos = ({ p, r }: { p: Pt[]; r: number[] }) => <g>{p.map(([x, y], i) => <Part key={i} d={`M${x - r[i]!},${y} a${r[i]},${r[i]} 0 1 0 ${2 * r[i]!},0 a${r[i]},${r[i]} 0 1 0 ${-2 * r[i]!},0Z`} fill={PELE.c} shade={PELE.sh} sx={3} sy={3} w={4} />)}</g>;
+/** De frente: a planta foge para longe da câmera (para cima e para fora); o calcanhar redondo fica na frente. */
+const Solda = ({ y = -40 }: { y?: number }) => <g><path d={`M-13.5,${y} H13.5 V-20 H-13.5Z`} fill={PELE.c} /><path d={`M7,${y} H13.5 V-20 H8Z`} fill={PELE.sh} /></g>;
+export const PeFrente = ({ s }: { s: -1 | 1 }) => <g transform={`scale(${s} 1)`}>
+  <Dedos p={[[80, -14], [77, -25], [67, -34], [55, -39], [40, -41]]} r={[7, 8, 8, 9, 12]} />
+  <Part d="M-12,12 C-14,-8 14,-28 40,-37 C58,-42 80,-30 76,-13 C68,4 36,18 14,23Z" fill={PELE.c} shade={PELE.sh} sx={4} sy={9} />
+  <Part d="M-16,-26 C-14,-10 -23,-4 -23,8 C-23,20 -11,25 0,25 C11,25 22,20 22,8 C22,-4 14,-10 16,-26Z" fill={PELE.c} shade={PELE.sh} sx={7} sy={6} /><Solda /><Line d="M-12,10 Q0,17 12,10 M-5,-20 Q-7,-10 -4,-5 M5,-20 Q7,-10 4,-5" w={3} c={PELE.sh} /></g>;
+/** De lado (corpo olhando para +x): a ponta do pé aponta para -x. */
+export const PeLado = () => <g><Part d="M16,-26 C18,-10 28,-2 27,10 C26,20 18,23 8,23 H-66 C-80,23 -80,8 -66,3 C-48,-2 -28,-8 -17,-26Z" fill={PELE.c} shade={PELE.sh} sx={6} sy={7} />
+  <Dedos p={[[-52, 16], [-62, 15], [-73, 12]]} r={[7, 8, 11]} /><Solda /><Line d="M12,4 Q18,10 14,17" w={3} c={PELE.sh} /></g>;
+/** De costas: os dedos vêm na direção de quem olha. */
+export const PeCostas = ({ s }: { s: -1 | 1 }) => <g transform={`scale(${s} 1)`}><Part d="M-16,-26 C-18,-10 -30,0 -30,12 C-28,24 32,24 36,12 C36,0 18,-10 16,-26Z" fill={PELE.c} shade={PELE.sh} sx={7} sy={4} /><Dedos p={[[-24, 17], [-6, 20], [9, 20], [22, 18], [33, 14]]} r={[13, 9, 8, 8, 7]} /><Solda /></g>;
+
+const Folha = ({ x, y, r, s = 1, i = 0 }: { x: number; y: number; r: number; s?: number; i?: number }) => <g transform={`translate(${x} ${y}) rotate(${r}) scale(${s})`}><Part d="M0,-8 C20,4 22,34 0,62 C-22,34 -20,4 0,-8Z" fill={V[i % 3]!} shade={VS} sx={7} sy={3} w={4} /><Line d="M0,0 V48 M0,16 L9,8 M0,16 L-9,8 M0,30 L9,22 M0,30 L-9,22" w={2.5} c={VS} /></g>;
+export const Tronco = ({ w = 150, h = 620 }: { w?: number; h?: number }) => <g><Part d={`M${-w * 0.5},${-h} C${-w * 0.42},${-h * 0.6} ${-w * 0.54},${-h * 0.3} ${-w * 0.5},-60 C${-w * 0.54},-26 ${-w * 0.8},-10 ${-w * 1.02},6 H${w * 1.02} C${w * 0.78},-12 ${w * 0.54},-26 ${w * 0.5},-60 C${w * 0.44},${-h * 0.3} ${w * 0.54},${-h * 0.6} ${w * 0.46},${-h}Z`} fill="#4b5a54" shade="#303f42" rim="#7fb0a4" sx={26} sy={0} />
+  {[-0.28, -0.05, 0.2].map((k, i) => <Line key={k} d={`M${w * k},${-h * 0.94} C${w * (k + 0.08)},${-h * 0.7} ${w * (k - 0.08)},${-h * 0.4} ${w * k},${-70 - i * 34}`} w={5} c="#2b383b" />)}
+  <Part d={`M${-w * 0.46},${-h * 0.66} q${w * 0.3},-20 ${w * 0.36},8 q-${w * 0.2},14 ${-w * 0.36},6Z`} fill="#5d8a55" shade="#3d6647" sx={5} w={3.5} /></g>;
+
+/* ---- poses ---- */
+export interface PoseC extends Pose { rosto: Rosto }
+interface Sp { vista: "frente" | "lado" | "costas"; o?: Pt; q?: Pt; cab?: [number, number, number]; bE: [Pt, Pt]; bD: [Pt, Pt]; mE?: "punho" | "aberta"; mD?: "punho" | "aberta"; pE?: [Pt, Pt]; pD?: [Pt, Pt]; rosto: Rosto; dFrente?: boolean; maosFrente?: boolean; atras?: JSX.Element; frente?: JSX.Element }
+import type { JSX } from "react";
+function pose(id: string, sp: Sp): PoseC {
+  const lado = sp.vista === "lado", o = sp.o ?? [0, -186], q = sp.q ?? [0, -106], cab = sp.cab ?? [0, 0, 0], S = 0.82, sw = lado ? 42 : 52;
+  const pE = sp.pE ?? [[-25, -62], [-28, -24]], pD = sp.pD ?? [[25, -62], [28, -24]];
+  const oE: Pt = [o[0] - sw * (lado ? 0.2 : 0.8), o[1] + 16], oD: Pt = [o[0] + sw * (lado ? 0.2 : 0.8), o[1] + 16];
+  const p: PoseC = { id, rosto: sp.rosto, body: null, anchors: {
+    cabeca: an(o[0] + cab[0], o[1] - 74 + cab[1], cab[2], S), pescoco: an(o[0], o[1]), peito: an((o[0] + q[0]) / 2, (o[1] + q[1]) / 2),
+    maoE: an(...sp.bE[1], angMao(...sp.bE), 0.6), maoD: an(...sp.bD[1], angMao(...sp.bD), 0.6), peE: an(...pE[1]), peD: an(...pD[1]) } };
+  const Pe = ({ s }: { s: -1 | 1 }) => <Attach pose={p} to={s < 0 ? "peE" : "peD"}>{lado ? <PeLado /> : sp.vista === "costas" ? <PeCostas s={s} /> : <PeFrente s={s} />}</Attach>;
+  const Perna = ({ s, far }: { s: -1 | 1; far?: boolean }) => { const [k, a] = s < 0 ? pE : pD; const leg = <Membro p={[[q[0] + s * (lado ? 6 : 22), q[1]], k, [a[0], a[1] - 8]]} w={32} c={far ? PELE.sh : PELE.c} sh={PELE.sh} />; return sp.vista === "frente" ? <g>{leg}<Pe s={s} /></g> : <g>{leg}<Pe s={s} /></g>; };
+  const Braco = ({ s, far }: { s: -1 | 1; far?: boolean }) => { const [c, m] = s < 0 ? sp.bE : sp.bD, k = s < 0 ? sp.mE : sp.mD, flip = !lado && s < 0; return <g><Membro p={[s < 0 ? oE : oD, c, m]} w={28} c={far ? PELE.sh : PELE.c} sh={PELE.sh} /><Attach pose={p} to={s < 0 ? "maoE" : "maoD"}><g transform={flip ? "scale(1 -1)" : undefined}>{k === "aberta" ? <OpenHand k={PELE} /> : <Fist k={PELE} />}</g></Attach></g>; };
+  const saia = lado ? [-34, -14, 8, 28] : [-46, -24, 0, 24, 46];
+  p.body = <g>{sp.atras}
+    {!sp.maosFrente && <Braco s={-1} far={lado} />}{!sp.dFrente && !sp.maosFrente && !lado && <Braco s={1} />}
+    <Perna s={-1} far={lado} /><Perna s={1} />
+    <Tronco2 o={o} q={q}>{(T) => <g>
+      <Part d={formaTronco(T, sw, sw * 0.86, sw * 0.9, 10)} fill={PELE.c} shade={PELE.sh} rim={FOGO} sx={13} />
+      {sp.vista === "frente" && <Line d="M-3,-20 q3,4 6,0" w={3.5} />}{sp.vista === "costas" && <Line d={`M0,${-T * 0.8} V${-14}`} w={3.5} c={PELE.sh} />}
+      {saia.map((x, i) => <Folha key={x} x={x} y={-6} r={-x * 0.42} s={0.84} i={i + 1} />)}{saia.slice(1).map((x, i) => <Folha key={x} x={x - 11} y={-10} r={-(x - 11) * 0.36} s={0.62} i={i} />)}
+      <Part d={`M${-sw * 0.96},-14 Q0,-2 ${sw * 0.96},-14 L${sw * 0.96},-2 Q0,10 ${-sw * 0.96},-2Z`} fill="#8b6a3c" shade="#5e4427" sx={6} sy={3} w={4} />
+      {(lado ? [-30, -8, 14, 32] : [-50, -28, 0, 28, 50]).map((x, i) => <Folha key={x} x={x} y={-T - 2 + Math.abs(x) * 0.12} r={-x * 0.8} s={0.62} i={i} />)}
+    </g>}</Tronco2>
+    {sp.maosFrente && <Braco s={-1} />}{(sp.dFrente || sp.maosFrente || lado) && !sp.frente && <Braco s={1} />}
+  </g>;
+  p.front = sp.frente ? <g>{sp.frente}<Braco s={1} /></g> : undefined;
+  return p;
+}
+const R = (eyes: Rosto["eyes"], brows: Rosto["brows"], mouth: Rosto["mouth"], x: Partial<Rosto> = {}): Rosto => ({ eyes, brows, mouth, ...x });
+export const posesCurupira: Record<string, PoseC> = {
+  "de frente": pose("de frente", { vista: "frente", bE: [[-66, -132], [-74, -92]], bD: [[66, -132], [74, -92]], rosto: R("aberto", "neutra", "X") }),
+  "de costas": pose("de costas", { vista: "costas", bE: [[-66, -132], [-74, -92]], bD: [[66, -132], [74, -92]], rosto: R("aberto", "neutra", "X", { vista: "costas" }) }),
+  "de perfil": pose("de perfil", { vista: "lado", o: [4, -186], bE: [[26, -138], [46, -108]], bD: [[4, -132], [16, -96]], pE: [[12, -64], [34, -24]], pD: [[-10, -64], [-18, -24]], rosto: R("aberto", "neutra", "X", { turn: 1, look: [0.5, 0] }) }),
+  "mão no tronco": pose("mão no tronco", { vista: "frente", o: [-4, -186], bE: [[-68, -132], [-74, -92]], bD: [[74, -170], [112, -188]], mD: "aberta", dFrente: true, atras: <g transform="translate(150 -4)"><Tronco w={104} h={470} /></g>, rosto: R("aberto", "neutra", "X", { boca: "canto", turn: 0.35, look: [0.35, 0] }) }),
+  "escondido": pose("escondido", { vista: "frente", o: [-10, -180], cab: [-24, 0, -9], bE: [[-70, -132], [-74, -92]], bD: [[66, -124], [66, -146]], frente: <g transform="translate(116 0)"><Tronco w={132} h={470} /></g>, rosto: R("aberto", "alta", "X", { turn: 0.1, look: [0.5, 0.1] }) }),
+  "assobiando": pose("assobiando", { vista: "frente", cab: [0, -2, -4], bE: [[-66, -132], [-74, -92]], bD: [[66, -132], [74, -92]], rosto: R("meio", "alta", "U", { boca: "assobio", turn: 0.3 }) }),
+  "olhando pra câmera": pose("olhando pra câmera", { vista: "frente", o: [0, -180], cab: [0, 6, 0], maosFrente: true, bE: [[-90, -134], [-52, -108]], bD: [[90, -134], [52, -108]], pE: [[-30, -62], [-38, -24]], pD: [[30, -62], [38, -24]], rosto: R("bravo", "brava", "X", { boca: "canto" }) }),
+  "cabeça baixa": pose("cabeça baixa", { vista: "frente", o: [0, -178], cab: [0, 20, 7], bE: [[-62, -126], [-66, -84]], bD: [[62, -126], [66, -84]], rosto: R("meio", "triste", "X", { look: [0, 0.9] }) }),
+};
+export const EXPR_CURUPIRA: [string, Rosto][] = [["calmo", R("aberto", "neutra", "X")], ["sério", R("meio", "neutra", "X")], ["bravo", R("bravo", "brava", "dentes")], ["sorriso de canto", R("aberto", "alta", "X", { boca: "canto", turn: 0.2 })], ["olho arregalado", R("surpreso", "alta", "O")], ["olhar fixo", R("bravo", "neutra", "X")]];
+export const curupira: CharacterDef = { id: "curupira", poses: posesCurupira, headBack: (st) => <FogoTras t={(st as Rosto).t ?? 0} />, head: (st) => <Cabeca st={st as Rosto} /> };
+
 ===== src/rig/face.tsx =====
 /** Rosto por camadas trocáveis, no espaço da cabeça (centro 0,0; meia-largura ~98). */
 import { INK, Line, Part, useUid } from "../engine/draw";
@@ -810,6 +1071,23 @@ export function visemeAt(t: Timing, who: string, frame: number, fps: number): Vi
   for (let k = 0; k < ch.length; k++) { p -= wt[k]!; if (p < 0) return MAP[ch[k]!] ?? "E"; }
   return "X";
 }
+
+===== src/rig/membros.tsx =====
+/** Peças comuns para corpos desenhados por pontos: membro que passa pelo cotovelo/joelho e tronco entre ombro e quadril. */
+import type { ReactNode } from "react";
+import { Tube } from "../engine/draw";
+export type Pt = [number, number];
+const n = (v: number) => +v.toFixed(1);
+export const membro = (a: Pt, b: Pt, c: Pt) => `M${n(a[0])},${n(a[1])} Q${n(b[0] * 1.6 - (a[0] + c[0]) * 0.3)},${n(b[1] * 1.6 - (a[1] + c[1]) * 0.3)} ${n(c[0])},${n(c[1])}`;
+export const Membro = ({ p, w, c, sh }: { p: [Pt, Pt, Pt]; w: number; c: string; sh: string }) => <Tube d={membro(...p)} w={w} fill={c} shade={sh} />;
+export const angMao = (b: Pt, c: Pt) => n((Math.atan2(c[1] - b[1], c[0] - b[0]) * 180) / Math.PI);
+/** Desenha no espaço do tronco: quadril em 0,0 e ombros em 0,-T. */
+export function Tronco2({ o, q, children }: { o: Pt; q: Pt; children: (T: number) => ReactNode }) {
+  const T = Math.hypot(o[0] - q[0], o[1] - q[1]), r = (Math.atan2(o[0] - q[0], q[1] - o[1]) * 180) / Math.PI;
+  return <g transform={`translate(${q[0]} ${q[1]}) rotate(${n(r)})`}>{children(n(T))}</g>;
+}
+export const formaTronco = (T: number, sw: number, ww: number, hw: number, hem: number) =>
+  `M${-sw * 0.36},${-T - 6} C${-sw * 0.75},${-T - 3} ${-sw},${-T * 0.97} ${-sw},${-T * 0.78} C${-sw},${-T * 0.5} ${-ww},${-T * 0.42} ${-ww},${-T * 0.2} L${-hw},${hem} Q0,${hem + 10} ${hw},${hem} L${ww},${-T * 0.2} C${ww},${-T * 0.42} ${sw},${-T * 0.5} ${sw},${-T * 0.78} C${sw},${-T * 0.97} ${sw * 0.75},${-T - 3} ${sw * 0.36},${-T - 6}Z`;
 
 ===== src/scenes/cartao.tsx =====
 /** Cartão IDADE 0: quarto de madeira, janela com o vulcão, berço e o bebê. */
