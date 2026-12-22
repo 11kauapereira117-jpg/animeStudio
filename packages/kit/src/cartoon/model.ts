@@ -360,6 +360,27 @@ export function model(look: CartoonLook, mirror = false, a: CartoonAnatomy = car
       hairColor = accent(grow(all, 0.5));
       break;
     }
+    case "floorLocks": {
+      // Floor-length hair let down: volume on the crown, then 3 thick locks behind the body, each
+      // swinging in an S and tapering to a point; the ears (and earrings) stay clear.
+      const D = u * 6.2;
+      const crown = above(blend(u * 0.18, shell(u * 0.14), ellipsoid([0, hy - u * 0.75, -u * 0.1], [u * 1.12, u * 0.62, u * 1.1])), line(hy - u * 0.5, u * 0.3, hy - u * 0.05));
+      const lock = (x0: number, sw: number, w: number) => {
+        const P = (t: number): V3 => [x0 * u * (1 + 0.15 * t) + Math.sin(t * Math.PI * 1.5) * sw * u, hy - u * 0.2 + t * D, -u * (0.75 + 0.15 * t)];
+        const n = 7; const segs = [];
+        for (let k = 0; k < n; k++) segs.push(capsule(P(k / n), P((k + 1) / n), w * u * (1 - (0.8 * k) / n) ** 0.6, w * u * (1 - (0.8 * (k + 1)) / n) ** 0.6 + u * 0.01));
+        return blend(u * 0.12, ...segs);
+      };
+      hair = union(crown, lock(-0.66, 0.16, 0.62), lock(0, -0.12, 0.68), lock(0.66, 0.16, 0.62));
+      // a band of shine down each lock (and across the crown)
+      const L3: [number, number][] = [[-0.66, 0.16], [0, -0.12], [0.66, 0.16]];
+      hairColor = (p) => {
+        const t = (p[1] - (hy - u * 0.2)) / D;
+        if (t < 0) return Math.abs(p[1] - (hy - u * 1.05) - Math.abs(p[0]) * 0.25) < u * 0.07 && p[2] > -u * 0.3 ? "hairLight" : "hair";
+        return L3.some(([x0, sw]) => Math.abs(p[0] - (x0 * u * (1 + 0.15 * t) + Math.sin(t * Math.PI * 1.5) * sw * u) + u * 0.14) < u * 0.07 * (1 - t * 0.8)) ? "hairLight" : "hair";
+      };
+      break;
+    }
     case "sprout": {
       // Early baldness: the bald ring at the back and sides, plus 4 thin hairs growing from the top of the scalp.
       // (no side band: early baldness reads as the 4 hairs alone)
@@ -755,7 +776,7 @@ export function model(look: CartoonLook, mirror = false, a: CartoonAnatomy = car
     if (look.stubble && z > -u * 0.1 && nose(x, yy, z) > u * 0.02 && (yy > y.mouth + u * 0.1 || (yy > y.nose + u * 0.16 && yy < y.mouth - u * 0.06 && Math.abs(x) < u * 0.34))) return "stubble";
     return "skin";
   };
-  return { shade, sh, chest, belly, hipsZ, girth, chinRoll, roll, thigh: thighR, hipHalf: Math.max(W * 0.98, H * 0.95), style, b, y, head, headParts, noseParts, headColor, ears, nose, hair, hairNormals, hairDown: look.veil || look.hair === "animeLong" ? 3.6 : 2.4, bulk, hairColor, tail, torsoItem: item, bouncy: ["perm", "afro", "puffs", "long", "braids", "animeLong", "animeTwintails"].includes(look.hair), veil: !!look.veil, neck, neckR, torso: union(torsoCut, ...(item ? [item] : []), ...(sweater ? [sweater] : [])), torsoColor, skirt, skirtColor, eye, mouthW: Math.min(u * F.mouthW, frontHalf(head, y.mouth, u) * 0.82), mouthMargin: F.mouthMargin, pupil: F.pupil, chinRoom: chinBottom(head, y.mouth, u) - y.mouth - u * 0.1 };
+  return { shade, sh, chest, belly, hipsZ, girth, chinRoll, roll, thigh: thighR, hipHalf: Math.max(W * 0.98, H * 0.95), style, b, y, head, headParts, noseParts, headColor, ears, nose, hair, hairNormals, hairDown: look.hair === "floorLocks" ? 7 : look.veil || look.hair === "animeLong" ? 3.6 : 2.4, bulk, hairColor, tail, torsoItem: item, bouncy: ["perm", "afro", "puffs", "long", "braids", "animeLong", "animeTwintails"].includes(look.hair), veil: !!look.veil, neck, neckR, torso: union(torsoCut, ...(item ? [item] : []), ...(sweater ? [sweater] : [])), torsoColor, skirt, skirtColor, eye, mouthW: Math.min(u * F.mouthW, frontHalf(head, y.mouth, u) * 0.82), mouthMargin: F.mouthMargin, pupil: F.pupil, chinRoom: chinBottom(head, y.mouth, u) - y.mouth - u * 0.1 };
 }
 
 /** How far above the shoulders' ends the shoulder line starts at the neck (anime proportions), as a fraction of the torso's length. */

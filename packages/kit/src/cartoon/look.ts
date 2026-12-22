@@ -6,7 +6,7 @@ import { type CartoonAnatomy } from "./anatomy";
 export type CartoonBuild = "baby" | "child" | "kid" | "teen" | "woman" | "man" | "big" | "elder";
 export type CartoonHair =
   | "bowl" | "sidePart" | "afro" | "puffs" | "ponytail" | "long" | "perm" | "mullet"
-  | "buzz" | "bald" | "bun" | "braids" | "rollers" | "tuft" | "sprout" | "receding" | "slick" | "bob" | "curtains" | "spiky"
+  | "buzz" | "bald" | "bun" | "braids" | "rollers" | "tuft" | "sprout" | "floorLocks" | "receding" | "slick" | "bob" | "curtains" | "spiky"
   | "animeSpiky" | "animeShort" | "animeLong" | "animePonytail" | "animeTwintails";
 export type CartoonHat = "cap" | "capBack" | "flatCap" | "top" | "bowler" | "cowboy";
 export type CartoonNose = "button" | "round" | "long" | "wide";

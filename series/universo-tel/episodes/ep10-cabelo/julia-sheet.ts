@@ -10,7 +10,7 @@ import { bodyMeasures } from "../../src/acting/hands";
 const X = await import(resolve(import.meta.dirname, "extras.ts"));
 for (const [k, c] of Object.entries(X.cast)) { (CAST as any)[k] = c; if (!(ALL_CAST_IDS as string[]).includes(k)) (ALL_CAST_IDS as string[]).push(k); }
 const S = 560 / buildCharacter("tel" as any, "D").height;
-const W = 2000, H = 1640;
+const W = 2000, H = 900;
 const T = (x: number, y: number, t: string, s = 30, c = "#262234") => `<text x="${x}" y="${y}" font-family="DejaVu Sans" font-weight="bold" font-size="${s}" text-anchor="middle" fill="${c}">${t}</text>`;
 // strong: hands on hips with fists, chest pushed out (body leans back), chin up
 const strong = (d: any) => { const { T } = bodyMeasures(d) as any; const k = { pose: "relaxed" as const, dx: [T * 0.22, -T * 0.05, T * 0.05] as [number, number, number], hand: "fist" as const };
@@ -22,9 +22,9 @@ const scared = (d: any) => { const k = { pose: "mouth" as const, dx: [0, 10, 14]
 const COLS: [string, string, string, null][] = [["frente", "front", "neutral", null], ["lado", "side", "neutral", null], ["neutra", "q24", "neutral", null]];
 const characters: Record<string, ToonDoc> = {}, actors: any[] = [], script: any[] = [];
 let labels = "", floors = "";
-(["juliaC", "juliaS"] as const).forEach((id, r) => {
+(["juliaS"] as const).forEach((id, r) => {
   const F = 700 + r * 760; floors += `<rect x="0" y="${F}" width="${W}" height="14" fill="#dccfb4"/>`;
-  labels += T(W / 2, F + 110, r ? "Júlia — coque solto" : "Júlia — coque fechado", 34);
+  labels += T(W / 2, F + 110, "Júlia — coque solto (até o chão)", 34);
   COLS.forEach(([lab, view, emo, clip], j) => {
     const aid = `${id}${j}`, x = 400 + j * 600, doc = buildCharacter(id as any, "D").doc as any;
     if (clip) doc.clips.pose = authorClip(doc, clip(doc));
@@ -37,4 +37,4 @@ let labels = "", floors = "";
 const scene = { format: "toon-scene", version: 1, width: W, height: H, fps: 30, duration: 1, background: "#efe6d2",
   characters: Object.fromEntries(Object.keys(characters).map((k) => [k, `${k}.json`])),
   layers: [{ id: "floor", z: -2, parallax: 1, art: `<defs>${limbFurDefs("#e8b28a", "#3a2214", "#c98a6a")}</defs>` + floors + labels }], actors, script } as unknown as SceneDoc;
-console.log(await renderStill(scene, characters, 0.36, resolve(import.meta.dirname, "../../out/previews/ep10-julia.png"), W));
+console.log(await renderStill(scene, characters, 0.36, resolve(import.meta.dirname, "../../out/previews/ep10-julia-solto.png"), W));

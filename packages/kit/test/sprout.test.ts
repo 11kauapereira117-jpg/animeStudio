@@ -19,4 +19,7 @@ describe("sprout hair", () => {
     expect(d.palette.skin).toMatch(/^#/);
     expect(JSON.stringify(d)).toContain("palette(skinFur)");
   }, 60000);
+  it("floorLocks builds a valid character", () => {
+    expect(validateToon(cartoonCharacter({ ...base, hair: "floorLocks" }) as any).ok).toBe(true);
+  }, 60000);
 });
