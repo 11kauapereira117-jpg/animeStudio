@@ -1,0 +1,868 @@
+===== CLAUDE.md =====
+# motor-longo: regras (ler antes de tudo)
+Motor de vídeo longo 16:9, 1920x1080, 24 fps. Responder ao diretor em português do Brasil.
+1. NÃO usar, alterar nem copiar código do animeStudio / Universo TEL. Aqui não existe import de fora desta pasta.
+2. Um marco por vez; parar para aprovação. Nunca renderizar vídeo inteiro sem "aprovado".
+3. Asset novo = folha isolada primeiro. Só o aprovado entra em `library/`, e nunca é redesenhado.
+4. Máximo 2 rodadas por asset ou cena. Depois: parar, dizer o que trava, propor versão mais simples.
+5. Olhar todo quadro antes de mostrar e listar os problemas.
+6. Nada pago sem OK explícito. Só personagens, mundos, nomes e sons originais.
+7. ÂNCORAS: toda pose declara cabeça, pescoço, peito, mãos e pés. Tudo se prende com `Attach`; nada solto por cima.
+8. Animação limitada: poses inteiras seguradas (0,5 a 3 s), troca com pop de 4 quadros, rosto por camadas. Sem esqueleto.
+9. Assinatura do Aren: mecha branca na testa (cicatriz no queixo a partir dos 17). Adulto tem corpo e rosto de adulto.
+10. Teste em 960x540; 1080p só no fim, por capítulo.
+Estado: E1 entregue. Bram, bebê e aldeia são RASCUNHOS do E1, ainda não aprovados.
+
+===== MANUAL.md =====
+# Manual do motor-longo (até o E1)
+    pnpm install
+    pnpm typecheck && pnpm qa
+    npx tsx tools/render.ts still E1 40,112 out/stills       # quadros soltos em 960x540
+    npx tsx tools/render.ts video E1 out/e1.mp4 0.5          # teste; escala 1 = 1080p
+    npx tsx tools/completo.ts                                # gera motor_longo_completo.txt
+- **Traço:** `src/engine/draw.tsx` (`Part` = forma com contorno, sombra e luz de borda; `Tube` = manga, dedo, cabo).
+- **Câmera:** `src/engine/camera.tsx`. Chaves `{f,x,y,z}`; cada `Layer` tem `depth` (1 = personagem).
+- **Personagem:** `src/rig/bram.tsx` é o modelo: poses com âncoras, `headBack`, `head`. `Actor` cuida de pop, respiração e piscar.
+- **Rosto:** `src/rig/face.tsx`: 6 olhos, 4 sobrancelhas, 8 bocas de fala, 4 de emoção.
+- **Voz de teste:** `tools/voz_teste.py` (Kokoro pt-BR e Whisper, locais e gratuitos). **Sons:** `tools/sons_e1.py` (sintetizados).
+- **Cenário:** `src/scenes/aldeia.tsx`: céu, vulcão, casario, rua, frente, mais cinza por profundidade.
+
+===== package.json =====
+{
+  "name": "motor-longo",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "qa": "tsx src/qa/check.ts",
+    "studio": "remotion studio src/index.ts"
+  },
+  "dependencies": {
+    "@fontsource/luckiest-guy": "^5.3.1",
+    "@remotion/bundler": "4.0.551",
+    "@remotion/cli": "4.0.551",
+    "@remotion/fonts": "4.0.551",
+    "@remotion/renderer": "4.0.551",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "remotion": "4.0.551"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "tsx": "^4.23.16",
+    "typescript": "^7.1.2"
+  }
+}
+
+===== tsconfig.json =====
+{ "compilerOptions": { "target": "ES2023", "lib": ["ES2023", "DOM", "DOM.Iterable"], "module": "ESNext", "moduleResolution": "bundler", "jsx": "react-jsx", "strict": true, "skipLibCheck": true, "noEmit": true, "resolveJsonModule": true, "types": ["node"] }, "include": ["src", "tools/*.ts"] }
+
+===== src/E1.tsx =====
+/** E1: cena de teste de 10 s (240 quadros a 24 fps). */
+import { useEffect, useState } from "react";
+import { AbsoluteFill, Audio, cancelRender, continueRender, delayRender, staticFile, useCurrentFrame } from "remotion";
+import timingJson from "../public/e1/timing.json";
+import { camAt, Layer, project, shake, type Cam, type CamKey } from "./engine/camera";
+import { Etiqueta, FONT } from "./engine/ui";
+import { Actor, type PoseKey } from "./rig/Actor";
+import { bram, Marreta } from "./rig/bram";
+import type { FaceState } from "./rig/face";
+import { visemeAt, type Timing } from "./rig/lipsync";
+import { BrilhoForja, Casario, Ceu, Cinza, Frente, Rua, Vulcao } from "./scenes/aldeia";
+import { CartaoIdade } from "./scenes/cartao";
+
+export const FPS = 24, DUR = 240, timing = timingJson as Timing;
+export const POS = { x: 1010, y: 940 };
+export const POSES: PoseKey[] = [{ f: 0, pose: "parado" }, { f: 128, pose: "apontando" }, { f: 181, pose: "assustado" }];
+export interface Shot { id: string; f0: number; tipo: string; cam: CamKey[] }
+export const SHOTS: Shot[] = [
+  { id: "cartao", f0: 0, tipo: "cartao", cam: [{ f: 0, x: 960, y: 540, z: 1 }] },
+  { id: "descida", f0: 46, tipo: "aberto", cam: [{ f: 46, x: 900, y: -640, z: 1.04 }, { f: 98, x: 960, y: 540, z: 1.02 }, { f: 127, x: 1060, y: 500, z: 1.32 }] },
+  { id: "aponta", f0: 128, tipo: "medio", cam: [{ f: 128, x: 930, y: 500, z: 1.56 }, { f: 181, x: 860, y: 465, z: 1.66 }] },
+  { id: "reacao", f0: 181, tipo: "close", cam: [{ f: 181, x: 1010, y: 505, z: 1.95 }, { f: 187, x: 1010, y: 500, z: 2.12, ease: "chega" }, { f: 240, x: 1010, y: 495, z: 2.3, ease: "linear" }] },
+];
+export const shotAt = (f: number) => SHOTS[SHOTS.findLastIndex((s) => s.f0 <= f)]!;
+export const camera = (f: number): Cam => shake(camAt(shotAt(f).cam, f), f, 128, 12, 12);
+export const TAG = { at: 97, len: 30 };
+export function faceAt(f: number): FaceState {
+  const v = visemeAt(timing, "bram", f, FPS);
+  if (f < 118) return { eyes: "aberto", brows: "neutra", mouth: "X", look: [0.05, 0], turn: 0.1 };
+  if (f < 128) return { eyes: "surpreso", brows: "alta", mouth: "U", look: [-0.7, -0.4], turn: -0.35 };
+  if (f < 181) return { eyes: f < 134 ? "surpreso" : "aberto", brows: "alta", mouth: v ?? "susto", look: [-0.85, -0.35], turn: -0.6 };
+  return { eyes: f < 200 ? "surpreso" : "triste", brows: "triste", mouth: v ?? (f < 200 ? "dentes" : "tristeza"), look: f < 200 ? [0, 0] : [0.15, 0.1], turn: 0 };
+}
+function Fonte() {
+  const [h] = useState(() => delayRender("fonte"));
+  useEffect(() => { const ff = new FontFace(FONT, `url(${staticFile("fonts/luckiest-guy-latin-400-normal.woff2")})`); ff.load().then((x) => { document.fonts.add(x); continueRender(h); }).catch(cancelRender); }, [h]);
+  return null;
+}
+export function E1({ dof = true }: { dof?: boolean }) {
+  const f = useCurrentFrame(), shot = shotAt(f), cam = camera(f), close = shot.id === "reacao" && dof;
+  const bob = Math.min(1, (visemeAt(timing, "bram", f, FPS) ? timing.rms[f] ?? 0 : 0) * 5);
+  return (
+    <AbsoluteFill style={{ background: "#140c18" }}>
+      <Fonte /><Audio src={staticFile("e1/mix.wav")} />
+      <svg viewBox="0 0 1920 1080" width={1920} height={1080}>
+        {shot.id === "cartao" ? <CartaoIdade f={f} idade={0} /> : (
+          <>
+            <Layer cam={cam} depth={0.1}><Ceu /></Layer>
+            <Layer cam={cam} depth={0.26} blur={close ? 5 : 0}><Vulcao f={f} /></Layer>
+            <Layer cam={cam} depth={0.55} blur={close ? 5 : 0}><Casario /><Cinza f={f} n={40} seed={11} s={0.6} /></Layer>
+            <Layer cam={cam} depth={0.92} blur={close ? 4 : 0}><Rua /><BrilhoForja f={f} /></Layer>
+            <Layer cam={cam} depth={1}><Actor def={bram} keys={POSES} f={f} x={POS.x} y={POS.y} face={faceAt(f)} bob={bob} seed={3} props={f < 181 ? { maoD: <Marreta /> } : {}} /></Layer>
+            <Layer cam={cam} depth={1.15}><Cinza f={f} n={46} seed={31} ember={16} /></Layer>
+            {!close && <Layer cam={cam} depth={1.4}><Frente /></Layer>}
+            <Layer cam={cam} depth={1.6}><Cinza f={f} n={8} seed={61} s={1.7} /></Layer>
+            <Etiqueta nome="BRAM" at={project(cam, POS.x, POS.y - 486)} n={f - TAG.at} len={TAG.len} />
+          </>)}
+        <defs><radialGradient id="vinheta" r="0.75"><stop offset=".6" stopColor="#0d0716" stopOpacity="0" /><stop offset="1" stopColor="#0d0716" stopOpacity=".55" /></radialGradient></defs>
+        <rect width={1920} height={1080} fill="url(#vinheta)" />
+        {f >= 46 && f < 49 && <rect width={1920} height={1080} fill="#fff2d0" opacity={[0.85, 0.5, 0.2][f - 46]} />}
+      </svg>
+    </AbsoluteFill>);
+}
+/** Folha isolada do personagem para conferência. */
+export function Folha() {
+  const vs: [string, FaceState][] = [["parado", { eyes: "aberto", brows: "neutra", mouth: "X", turn: 0.1 }], ["apontando", { eyes: "aberto", brows: "alta", mouth: "A", turn: -0.6, look: [-0.8, -0.3] }], ["assustado", { eyes: "surpreso", brows: "triste", mouth: "susto" }]];
+  return <AbsoluteFill style={{ background: "#d9cdb8" }}><Fonte /><svg viewBox="0 0 1920 1080" width={1920} height={1080}>{vs.map(([p, face], i) => <Actor key={p} def={bram} keys={[{ f: 0, pose: p }]} f={0} blink={false} x={380 + i * 590} y={900} s={1.1} face={face} props={p === "assustado" ? {} : { maoD: <Marreta /> }} />)}</svg></AbsoluteFill>;
+}
+
+===== src/Root.tsx =====
+import { Composition, Still } from "remotion";
+import { DUR, E1, Folha, FPS } from "./E1";
+export const Root = () => (<>
+  <Composition id="E1" component={E1} width={1920} height={1080} fps={FPS} durationInFrames={DUR} defaultProps={{ dof: true }} />
+  <Still id="Folha" component={Folha} width={1920} height={1080} />
+</>);
+
+===== src/engine/camera.tsx =====
+/** Câmera 2.5D. Mundo de 1920x1080; cada camada anda e cresce conforme a profundidade (1 = personagem). */
+import type { ReactNode } from "react";
+import { clamp, mix } from "./draw";
+
+export interface Cam { x: number; y: number; z: number }
+export interface CamKey extends Cam { f: number; ease?: "suave" | "linear" | "chega" }
+const EASE = {
+  linear: (t: number) => t,
+  suave: (t: number) => t * t * t * (t * (6 * t - 15) + 10),
+  chega: (t: number) => 1 - Math.pow(1 - t, 3),
+};
+export function camAt(keys: CamKey[], f: number): Cam {
+  const i = Math.max(0, keys.findLastIndex((k) => k.f <= f)), a = keys[i]!, b = keys[i + 1];
+  if (!b) return a;
+  const t = EASE[b.ease ?? "suave"](clamp((f - a.f) / (b.f - a.f)));
+  return { x: mix(a.x, b.x, t), y: mix(a.y, b.y, t), z: a.z * Math.pow(b.z / a.z, t) };
+}
+/** Tremor: só para impacto. Some sozinho. */
+export const shake = (c: Cam, f: number, at: number, amp = 14, dur = 12): Cam => {
+  if (f < at || f >= at + dur) return c;
+  const k = amp * Math.pow(1 - (f - at) / dur, 2), n = f - at;
+  return { ...c, x: c.x + k * Math.sin(n * 2.4), y: c.y + k * Math.cos(n * 3.1) };
+};
+const zoomOf = (c: Cam, depth: number) => 1 + (c.z - 1) * (0.3 + 0.7 * depth);
+/** Ponto do mundo -> pixel do quadro (para prender etiqueta e para o QA). */
+export const project = (c: Cam, x: number, y: number, depth = 1): [number, number] => {
+  const z = zoomOf(c, depth);
+  return [960 + z * (x - 960 - (c.x - 960) * depth), 540 + z * (y - 540 - (c.y - 540) * depth)];
+};
+export function Layer({ cam, depth, blur = 0, children }: { cam: Cam; depth: number; blur?: number; children: ReactNode }) {
+  const z = zoomOf(cam, depth);
+  const tx = 960 - z * (960 + (cam.x - 960) * depth), ty = 540 - z * (540 + (cam.y - 540) * depth);
+  return <g transform={`translate(${tx.toFixed(2)} ${ty.toFixed(2)}) scale(${z.toFixed(4)})`} style={blur ? { filter: `blur(${blur}px)` } : undefined}>{children}</g>;
+}
+
+===== src/engine/draw.tsx =====
+/** Traço do motor: toda forma ganha contorno, sombra em 2 tons e luz de borda, sempre do mesmo lado. */
+import { useId, type ReactNode } from "react";
+
+export const INK = "#231a22";
+const BIG = "M-4000,-4000H4000V4000H-4000Z ";
+export const useUid = () => "u" + useId().replace(/[^a-zA-Z0-9]/g, "");
+export const rnd = (i: number) => { const s = Math.sin(i * 127.1 + 311.7) * 43758.5453; return s - Math.floor(s); };
+export const clamp = (v: number, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+export const mix = (a: number, b: number, t: number) => a + (b - a) * t;
+
+export function Part({ d, fill, shade, rim, sx = 14, sy = 8, w = 4.5, ink = INK, children }: {
+  d: string; fill: string; shade?: string; rim?: string; sx?: number; sy?: number; w?: number; ink?: string; children?: ReactNode;
+}) {
+  const id = useUid();
+  return (
+    <g>
+      <clipPath id={id}><path d={d} /></clipPath>
+      <path d={d} fill={fill} />
+      <g clipPath={`url(#${id})`}>
+        {children}
+        {shade && <path d={BIG + d} fillRule="evenodd" fill={shade} transform={`translate(${-sx} ${-sy})`} />}
+        {rim && <path d={BIG + d} fillRule="evenodd" fill={rim} transform="translate(6 3)" opacity={0.85} />}
+      </g>
+      {w > 0 && <path d={d} fill="none" stroke={ink} strokeWidth={w} strokeLinejoin="round" strokeLinecap="round" />}
+    </g>
+  );
+}
+
+/** Manga, braço, dedo, cabo: um traço grosso com contorno e sombra. */
+export function Tube({ d, w, fill, shade, ink = INK, cap = "round" }: { d: string; w: number; fill: string; shade: string; ink?: string; cap?: "round" | "butt" }) {
+  const p = { d, fill: "none", strokeLinecap: cap, strokeLinejoin: "round" } as const;
+  return (
+    <g>
+      <path {...p} stroke={ink} strokeWidth={w + 9} />
+      <path {...p} stroke={shade} strokeWidth={w} />
+      <path {...p} stroke={fill} strokeWidth={w * 0.72} transform={`translate(${-w * 0.13} ${-w * 0.07})`} />
+    </g>
+  );
+}
+export const Line = ({ d, w = 3.5, c = INK, o = 1 }: { d: string; w?: number; c?: string; o?: number }) =>
+  <path d={d} fill="none" stroke={c} strokeWidth={w} strokeLinecap="round" strokeLinejoin="round" opacity={o} />;
+
+===== src/engine/ui.tsx =====
+/** Etiqueta de nome com seta e cartão de idade. */
+import { clamp } from "./draw";
+export const FONT = "Luckiest Guy";
+const popIn = (n: number) => (n < 0 ? 0 : [0.35, 0.8, 1.12, 1.06, 0.98][n] ?? 1);
+export function Titulo({ x, y, size, fill, children, n, rot = 0, w = 0.16, anchor = "middle" }: { x: number; y: number; size: number; fill: string; children: string; n: number; rot?: number; w?: number; anchor?: "middle" | "start" }) {
+  const s = popIn(n); if (!s) return null;
+  const p = { fontFamily: FONT, fontSize: size, textAnchor: anchor, strokeLinejoin: "round" } as const;
+  return <g transform={`translate(${x} ${y}) rotate(${rot}) scale(${s})`}><text {...p} y={size * 0.06} stroke="#1b1220" strokeWidth={size * w} fill="#1b1220">{children}</text><text {...p} stroke="#1b1220" strokeWidth={size * w * 0.8} fill="#1b1220">{children}</text><text {...p} fill={fill}>{children}</text></g>;
+}
+/** `at`: ponto do rosto em pixels do quadro. A seta se desenha até perto dele. */
+export function Etiqueta({ nome, at, n, dx = 330, dy = -120, len }: { nome: string; at: [number, number]; n: number; dx?: number; dy?: number; len: number }) {
+  if (n < 0 || n >= len) return null;
+  const x = at[0] + dx, y = at[1] + dy, out = clamp((len - n) / 4), t = clamp((n - 3) / 6), sgn = Math.sign(dx);
+  const a = [x - sgn * 20, y + 34], b = [at[0] + sgn * 175, at[1] + 10], d = `M${a[0]},${a[1]} Q${a[0]! - sgn * 10},${b[1]} ${b[0]},${b[1]}`;
+  const head = `M${b[0]! + sgn * 34},${b[1]! - 26} L${b[0]},${b[1]} L${b[0]! + sgn * 34},${b[1]! + 24}`;
+  return <g opacity={out}>{([["#1b1220", 24], ["#ffffff", 11]] as [string, number][]).map(([c, w]) => <g key={c} fill="none" stroke={c} strokeWidth={w} strokeLinecap="round" strokeLinejoin="round"><path d={d} pathLength={1} strokeDasharray="1 2" strokeDashoffset={1 - t} opacity={t > 0 ? 1 : 0} />{t >= 1 && <path d={head} />}</g>)}<Titulo x={x} y={y} size={112} fill="#fff" n={n} rot={-3}>{nome}</Titulo></g>;
+}
+
+===== src/index.ts =====
+import { registerRoot } from "remotion";
+import { Root } from "./Root";
+registerRoot(Root);
+
+===== src/qa/check.ts =====
+/** Verificador do E1: plano parado, plano repetido, rosto e etiqueta dentro do quadro, poses com âncoras. */
+import { camera, DUR, FPS, POS, POSES, SHOTS, shotAt, TAG } from "../E1";
+import { project } from "../engine/camera";
+import { bram } from "../rig/bram";
+import { ANCHORS } from "../rig/anchors";
+const bad: string[] = [];
+SHOTS.forEach((s, i) => {
+  const end = SHOTS[i + 1]?.f0 ?? DUR;
+  if ((end - s.f0) / FPS > 4 && s.cam.length < 2) bad.push(`${s.id}: parado mais de 4 s`);
+  if (i && SHOTS[i - 1]!.tipo === s.tipo) bad.push(`${s.id}: mesmo tipo de plano do anterior`);
+});
+for (const p of Object.values(bram.poses)) for (const a of ANCHORS) if (!p.anchors[a]) bad.push(`${p.id}: falta âncora ${a}`);
+for (let f = 98; f < DUR; f++) {
+  const c = camera(f), h = bram.poses[POSES[POSES.findLastIndex((k) => k.f <= f)]!.pose]!.anchors.cabeca;
+  const [x0, y0] = project(c, POS.x + h.x - 125, POS.y + h.y - 178), [x1, y1] = project(c, POS.x + h.x + 125, POS.y + h.y + 118);
+  if (x0 < 0 || y0 < 0 || x1 > 1920 || y1 > 1080) bad.push(`f${f} (${shotAt(f).id}): cabeça sai do quadro`);
+  if (f >= TAG.at && f < TAG.at + TAG.len) { const [tx, ty] = project(c, POS.x, POS.y - 486); if (tx + 330 + 190 > 1900 || ty - 220 < 20) bad.push(`f${f}: etiqueta fora da margem`); }
+}
+console.log(bad.length ? bad.join("\n") : "QA: nada a acusar"); process.exit(bad.length ? 1 : 0);
+
+===== src/rig/Actor.tsx =====
+/** Personagem em cena: pose inteira segurada, troca com "pop" de 4 quadros, respiração, piscar e rosto. */
+import type { ReactNode } from "react";
+import { Attach, type AnchorName, type Pose } from "./anchors";
+import type { FaceState } from "./face";
+
+export interface CharacterDef {
+  id: string;
+  poses: Record<string, Pose>;
+  /** Peças presas à cabeça: atrás do corpo e na frente. `sway` em graus. */
+  headBack: (st: FaceState, sway: number) => ReactNode;
+  head: (st: FaceState, sway: number) => ReactNode;
+}
+export interface PoseKey { f: number; pose: string }
+export const blinkAt = (f: number, seed = 0) => { const n = (f + seed * 17) % 74; return n >= 60 && n < 65; };
+
+export function Actor({ def, keys, f, x, y, s = 1, face, bob = 0, blink = true, props = {}, seed = 0 }: {
+  def: CharacterDef; keys: PoseKey[]; f: number; x: number; y: number; s?: number; face: FaceState; bob?: number; blink?: boolean; props?: Partial<Record<AnchorName, ReactNode>>; seed?: number;
+}) {
+  const k = keys[Math.max(0, keys.findLastIndex((q) => q.f <= f))]!, pose = def.poses[k.pose];
+  if (!pose) throw new Error(`${def.id}: pose "${k.pose}" não existe`);
+  const n = f - k.f, first = k === keys[0];
+  const pop = first ? 0 : [-0.07, -0.02, 0.035, 0.015][n] ?? 0;
+  const breath = 0.007 * Math.sin((f / 24) * Math.PI * 0.8);
+  const st = blink && face.eyes !== "surpreso" && blinkAt(f, seed) ? { ...face, eyes: "fechado" as const } : face;
+  const sway = 2.2 * Math.sin(f / 15 + seed) + (first ? 0 : 7 * Math.exp(-n / 7) * Math.cos(n / 2.6));
+  const sy = 1 + pop + breath, sx = 1 - pop * 0.7 - breath * 0.4;
+  return (
+    <g transform={`translate(${x} ${y}) scale(${s})`}>
+      <ellipse cx={0} cy={4} rx={190} ry={20} fill="#140c18" opacity={0.42} />
+      <g transform={`scale(${sx.toFixed(4)} ${sy.toFixed(4)})`}>
+        <Attach pose={pose} to="cabeca">{def.headBack(st, sway)}</Attach>
+        {pose.body}
+        {(Object.keys(props) as AnchorName[]).map((a) => <Attach key={a} pose={pose} to={a}>{props[a]}</Attach>)}
+        <Attach pose={pose} to="cabeca"><g transform={`translate(0 ${(-bob * 7).toFixed(2)}) rotate(${(bob * 2.2).toFixed(2)})`}>{def.head(st, sway)}</g></Attach>
+        {pose.front}
+      </g>
+    </g>
+  );
+}
+
+===== src/rig/anchors.tsx =====
+/** ÂNCORAS: toda pose declara onde estão cabeça, pescoço, peito, mãos e pés. Nada é preso "no olho". */
+import type { ReactNode } from "react";
+export const ANCHORS = ["cabeca", "pescoco", "peito", "maoE", "maoD", "peE", "peD"] as const;
+export type AnchorName = (typeof ANCHORS)[number];
+export interface Anchor { x: number; y: number; rot: number; s: number }
+export type Anchors = Record<AnchorName, Anchor>;
+export const an = (x: number, y: number, rot = 0, s = 1): Anchor => ({ x, y, rot, s });
+
+export interface Pose {
+  id: string;
+  anchors: Anchors;
+  /** Desenho do corpo (atrás da cabeça) e o que passa na frente dela (mãos na cabeça, braço). */
+  body: ReactNode;
+  front?: ReactNode;
+}
+export function Attach({ pose, to, children }: { pose: Pose; to: AnchorName; children: ReactNode }) {
+  const a = pose.anchors[to];
+  if (!a) throw new Error(`pose "${pose.id}" sem a âncora "${to}"`);
+  return <g transform={`translate(${a.x} ${a.y}) rotate(${a.rot}) scale(${a.s})`}>{children}</g>;
+}
+
+===== src/rig/bebe.tsx =====
+/** Bebê do cartão IDADE 0 (RASCUNHO do E1). O Aren de verdade é desenhado e aprovado no E2. */
+import { Line, Part } from "../engine/draw";
+import { Features, MouthLayer, type FaceSkin, type FaceState } from "./face";
+const SK: FaceSkin = { skin: "#f6c7a4", skinSh: "#dc9a7e", iris: "#e08a2c", brow: "#4a3440", browW: 0.75, eyeR: 37, eyeY: 14, gap: 44, mouthY: 76, mouthS: 0.8, lidless: true };
+export const BebeCabeca = ({ st, sway = 0 }: { st: FaceState; sway?: number }) => (
+  <g>
+    {[-1, 1].map((s) => <g key={s} transform={`translate(${s * 121} 22) scale(${s} 1)`}><Part d="M-8,-20 C12,-30 24,-16 20,4 C16,20 6,24 -8,20Z" fill={SK.skin} shade={SK.skinSh} sx={5} /></g>)}
+    <Part d="M-122,4 C-126,-84 -66,-124 0,-124 C66,-124 126,-84 122,4 C130,60 88,112 0,114 C-88,112 -130,60 -122,4Z" fill={SK.skin} shade={SK.skinSh} sx={20} sy={12} />
+    <ellipse cx={-82} cy={62} rx={24} ry={15} fill="#f0856b" opacity={0.5} /><ellipse cx={82} cy={62} rx={24} ry={15} fill="#f0856b" opacity={0.5} />
+    <Features st={st} sk={SK} /><Line d="M-7,54 Q0,60 7,54" w={4} /><MouthLayer st={st} sk={SK} />
+    <g transform={`rotate(${sway} 0 -110)`}>
+      <Part d="M-74,-94 C-70,-138 -20,-152 10,-146 C52,-146 82,-122 86,-88 C62,-104 44,-106 30,-104 C34,-96 32,-88 26,-80 C10,-100 -40,-106 -74,-94Z" fill="#4a3440" shade="#33222e" sx={10} sy={-8} />
+      <Part d="M-14,-146 C-42,-150 -46,-186 -16,-192 C-26,-176 -14,-166 4,-160 C20,-150 26,-118 6,-74 C-2,-92 -26,-112 -14,-146Z" fill="#f4f1ea" shade="#c9c4d0" sx={8} sy={4} />
+    </g>
+  </g>
+);
+
+===== src/rig/bram.tsx =====
+/** Bram, o ferreiro (RASCUNHO do E1, ainda não aprovado). Pés em 0,0; para cima é negativo. */
+import { INK, Line, Part, Tube } from "../engine/draw";
+import { an, Attach, type Pose } from "./anchors";
+import type { CharacterDef } from "./Actor";
+import { Features, HeadShape, MouthLayer, type FaceSkin } from "./face";
+import { Fist, OpenHand, PointHand } from "./hands";
+
+const RIM = "#ffb066";
+const SK: FaceSkin = { skin: "#e3a477", skinSh: "#bd7655", iris: "#5f8a5a", brow: "#7a2f18", browW: 1.35, mouthY: 72 };
+const K = { c: SK.skin, sh: SK.skinSh };
+const HAIR = "#a9431f", HAIR_S = "#7c2c17", HAIR_L = "#d9713a";
+const SHIRT = "#dfcda4", SHIRT_S = "#b59a78", AP = "#7a4a2c", AP_S = "#57321f", PANT = "#474459", PANT_S = "#322f42", BOOT = "#4a3026", BOOT_S = "#332019";
+
+const Legs = () => (
+  <g>
+    {[-1, 1].map((s) => (
+      <g key={s}>
+        <Part d={s < 0 ? "M-120,-215 L-4,-215 L-14,-44 L-104,-44Z" : "M120,-215 L4,-215 L14,-44 L104,-44Z"} fill={PANT} shade={PANT_S} rim={s < 0 ? RIM : undefined} />
+        <Part d={s < 0 ? "M-108,-70 L-12,-70 C-10,-40 -12,-20 -10,2 L-134,2 C-142,-24 -124,-38 -106,-42Z" : "M108,-70 L12,-70 C10,-40 12,-20 10,2 L134,2 C142,-24 124,-38 106,-42Z"} fill={BOOT} shade={BOOT_S} rim={s < 0 ? RIM : undefined} />
+        <Line d={s < 0 ? "M-133,-9 H-11" : "M133,-9 H11"} w={6} /><Line d={s < 0 ? "M-106,-58 H-14" : "M106,-58 H14"} w={3} />
+      </g>))}
+  </g>
+);
+const Torso = () => (
+  <g>
+    <Part d="M-70,-398 C-114,-394 -132,-360 -134,-310 C-142,-270 -138,-230 -122,-196 L122,-196 C138,-230 142,-270 134,-310 C132,-360 114,-394 70,-398 C40,-380 -40,-380 -70,-398Z" fill={SHIRT} shade={SHIRT_S} rim={RIM} sx={24} />
+    <Tube d="M-52,-350 L-66,-392" w={18} fill={AP} shade={AP_S} cap="butt" /><Tube d="M52,-350 L66,-392" w={18} fill={AP} shade={AP_S} cap="butt" />
+    <Part d="M-66,-352 Q0,-342 66,-352 C72,-300 112,-272 118,-232 L110,-74 Q0,-52 -110,-74 L-118,-232 C-112,-272 -72,-300 -66,-352Z" fill={AP} shade={AP_S} sx={22}>
+      <path d="M-70,-120 l30,-12 l14,20 l-28,12Z M40,-292 q22,-8 28,10 q-10,16 -28,6Z" fill={AP_S} opacity={0.7} />
+    </Part>
+    <Line d="M-58,-342 Q0,-333 58,-342 M-100,-84 Q0,-63 100,-84" w={2.5} c="#c98c55" />
+    <Part d="M-122,-236 Q0,-214 122,-236 L122,-204 Q0,-182 -122,-204Z" fill="#3d2a26" shade="#2a1b19" sx={10} sy={4} />
+    <Part d="M-22,-228 H22 V-188 H-22Z" fill="#e0ad4a" shade="#a87428" sx={6} sy={5} /><path d="M-9,-217 H9 V-199 H-9Z" fill="#3d2a26" />
+    <Tube d="M72,-186 L78,-120" w={10} fill="#a9adb8" shade="#72778a" /><Tube d="M88,-186 L84,-116" w={10} fill="#a9adb8" shade="#72778a" />
+    <Part d="M50,-172 L108,-176 L104,-112 L56,-108Z" fill="#8d5936" shade={AP_S} sx={8} sy={6} />
+  </g>
+);
+const Sleeve = ({ d }: { d: string }) => <Tube d={d} w={66} fill={SHIRT} shade={SHIRT_S} />;
+const Fore = ({ d }: { d: string }) => <Tube d={d} w={48} fill={K.c} shade={K.sh} />;
+const Cuff = ({ x, y, r }: { x: number; y: number; r: number }) => <g transform={`translate(${x} ${y}) rotate(${r})`}><Part d="M-14,-38 Q0,-44 14,-38 L14,38 Q0,44 -14,38Z" fill={SHIRT} shade={SHIRT_S} sx={6} /></g>;
+const feet = { peE: an(-70, 0), peD: an(70, 0) };
+
+function make(id: string, anchors: Pose["anchors"], body: (p: Pose) => React.ReactNode, front?: (p: Pose) => React.ReactNode): Pose {
+  const p: Pose = { id, anchors, body: null };
+  p.body = body(p); p.front = front?.(p);
+  return p;
+}
+const poses: Record<string, Pose> = {
+  parado: make("parado", { ...feet, cabeca: an(0, -486, 0), pescoco: an(0, -395), peito: an(0, -310), maoE: an(-138, -214, 14), maoD: an(176, -196, 82) },
+    () => <g><Legs /><Torso /></g>,
+    (p) => <g>
+      <Fore d="M-196,-268 Q-176,-226 -136,-216" /><Sleeve d="M-114,-338 Q-172,-326 -194,-280" /><Cuff x={-194} y={-268} r={74} /><Attach pose={p} to="maoE"><Fist k={K} /></Attach>
+      <Fore d="M172,-270 Q182,-236 177,-204" /><Sleeve d="M114,-338 Q160,-326 170,-282" /><Cuff x={172} y={-268} r={84} /><Attach pose={p} to="maoD"><Fist k={K} /></Attach>
+    </g>),
+  apontando: make("apontando", { ...feet, cabeca: an(-16, -488, -5), pescoco: an(-6, -395), peito: an(-4, -310), maoE: an(-298, -432, -156), maoD: an(176, -196, 82) },
+    () => <g><Legs /><g transform="translate(-14 -2) skewX(2)"><Torso /></g></g>,
+    (p) => <g>
+      <Fore d="M-208,-388 L-296,-430" /><Sleeve d="M-114,-342 Q-160,-358 -204,-386" /><Cuff x={-214} y={-390} r={25} /><Attach pose={p} to="maoE"><g transform="scale(1 -1)"><PointHand k={K} /></g></Attach>
+      <Fore d="M172,-270 Q182,-236 177,-204" /><Sleeve d="M108,-338 Q158,-326 170,-282" /><Cuff x={172} y={-268} r={84} /><Attach pose={p} to="maoD"><Fist k={K} /></Attach>
+    </g>),
+  assustado: make("assustado", { ...feet, cabeca: an(0, -470, 0), pescoco: an(0, -390), peito: an(0, -310), maoE: an(-146, -540, -58), maoD: an(146, -540, -122) },
+    () => <g><Legs /><Torso /></g>,
+    (p) => <g>
+      <Fore d="M-212,-396 Q-200,-480 -152,-532" /><Sleeve d="M-122,-334 Q-190,-328 -212,-384" /><Cuff x={-211} y={-398} r={-84} /><Attach pose={p} to="maoE"><OpenHand k={K} /></Attach>
+      <Fore d="M212,-396 Q200,-480 152,-532" /><Sleeve d="M122,-334 Q190,-328 212,-384" /><Cuff x={211} y={-398} r={84} /><Attach pose={p} to="maoD"><g transform="scale(1 -1)"><OpenHand k={K} /></g></Attach>
+    </g>),
+};
+const FACE = "M-97,-30 C-100,-102 -52,-124 0,-124 C52,-124 100,-102 97,-30 C98,30 92,64 70,90 C48,112 22,118 0,118 C-22,118 -48,112 -70,90 C-92,64 -98,30 -97,-30Z";
+
+export const bram: CharacterDef = {
+  id: "bram", poses,
+  headBack: (_st, sway) => (
+    <g>
+      <g transform={`rotate(${sway} 70 20)`}>
+        <Part d="M56,-30 C120,-20 150,40 142,96 C138,130 124,150 108,166 C112,136 100,118 84,100 C64,78 50,40 56,-30Z" fill={HAIR_S} shade="#5c1f12" />
+        <Part d="M84,28 C100,22 124,26 132,38 L126,56 C112,46 98,46 86,50Z" fill="#e0ad4a" shade="#a87428" sx={6} />
+      </g>
+      <Part d="M-104,-60 C-124,0 -116,54 -96,80 L96,80 C116,54 124,0 104,-60Z" fill={HAIR_S} shade="#5c1f12" />
+    </g>),
+  head: (st, sway) => {
+    const t = st.turn ?? 0;
+    return (
+      <g>
+        {[-1, 1].map((s) => <g key={s} transform={`translate(${s * 99 - t * 9} 4) scale(${s} 1)`}><Part d="M-8,-22 C10,-34 26,-20 22,2 C20,20 8,28 -8,24Z" fill={SK.skin} shade={SK.skinSh} sx={5} /><Line d="M4,-14 Q14,-10 8,8" w={3} /></g>)}
+        <HeadShape d={FACE} sk={SK} rim={RIM} />
+        {/* bochechas coradas do calor da forja */}
+        <ellipse cx={-66 + t * 14} cy={32} rx={20} ry={12} fill="#e0694a" opacity={0.4} /><ellipse cx={70 + t * 14} cy={32} rx={20} ry={12} fill="#e0694a" opacity={0.4} />
+        <Features st={st} sk={SK} />
+        {/* barba: presa ao queixo, balança só na ponta */}
+        <g transform={`rotate(${(sway * 0.35).toFixed(2)} 0 60)`}>
+          <Part d={`M-101,-8 C-88,14 -84,40 -62,42 C-36,40 -20,${44} ${t * 14},44 C24,44 40,40 64,42 C86,40 90,14 101,-8 C114,44 112,92 88,128 C82,124 78,122 74,120 C70,142 54,160 36,168 C34,160 30,156 24,152 C16,170 4,184 -8,190 C-12,176 -18,164 -28,154 C-34,160 -42,164 -52,164 C-66,150 -74,136 -76,120 C-80,124 -86,126 -92,126 C-112,92 -114,44 -101,-8Z`} fill={HAIR} shade={HAIR_S} rim={RIM} sx={20} sy={12}>
+            <path d="M-64,70 C-60,100 -52,122 -40,138 M-14,104 C-14,130 -10,150 -4,166 M44,96 C44,116 40,134 32,146" fill="none" stroke={HAIR_S} strokeWidth={5} strokeLinecap="round" />
+            <path d="M-84,60 C-82,84 -74,100 -66,110 M-38,100 C-36,118 -30,130 -24,138" fill="none" stroke={HAIR_L} strokeWidth={5} strokeLinecap="round" />
+          </Part>
+        </g>
+        <MouthLayer st={st} sk={SK} />
+        <g transform={`translate(${t * 20} 0)`}>
+          <Part d="M0,40 C-18,28 -44,30 -62,48 C-70,58 -78,60 -86,56 C-82,72 -58,78 -40,70 C-24,64 -10,58 0,56 C10,58 24,64 40,70 C58,78 82,72 86,56 C78,60 70,58 62,48 C44,30 18,28 0,40Z" fill={HAIR} shade={HAIR_S} sx={4} sy={-8} />
+          <Part d="M-15,14 C-28,18 -28,42 -10,43 C-4,47 8,47 12,43 C30,42 30,18 16,14 C12,2 -10,2 -15,14Z" fill="#dc8f66" shade={SK.skinSh} sx={8} sy={5} w={4} />
+        </g>
+        {/* cabelo da frente: massa + mechas afinadas + brilho */}
+        <g transform={`rotate(${(sway * 0.25).toFixed(2)} 0 -90)`}>
+          <Part d="M-103,-4 C-126,-100 -78,-168 6,-172 C40,-186 64,-176 74,-164 C112,-138 122,-76 104,-4 C100,-34 98,-58 90,-80 C86,-76 80,-74 74,-74 C74,-84 68,-92 60,-98 C40,-88 10,-84 -20,-92 C-14,-96 -10,-102 -8,-108 C-36,-92 -66,-86 -88,-82 C-97,-58 -100,-34 -103,-4Z" fill={HAIR} shade={HAIR_S} rim={RIM} sx={16} sy={-10}>
+            <path d="M-84,-104 C-62,-140 -20,-154 20,-152 C-10,-142 -46,-128 -66,-98Z" fill={HAIR_L} /><path d="M34,-150 C62,-140 80,-122 88,-98 C76,-114 58,-128 36,-136Z" fill={HAIR_L} opacity={0.6} />
+            <path d="M-10,-160 C-34,-142 -40,-122 -8,-108 M44,-164 C70,-140 76,-116 60,-98" fill="none" stroke={HAIR_S} strokeWidth={5} strokeLinecap="round" />
+          </Part>
+        </g>
+        {/* fuligem */}
+        <path d={`M${54 + t * 10},8 q14,-6 22,2 q-8,10 -22,-2Z`} fill={INK} opacity={0.28} />
+      </g>);
+  },
+};
+/** Marreta: preso à mão, cabo desce até o chão. */
+export const Marreta = () => (
+  <g transform="rotate(-82) translate(4 8)">
+    <Tube d="M4,-62 L4,150" w={18} fill="#a8713f" shade="#74482a" /><Line d="M-4,-40 H12 M-4,-28 H12" w={3} />
+    <Part d="M-54,146 Q-58,140 -50,136 H58 Q66,140 62,148 V184 Q64,192 56,194 H-50 Q-58,190 -54,184Z" fill="#8f95a8" shade="#5d6278" rim={RIM} sx={12} sy={10} /><Line d="M-30,138 V192 M38,138 V192" w={3} />
+  </g>
+);
+
+===== src/rig/face.tsx =====
+/** Rosto por camadas trocáveis, no espaço da cabeça (centro 0,0; meia-largura ~98). */
+import { INK, Line, Part, useUid } from "../engine/draw";
+
+export type Eyes = "aberto" | "meio" | "fechado" | "bravo" | "triste" | "surpreso";
+export type Brows = "neutra" | "brava" | "triste" | "alta";
+export type Viseme = "X" | "A" | "E" | "I" | "O" | "U" | "F" | "L";
+export type Mouth = Viseme | "sorriso" | "tristeza" | "susto" | "dentes";
+export interface FaceState { eyes: Eyes; brows: Brows; mouth: Mouth; look?: [number, number]; turn?: number }
+export interface FaceSkin { skin: string; skinSh: string; iris: string; brow: string; browW?: number; eyeR?: number; eyeY?: number; gap?: number; lidless?: boolean; mouthY?: number; mouthS?: number }
+
+const LID: Record<Eyes, { cover: number; ang: number; s: number; pupil: number }> = {
+  aberto: { cover: 0.13, ang: 0, s: 1, pupil: 1 }, meio: { cover: 0.46, ang: 0, s: 1, pupil: 1 },
+  fechado: { cover: 1.1, ang: 0, s: 1, pupil: 1 }, bravo: { cover: 0.3, ang: 17, s: 1, pupil: 0.9 },
+  triste: { cover: 0.28, ang: -16, s: 1, pupil: 1.05 }, surpreso: { cover: 0, ang: 0, s: 1.14, pupil: 0.62 },
+};
+function Eye({ side, st, sk }: { side: -1 | 1; st: FaceState; sk: FaceSkin }) {
+  const id = useUid(), L = sk.lidless && st.eyes === "aberto" ? { ...LID.aberto, cover: 0 } : LID[st.eyes], turn = st.turn ?? 0, R = (sk.eyeR ?? 35) * L.s;
+  const far = Math.sign(turn) === side ? 1 - 0.16 * Math.abs(turn) : 1, rx = R * far, ry = R * 1.1;
+  const x = side * (sk.gap ?? 36) + turn * 20, y = sk.eyeY ?? -14, [lx, ly] = st.look ?? [0, 0];
+  const px = lx * rx * 0.42 - side * 3, py = ly * ry * 0.42, lidY = -ry + 2 * ry * L.cover, shut = L.cover > 1;
+  return (
+    <g transform={`translate(${x} ${y})`}>
+      <clipPath id={id}><ellipse rx={rx} ry={ry} /></clipPath>
+      <ellipse rx={rx} ry={ry} fill={shut ? sk.skinSh : "#fffaf0"} />
+      {!shut && <g clipPath={`url(#${id})`}>
+        <ellipse rx={rx} ry={ry * 0.5} cy={-ry * 0.95} fill="#cfc4d0" />
+        <g transform={`translate(${px} ${py}) scale(${L.pupil})`}>
+          <circle r={R * 0.47} fill={sk.iris} stroke={INK} strokeWidth={3} /><circle r={R * 0.25} fill={INK} />
+          <circle cx={-R * 0.16} cy={-R * 0.18} r={R * 0.12} fill="#fff" /><circle cx={R * 0.17} cy={R * 0.17} r={R * 0.06} fill="#fff" opacity={0.8} />
+        </g>
+        {L.cover > 0 && <g transform={`rotate(${-side * L.ang})`}><rect x={-90} y={-120} width={180} height={120 + lidY} fill={sk.skinSh} /><path d={`M-90,${lidY}H90`} stroke={INK} strokeWidth={5} /></g>}
+      </g>}
+      <ellipse rx={rx} ry={ry} fill="none" stroke={INK} strokeWidth={4} />
+      {shut && <Line d={`M${-rx * 0.86},${ry * 0.3} Q0,${ry * 0.85} ${rx * 0.86},${ry * 0.3}`} w={5.5} />}
+    </g>
+  );
+}
+const BROW: Record<Brows, [number, number]> = { neutra: [0, 3], brava: [13, -21], triste: [-5, 17], alta: [-12, -4] };
+function MouthShape({ m }: { m: Mouth }) {
+  const id = useUid();
+  const open = (w: number, h: number, teeth = 0.34, tongue = true) => {
+    const d = `M${-w},${-h * 0.55} Q0,${-h * 0.95} ${w},${-h * 0.55} C${w * 1.08},${h * 0.5} ${w * 0.5},${h} 0,${h} C${-w * 0.5},${h} ${-w * 1.08},${h * 0.5} ${-w},${-h * 0.55}Z`;
+    return <g><clipPath id={id}><path d={d} /></clipPath><path d={d} fill="#5b1a24" /><g clipPath={`url(#${id})`}>
+      {tongue && <ellipse cx={0} cy={h * 1.02} rx={w * 0.72} ry={h * 0.55} fill="#e0665f" />}
+      {teeth > 0 && <path d={`M${-w * 1.1},${-h * 1.2}H${w * 1.1}V${-h * 0.75 + 2 * h * teeth} Q0,${-h * 0.85 + 2 * h * teeth} ${-w * 1.1},${-h * 0.75 + 2 * h * teeth}Z`} fill="#fffdf5" />}
+    </g><path d={d} fill="none" stroke={INK} strokeWidth={4.5} strokeLinejoin="round" /></g>;
+  };
+  switch (m) {
+    case "X": return <Line d="M-20,0 Q0,5 20,0" w={5} />;
+    case "A": return open(27, 25); case "E": return open(30, 15, 0.4); case "I": return open(32, 10, 0.55, false);
+    case "O": return open(17, 21, 0.12); case "U": return open(11, 13, 0, false);
+    case "F": return open(23, 7, 0.75, false); case "L": return open(22, 17, 0.25);
+    case "sorriso": return <g><Line d="M-30,-8 Q0,20 30,-8" w={5} /><Line d="M-35,-11 L-26,-4 M35,-11 L26,-4" w={4} /></g>;
+    case "tristeza": return <Line d="M-24,8 Q0,-12 24,8" w={5} />;
+    case "susto": return open(24, 32, 0.12);
+    case "dentes": return <g>{open(32, 13, 1, false)}<Line d="M-30,1H30 M-15,-10V11 M0,-11V12 M15,-10V11" w={2.5} /></g>;
+  }
+}
+export function Features({ st, sk }: { st: FaceState; sk: FaceSkin }) {
+  const [dy, ang] = BROW[st.brows], turn = st.turn ?? 0, bw = sk.browW ?? 1, top = (sk.eyeY ?? -14) - (sk.eyeR ?? 35) * 1.1 - 13;
+  return (
+    <g>
+      <Eye side={-1} st={st} sk={sk} /><Eye side={1} st={st} sk={sk} />
+      {([-1, 1] as const).map((s) => (
+        <g key={s} transform={`translate(${s * (sk.gap ?? 36) + turn * 20} ${top + dy}) scale(${s} 1) rotate(${ang})`}>
+          <path d={`M-31,${5 * bw} C-24,${-9 * bw} 12,${-13 * bw} 34,${3 * bw} C16,${-1 * bw} -10,${3 * bw} -31,${5 * bw}Z`} fill={sk.brow} stroke={sk.brow} strokeWidth={5 * bw} strokeLinejoin="round" />
+        </g>))}
+    </g>
+  );
+}
+export const MouthLayer = ({ st, sk }: { st: FaceState; sk: FaceSkin }) =>
+  <g transform={`translate(${(st.turn ?? 0) * 18} ${sk.mouthY ?? 66}) scale(${sk.mouthS ?? 1})`}><MouthShape m={st.mouth} /></g>;
+export const HeadShape = ({ d, sk, rim }: { d: string; sk: FaceSkin; rim?: string }) => <Part d={d} fill={sk.skin} shade={sk.skinSh} rim={rim} sx={20} sy={10} />;
+
+===== src/rig/hands.tsx =====
+/** Mãos no espaço da âncora: pulso em 0,0 e dedos para +x. */
+import { Line, Part, Tube } from "../engine/draw";
+export interface Skin { c: string; sh: string }
+const FIST = "M-12,-22 C6,-34 38,-31 45,-14 C50,2 48,20 34,27 C16,33 -8,28 -14,18 Z";
+export const Fist = ({ k }: { k: Skin }) => <g><Part d={FIST} fill={k.c} shade={k.sh} sx={6} sy={8} /><Line d="M24,-13 Q34,-12 42,-9 M22,0 Q34,1 45,3 M20,13 Q32,14 41,15" w={3} /></g>;
+export const PointHand = ({ k }: { k: Skin }) => <g><Tube d="M30,-16 L78,-19" w={17} fill={k.c} shade={k.sh} /><Fist k={k} /><Tube d="M4,-20 Q16,-34 28,-32" w={14} fill={k.c} shade={k.sh} /></g>;
+export const OpenHand = ({ k }: { k: Skin }) => (
+  <g>{["M24,-20 L58,-38", "M32,-7 L73,-14", "M32,8 L72,11", "M24,20 L58,33"].map((d) => <Tube key={d} d={d} w={16} fill={k.c} shade={k.sh} />)}
+    <Tube d="M2,-14 Q6,-38 20,-48" w={16} fill={k.c} shade={k.sh} />
+    <Part d="M-14,-20 C4,-30 32,-28 40,-12 C45,4 40,24 24,28 C4,32 -14,26 -16,16Z" fill={k.c} shade={k.sh} sx={5} sy={6} /><path d="M20,-22 L46,-30 L56,-14 L56,10 L46,26 L24,22Z" fill={k.c} /><Line d="M10,2 Q22,-4 30,4" w={3} /></g>
+);
+
+===== src/rig/lipsync.ts =====
+/** Boca pelo áudio: letras da palavra repartidas no tempo dela (Whisper), fechada quando a voz cala. */
+import type { Viseme } from "./face";
+export interface Timing { lines: { who: string; text: string; s: number; e: number; words: { w: string; s: number; e: number }[] }[]; rms: number[] }
+const MAP: Record<string, Viseme> = { a: "A", e: "E", i: "I", o: "O", u: "U", y: "I", m: "X", b: "X", p: "X", f: "F", v: "F", l: "L", n: "L", d: "L", t: "L", r: "E", s: "I", z: "I", c: "E", g: "E", j: "U", x: "U", q: "U", k: "E" };
+export function visemeAt(t: Timing, who: string, frame: number, fps: number): Viseme | null {
+  const sec = (frame - (frame % 2)) / fps, line = t.lines.find((l) => l.who === who && sec >= l.s && sec < l.e);
+  if (!line) return null;
+  if (Math.max(t.rms[frame] ?? 0, t.rms[frame - 1] ?? 0) < 0.012) return "X";
+  const i = line.words.findLastIndex((w) => w.s <= sec), w = line.words[i];
+  if (!w) return "X";
+  const end = Math.max(w.e, w.s + 0.08), ch = [...w.w.toLowerCase().normalize("NFD").replace(/[^a-z]/g, "").replace(/h/g, "")];
+  if (!ch.length || sec > end + 0.06) return "X";
+  const wt = ch.map((c) => ("aeiou".includes(c) ? 1.6 : 0.7)), sum = wt.reduce((a, b) => a + b, 0);
+  let p = Math.min(0.999, (sec - w.s) / (end - w.s)) * sum;
+  for (let k = 0; k < ch.length; k++) { p -= wt[k]!; if (p < 0) return MAP[ch[k]!] ?? "E"; }
+  return "X";
+}
+
+===== src/scenes/aldeia.tsx =====
+/** Aldeia de Corvanda, noite da chuva de cinza (RASCUNHO do E1). Camadas: céu, vulcão, casario, rua, frente. */
+import { memo } from "react";
+import { INK, Line, Part, rnd, useUid } from "../engine/draw";
+
+export const Ceu = memo(() => (
+  <g>
+    <defs>
+      <linearGradient id="ceu" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#11132e" /><stop offset=".45" stopColor="#2b2350" /><stop offset=".68" stopColor="#6d3358" /><stop offset=".84" stopColor="#c9563f" /><stop offset="1" stopColor="#f0954a" /></linearGradient>
+      <radialGradient id="clarao"><stop offset="0" stopColor="#ffd27a" stopOpacity=".95" /><stop offset=".3" stopColor="#ff8a3c" stopOpacity=".55" /><stop offset="1" stopColor="#ff6a30" stopOpacity="0" /></radialGradient>
+    </defs>
+    <rect x={-600} y={-700} width={3200} height={1700} fill="url(#ceu)" />
+    {Array.from({ length: 70 }, (_, i) => <circle key={i} cx={-300 + rnd(i) * 2600} cy={-500 + rnd(i + 200) * 720} r={1.5 + rnd(i + 50) * 2.4} fill="#f4e6d0" opacity={0.35 + rnd(i + 9) * 0.6} />)}
+    <path d="M1220,-22 A62,62 0 1 0 1262,72 A52,52 0 1 1 1220,-22Z" fill="#f3e3c0" />
+  </g>
+));
+const puff = (seed: number, n: number, x: number, y: number, w: number, h: number, r: number) =>
+  Array.from({ length: n }, (_, i) => { const a = i / (n - 1); return [x + (a - 0.5) * w + (rnd(seed + i) - 0.5) * 40, y - Math.sin(a * Math.PI) * h + (rnd(seed + i + 40) - 0.5) * 30, r * (0.7 + rnd(seed + i + 80) * 0.6)] as const; });
+const Nuvem = ({ seed, x, y, w, c, hi }: { seed: number; x: number; y: number; w: number; c: string; hi: string }) => {
+  const ps = puff(seed, 9, x, y, w, 60, w * 0.105);
+  return <g>{ps.map(([a, b, r], i) => <circle key={i} cx={a} cy={b} r={r} fill={c} />)}<rect x={x - w / 2} y={y - 10} width={w} height={w * 0.085} rx={w * 0.04} fill={c} />{ps.map(([a, b, r], i) => <circle key={"h" + i} cx={a - r * 0.08} cy={b + r * 0.3} r={r * 0.62} fill={hi} opacity={0.55} />)}</g>;
+};
+export const Vulcao = ({ f }: { f: number }) => {
+  const fl = 1 + 0.06 * Math.sin(f / 3.1) + 0.04 * Math.sin(f / 1.7);
+  return (
+    <g>
+      <circle cx={600} cy={215} r={430 * fl} fill="url(#clarao)" />
+      {/* fumaça: massa única (contorno, corpo, luz de baixo), sobe devagar */}
+      {["#2a1f3a", "#43324f", "#8a4a50"].map((c, k) => <g key={c}>{Array.from({ length: 17 }, (_, i) => { const a = ((i + f / 46) % 17) / 17, r = (34 + a * 175) * (0.85 + 0.3 * rnd(i)) * Math.min(1, a * 7), x = 600 + a * a * 520 + Math.sin(i * 2.3) * (14 + 66 * a), y = 205 - a * 780, m = [1.05, 0.96, 0.5][k]!; return <circle key={i} cx={x - (k === 2 ? r * 0.34 : 0)} cy={y + (k === 2 ? r * 0.36 : 0)} r={r * m} fill={c} opacity={k === 2 ? Math.max(0, 0.95 - a * 1.7) : 1} />; })}</g>)}
+      <VulcaoMonte />
+      <path d="M520,214 Q600,240 682,212 Q672,192 600,194 Q532,196 520,214Z" fill="#ffdf7e" opacity={0.75 + 0.25 * Math.sin(f / 2.3)} />
+      {Array.from({ length: 12 }, (_, i) => { const p = ((f + i * 7) % 34) / 34, v = (rnd(i) - 0.5) * 330; return <circle key={i} cx={600 + v * p} cy={205 - 250 * p * (0.6 + rnd(i + 4) * 0.6) + 260 * p * p} r={7 * (1 - p) + 2} fill={p < 0.4 ? "#ffe08a" : "#ff8a3c"} opacity={1 - p} />; })}
+    </g>
+  );
+};
+const VulcaoMonte = memo(() => (
+  <g>
+    <path d="M-700,900 L-420,560 L-230,640 L-20,470 L160,620 L330,900Z M900,900 L1130,600 L1290,660 L1500,470 L1700,620 L1900,520 L2500,900Z" fill="#4a2f57" />
+    <Part d="M60,960 C250,760 400,520 512,216 C560,238 640,238 688,212 C790,500 960,770 1180,960Z" fill="#5b3350" shade="#3a2342" sx={95} sy={-20} w={0}>
+      <path d="M512,216 C430,440 330,640 200,830 L330,800 C420,620 480,440 548,226Z" fill="#7d4056" />
+      <path d="M640,400 l60,170 l-30,-20 l50,190 M420,620 l-50,120 M760,640 l60,150" stroke="#2f1c38" strokeWidth={9} fill="none" strokeLinecap="round" opacity={0.6} />
+      <path d="M566,226 C560,300 590,340 572,410 C556,470 516,500 520,590 C522,650 486,690 470,790 L500,800 C520,710 566,670 560,600 C556,540 604,500 614,420 C620,350 592,300 606,232Z" fill="#ff7a2e" />
+      <path d="M578,226 C574,300 602,340 588,412 C574,470 534,510 538,590 C540,640 510,690 492,770 C520,700 550,660 548,596 C546,530 594,490 600,416 C604,350 582,300 596,232Z" fill="#ffd261" />
+      <path d="M636,232 C650,300 690,330 700,400 C706,440 740,470 744,520 C722,480 690,460 680,410 C670,350 634,310 622,234Z" fill="#ff7a2e" />
+    </Part>
+  </g>
+));
+export const Casario = memo(() => {
+  const hs = [[-420, 250, 210], [-150, 190, 260], [60, 230, 190], [300, 170, 235], [470, 210, 170], [690, 180, 215], [860, 220, 175], [1060, 180, 240], [1240, 230, 190], [1480, 200, 250], [1690, 240, 200], [1940, 200, 240]] as const;
+  return (
+    <g>
+      <path d="M-800,760 C-300,640 200,690 700,672 C1200,640 1700,690 2700,640 V1500 H-800Z" fill="#35264a" />
+      {hs.map(([x, w, h], i) => { const y = 770 - h; return (
+        <g key={i}>
+          <path d={`M${x},790 V${y} H${x + w} V790Z`} fill={i % 2 ? "#4d345c" : "#443057"} /><path d={`M${x + w * 0.66},790 V${y} H${x + w} V790Z`} fill="#33233f" opacity={0.7} />
+          <path d={`M${x - 18},${y + 6} L${x + w / 2},${y - w * 0.62} L${x + w + 18},${y + 6}Z`} fill="#2c1f3d" /><path d={`M${x - 18},${y + 6} L${x + w / 2},${y - w * 0.62} l10,12 L${x + 4},${y + 6}Z`} fill="#c2694f" opacity={0.85} />
+          <rect x={x + w * 0.7} y={y - w * 0.5} width={22} height={w * 0.36} fill="#2c1f3d" />
+          <Line d={`M${x + w * 0.33},${y} V790 M${x + w * 0.66},${y} V790 M${x},${y + h * 0.45} H${x + w}`} c="#2c1f3d" w={7} />
+          {[0.1, 0.42, 0.75].map((k, j) => rnd(i * 5 + j) > 0.35 && <g key={j}><rect x={x + w * k} y={y + h * 0.14} width={w * 0.16} height={h * 0.22} fill="#ffc45e" /><path d={`M${x + w * (k + 0.08)},${y + h * 0.14} v${h * 0.22}`} stroke="#5d3a4a" strokeWidth={4} /></g>)}
+        </g>); })}
+      {[-300, 200, 640, 1010, 1420, 1860].map((x, i) => <g key={x}><rect x={x - 7} y={690} width={14} height={110} fill="#241a33" />{[[0, 0, 58], [-40, 30, 42], [38, 34, 44], [6, -46, 40]].map(([a, b, r], j) => <circle key={j} cx={x + a!} cy={660 + b! + i * 3} r={r} fill={j % 2 ? "#33284a" : "#2b2140"} />)}</g>)}
+    </g>);
+});
+const Janela = ({ x, y, w, h, on = true, flor = false }: { x: number; y: number; w: number; h: number; on?: boolean; flor?: boolean }) => (
+  <g transform={`translate(${x} ${y})`}>
+    {on && <ellipse cx={w / 2} cy={h / 2} rx={w * 1.5} ry={h * 1.2} fill="url(#halo)" />}
+    <Part d={`M${-w * 0.42},0 H-8 V${h} H${-w * 0.42}Z`} fill="#4f7a72" shade="#355750" sx={6} sy={4} /><Part d={`M${w * 1.42},0 H${w + 8} V${h} H${w * 1.42}Z`} fill="#4f7a72" shade="#355750" sx={6} sy={4} />
+    <Line d={`M${-w * 0.36},${h * 0.25} H-14 M${-w * 0.36},${h * 0.5} H-14 M${-w * 0.36},${h * 0.75} H-14 M${w + 14},${h * 0.25} H${w * 1.36} M${w + 14},${h * 0.5} H${w * 1.36} M${w + 14},${h * 0.75} H${w * 1.36}`} w={3} c="#29443f" />
+    <Part d={`M-8,-8 H${w + 8} V${h + 8} H-8Z`} fill="#6b4230" shade="#4a2c22" sx={4} sy={4} /><rect width={w} height={h} fill={on ? "url(#vidro)" : "#3a3a58"} />
+    {on ? <path d={`M0,${h} V${h * 0.62} Q${w * 0.28},${h * 0.5} ${w * 0.2},0 H0Z M${w},${h} V${h * 0.62} Q${w * 0.72},${h * 0.5} ${w * 0.8},0 H${w}Z`} fill="#d9713a" opacity={0.65} /> : <path d={`M0,${h * 0.7} L${w * 0.6},0 h${w * 0.2} L0,${h}Z`} fill="#565a80" />}
+    <Line d={`M${w / 2},0 V${h} M0,${h / 2} H${w}`} w={6} c="#4a2c22" /><rect width={w} height={h} fill="none" stroke={INK} strokeWidth={3.5} />
+    {flor && <g><Part d={`M-16,${h + 10} H${w + 16} L${w + 8},${h + 38} H-8Z`} fill="#7a4a2c" shade="#57321f" sx={6} sy={5} />{Array.from({ length: 8 }, (_, i) => <g key={i}><circle cx={-6 + (i * (w + 12)) / 7} cy={h + 4 - (i % 2) * 8} r={12} fill="#476b46" />{i % 2 === 0 && <circle cx={-4 + (i * (w + 12)) / 7} cy={h - 6} r={8} fill="#e4574f" />}</g>)}</g>}
+  </g>);
+const Telhas = ({ x, w, y, h, c, sh }: { x: number; w: number; y: number; h: number; c: string; sh: string }) => {
+  const rows = 6;
+  return <Part d={`M${x - 46},${y} L${x + 34},${y - h} H${x + w - 34} L${x + w + 46},${y}Z`} fill={c} shade={sh} sx={70} sy={0}>
+    {Array.from({ length: rows }, (_, r) => { const yy = y - h + (h / rows) * (r + 1), n = Math.ceil((w + 100) / 38); let d = `M${x - 60 + (r % 2) * 19},${yy - 12}`; for (let i = 0; i < n + 1; i++) d += ` q19,22 38,0`; return <Line key={r} d={d} w={4} c={sh} />; })}
+    {Array.from({ length: 9 }, (_, i) => <ellipse key={i} cx={x + rnd(i + x) * w} cy={y - h + 6 + rnd(i + x + 30) * h * 0.25} rx={50 + rnd(i) * 40} ry={9} fill="#b9aebb" opacity={0.75} />)}
+  </Part>;
+};
+const Pedras = ({ x, y, w, h, seed }: { x: number; y: number; w: number; h: number; seed: number }) => (
+  <Part d={`M${x},${y} H${x + w} V${y + h} H${x}Z`} fill="#6d6478" shade="#4f4860" sx={40} sy={0}>
+    {Array.from({ length: 3 }, (_, r) => Array.from({ length: Math.ceil(w / 66) + 1 }, (_, i) => <rect key={r + "-" + i} x={x + i * 66 - (r % 2) * 33 + 4} y={y + (r * h) / 3 + 4} width={56} height={h / 3 - 8} rx={10} fill={rnd(seed + r * 13 + i) > 0.5 ? "#857b90" : "#766d83"} />))}
+  </Part>);
+const V = "#4b2d24";
+const Casa = ({ x, y, w, h, wall, wallS, roof, roofS, seed, children }: { x: number; y: number; w: number; h: number; wall: string; wallS: string; roof: string; roofS: string; seed: number; children?: React.ReactNode }) => {
+  const t = y - h, m = t + h * 0.46, n = 4;
+  return <g>
+    <Part d={`M${x + w * 0.68},${t - 90} V${t - 300} H${x + w * 0.68 + 66} V${t - 90}Z`} fill="#7b5a5c" shade="#543c46" sx={18} sy={0} /><Part d={`M${x + w * 0.68 - 9},${t - 300} h84 v-20 h-84Z`} fill="#8f6c6a" shade="#543c46" sx={14} />
+    <Part d={`M${x},${t} H${x + w} V${y} H${x}Z`} fill={wall} shade={wallS} sx={w * 0.2} sy={0} />
+    <rect x={x} y={t} width={w} height={34} fill={INK} opacity={0.3} />
+    <Pedras x={x - 6} y={y - 92} w={w + 12} h={92} seed={seed} />
+    {Array.from({ length: n + 1 }, (_, i) => <Part key={i} d={`M${x + (i * (w - 24)) / n},${t} h24 V${y - 92} h-24Z`} fill="#75473a" shade={V} sx={8} sy={0} w={3.5} />)}
+    {[0, n - 1].map((i) => { const a = x + 24 + (i * (w - 24)) / n, b = x + ((i + 1) * (w - 24)) / n, up = i === 0; return <Part key={"d" + i} d={up ? `M${a},${y - 92} L${b - 18},${m + 22} H${b} V${m + 40} L${a + 22},${y - 92}Z` : `M${b},${y - 92} L${a + 18},${m + 22} H${a} V${m + 40} L${b - 22},${y - 92}Z`} fill="#75473a" shade={V} sx={6} sy={6} w={3.5} />; })}
+    {[t, m].map((yy) => <Part key={yy} d={`M${x - 8},${yy} H${x + w + 8} v24 H${x - 8}Z`} fill="#83523f" shade={V} sx={0} sy={8} w={3.5} />)}
+    <Telhas x={x} w={w} y={t + 8} h={210} c={roof} sh={roofS} />{children}
+  </g>; };
+const Porta = ({ x, y }: { x: number; y: number }) => <g><Part d={`M${x},${y} V${y - 178} Q${x + 58},${y - 230} ${x + 116},${y - 178} V${y}Z`} fill="#8a4a35" shade="#5e2f26" rim="#ffb066" /><Line d={`M${x + 38},${y} V${y - 204} M${x + 78},${y} V${y - 204}`} w={3} /><Line d={`M${x},${y - 150} h70 M${x},${y - 50} h70`} w={9} c="#3b3440" /><circle cx={x + 96} cy={y - 92} r={8} fill="#e0ad4a" stroke={INK} strokeWidth={3} /></g>;
+const Barril = ({ x, y }: { x: number; y: number }) => <g transform={`translate(${x} ${y})`}><ellipse cy={2} rx={64} ry={12} fill="#140c18" opacity={0.4} /><Part d="M-46,-120 C-64,-80 -64,-40 -46,0 H46 C64,-40 64,-80 46,-120Z" fill="#9a6238" shade="#693f28" rim="#ffb066" sx={20} /><Line d="M-18,-118 C-26,-80 -26,-40 -18,-2 M18,-118 C26,-80 26,-40 18,-2" w={3} /><Line d="M-55,-92 Q0,-80 55,-92 M-55,-26 Q0,-14 55,-26" w={10} c="#4c4a5c" /><ellipse cy={-120} rx={46} ry={11} fill="#c9bfca" stroke={INK} strokeWidth={4} /></g>;
+const Caixa = ({ x, y, s = 1 }: { x: number; y: number; s?: number }) => <g transform={`translate(${x} ${y}) scale(${s})`}><Part d="M-54,-96 H54 V0 H-54Z" fill="#a87446" shade="#744a2e" rim="#ffb066" sx={16} /><Line d="M-54,-96 L54,0 M54,-96 L-54,0" w={14} c="#744a2e" /><Line d="M-46,-88 H46 V-8 H-46Z" w={4} /></g>;
+
+/** Rua: casa à esquerda, forja aberta à direita, chão. Fundo do personagem. */
+export const Rua = memo(() => (
+  <g>
+    <defs>
+      <radialGradient id="halo"><stop offset="0" stopColor="#ffbe5c" stopOpacity=".6" /><stop offset="1" stopColor="#ff9a3c" stopOpacity="0" /></radialGradient>
+      <linearGradient id="vidro" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#fff0a8" /><stop offset="1" stopColor="#ffae45" /></linearGradient>
+      <linearGradient id="chao" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#7d5a5c" /><stop offset=".5" stopColor="#5d4353" /><stop offset="1" stopColor="#38293f" /></linearGradient>
+      <radialGradient id="fogo"><stop offset="0" stopColor="#fff3b0" /><stop offset=".45" stopColor="#ffa53c" /><stop offset="1" stopColor="#c53a22" /></radialGradient>
+    </defs>
+    <path d="M-900,800 H2900 V2000 H-900Z" fill="url(#chao)" />
+    <path d="M480,800 H900 C980,900 1200,1000 1500,1200 H-100 C260,1010 420,900 480,800Z" fill="#94706a" opacity={0.75} />
+    
+    {Array.from({ length: 46 }, (_, i) => { const d = rnd(i + 70), y = 822 + d * 260; return <ellipse key={i} cx={-300 + rnd(i) * 2500} cy={y} rx={(14 + rnd(i + 3) * 26) * (0.6 + d)} ry={(5 + rnd(i + 3) * 6) * (0.6 + d)} fill={i % 3 ? "#b3a4b0" : "#4b3648"} opacity={0.6} />; })}
+    <Casa x={-330} y={842} w={680} h={500} wall="#e2c59a" wallS="#b08d7c" roof="#8c4148" roofS="#5f2a3a" seed={3}>
+      <Janela x={-120} y={405} w={92} h={112} /><Janela x={196} y={405} w={92} h={112} flor />
+      <Porta x={10} y={842} /><Janela x={204} y={612} w={86} h={104} />
+      {/* lampião */}
+      <Line d="M352,560 H414 V584" w={9} c="#3b3440" /><circle cx={414} cy={622} r={105} fill="url(#halo)" /><Part d="M394,584 H434 L442,644 H386Z" fill="#ffd56e" shade="#ff9f3a" sx={8} /><Line d="M388,582 L414,562 L440,582Z M386,648 H442" w={7} c="#3b3440" />
+    </Casa>
+    <Caixa x={420} y={846} s={0.9} /><Caixa x={396} y={762} s={0.62} /><Barril x={-20 + 520} y={862} />
+    {/* FORJA */}
+    <Casa x={1290} y={842} w={820} h={500} wall="#c9a58c" wallS="#93716e" roof="#52607a" roofS="#363f58" seed={9}>
+      <Part d="M1330,842 V600 Q1520,540 1710,600 V842Z" fill="#3b2230" shade="#26141f" sx={-30} sy={-20}>
+        <rect x={1330} y={760} width={400} height={90} fill="#5a3436" />
+        <circle cx={1580} cy={740} r={230} fill="url(#halo)" />
+        <Pedras x={1470} y={640} w={220} h={210} seed={21} /><Part d="M1518,842 V740 Q1580,664 1642,740 V842Z" fill="url(#fogo)" sx={0} />
+        <path d="M1530,842 Q1524,780 1552,752 Q1556,784 1574,766 Q1578,726 1596,714 Q1600,760 1616,770 Q1632,790 1628,842Z" fill="#fff0a0" />
+        {[0, 1, 2, 3].map((i) => <g key={i}><Line d={`M${1366 + i * 26},624 v${54 + (i % 2) * 18}`} w={8} c="#b7703e" /><Line d={`M${1356 + i * 26},${682 + (i % 2) * 18} h20`} w={14} c="#a9adb8" /></g>)}<Line d="M1350,622 H1456" w={7} c="#75473a" />
+      </Part>
+      {[1312, 1704].map((x) => <Part key={x} d={`M${x},842 V566 h34 V842Z`} fill="#83523f" shade={V} sx={10} sy={0} />)}
+      <Janela x={1822} y={405} w={92} h={112} flor /><Janela x={1500} y={398} w={86} h={104} on={false} />
+      {/* placa da forja */}
+      <Line d="M1290,520 H1200 M1290,480 L1216,518" w={9} c="#3b3440" /><Line d="M1216,522 V546 M1262,522 V546" w={5} c="#3b3440" /><Part d="M1186,546 H1292 V632 Q1239,664 1186,632Z" fill="#a87446" shade="#744a2e" rim="#ffb066" /><Line d="M1239,584 V640" w={13} /><Line d="M1239,584 V640" w={7} c="#e8c46a" /><path d="M1204,560 H1274 V590 H1204Z" fill="#e6e8f0" stroke={INK} strokeWidth={4} />
+    </Casa>
+    {/* bigorna no toco */}
+    <g transform="translate(1410 900)"><ellipse cy={4} rx={84} ry={14} fill="#140c18" opacity={0.4} /><Part d="M-50,0 L-44,-74 H44 L50,0Z" fill="#8a5836" shade="#5e3a27" rim="#ffb066" /><Part d="M-104,-140 C-80,-122 -58,-116 -38,-112 L-28,-92 L-44,-74 H44 L28,-92 L40,-112 H64 V-146 H-62 C-80,-146 -96,-144 -104,-140Z" fill="#767c92" shade="#4b5066" rim="#ffb066" /></g>
+    {/* gato na chaminé: easter egg */}
+    <g transform="translate(1700 147)"><path d="M0,0 C-26,-4 -30,-44 -12,-58 L-14,-80 L0,-68 L14,-68 L28,-80 L27,-58 C44,-40 40,-6 26,0 C60,4 66,-24 56,-40" fill="#1b1424" stroke="#1b1424" strokeWidth={7} strokeLinecap="round" strokeLinejoin="round" /><circle cx={-2} cy={-50} r={5} fill="#ffd261" /><circle cx={16} cy={-50} r={5} fill="#ffd261" /></g>
+  </g>
+));
+export const BrilhoForja = ({ f }: { f: number }) => <g opacity={0.75 + 0.15 * Math.sin(f / 2.6) + 0.1 * Math.sin(f / 1.3)}><ellipse cx={1500} cy={880} rx={420} ry={95} fill="url(#halo)" /></g>;
+
+export const Frente = memo(() => (
+  <g>
+    {[-260, -90, 80, 250].map((x, i) => <g key={x} transform={`rotate(${[-3, 2, -2, 4][i]} ${x} 1180)`}><Part d={`M${x},1240 V${930 + (i % 2) * 14} l30,-34 l30,34 V1240Z`} fill="#4b3246" shade="#33213a" rim="#ff9a55" /></g>)}
+    <Part d="M-330,1010 L330,990 V1026 L-330,1048Z" fill="#54384c" shade="#33213a" rim="#ff9a55" sx={0} sy={14} />
+    <g transform="translate(1790 1180)"><Part d="M-92,-240 C-126,-160 -126,-70 -92,20 H92 C126,-70 126,-160 92,-240Z" fill="#5a3a44" shade="#3a2438" rim="#ff9a55" sx={34} /><Line d="M-110,-186 Q0,-160 110,-186" w={17} c="#2e2438" /><ellipse cy={-240} rx={92} ry={20} fill="#9a8ea2" stroke={INK} strokeWidth={5} /></g>
+    {Array.from({ length: 26 }, (_, i) => { const x = 300 + i * 56 + rnd(i) * 30, h = 40 + rnd(i + 7) * 60; return <path key={i} d={`M${x},1180 Q${x + 4},${1130 - h * 0.4} ${x + (rnd(i + 2) - 0.5) * 60},${1110 - h} Q${x + 22},${1130 - h * 0.3} ${x + 26},1180Z`} fill={i % 2 ? "#3a2a44" : "#2e2038"} />; })}
+  </g>
+));
+/** Cinza caindo e brasas subindo, por profundidade. */
+export const Cinza = ({ f, n, seed, s = 1, y0 = -900, y1 = 1150, ember = 0 }: { f: number; n: number; seed: number; s?: number; y0?: number; y1?: number; ember?: number }) => (
+  <g>{Array.from({ length: n }, (_, i) => {
+    const H = y1 - y0, v = 2.2 + rnd(seed + i) * 2.6, up = i < ember, p = (rnd(seed + i + 500) * H + f * v * s) % H, y = up ? y1 - p : y0 + p, x = -200 + rnd(seed + i + 900) * 2350 + Math.sin(f / 22 + i) * 26 - (up ? 0 : p * 0.12);
+    const r = (3.5 + rnd(seed + i + 77) * 5) * s;
+    return up ? <circle key={i} cx={x} cy={y} r={r * 0.75} fill={i % 2 ? "#ffb14a" : "#ff7a35"} opacity={0.6 + 0.4 * Math.sin(f / 3 + i)} /> : <ellipse key={i} cx={x} cy={y} rx={r * 1.25} ry={r * 0.8} transform={`rotate(${(i * 40 + f * 2) % 360} ${x} ${y})`} fill="#d8cdd6" opacity={s > 1.2 ? 0.45 : 0.8} />;
+  })}</g>);
+
+===== src/scenes/cartao.tsx =====
+/** Cartão IDADE 0: quarto de madeira, janela com o vulcão, berço e o bebê. */
+import { memo } from "react";
+import { INK, Line, mix, Part, Tube } from "../engine/draw";
+import { Titulo } from "../engine/ui";
+import { BebeCabeca } from "../rig/bebe";
+import { blinkAt } from "../rig/Actor";
+import { Cinza } from "./aldeia";
+const Fundo = memo(() => (
+  <g>
+    <defs>
+      <radialGradient id="vela" cx="0.3" cy="0.5" r="0.8"><stop offset="0" stopColor="#ffcf7a" stopOpacity=".16" /><stop offset=".6" stopColor="#ff9a3c" stopOpacity="0" /><stop offset="1" stopColor="#1a0d1c" stopOpacity=".72" /></radialGradient>
+      <linearGradient id="ceuj" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#1b1a3e" /><stop offset="1" stopColor="#e0653f" /></linearGradient>
+    </defs>
+    <rect x={-100} y={-100} width={2120} height={1300} fill="#8d5a3c" />
+    {Array.from({ length: 13 }, (_, i) => <g key={i}><rect x={-60 + i * 160} y={-100} width={i % 3 ? 154 : 156} height={960} fill={i % 2 ? "#97613f" : "#855337"} /><Line d={`M${20 + i * 160},${120 + (i % 4) * 90} q12,60 0,130`} c="#6b402c" w={5} o={0.7} /></g>)}
+    <path d="M-100,860 H2020 V1200 H-100Z" fill="#57342b" /><path d="M-100,836 H2020 V872 H-100Z" fill="#6b402c" stroke={INK} strokeWidth={4} />
+    <Line d="M-100,960 H2020 M300,872 L200,1200 M900,872 L880,1200 M1500,872 L1600,1200" c="#432620" w={5} />
+  </g>));
+const Janelao = memo(() => (
+  <g transform="translate(1180 70)">
+    <rect width={520} height={330} fill="url(#ceuj)" /><circle cx={270} cy={96} r={150} fill="#ff9a4c" opacity={0.45} />
+    <path d="M60,330 C160,250 210,170 236,100 Q270,112 304,98 C330,170 390,250 480,330Z" fill="#4a2a48" /><path d="M262,104 C256,160 290,190 270,250 C262,280 250,300 252,330 H280 C276,300 300,270 298,230 C296,180 276,160 284,104Z" fill="#ffb23e" />
+  </g>));
+const Moldura = memo(() => (
+  <g transform="translate(1180 70)"><path d="M0,0 H520 V330 H0Z M150,0 V330 M390,0 V330" fill="none" stroke={INK} strokeWidth={34} /><path d="M0,0 H520 V330 H0Z M150,0 V330 M390,0 V330" fill="none" stroke="#6b402c" strokeWidth={24} />
+    <Part d="M-40,336 H560 V372 H-40Z" fill="#7d4c34" shade="#57342b" sx={0} sy={14} />
+    <Part d="M-50,-40 H110 C104,80 60,220 -34,330Z" fill="#b4483f" shade="#7e2c33" sx={26} /><Part d="M570,-40 H410 C416,80 460,220 554,330Z" fill="#b4483f" shade="#7e2c33" sx={26} /></g>));
+const BercoTras = memo(() => <g><Part d="M160,620 C170,390 300,290 480,290 C660,290 790,390 800,620Z" fill="#7b4a33" shade="#553024" sx={30} /><Line d="M300,600 V366 M390,600 V312 M480,600 V296 M570,600 V312 M660,600 V366" c="#553024" w={8} />
+  <Part d="M236,780 V600 C220,500 290,420 480,420 C670,420 740,500 724,600 V780Z" fill="#f2ead8" shade="#cbbfb4" sx={16} /></g>);
+const BercoFrente = memo(() => <g>
+  <Part d="M210,820 C200,740 300,690 480,690 C660,690 760,740 750,820Z" fill="#6f8fb5" shade="#4c6791" sx={26}><path d="" fill="#e8c46a" /></Part>
+  <Part d="M210,742 C300,672 660,672 750,742 L744,782 C650,716 310,716 216,782Z" fill="#f2ead8" shade="#cbbfb4" sx={0} sy={8} />
+  <Part d="M130,770 H830 L770,960 H190Z" fill="#a5683f" shade="#734429" sx={34} sy={14}><Line d="M150,832 H810 M170,896 H790" c="#734429" w={5} /></Part><Part d="M110,744 H850 V788 H110Z" fill="#bb7a4a" shade="#8a5433" sx={0} sy={14} />
+  <Tube d="M190,980 Q480,1060 770,980" w={34} fill="#a5683f" shade="#734429" />
+  <path d="M480,846 c-34,-30 -46,8 0,42 c46,-34 34,-72 0,-42Z" fill="#e8c46a" stroke={INK} strokeWidth={4} /></g>);
+const Mao = ({ x, r }: { x: number; r: number }) => <g transform={`translate(${x} 706) rotate(${r})`}><Part d="M-26,6 C-32,-20 -14,-34 2,-32 C22,-32 32,-14 26,8Z" fill="#f6c7a4" shade="#dc9a7e" sx={7} /><Line d="M-10,-30 V-14 M6,-32 V-14" w={3} /></g>;
+
+export function CartaoIdade({ f, idade }: { f: number; idade: number }) {
+  const z = mix(1.02, 1.1, f / 48), rock = 1.5 * Math.sin(f / 9), look: [number, number] = f < 14 ? [0.1, 0.1] : [0.75, -0.45];
+  return (
+    <g transform={`translate(860 560) scale(${z}) translate(-860 -560)`}>
+      <Fundo /><Janelao /><clipPath id="jan"><rect x={1180} y={70} width={520} height={330} /></clipPath><g clipPath="url(#jan)"><Cinza f={f} n={90} seed={4} /></g><Moldura />
+      <g transform={`rotate(${rock} 480 1300)`}>
+        <BercoTras />
+        <g transform={`translate(480 ${548 + 3 * Math.sin(f / 7)}) rotate(${-rock * 1.4})`}><BebeCabeca sway={3 * Math.sin(f / 8)} st={{ eyes: blinkAt(f, 2.35) ? "fechado" : "aberto", brows: f < 14 ? "neutra" : "alta", mouth: f < 14 ? "X" : f < 30 ? "U" : "sorriso", look, turn: f < 14 ? 0 : 0.35 }} /></g>
+        <Mao x={350} r={-12} /><Mao x={612} r={12} /><BercoFrente />
+      </g>
+      <rect x={-200} y={-200} width={2320} height={1500} fill="url(#vela)" />
+      <Titulo x={1390} y={675} size={215} fill="#ffd23e" n={f - 4} rot={-3}>IDADE</Titulo><Titulo x={1400} y={960} size={300} fill="#ffd23e" n={f - 10} rot={-3}>{String(idade)}</Titulo>
+    </g>);
+}
+
+===== tools/completo.ts =====
+import { readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
+const walk = (d: string): string[] => readdirSync(d).sort().flatMap((n) => { const p = `${d}/${n}`; return statSync(p).isDirectory() ? walk(p) : [p]; });
+const files = ["CLAUDE.md", "MANUAL.md", "package.json", "tsconfig.json", ...walk("src"), ...walk("tools")].filter((f) => /\.(md|json|tsx?|py)$/.test(f));
+writeFileSync("motor_longo_completo.txt", files.map((f) => `===== ${f} =====\n${readFileSync(f, "utf8")}`).join("\n"));
+console.log(files.length, "arquivos");
+
+===== tools/render.ts =====
+/** uso: tsx tools/render.ts still <Comp> <f1,f2,..> <pasta> | video <Comp> <saida.mp4> [escala] [dof 0|1] [f0-f1] */
+import { bundle } from "@remotion/bundler";
+import { ensureBrowser, renderMedia, renderStill, selectComposition } from "@remotion/renderer";
+import { existsSync, mkdirSync, readdirSync } from "node:fs";
+import { resolve } from "node:path";
+const [cmd, id, a, b, dof = "1", range] = process.argv.slice(2) as [string, string, string, string, string?, string?];
+const root = "/opt/pw-browsers", d = existsSync(root) ? readdirSync(root).find((x) => x.startsWith("chromium_headless_shell-")) : undefined;
+const cand = d ? readdirSync(`${root}/${d}`).map((x) => [`${root}/${d}/${x}/headless_shell`, `${root}/${d}/${x}/chrome-headless-shell`]).flat().find(existsSync) : undefined;
+const browserExecutable = cand ?? null;
+if (!browserExecutable) await ensureBrowser();
+const serveUrl = await bundle({ entryPoint: resolve("src/index.ts"), publicDir: resolve("public") });
+const inputProps = { dof: dof === "1" };
+const composition = await selectComposition({ serveUrl, id, inputProps, browserExecutable });
+if (cmd === "still") {
+  mkdirSync(b, { recursive: true });
+  const fs = a.split(",").map(Number);
+  await Promise.all([0, 1, 2].map(async (w) => { for (let i = w; i < fs.length; i += 3) await renderStill({ composition, serveUrl, inputProps, browserExecutable, frame: fs[i]!, output: `${b}/f${String(fs[i]).padStart(3, "0")}.png`, scale: 0.5 }); }));
+} else {
+  const t0 = performance.now(), fr = range ? (range.split("-").map(Number) as [number, number]) : null;
+  const r = await renderMedia({ composition, serveUrl, inputProps, browserExecutable, codec: "h264", crf: 18, frameRange: fr, outputLocation: a, scale: +(b ?? 0.5), concurrency: 4, imageFormat: "jpeg", jpegQuality: 92 });
+  const n = fr ? fr[1] - fr[0] + 1 : composition.durationInFrames, s = (performance.now() - t0) / 1000;
+  console.log(`${n} quadros em ${s.toFixed(1)} s = ${((s / n) * 1000).toFixed(0)} ms por quadro (4 em paralelo)`);
+  console.log("mais lentos:", r.slowestFrames.slice(0, 4).map((x) => `${x.frame}:${x.time.toFixed(0)}ms`).join(" "));
+}
+
+===== tools/sons_e1.py =====
+"""Sons originais sintetizados (numpy) + mix do E1. uso: python sons_e1.py public/e1"""
+import sys, numpy as np, soundfile as sf
+P = sys.argv[1]; v, SR = sf.read(f"{P}/voz.wav"); N = SR * 10; r = np.random.default_rng(7); t = np.arange(N) / SR
+def lp(x, fc):
+    X = np.fft.rfft(x); f = np.fft.rfftfreq(len(x), 1 / SR); return np.fft.irfft(X / (1 + (f / fc) ** 4), len(x))
+def put(m, s, at): i = int(at * SR); n = min(len(s), N - i); m[i:i + n] += s[:n]
+wind = lp(r.normal(size=N), 420); wind *= (0.6 + 0.4 * np.sin(t * 1.3)) / np.abs(wind).max()
+pad = sum(np.sin(2 * np.pi * f * t + i) for i, f in enumerate([73.42, 110, 146.83, 174.61])) / 4 * (0.8 + 0.2 * np.sin(t * 2))
+fx = np.zeros(N)
+def thud(d, f0, a): u = np.arange(int(d * SR)) / SR; return a * np.sin(2 * np.pi * (f0 * u - 12 * u * u)) * np.exp(-u * 5 / d) + a * .5 * lp(r.normal(size=len(u)), 300) * np.exp(-u * 6 / d)
+def pop(a): u = np.arange(int(.09 * SR)) / SR; return a * np.sin(2 * np.pi * (420 * u + 3800 * u * u)) * np.exp(-u * 40)
+def whoosh(d, a): u = np.linspace(0, 1, int(d * SR)); return a * lp(r.normal(size=len(u)), 1500) * np.sin(np.pi * u) ** 2
+put(fx, pop(.35), 4 / 24); put(fx, thud(.5, 90, .5), 10 / 24); put(fx, whoosh(1.4, .5), 46 / 24); put(fx, pop(.45), 97 / 24); put(fx, thud(1.4, 62, .9), 128 / 24); put(fx, whoosh(.3, .5), 178 / 24); put(fx, pop(.3), 181 / 24)
+env = np.convolve(np.abs(v), np.ones(4800) / 4800, "same"); duck = 1 - .6 * np.clip(env / .08, 0, 1)
+bed = (wind * .10 + pad * .07) * duck * np.minimum(1, np.minimum(t / .3, (10 - t) / .4))
+m = v * .95 + bed + fx * .45; m = np.tanh(m * 1.1) * .88
+sf.write(f"{P}/mix.wav", m, SR); print("pico", abs(m).max(), "voz rms", np.sqrt((v[env > .02] ** 2).mean()), "fundo rms", np.sqrt((bed ** 2).mean()))
+
+===== tools/voz_teste.py =====
+"""Voz de TESTE (Kokoro local, gratuita, pt-BR) + tempo de cada palavra (Whisper local).
+uso: python voz_teste.py <pasta dos modelos kokoro> <pasta de saida>"""
+import json, sys, numpy as np, soundfile as sf
+from kokoro_onnx import Kokoro
+from faster_whisper import WhisperModel
+M, OUT = sys.argv[1], sys.argv[2]
+# (inicio em s, quem fala, voz, velocidade, texto)
+LINES = [
+    (0.25, "narrador", "pm_alex", 1.0, "Você nasce na noite em que o vulcão acorda."),
+    (3.35, "narrador", "pm_alex", 1.05, "E o ferreiro Bram vê tudo."),
+    (5.35, "bram", "pm_santa", 1.05, "Olha lá! O vulcão acordou!"),
+    (7.55, "bram", "pm_santa", 1.05, "E esse choro apagou a minha forja!"),
+]
+k = Kokoro(f"{M}/kokoro-v1.0.onnx", f"{M}/voices-v1.0.bin")
+w = WhisperModel("small", device="cpu", compute_type="int8")
+SR, mix, out = 24000, np.zeros(24000 * 10, dtype=np.float32), []
+for t, who, voice, sp, text in LINES:
+    a, sr = k.create(text, voice=voice, speed=sp, lang="pt-br"); assert sr == SR
+    nz = np.where(np.abs(a) > 0.01)[0]; a = a[max(0, nz[0] - 240): nz[-1] + 1200]
+    a = a / np.abs(a).max() * 0.8
+    n = len(a) * 2 // 3; a16 = np.interp(np.arange(n) * 1.5, np.arange(len(a)), a).astype(np.float32)
+    segs, _ = w.transcribe(a16, language="pt", word_timestamps=True, initial_prompt=text)
+    words = [{"w": x.word.strip(), "s": round(t + float(x.start), 3), "e": round(t + float(x.end), 3)} for s in segs for x in s.words]
+    i = int(t * SR); a = a[: len(mix) - i]; mix[i:i + len(a)] += a
+    out.append({"who": who, "text": text, "s": t, "e": round(t + len(a) / SR, 3), "words": words})
+    print(who, t, "->", out[-1]["e"], [(x["w"], x["s"]) for x in words])
+f = SR // 24
+rms = [float(np.sqrt(np.mean(mix[j * f:(j + 1) * f] ** 2))) for j in range(240)]
+json.dump({"lines": out, "rms": [round(x, 4) for x in rms]}, open(f"{OUT}/timing.json", "w"), ensure_ascii=False, indent=1)
+sf.write(f"{OUT}/voz.wav", mix, SR)

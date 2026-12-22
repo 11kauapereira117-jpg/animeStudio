@@ -1,0 +1,12 @@
+# Manual do motor-longo (até o E1)
+    pnpm install
+    pnpm typecheck && pnpm qa
+    npx tsx tools/render.ts still E1 40,112 out/stills       # quadros soltos em 960x540
+    npx tsx tools/render.ts video E1 out/e1.mp4 0.5          # teste; escala 1 = 1080p
+    npx tsx tools/completo.ts                                # gera motor_longo_completo.txt
+- **Traço:** `src/engine/draw.tsx` (`Part` = forma com contorno, sombra e luz de borda; `Tube` = manga, dedo, cabo).
+- **Câmera:** `src/engine/camera.tsx`. Chaves `{f,x,y,z}`; cada `Layer` tem `depth` (1 = personagem).
+- **Personagem:** `src/rig/bram.tsx` é o modelo: poses com âncoras, `headBack`, `head`. `Actor` cuida de pop, respiração e piscar.
+- **Rosto:** `src/rig/face.tsx`: 6 olhos, 4 sobrancelhas, 8 bocas de fala, 4 de emoção.
+- **Voz de teste:** `tools/voz_teste.py` (Kokoro pt-BR e Whisper, locais e gratuitos). **Sons:** `tools/sons_e1.py` (sintetizados).
+- **Cenário:** `src/scenes/aldeia.tsx`: céu, vulcão, casario, rua, frente, mais cinza por profundidade.
