@@ -2,11 +2,11 @@
 import { camAt, project, type Cam } from "../engine/camera";
 import { poseKeyEm, type AtorCena, type Cena, type Plano } from "../engine/cena";
 import { caixaLegenda } from "../engine/legenda";
-import { FPS, H, SEGURA, W, type Caixa } from "../formato";
+import { FAIXA_BARRA, FPS, H, SEGURA, W, type Caixa } from "../formato";
 import type { MedidasCabeca } from "../rig/Actor";
 import { ANCHORS, type Anchor, type Pose } from "../rig/anchors";
 
-export const REGRAS = ["ancora", "rosto-fora-da-area-segura", "legenda-sobre-rosto", "legenda-fora-da-area-segura", "personagem-cortado", "plano-parado", "planos-iguais", "dois-olhos"] as const;
+export const REGRAS = ["ancora", "rosto-fora-da-area-segura", "legenda-sobre-rosto", "legenda-sobre-corpo", "barra-tapada", "legenda-fora-da-area-segura", "personagem-cortado", "plano-parado", "planos-iguais", "dois-olhos"] as const;
 export type Regra = (typeof REGRAS)[number];
 export interface Problema { regra: Regra; plano: string; f0: number; f1: number; detalhe: string }
 export const PARADO_S = 2.5;
@@ -43,7 +43,7 @@ function medir(a: AtorCena, f: number, cam: Cam) {
   const cab = pose.anchors.cabeca, mundo = (c: Caixa) => caixaDe(cantos(c).map(([x, y]) => tela(daAncora(cab, x, y))));
   const olhos = olhosDe(pose, m, turn).map(tela) as [P, P];
   const pt = (n: (typeof ANCHORS)[number], folga: number) => { const [x, y] = tela([pose.anchors[n].x, pose.anchors[n].y]), g = folga * s * cam.z; return { x0: x - g, y0: y - g, x1: x + g, y1: y + g }; };
-  return { k, pose, m, turn, rosto: mundo(m.rosto), cabeca: mundo(m.cabeca), olhos, rOlho: m.olhos.r * cab.s * s * cam.z, peito: pt("peito", 60),
+  return { k, pose, m, turn, rosto: mundo(m.rosto), cabeca: mundo(m.cabeca), corpo: caixaDe([...cantos(mundo(m.cabeca)), ...ANCHORS.filter((n) => n !== "cabeca").flatMap((n) => cantos(pt(n, n === "peito" ? 60 : n.startsWith("mao") ? 60 * pose.anchors[n].s : 30)))]), olhos, rOlho: m.olhos.r * cab.s * s * cam.z, peito: pt("peito", 60),
     maos: (["maoE", "maoD"] as const).map((n) => pt(n, 60 * pose.anchors[n].s)), pes: (["peE", "peD"] as const).map((n) => pt(n, 30)) };
 }
 /** O que cada enquadramento pode deixar fora do quadro. A cabeça e o cabelo nunca. Mão pode sair só por baixo. */
@@ -79,6 +79,8 @@ export function verificar(c: Cena): Problema[] {
         const id = p.atores[n]!.def.id;
         if (!dentro(a.rosto, SEGURA)) acusa("rosto-fora-da-area-segura", p.id, q.f, id);
         if (legs.some((l) => cruza(l, a.rosto))) acusa("legenda-sobre-rosto", p.id, q.f, id);
+        else if (legs.some((l) => cruza(l, a.corpo))) acusa("legenda-sobre-corpo", p.id, q.f, id);
+        if (c.barra && cruza(a.cabeca, FAIXA_BARRA)) acusa("barra-tapada", p.id, q.f, id);
         for (const parte of cortes(p.tipo, a)) acusa("personagem-cortado", p.id, q.f, `${id}: ${parte}`);
         const why = olhosEscondidos(a.pose, a.m, a.turn);
         if (why) acusa("dois-olhos", p.id, q.f, `${id}: ${why}`);

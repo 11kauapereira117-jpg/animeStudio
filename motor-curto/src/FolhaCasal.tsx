@@ -2,8 +2,8 @@
 import { FONT } from "./engine/ui";
 import { Fonte } from "./Fonte";
 import { Actor } from "./rig/Actor";
-import { CASAL } from "./rig/casal";
-import { Cabeca, CabeloTras, type Quem } from "./rig/casalCabeca";
+import { CASAL } from "../library/characters/casal";
+import { Cabeca, CabeloTras, type Quem } from "../library/characters/casalCabeca";
 import type { FaceState } from "./rig/face";
 const T = ({ x, y, s, children }: { x: number; y: number; s: number; children: string }) => <text x={x} y={y} fontSize={s} fill="#33222e" textAnchor="middle" fontFamily="DejaVu Sans" fontWeight={700}>{children}</text>;
 const ROSTOS: [string, FaceState][] = [["feliz", { eyes: "aberto", brows: "alta", mouth: "sorriso" }], ["bravo", { eyes: "bravo", brows: "brava", mouth: "dentes" }], ["triste", { eyes: "triste", brows: "triste", mouth: "tristeza" }], ["surpreso", { eyes: "surpreso", brows: "alta", mouth: "susto" }], ["desconfiado", { eyes: "meio", brows: "brava", mouth: "X", look: [0.6, 0], turn: 0.3 }], ["olho fechado", { eyes: "fechado", brows: "neutra", mouth: "X" }]];

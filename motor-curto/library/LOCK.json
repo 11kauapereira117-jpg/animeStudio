@@ -1,4 +1,6 @@
 {
   "library/characters/bram.tsx": "2ba1e553d88c8b6f73931d26e458ffbf746fd3b659fedca830fc186281b1d689",
-  "library/backgrounds/aldeia.tsx": "a77059ab35902dcef5cd481fd93a06738aa847b73af580cc66c50a0ff6e019c1"
+  "library/backgrounds/aldeia.tsx": "a77059ab35902dcef5cd481fd93a06738aa847b73af580cc66c50a0ff6e019c1",
+  "library/characters/casal.tsx": "5169034eedda3153c73bbb1133abb9282b2254751b4549a92885f552164a9e7e",
+  "library/characters/casalCabeca.tsx": "b86543d63e2140cb996a3540d252f322c18f18a4e8d2f2eebb1931853e9e1544"
 }

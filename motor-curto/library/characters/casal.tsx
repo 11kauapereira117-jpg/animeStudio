@@ -1,11 +1,11 @@
 /** Casal do motor-curto: 8 poses inteiras cada, com âncoras. Cada pose é um desenho fixo montado a partir das medidas. */
 import type { ReactNode } from "react";
-import { Line, Part, Tube } from "../engine/draw";
-import type { CharacterDef } from "./Actor";
-import { an, Attach, type Pose } from "./anchors";
+import { Line, Part, Tube } from "../../src/engine/draw";
+import type { CharacterDef } from "../../src/rig/Actor";
+import { an, Attach, type Pose } from "../../src/rig/anchors";
 import { Cabeca, CabeloTras, MEDIDAS_CASAL, PELE, RIM, type Quem } from "./casalCabeca";
-import type { FaceState } from "./face";
-import { Fist, OpenHand, PointHand } from "./hands";
+import type { FaceState } from "../../src/rig/face";
+import { Fist, OpenHand, PointHand } from "../../src/rig/hands";
 
 /** `corpo: lado` é só o corpo: a cabeça segue virada para a câmera, com os dois olhos. */
 export interface PoseCasal extends Pose { corpo: "frente" | "lado"; face: FaceState }

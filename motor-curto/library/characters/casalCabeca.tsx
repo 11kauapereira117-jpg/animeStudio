@@ -1,8 +1,8 @@
 /** Cabeças do casal. Nilo: cachos escuros. Dália: cabelo ondulado e a flor. Sempre com os dois olhos à vista. */
 import type { ReactNode } from "react";
-import { Line, Part } from "../engine/draw";
-import { Features, MouthLayer, type FaceSkin, type FaceState } from "./face";
-import type { MedidasCabeca } from "./Actor";
+import { Line, Part } from "../../src/engine/draw";
+import { Features, MouthLayer, type FaceSkin, type FaceState } from "../../src/rig/face";
+import type { MedidasCabeca } from "../../src/rig/Actor";
 export type Quem = "nilo" | "dalia";
 export const PELE = { nilo: { c: "#c98d62", sh: "#a1653f" }, dalia: { c: "#f3c3a0", sh: "#d3937a" } } as const;
 export const RIM = "#ffe2b4";

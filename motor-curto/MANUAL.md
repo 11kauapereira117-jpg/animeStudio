@@ -8,15 +8,19 @@
 - **Formato:** `src/formato.ts` guarda tamanho, área segura e a faixa reservada da barra de confiança.
 - **Cena:** `src/engine/cena.ts`. Uma cena é dado (planos, atores, legendas). `CenaView` desenha e o verificador mede a mesma descrição.
 - **Traço, câmera, rosto, Actor:** iguais aos do motor-longo, com a câmera centrada no vertical.
-- **Casal:** `src/rig/casalCabeca.tsx` (rosto e cabelo) e `src/rig/casal.tsx` (corpo, roupa e poses).
+- **Casal:** `library/characters/casalCabeca.tsx` (rosto e cabelo) e `library/characters/casal.tsx` (corpo, roupa e poses).
 - **Trava:** `npx tsx src/qa/trava.ts`. `trava.ts aprovar <arquivo>` só depois do "aprovado" do diretor.
-- **Voz de teste:** `tools/voz_teste.py` (local e gratuita); as falas de dentro ainda são do motor-longo.
+- **Voz de teste:** `tools/voz_teste.py` (local e gratuita). Sons e mix: `tools/sons_confia.py`.
+- **Teste de 10 s:** `src/cenas/confia.ts`. Fundos: `src/scenes/sala.tsx`.
+- **Barra de confiança:** `src/engine/barra.tsx`. Na cena: `barra: [{ f: 0, v: 60 }, { f: 138, v: 40 }]`.
 
 ## Verificador 9:16 (`src/qa/verificador916.ts`)
 | Regra | Acusa quando |
 |---|---|
 | rosto-fora-da-area-segura | o rosto passa de x 60–940 ou y 270–1440 |
 | legenda-sobre-rosto | a caixa da legenda encosta em algum rosto |
+| legenda-sobre-corpo | a legenda encosta na caixa do corpo |
+| barra-tapada | cabeça ou cabelo entra na faixa da barra de confiança |
 | legenda-fora-da-area-segura | a legenda passa da mesma área |
 | personagem-cortado | cabelo, tronco, mão ou pé cortado. Médio pode cortar pernas; close pode cortar mãos e pernas |
 | plano-parado | mais de 2,5 s sem trocar pose e com a câmera andando menos de 2% da largura |

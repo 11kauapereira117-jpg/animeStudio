@@ -3,7 +3,9 @@ import { H, SEGURA, W, type Caixa } from "../formato";
 import { Titulo } from "./ui";
 export interface Legenda { f0: number; f1: number; texto: string; /** centro vertical; padrão: pé da área segura */ y?: number }
 const TAM = 84, LINHA = 96, MAX = 15, LARG = 0.64;
-export const linhas = (t: string): string[] => t.trim().split(/\s+/).reduce<string[]>((ls, p) => {
+/** `\n` no texto força a quebra. */
+export const linhas = (t: string): string[] => t.split("\n").flatMap(quebra);
+const quebra = (t: string): string[] => t.trim().split(/\s+/).reduce<string[]>((ls, p) => {
   const u = ls[ls.length - 1];
   if (u !== undefined && (u + " " + p).length <= MAX) ls[ls.length - 1] = u + " " + p; else ls.push(p);
   return ls;

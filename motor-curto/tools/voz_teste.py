@@ -6,10 +6,7 @@ from faster_whisper import WhisperModel
 M, OUT = sys.argv[1], sys.argv[2]
 # (inicio em s, quem fala, voz, velocidade, texto)
 LINES = [
-    (0.25, "narrador", "pm_alex", 1.0, "Você nasce na noite em que o vulcão acorda."),
-    (3.35, "narrador", "pm_alex", 1.05, "E o ferreiro Bram vê tudo."),
-    (5.35, "bram", "pm_santa", 1.05, "Olha lá! O vulcão acordou!"),
-    (7.55, "bram", "pm_santa", 1.05, "E esse choro apagou a minha forja!"),
+    (0.9, "nilo", "pm_alex", 0.92, "Você confia em mim?"),
 ]
 k = Kokoro(f"{M}/kokoro-v1.0.onnx", f"{M}/voices-v1.0.bin")
 w = WhisperModel("small", device="cpu", compute_type="int8")

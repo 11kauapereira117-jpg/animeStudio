@@ -1,5 +1,5 @@
 /** Verificador do elenco: 8 poses, 7 âncoras, ninguém afundado, um pé no chão e os dois olhos livres em todas. */
-import { CASAL } from "../rig/casal";
+import { CASAL } from "../../library/characters/casal";
 import { ANCHORS } from "../rig/anchors";
 import { MEDIDAS, olhosEscondidos } from "./verificador916";
 const bad: string[] = [];

@@ -19,16 +19,16 @@ export interface PoseKey { f: number; pose: string }
 export const blinkEyes = (f: number, seed: number): "meio" | "fechado" => { const n = (f + seed * 17) % 74; return n < 61 || n >= 64 ? "meio" : "fechado"; };
 export const blinkAt = (f: number, seed = 0) => { const n = (f + seed * 17) % 74; return n >= 60 && n < 65; };
 
-export function Actor({ def, keys, f, x, y, s = 1, face, bob = 0, blink = true, props = {}, seed = 0, shadow = 190 }: {
-  def: CharacterDef; keys: PoseKey[]; f: number; x: number; y: number; s?: number; face: FaceState; bob?: number; blink?: boolean; props?: Partial<Record<AnchorName, ReactNode>>; seed?: number; shadow?: number;
+export function Actor({ def, keys, f, x, y, s = 1, face, bob = 0, blink = true, props = {}, seed = 0, shadow = 190, pulo = true }: {
+  def: CharacterDef; keys: PoseKey[]; f: number; x: number; y: number; s?: number; face: FaceState; bob?: number; blink?: boolean; props?: Partial<Record<AnchorName, ReactNode>>; seed?: number; shadow?: number; /** false: troca de pose seca, sem o "pop" de escala. */ pulo?: boolean;
 }) {
   const k = keys[Math.max(0, keys.findLastIndex((q) => q.f <= f))]!, pose = def.poses[k.pose];
   if (!pose) throw new Error(`${def.id}: pose "${k.pose}" não existe`);
   const n = f - k.f, first = k === keys[0];
-  const pop = first ? 0 : [-0.07, -0.02, 0.035, 0.015][n] ?? 0;
+  const pop = first || !pulo ? 0 : [-0.07, -0.02, 0.035, 0.015][n] ?? 0;
   const breath = 0.007 * Math.sin((f / 24) * Math.PI * 0.8);
   const st = blink && face.eyes !== "surpreso" && blinkAt(f, seed) ? { ...face, eyes: blinkEyes(f, seed) } : face;
-  const sway = 2.2 * Math.sin(f / 15 + seed) + (first ? 0 : 7 * Math.exp(-n / 7) * Math.cos(n / 2.6));
+  const sway = 2.2 * Math.sin(f / 15 + seed) + (first || !pulo ? 0 : 7 * Math.exp(-n / 7) * Math.cos(n / 2.6));
   const sy = 1 + pop + breath, sx = 1 - pop * 0.7 - breath * 0.4;
   return (
     <g transform={`translate(${x} ${y}) scale(${s})`}>
