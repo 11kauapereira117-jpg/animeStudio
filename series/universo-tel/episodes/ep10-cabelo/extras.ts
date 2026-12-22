@@ -103,7 +103,7 @@ const truck34 = () => `<path d="M-300 -360 L60 -390 L60 -110 L-300 -100 Z" fill=
   + [[-220, -64], [-20, -70], [270, -80]].map(([x, y]) => `<ellipse cx="${x}" cy="${y}" rx="44" ry="56" fill="#22222c" stroke="${OL}" stroke-width="6"/><ellipse cx="${x}" cy="${y}" rx="20" ry="28" fill="#c8c8d0"/>`).join("");
 /** seen from below (the hook's low close): chassis, axles, 6 wheels, bumper */
 const truckBelow = () => R(-360, -150, 720, 300, "#7a1a22", 8, 14) + `<path d="M-300 -60 h600 M-300 60 h600" stroke="#3a3a44" stroke-width="18"/>` + R(-30, -150, 60, 300, "#5a5a64", 6, 6)
-  + [[-260, -150], [-260, 150], [-80, -150], [-80, 150], [250, -150], [250, 150]].map(([x, y]) => `<ellipse cx="${x}" cy="${y}" rx="64" ry="34" fill="#22222c" stroke="${OL}" stroke-width="6"/>`).join("") + R(360, -130, 40, 260, "#c8c8d0", 6, 8) + T(-150, 20, 40, "#ffd400", "MUDANÇA");
+  + [[-260, -150], [-260, 150], [-80, -150], [-80, 150], [250, -150], [250, 150]].map(([x, y]) => `<ellipse cx="${x}" cy="${y}" rx="64" ry="34" fill="#22222c" stroke="${OL}" stroke-width="6"/>`).join("") + R(360, -130, 40, 260, "#c8c8d0", 6, 8);
 /** brick wall; `k` 0 = whole, 1 = bricks flying, 2 = rubble + dust */
 const wall = (k = 0) => { let g = ""; for (let i = 0; i < 30; i++) { const r = Math.floor(i / 5), c = i % 5; let x = -300 + c * 120 + (r % 2) * 60, y = -80 - r * 70, rot = 0; if (k === 1) { x += (rnd(i) - 0.3) * 420; y -= rnd(i + 3) * 300; rot = (rnd(i + 7) - 0.5) * 120; } if (k === 2) { x = -300 + rnd(i) * 600; y = -40 - rnd(i + 5) * 60 * (i % 3); rot = (rnd(i + 7) - 0.5) * 90; }
   g += `<g transform="translate(${x + 58} ${y + 33}) rotate(${rot})">${R(-58, -33, 116, 66, i % 3 ? "#c8664a" : "#b0543c", 5, 4)}<path d="M-40 -10 h30" stroke="#e8907a" stroke-width="5"/></g>`; }
@@ -121,7 +121,66 @@ const aranha = () => `<ellipse cx="0" cy="0" rx="40" ry="30" fill="#2a2a36" stro
 const microfone = () => R(-26, -40, 52, 220, "#2a2a36", 6, 20) + C(0, -90, 80, "#8a9ab4") + `<path d="M-60 -120 h120 M-70 -90 h140 M-60 -60 h120" stroke="#5a6474" stroke-width="6"/>`;
 const shihtzuLaco = () => shihtzu();
 const pelosCorpo = () => pelos(260, 300);
-export const ASSETS = { hairBack, hairFront, braid, curls, bun, coil, HC, truckSide, truck34, truckBelow, wall, ceilingFan, cocaBottle, farmaciaSub, wig3m, trofeu, cheque, urso, motoMini, sofa, aranha, microfone, shihtzuLaco, pelosCorpo, pernaPeluda, frasco, travesseiro: tresFios, predio };
+// ---- v2 hair: big masses (3-5 thick S-curved locks, crown volume, shine band, tapered tips) ----
+const sLock = (x0: number, topW: number, len: number, amp: number, ph: number, c: string, shine = true) => {
+  const N = 18, L: string[] = [], Rt: string[] = [], mid: [number, number][] = [];
+  for (let k = 0; k <= N; k++) { const t = k / N, cx = x0 * (1 + 0.25 * t) + amp * Math.sin(Math.PI * 1.6 * t + ph) * Math.min(1, t * 3), cy = t * len, hw = (topW / 2) * Math.pow(1 - t, 0.75) + 1;
+    mid.push([cx, cy]); L.push(`${(cx - hw).toFixed(1)} ${cy.toFixed(1)}`); Rt.unshift(`${(cx + hw).toFixed(1)} ${cy.toFixed(1)}`); }
+  let g = `<path d="M${L.join(" L")} L${Rt.join(" L")} Z" fill="${c}" stroke="${OL}" stroke-width="6" stroke-linejoin="round"/>`;
+  if (shine) g += `<path d="M${mid.slice(2, 10).map(([a, b]) => `${(a - topW * 0.12).toFixed(1)} ${b.toFixed(1)}`).join(" L")}" stroke="${shade(c, 1.7)}" stroke-width="${(topW * 0.16).toFixed(1)}" fill="none" stroke-linecap="round" opacity="0.75"/>`;
+  return g;
+};
+/** behind the body: crown volume + 4 thick locks; `len` from the crown */
+const hairMass = (len: number, c: string, w = 210, glow = false) => {
+  const amp = Math.min(60, 18 + len * 0.04);
+  let g = glow ? `<ellipse cx="0" cy="${len * 0.45}" rx="${w * 0.95}" ry="${len * 0.55}" fill="#fff3b0" opacity="0.4"/>` : "";
+  g += `<ellipse cx="0" cy="${w * 0.15}" rx="${w * 0.62}" ry="${w * 0.5}" fill="${c}" stroke="${OL}" stroke-width="6"/>`;
+  [-0.36, -0.12, 0.12, 0.36].forEach((f, k) => { g += sLock(f * w, w * 0.42, len * (0.94 + 0.04 * (k % 2)), amp * (k % 2 ? -1 : 1), k * 0.7, k % 2 ? shade(c, 0.85) : c); });
+  return g;
+};
+/** in front: 2 thick locks over the shoulders */
+const hairFrontMass = (len: number, c: string, w = 210) => sLock(-w * 0.43, w * 0.26, Math.min(len, 330), 14, 0.4, shade(c, 1.08)) + sLock(w * 0.43, w * 0.26, Math.min(len, 330) * 0.96, -14, 1.1, shade(c, 1.08));
+/** the long rest piled on the floor in waves (local origin = where the hair touches the floor) */
+const hairPool = (run: number, c: string, dir = 1) => {
+  let g = ""; const layers = 3;
+  for (let k = 0; k < layers; k++) { const w = run * (1 - k * 0.28), h = 46 - k * 10, y0 = -k * 26; const n = Math.max(3, Math.round(w / 70)); let d = `M${-30 * dir} ${y0 + 2}`;
+    for (let j = 0; j < n; j++) { const x1 = dir * (w * (j + 0.5)) / n, x2 = dir * (w * (j + 1)) / n; d += ` Q${x1.toFixed(1)} ${(y0 - h - (j % 2) * 14).toFixed(1)} ${x2.toFixed(1)} ${y0.toFixed(1)}`; }
+    d += ` L${(dir * w).toFixed(1)} 4 L${-30 * dir} 4 Z`;
+    g += `<path d="${d}" fill="${k % 2 ? shade(c, 0.85) : c}" stroke="${OL}" stroke-width="6" stroke-linejoin="round"/>`;
+    g += `<path d="M${dir * w * 0.15} ${y0 - h * 0.5} q${dir * w * 0.12} -12 ${dir * w * 0.3} 0" stroke="${shade(c, 1.7)}" stroke-width="8" fill="none" stroke-linecap="round" opacity="0.7"/>`; }
+  return g;
+};
+/** a braid as one thick continuous rope: falls `drop`, then runs `run` along the floor; tie + tuft at the end */
+const braidRope = (drop: number, run: number, c: string, sign = "") => {
+  const pts: [number, number][] = []; for (let k = 0; k <= 10; k++) pts.push([Math.sin(k * 0.6) * 10, (drop * k) / 10]);
+  for (let k = 1; k <= Math.round(run / 60); k++) pts.push([k * 60, drop + Math.sin(k * 0.9) * 12]);
+  const d = `M${pts.map(([a, b]) => `${a.toFixed(1)} ${b.toFixed(1)}`).join(" L")}`, [ex, ey] = pts[pts.length - 1]!;
+  let g = `<path d="${d}" stroke="${OL}" stroke-width="58" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" stroke="${c}" stroke-width="46" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`
+    + `<path d="${d}" stroke="${shade(c, 0.7)}" stroke-width="46" fill="none" stroke-dasharray="6 22" /><path d="${d}" stroke="${shade(c, 1.6)}" stroke-width="10" fill="none" stroke-dasharray="14 14" opacity="0.6"/>`;
+  const ang = run ? 0 : 90;
+  g += `<g transform="translate(${ex} ${ey}) rotate(${ang - 90})">${R(-30, -14, 28, 28, "#e8323a", 5, 4)}${sLock(0, 50, 80, 8, 0, c, false).replace("<path", '<path transform="rotate(-90) translate(0 2)"')}</g>`;
+  if (sign) g += `<g transform="translate(${ex - 30} ${ey - 170})"><path d="M30 0 v150" stroke="${OL}" stroke-width="8"/>${R(-80, -60, 220, 70, "#ffd400", 6, 8)}${T(30, -14, 30, "#e8323a", sign)}</g>`;
+  return g;
+};
+/** Kevin's last 4 hairs (on top of a bald head) */
+const kevinHairs = () => [[-18, -6], [-4, -12], [10, -10], [24, -2]].map(([x, b]) => `<path d="M${x} 0 q${b} -30 ${b * 0.4 + x * 0.2} -52" stroke="${OL}" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M${x} 0 q${b} -30 ${b * 0.4 + x * 0.2} -52" stroke="#5a3418" stroke-width="3" fill="none" stroke-linecap="round"/>`).join("");
+/** a patch of body hair: short curls inside a w×h box */
+const furPatch = (w: number, h: number, n = 26) => { let g = ""; for (let k = 0; k < n; k++) { const x = (rnd(k * 3) - 0.5) * w, y = (rnd(k * 5 + 1) - 0.5) * h; g += `<path d="M${x.toFixed(1)} ${y.toFixed(1)} q5 -8 0 -14 q-5 -6 2 -12" stroke="#3a2214" stroke-width="3.5" fill="none" stroke-linecap="round"/>`; } return g; };
+const sashMedals = () => `<path d="M-60 -60 L60 70" stroke="#e8323a" stroke-width="26"/><path d="M-60 -60 L60 70" stroke="#ffd400" stroke-width="6"/>` + [[-30, 40], [-8, 52]].map(([x, y]) => `<path d="M${x} ${y - 20} v14" stroke="#3d6fe0" stroke-width="10"/>${C(x, y, 11, "#e8c23a", 4)}`).join("");
+const headset = () => `<path d="M-62 0 q0 -90 62 -90 q62 0 62 90" stroke="${OL}" stroke-width="12" fill="none"/>${R(-74, -14, 24, 40, "#2a2a36", 4, 8)}${R(50, -14, 24, 40, "#2a2a36", 4, 8)}<path d="M62 20 q10 40 -40 56" stroke="${OL}" stroke-width="6" fill="none"/>${C(-24, 76, 10, "#2a2a36", 4)}`;
+/** fluffy shih-tzu, side view, bow on the head */
+const shihtzuSide = () => {
+  let g = `<path d="M110 -80 q60 -50 40 -110 q-10 40 -50 50" fill="#f3e2c4" stroke="${OL}" stroke-width="6"/>`;
+  g += `<ellipse cx="0" cy="-70" rx="120" ry="64" fill="#f6ead6" stroke="${OL}" stroke-width="6"/>`;
+  for (let k = 0; k < 7; k++) g += `<path d="M${-100 + k * 32} -20 q8 22 16 0" fill="#f6ead6" stroke="${OL}" stroke-width="5"/>`;
+  g += [-70, -30, 40, 80].map((x) => R(x - 12, -30, 24, 32, "#e9d8b8", 5, 8)).join("");
+  g += `<circle cx="-120" cy="-130" r="64" fill="#f6ead6" stroke="${OL}" stroke-width="6"/><ellipse cx="-160" cy="-110" rx="34" ry="26" fill="#fff8ee" stroke="${OL}" stroke-width="5"/>`;
+  g += `<path d="M-90 -170 q40 20 30 100 q-30 10 -40 -20 Z" fill="#c89a6a" stroke="${OL}" stroke-width="6"/>`;
+  g += `<circle cx="-140" cy="-145" r="9" fill="${OL}"/><circle cx="-137" cy="-148" r="3" fill="#fff"/><ellipse cx="-186" cy="-118" rx="11" ry="8" fill="${OL}"/><path d="M-178 -100 q-10 10 -22 2" stroke="${OL}" stroke-width="4" fill="none"/>`;
+  g += `<g transform="translate(-120 -198)"><path d="M0 0 l-34 -20 v40 Z M0 0 l34 -20 v40 Z" fill="#ff5fa2" stroke="${OL}" stroke-width="5"/>${C(0, 0, 10, "#ff2f86", 4)}</g>`;
+  return g;
+};
+export const ASSETS = { hairMass, hairFrontMass, hairPool, braidRope, kevinHairs, furPatch, sashMedals, headset, shihtzuSide, hairBack, hairFront, braid, curls, bun, coil, HC, truckSide, truck34, truckBelow, wall, ceilingFan, cocaBottle, farmaciaSub, wig3m, trofeu, cheque, urso, motoMini, sofa, aranha, microfone, shihtzuLaco, pelosCorpo, pernaPeluda, frasco, travesseiro: tresFios, predio };
 export const objects = {
   tranca: () => wrap(tranca(900)), trancaLonga: () => wrap(enzoTranca()), cascata: () => wrap(cascata(700)), cascataJulia: () => wrap(cascata(760, "#24161c")), cascataEnzo: () => wrap(cascata(700, "#3a2418")),
   peruca: () => held(peruca()), perucaPres: () => wrap(peruca()), tresFios: () => wrap(tresFios()), pelos: () => wrap(pelos(200, 180)), pernaPeluda: () => wrap(pernaPeluda()), bigode: () => wrap(bigode()),
@@ -149,17 +208,17 @@ export const grades = { sol: { color: "#ffd890", blend: "multiply" } };
 const L = (o: Record<string, unknown>) => ({ limbs: "normal", shoes: "sneakers", ...o });
 export const cast = {
   kevin: { id: "kevin", role: "Kevin, 17 — thin, early bald (deep 'entradas', a few hairs), baggy tee, flip-flops",
-    look: L({ name: "Kevin", build: "teen", skin: "#e8b28a", hair: "receding", hairColor: "#5a3418", top: "tee", topColor: "#ff8a2a", bottom: "bermuda", bottomColor: "#3c5a86", shoes: "flipflops", shoeColor: "#3d6fe0" }), detail: {}, prop: "phone" },
+    look: L({ name: "Kevin", build: "teen", tall: 1.12, limbs: "thin", skin: "#e8b28a", hair: "bald", hairColor: "#5a3418", top: "tee", topColor: "#ff8a2a", bottom: "bermuda", bottomColor: "#3c5a86", shoes: "flipflops", shoeColor: "#3d6fe0" }), detail: {}, prop: "phone" },
   kevinU: { id: "kevinU", role: "Kevin shirtless at the championship ('ursão'): hairy chest, belly, arms and legs, bermuda, flip-flops",
-    look: L({ name: "KevinU", build: "teen", skin: "#e8b28a", hair: "receding", hairColor: "#5a3418", top: "tank", topColor: "#e8b28a", top2: "#e8b28a", bottom: "bermuda", bottomColor: "#3fa36a", shoes: "flipflops", shoeColor: "#3d6fe0" }), detail: {}, prop: "phone" },
+    look: L({ name: "KevinU", build: "teen", tall: 1.12, limbs: "thin", skin: "#e8b28a", hair: "bald", hairColor: "#5a3418", top: "tank", topColor: "#e8b28a", top2: "#e8b28a", bottom: "bermuda", bottomColor: "#3fa36a", shoes: "flipflops", shoeColor: "#3d6fe0" }), detail: {}, prop: "phone" },
   paiK: { id: "paiK", role: "Kevin's dad — almost bald, moustache, dress shirt",
-    look: L({ name: "PaiK", build: "man", heavy: 0.4, skin: "#e2a982", hair: "receding", hairColor: "#4a3a30", moustache: true, top: "shirt", topColor: "#dfe9f6", bottom: "pants", bottomColor: "#3a3f4a", shoes: "dress", shoeColor: "#3a2010" }), detail: { pattern: "pinstripes", stripe: "#9ab4d6", stripeWidth: 0.04 }, prop: "phone" },
-  maeK: { id: "maeK", role: "Kevin's mum — short hair, apron", look: L({ name: "MaeK", build: "woman", female: true, skin: "#c98a62", hair: "bob", hairColor: "#2e1c14", top: "blouse", topColor: "#e8665a", bottom: "skirt", bottomColor: "#3c5a86", shoeColor: "#e8665a", earrings: true }), detail: { apron: "#f4f1ea" }, prop: "phone" },
-  enzo: { id: "enzo", role: "Enzo — strong bully, 4 m braid (7 m later), bully grin", look: L({ name: "Enzo", build: "teen", tall: 1.08, heavy: 0.35, skin: "#f0c3a0", hair: "braids", hairColor: "#3a2418", jaw: "square", top: "jersey", topColor: "#e8323a", top2: "#f4f1ea", bottom: "shorts", bottomColor: "#2a2a36", shoeColor: "#e8323a" }), detail: {}, prop: "phone" },
-  juliaC: { id: "juliaC", role: "Júlia (school) — tight bun that hides floor-length hair, lilac uniform", look: L({ name: "JuliaC", build: "teen", female: true, skin: "#8a5a3c", hair: "bun", hairColor: "#24161c", top: "tee", topColor: "#b89aff", bottom: "skirt", bottomColor: "#2f3448", shoeColor: "#f4f1ea", earrings: true }), detail: {}, prop: "phone" },
-  barbeiro: { id: "barbeiro", role: "Clandestine barber — completely bald, white coat (jaleco), hairy 'Amazon' leg", look: L({ name: "Barbeiro", build: "man", skin: "#f0c3a0", hair: "bald", hairColor: "#8b8780", glasses: true, nose: "long", top: "jacket", topColor: "#f7f5ef", top2: "#c8d6e0", bottom: "pants", bottomColor: "#5a5a6a", shoes: "dress", shoeColor: "#5a3418" }), detail: {}, prop: "phone" },
-  presidente: { id: "presidente", role: "The president — suit, sash, blond wig (bald under, Kevin's dad)", look: L({ name: "Presidente", build: "man", heavy: 0.4, skin: "#e2a982", hair: "sidePart", hairColor: "#e8c23a", top: "blazer", topColor: "#1f2f54", top2: "#f4f1ea", bottom: "pants", bottomColor: "#1f2f54", shoes: "dress", shoeColor: "#1a1a1a", tie: "#e8323a" }), detail: {}, prop: "phone" },
-  presCareca: { id: "presCareca", role: "The president without the wig — bald, fake moustache", look: L({ name: "PresCareca", build: "man", heavy: 0.4, skin: "#e2a982", hair: "bald", hairColor: "#3e2414", moustache: true, top: "blazer", topColor: "#1f2f54", top2: "#f4f1ea", bottom: "pants", bottomColor: "#1f2f54", shoes: "dress", shoeColor: "#1a1a1a", tie: "#e8323a" }), detail: {}, prop: "phone" },
+    look: L({ name: "PaiK", build: "man", heavy: 0.9, skin: "#e2a982", hair: "receding", hairColor: "#4a3a30", moustache: true, top: "shirt", topColor: "#dfe9f6", bottom: "pants", bottomColor: "#3a3f4a", shoes: "dress", shoeColor: "#3a2010" }), detail: { pattern: "pinstripes", stripe: "#9ab4d6", stripeWidth: 0.04 }, prop: "phone" },
+  maeK: { id: "maeK", role: "Kevin's mum — short hair, apron", look: L({ name: "MaeK", build: "woman", tall: 0.86, heavy: 0.3, female: true, skin: "#c98a62", hair: "bob", hairColor: "#2e1c14", top: "blouse", topColor: "#e8665a", bottom: "skirt", bottomColor: "#3c5a86", shoeColor: "#e8665a", earrings: true }), detail: { apron: "#f4f1ea" }, prop: "phone" },
+  enzo: { id: "enzo", role: "Enzo — strong bully, 4 m braid (7 m later), bully grin", look: L({ name: "Enzo", build: "teen", tall: 1.08, heavy: 0.55, limbs: "thick", skin: "#f0c3a0", hair: "slick", hairColor: "#3a2418", jaw: "square", top: "jersey", topColor: "#e8323a", top2: "#f4f1ea", bottom: "shorts", bottomColor: "#2a2a36", shoeColor: "#e8323a" }), detail: {}, prop: "phone" },
+  juliaC: { id: "juliaC", role: "Júlia (school) — tight bun that hides floor-length hair, lilac uniform", look: L({ name: "JuliaC", limbs: "thin", build: "teen", female: true, skin: "#8a5a3c", hair: "bun", hairColor: "#24161c", top: "tee", topColor: "#b89aff", bottom: "skirt", bottomColor: "#2f3448", shoeColor: "#f4f1ea", earrings: true }), detail: {}, prop: "phone" },
+  barbeiro: { id: "barbeiro", role: "Clandestine barber — completely bald, white coat (jaleco), hairy 'Amazon' leg", look: L({ name: "Barbeiro", build: "elder", posture: "slouch", wrinkles: true, skin: "#f0c3a0", hair: "bald", hairColor: "#8b8780", glasses: true, nose: "long", top: "jacket", topColor: "#f7f5ef", top2: "#c8d6e0", bottom: "pants", bottomColor: "#5a5a6a", shoes: "dress", shoeColor: "#5a3418" }), detail: {}, prop: "phone" },
+  presidente: { id: "presidente", role: "The president — suit, sash, blond wig (bald under, Kevin's dad)", look: L({ name: "Presidente", build: "man", tall: 1.14, heavy: 0.3, skin: "#e2a982", hair: "sidePart", hairColor: "#e8c23a", top: "blazer", topColor: "#1f2f54", top2: "#f4f1ea", bottom: "pants", bottomColor: "#1f2f54", shoes: "dress", shoeColor: "#1a1a1a", tie: "#e8323a" }), detail: {}, prop: "phone" },
+  presCareca: { id: "presCareca", role: "The president without the wig — bald, fake moustache", look: L({ name: "PresCareca", build: "man", tall: 1.14, heavy: 0.3, skin: "#e2a982", hair: "bald", hairColor: "#3e2414", top: "blazer", topColor: "#1f2f54", top2: "#f4f1ea", bottom: "pants", bottomColor: "#1f2f54", shoes: "dress", shoeColor: "#1a1a1a", tie: "#e8323a" }), detail: {}, prop: "phone" },
   locutor: { id: "locutor", role: "Championship announcer — radio voice, huge microphone, yellow blazer", look: L({ name: "Locutor", build: "man", skin: "#c98a62", hair: "slick", hairColor: "#1d1a22", moustache: true, top: "blazer", topColor: "#ffd400", top2: "#2a2a36", bottom: "pants", bottomColor: "#2a2a36", shoes: "dress", shoeColor: "#1a1a1a" }), detail: {}, prop: "phone" },
   cabeluda: { id: "cabeluda", role: "A woman with waist-long hair — gym clothes", look: L({ name: "Cabeluda", build: "woman", female: true, skin: "#e8b28a", hair: "long", hairColor: "#6e3f24", top: "tank", topColor: "#3fa89b", top2: "#3fa89b", bottom: "pants", bottomColor: "#2f3448", shoeColor: "#f4f1ea" }), detail: {}, prop: "phone" },
   cacheada: { id: "cacheada", role: "A curly-haired kid", look: L({ name: "Cacheada", build: "kid", female: true, skin: "#8a5a3c", hair: "afro", hairColor: "#2e1c14", top: "tee", topColor: "#ffd02a", bottom: "shorts", bottomColor: "#3c5a86", shoeColor: "#ff8ac8" }), detail: {}, prop: "phone" },

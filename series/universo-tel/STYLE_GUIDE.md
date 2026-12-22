@@ -98,3 +98,10 @@
   camera and gags yourself; test 10 s in `--mode fast`, show the contact sheet, and render the full episode only
   after the director says "aprovado".
 - Cost: ~26 min render per video minute (fast, 2 cores).
+## 4c. Studio rules (permanent, approved by the director)
+1. Approved library: every character, hair, prop and set the director approves goes to `series/universo-tel/library/` and is NEVER redrawn. A new episode only creates what the library lacks.
+2. New asset = isolated test: before using a new asset, render a sheet of it alone (front, side, 3 poses) and wait for approval.
+3. Two-round limit: if an asset or scene is not good after 2 tries, STOP, say what is blocking, and propose a simpler version (silhouette, close-up, less detail). Never a third identical try.
+4. Check before showing: open every frame and list problems (overlap, edge cuts, labels inside art, covered characters). Show only when the list is empty, or when the director asks.
+5. Never touch approved work while fixing something else. One change at a time.
+6. Before any full render, show the 10 s hook and wait for "aprovado".
