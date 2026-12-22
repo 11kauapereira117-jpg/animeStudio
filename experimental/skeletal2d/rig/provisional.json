@@ -1,0 +1,55 @@
+{
+  "ground_y": 0,
+  "bones": [
+    {"name": "hips",      "parent": "",          "pos": [0, -345],  "limit": [-20, 45]},
+    {"name": "spine",     "parent": "hips",      "pos": [0, -60],   "limit": [-20, 40]},
+    {"name": "chest",     "parent": "spine",     "pos": [0, -70],   "limit": [-20, 40]},
+    {"name": "neck",      "parent": "chest",     "pos": [0, -98],   "limit": [-35, 35]},
+    {"name": "head",      "parent": "neck",      "pos": [4, -17],   "limit": [-30, 30]},
+    {"name": "hair",      "parent": "head",      "pos": [-50, -120], "limit": [-20, 20]},
+
+    {"name": "arm_far",   "parent": "chest",     "pos": [30, -68],  "limit": [-60, 170], "sign": -1},
+    {"name": "fore_far",  "parent": "arm_far",   "pos": [0, 110],   "limit": [0, 145],   "sign": -1},
+    {"name": "hand_far",  "parent": "fore_far",  "pos": [0, 100],   "limit": [-60, 60],  "sign": -1},
+    {"name": "fing_far",  "parent": "hand_far",  "pos": [0, 38],    "limit": [-10, 80],  "sign": -1},
+    {"name": "arm_near",  "parent": "chest",     "pos": [-28, -58], "limit": [-60, 170], "sign": -1},
+    {"name": "fore_near", "parent": "arm_near",  "pos": [0, 110],   "limit": [0, 145],   "sign": -1},
+    {"name": "hand_near", "parent": "fore_near", "pos": [0, 100],   "limit": [-60, 60],  "sign": -1},
+    {"name": "fing_near", "parent": "hand_near", "pos": [0, 38],    "limit": [-10, 80],  "sign": -1},
+
+    {"name": "thigh_far",  "parent": "hips",       "pos": [12, -8],  "limit": [-30, 120], "sign": -1},
+    {"name": "shin_far",   "parent": "thigh_far",  "pos": [0, 150], "limit": [0, 140]},
+    {"name": "foot_far",   "parent": "shin_far",   "pos": [0, 150], "limit": [-50, 50]},
+    {"name": "toe_far",    "parent": "foot_far",   "pos": [40, 45], "limit": [-50, 10]},
+    {"name": "thigh_near", "parent": "hips",       "pos": [-6, 0],  "limit": [-30, 120], "sign": -1},
+    {"name": "shin_near",  "parent": "thigh_near", "pos": [0, 150], "limit": [0, 140]},
+    {"name": "foot_near",  "parent": "shin_near",  "pos": [0, 150], "limit": [-50, 50]},
+    {"name": "toe_near",   "parent": "foot_near",  "pos": [40, 45], "limit": [-50, 10]}
+  ],
+  "bends": [
+    {"name": "elbow_far",  "upper": "arm_far",    "lower": "fore_far",  "length": 110, "tangent": 24, "bulge": 3},
+    {"name": "elbow_near", "upper": "arm_near",   "lower": "fore_near", "length": 110, "tangent": 24, "bulge": 3},
+    {"name": "knee_far",   "upper": "thigh_far",  "lower": "shin_far",  "length": 150, "tangent": 33, "bulge": 4},
+    {"name": "knee_near",  "upper": "thigh_near", "lower": "shin_near", "length": 150, "tangent": 33, "bulge": 4}
+  ],
+  "layers": [
+    {"part": "arm_ink",    "bone": "arm_far",    "shade": 0.80, "skin": "limb", "chain": ["arm_far", "elbow_far", "fore_far", "hand_far", "fing_far"], "ends": [210, 248]},
+    {"part": "arm",        "bone": "arm_far",    "shade": 0.80, "skin": "limb", "chain": ["arm_far", "elbow_far", "fore_far", "hand_far", "fing_far"], "ends": [210, 248]},
+    {"part": "leg_ink",    "bone": "thigh_far",  "shade": 0.78, "skin": "leg",  "chain": ["thigh_far", "knee_far", "shin_far", "foot_far", "toe_far"]},
+    {"part": "leg",        "bone": "thigh_far",  "shade": 0.78, "skin": "leg",  "chain": ["thigh_far", "knee_far", "shin_far", "foot_far", "toe_far"]},
+    {"part": "leg_ink",    "bone": "thigh_near", "skin": "leg",  "chain": ["thigh_near", "knee_near", "shin_near", "foot_near", "toe_near"]},
+    {"part": "pelvis_ink", "bone": "hips",       "skin": "rigid"},
+    {"part": "torso_ink",  "bone": "hips",       "skin": "torso"},
+    {"part": "arm_ink",    "bone": "arm_near",   "skin": "limb", "chain": ["arm_near", "elbow_near", "fore_near", "hand_near", "fing_near"], "ends": [210, 248]},
+    {"part": "pelvis",     "bone": "hips",       "skin": "rigid"},
+    {"part": "leg",        "bone": "thigh_near", "skin": "leg",  "chain": ["thigh_near", "knee_near", "shin_near", "foot_near", "toe_near"]},
+    {"part": "torso",      "bone": "hips",       "skin": "torso"},
+    {"part": "neck",       "bone": "neck",       "skin": "rigid"},
+    {"part": "hair_back",  "bone": "head",       "skin": "hair"},
+    {"part": "head",       "bone": "head",       "skin": "rigid"},
+    {"part": "@face"},
+    {"part": "hair_front", "bone": "head",       "skin": "rigid"},
+    {"part": "@brows"},
+    {"part": "arm",        "bone": "arm_near",   "skin": "limb", "chain": ["arm_near", "elbow_near", "fore_near", "hand_near", "fing_near"], "ends": [210, 248]}
+  ]
+}

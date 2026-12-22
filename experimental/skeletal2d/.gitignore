@@ -1,0 +1,6 @@
+.godot/
+*.uid
+out/
+__pycache__/
+.tools/
+*.import

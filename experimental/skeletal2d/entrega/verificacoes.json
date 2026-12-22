@@ -1,0 +1,98 @@
+[
+ [
+  "Deslize do pe' travado (px, malha)",
+  0.0001,
+  "<= 0.1",
+  true
+ ],
+ [
+  "Sola abaixo do chao (px)",
+  0.0001,
+  "<= 0.5",
+  true
+ ],
+ [
+  "Erro da IK (px)",
+  0.0001,
+  "<= 0.1",
+  true
+ ],
+ [
+  "Angulos cortados pelos limites anatomicos",
+  0,
+  "= 0",
+  true
+ ],
+ [
+  "Mudancas na hierarquia de ossos",
+  0,
+  "= 0",
+  true
+ ],
+ [
+  "Variacao no comprimento dos ossos (px)",
+  0.0,
+  "<= 0.001",
+  true
+ ],
+ [
+  "Esticamento maximo da malha (x)",
+  2.1722,
+  "<= 2.2",
+  true
+ ],
+ [
+  "Triangulos invertidos, pior camada/quadro (%)",
+  2.1368,
+  "<= 3.0",
+  true
+ ],
+ [
+  "Tranco articular (graus/quadro^2)",
+  4.913,
+  "<= 6",
+  true
+ ],
+ [
+  "Pose final x inicial (graus)",
+  0.0,
+  "<= 0.01",
+  true
+ ],
+ [
+  "Quadros com pecas desconectadas",
+  0,
+  "= 0",
+  true
+ ],
+ [
+  "Quadros com olho ausente",
+  0,
+  "= 0",
+  true
+ ],
+ [
+  "Mudanca de pixels na sola plantada (212 pares)",
+  0.0285,
+  "<= 1.0",
+  true
+ ],
+ [
+  "Aparencia: quadro inicial x final (dif. media 0-255)",
+  0.0034,
+  "<= 0.05",
+  true
+ ],
+ [
+  "Pixels de depuracao no video final",
+  0,
+  "= 0",
+  true
+ ],
+ [
+  "Controle: pixels de depuracao no modo debug (min./quadro)",
+  2342,
+  ">= 200",
+  true
+ ]
+]
