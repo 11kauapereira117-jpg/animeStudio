@@ -1,0 +1,6 @@
+out/*
+!out/.gdignore
+.godot/
+*.import
+*.uid
+__pycache__/
